@@ -33,7 +33,7 @@ REGELN = {
  'W06': 'Handy in der Hand → im Bild liegt es nicht noch sichtbar (Bett/Tisch)',
  'W07': 'Uhr ab 20:00 oder vor 06:00 → kein Tag-Bild',
  'W08': 'Nie dieselbe Musik doppelt, nie zwei Musikstücke länger als 3 s übereinander',
- 'W09': 'Handy stumm → kein Melde-/Vibrationston; Handy schon in der Hand → kein Vibrieren/Meldeton bei jeder neuen Nachricht',
+ 'W09': 'Wie WhatsApp: Handy stumm → kein Meldeton; im offenen Chat kein Meldeton; am Sperrbildschirm, in der Chatliste und in anderen Apps kommt ein Meldeton',
  'W10': 'Akku Montag 06:40 ≥ 95 % (lädt über Nacht)',
  'W11': 'Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett',
  'W12': 'Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle',
@@ -137,7 +137,7 @@ async def lauf(b, namen, out, rec):
         await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1500)
         if 'statisch' not in out: out['statisch'] = await browser_statisch(pg)
         t0 = time.time(); r = await spiel(pg, SZ[n], IMMER.get(n, ()))
-        rf = await pg.evaluate("({v:__RF.verstoesse, z:__RF.zaehler, frames:__RF.frames, toene:__RF.toene.length, fehler:__RF.fehler||'', ev:__RF.ereignisse.filter(e=>e.typ==='bild').length, flog:Spiel._debug.fehlerLog.slice(0,5), besucht:[...Spiel._debug.besuchtL], tz:__RF.ereignisse.filter(e=>e.typ==='text').map(e=>[e.z,e.x])})")
+        rf = await pg.evaluate("({v:__RF.verstoesse, z:__RF.zaehler, frames:__RF.frames, toene:__RF.toene.length, sperrTon:__RF.sperrTon||0, appTon:__RF.appTon||0, fehler:__RF.fehler||'', ev:__RF.ereignisse.filter(e=>e.typ==='bild').length, flog:Spiel._debug.fehlerLog.slice(0,5), besucht:[...Spiel._debug.besuchtL], tz:__RF.ereignisse.filter(e=>e.typ==='text').map(e=>[e.z,e.x])})")
         r.update(rf); r['errs'] = errs[:5]; r['sek'] = round(time.time() - t0)
         out[n] = r
         print(f"{n}: {'ok' if r['ok'] else r['pfad']} · {r['sek']} s · {len(rf['v'])} Verstöße · {rf['frames']} Frames · {rf['ev']} Bilder", flush=True)
@@ -167,6 +167,9 @@ async def main():
             if re.fullmatch(r'[~\s]*…[\s!0-9.]*', x or ''): continue   # reine Pause „…“ ist kein Text
             if z in gesehen and z not in H32_ERLAUBT: funde.setdefault('H32', []).append({'weg': n, 'text': f'z{z} zweimal: {x[:50]}'})
             gesehen[z] = 1
+    st_ton = sum(r.get('sperrTon', 0) for r in out.values()); app_ton = sum(r.get('appTon', 0) for r in out.values())
+    if not st_ton: funde.setdefault('W09', []).append({'weg': '-', 'text': 'am Sperrbildschirm kam nie ein Meldeton'})
+    ergebnis['statisch_browser']['W09'] = (True, f'Meldetöne mit Handy in der Hand: Sperrbildschirm {st_ton}×, Chatliste/andere Apps {app_ton}× (alle Wege)')
     besucht = set(x for r in out.values() for x in r.get('besucht', []))
     fehlt = [l for l in ('S4_LIVE_LOESCHEN', 'SN_UMDREHEN') if l not in besucht]
     if fehlt: funde['H30'] = [{'weg': '-', 'text': 'nie besucht: ' + ', '.join(fehlt)}]

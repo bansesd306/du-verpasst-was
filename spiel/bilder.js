@@ -70,7 +70,7 @@ const BILDER = {
   B10:  { datei: "img/B10.webp", text: "Haustür von außen, Treppe, Laterne", stimmung: "strasse" },
   W0:   { datei: "img/W0g.webp", text: "Straße wie das Ende des Weg-Videos, Partyhaus klein im Nebel (Gemini, Patrick 26.11. abends)", stimmung: "strasse" },
   B15:  { datei: "img/HAUS_WEIT_a.webp", text: "Straße, Partyhaus weit weg", stimmung: "strasse" },
-  N11:  { datei: "img/HAUS_WEIT.webp", text: "Straße, Haus näher", stimmung: "strasse" },
+  N11:  { datei: "img/HAUS_NAEHER.webp", text: "Straße, Haus näher (Ausschnitt 1,14x aus HAUS_WEIT, B03: Vordergrund rückt mit)", stimmung: "strasse" },
   N12:  { datei: "img/HAUS_MITTE.webp", text: "Straße, Haus nah (Ausschnitt HAUS_WEIT, Zwischenschritt vor HAUS)", stimmung: "strasse" },
   B16:  { datei: "img/HAUS.webp", imHandy: "img/N12_h.webp", text: "Haus mit leuchtenden Fenstern, Treppe", stimmung: "strasse" },
   B14:  { datei: "img/B14.webp", text: "Leere Straße, Laternen (Heimweg)", stimmung: "strasse" },

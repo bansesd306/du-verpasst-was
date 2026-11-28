@@ -20,3 +20,9 @@ Alles, was nur du entscheiden kannst. Bei jedem Punkt steht, was ich bis zu dein
    - Dafür bräuchte es je ein Gemini-Bild. Sag Bescheid, dann schreibe ich die Aufträge im gewohnten Format.
 
 8. **B03 „riesiges Haus“ (Fr 21:26)** – Alte Rückfrage: Nach der Haustür steht ein Bild/Text mit „riesigem Haus“, das keinen Sinn ergibt. Soll ich das Bild tauschen (welches?) oder bleibt es?
+
+## Antworten Philip (28.11., 20:40)
+1. 21 Abzeichen: okay. 2. Stoffrascheln: okay. 3. Laufweg ohne Wiederholung: okay. 5. Sa→So Überblenden: okay. 6. Abzeichen-Feld: okay.
+4. Ton wie WhatsApp: Sperrbildschirm, Chatliste und andere Apps (Insta …) → Meldeton; im offenen Chat → kein Ton; stumm → nie. **Umgesetzt** (`phone.js meldeBzzz`, Regel W09 neu).
+7. Gemini-Aufträge geschickt (N25S Stift in der Hand, LIVE2b Becher halb oben) – warten auf Bilder.
+8. B03: Haus größer ist okay; Problem war, dass im zweiten Bild die Autos vorn gleich standen. **Umgesetzt:** N11 = Ausschnitt aus HAUS_WEIT (`proc/v93_haus.py`), Beweis `audit/fehler/B03_vorher|_nachher`.

@@ -93,7 +93,10 @@ const Handy = (() => {
   const warteZ = (f, r) => { if (!Spiel.schnell) return warte(r); Spiel._debug && Spiel._debug.vzPlus((r - f) / 1000); return warte(f); };
   // W09 (28.11., Patrick: „Nachrichtenton bei jeder Nachricht“): hat er das Handy schon in der Hand, vibriert/klingelt es nicht bei jeder neuen Meldung.
   //   Nur wenn das Handy weg ist (zu oder runtergenommen), meldet es sich. Vom Skript gewollte Töne (@ton bzzz) bleiben. Prüfung: t_rueckfall.py Regel W09.
-  const meldeBzzz = o => { if (offen && !el.classList.contains('weg')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, o)); };
+  // W09 (Philip 28.11. abends): wie bei WhatsApp – Sperrbildschirm, Chatliste, andere Apps (Insta …) und Banner aus einer
+  // anderen Unterhaltung → Meldeton; im offenen Chat derselben Person → kein Ton (dort kommt auch kein Banner); Handy stumm → nie.
+  const meldeBzzz = o => { if (el.classList.contains('handy-stumm')) return 0; const inHand = offen && !el.classList.contains('weg');
+    if (inHand && app === 'chat' && !$('.hhinweis.an')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, inHand ? { leise: true } : {}, o)); };
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);

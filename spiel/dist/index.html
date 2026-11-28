@@ -6209,7 +6209,7 @@ const BILDER = {
   B10:  { datei: "img/B10.webp", text: "Haustür von außen, Treppe, Laterne", stimmung: "strasse" },
   W0:   { datei: "img/W0g.webp", text: "Straße wie das Ende des Weg-Videos, Partyhaus klein im Nebel (Gemini, Patrick 26.11. abends)", stimmung: "strasse" },
   B15:  { datei: "img/HAUS_WEIT_a.webp", text: "Straße, Partyhaus weit weg", stimmung: "strasse" },
-  N11:  { datei: "img/HAUS_WEIT.webp", text: "Straße, Haus näher", stimmung: "strasse" },
+  N11:  { datei: "img/HAUS_NAEHER.webp", text: "Straße, Haus näher (Ausschnitt 1,14x aus HAUS_WEIT, B03: Vordergrund rückt mit)", stimmung: "strasse" },
   N12:  { datei: "img/HAUS_MITTE.webp", text: "Straße, Haus nah (Ausschnitt HAUS_WEIT, Zwischenschritt vor HAUS)", stimmung: "strasse" },
   B16:  { datei: "img/HAUS.webp", imHandy: "img/N12_h.webp", text: "Haus mit leuchtenden Fenstern, Treppe", stimmung: "strasse" },
   B14:  { datei: "img/B14.webp", text: "Leere Straße, Laternen (Heimweg)", stimmung: "strasse" },
@@ -7158,7 +7158,10 @@ const Handy = (() => {
   const warteZ = (f, r) => { if (!Spiel.schnell) return warte(r); Spiel._debug && Spiel._debug.vzPlus((r - f) / 1000); return warte(f); };
   // W09 (28.11., Patrick: „Nachrichtenton bei jeder Nachricht“): hat er das Handy schon in der Hand, vibriert/klingelt es nicht bei jeder neuen Meldung.
   //   Nur wenn das Handy weg ist (zu oder runtergenommen), meldet es sich. Vom Skript gewollte Töne (@ton bzzz) bleiben. Prüfung: t_rueckfall.py Regel W09.
-  const meldeBzzz = o => { if (offen && !el.classList.contains('weg')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, o)); };
+  // W09 (Philip 28.11. abends): wie bei WhatsApp – Sperrbildschirm, Chatliste, andere Apps (Insta …) und Banner aus einer
+  // anderen Unterhaltung → Meldeton; im offenen Chat derselben Person → kein Ton (dort kommt auch kein Banner); Handy stumm → nie.
+  const meldeBzzz = o => { if (el.classList.contains('handy-stumm')) return 0; const inHand = offen && !el.classList.contains('weg');
+    if (inHand && app === 'chat' && !$('.hhinweis.an')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, inHand ? { leise: true } : {}, o)); };
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);

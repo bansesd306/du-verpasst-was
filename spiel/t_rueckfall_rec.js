@@ -139,9 +139,13 @@
       } catch (e) { RF.fehler = String(e); }
       return ol.apply(this, arguments);
     };
-    // W09 (28.11.): Handy ist schon in der Hand → kein automatisches Vibrieren/Melden bei jeder neuen Nachricht (phone.js ruft Spiel.bzzz)
-    const ob = Spiel.bzzz;
-    try { Spiel.bzzz = function (o) { try { if (handyInHand() && !(o && o.phantom)) verstoss('W09', 'Vibration/Meldeton bei neuer Nachricht, obwohl das Handy schon in der Hand ist (App ' + (document.querySelector('#handy .app.an') || {}).dataset?.app + ')'); } catch (e) { } return ob.apply(this, arguments); }; } catch (e) { RF.fehler = 'bzzz-Haken: ' + e; }
+    // W09 (Philip 28.11. abends, wie WhatsApp): im offenen Chat kein Meldeton (außer Banner einer anderen Unterhaltung), stumm nie;
+    // am Sperrbildschirm / in anderen Apps SOLL es klingen → gezählt (RF.sperrTon), Auswertung in t_rueckfall.py
+    const ob = Spiel.bzzz; RF.sperrTon = 0; RF.appTon = 0;
+    try { Spiel.bzzz = function (o) { try { if (!(o && o.phantom)) { const app = (document.querySelector('#handy .app.an') || {}).dataset?.app;
+      if (document.querySelector('#handy.handy-stumm')) verstoss('W09', 'Meldeton trotz stummem Handy (App ' + app + ')');
+      else if (handyInHand() && app === 'chat' && !document.querySelector('#handy .hhinweis.an')) verstoss('W09', 'Meldeton im offenen Chat (keine andere Unterhaltung)');
+      else if (handyInHand() && app === 'sperr') RF.sperrTon++; else if (handyInHand()) RF.appTon++; } } catch (e) { } return ob.apply(this, arguments); }; } catch (e) { RF.fehler = 'bzzz-Haken: ' + e; }
     // nach einer Karte ist der nächste Bildwechsel durch die Karte verdeckt → zählt als Schwarz (Karte blendet seit W03-Behebung in Schwarz)
   }
   hook();
