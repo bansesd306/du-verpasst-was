@@ -1,0 +1,230 @@
+# FEHLERLISTE – alle jemals gemeldeten Fehler (Stand 28.11.2026, Test-Link Version 7)
+
+Zweck: Ein einziger Thread arbeitet diese Liste ab. Jeder Fehler wird **vorher nachgespielt (Beweis, dass er da ist)**, behoben und **nachher nachgespielt (Beweis, dass er weg ist)**. Danach läuft bei jeder neuen Version eine automatische Rückfall-Prüfung über alle alten Fehler (siehe `UEBERGABE_NEUER_ACCOUNT.md`).
+
+**Wichtig zum Stand:** Der aktuelle Code liegt auf Zweig `claude/project-thread-ub93mb` (enthält `v8-9-etappe5` komplett, plus alles bis Version 7 vom 28.11.). Nicht in diesem Stand: Handy-Homescreen (`claude/project-thread-isw35c`, Patrick: kommt erst in die nächste Version).
+
+**Zeilennummern** (z…) beziehen sich auf die jeweilige Story-Version, nicht auf die heutige. Nachspielen deshalb immer über Uhrzeit/Szene/Bildcode.
+
+Legende Status:
+- **OFFEN** – gemeldet, nie behoben
+- **WIEDER GEMELDET** – laut Bericht behoben, Patrick hat es danach wieder gemeldet (= die Behebung hat nicht gehalten oder war unvollständig)
+- **BEHOBEN?** – laut Bericht gebaut, danach nicht wieder gemeldet. **Nicht verifiziert** (auch kein Beweis, dass es hält) → muss in der Rückfall-Prüfung geprüft werden
+- **ENTSCHIEDEN** – war eine Text-/Bildfrage, Patrick hat entschieden (kein Bug mehr)
+
+Spielwege: A = Lernweg, B = Prokrastinierweg, C = Party/Lynn-Weg (Bezeichnungen wie in `t8.py`; Patricks heutiger Durchlauf war Weg B → „Blaues Licht“, 20:04 Fr bis Mo 11:50, Samsung quer 385×833).
+
+---
+
+# TEIL 1 – WIEDERHOLT GEMELDET (zuerst abarbeiten)
+
+Zähler = wie oft Patrick es gemeldet hat (ähnliche Meldungen zusammengelegt). Sortiert nach Zähler.
+
+## W01 · Stummschalt-Bildschirm der Gruppe blitzt beim Chat-Öffnen · **Zähler: 4+** · WIEDER GEMELDET
+- **Wo:** Fr 21:07 (Jonas, nach „… große Liebe aus.“); Sa 23:10 (Chat geöffnet nach „Ich leg das Handy weg“); So 12:40 („Nachschauen.“); heute zusätzlich „schon wieder“ → mindestens 4 Meldungen insgesamt.
+- **Patricks Sätze:** „Hier geht er in den chat und dann wird kurz der screen gezeigt wo man Benachrichtigungen stumm schalten kann das muss weg“ · „…man sieht schon wieder den stumsschalte Bildschirm von der gruppe“ · „Ok hier wieder der stumm schalte Bildschirm du musst dringend das beheben und **jede stelle finden wo das problem auftritt** mit dem zwischenbild“
+- **Nachspielen:** Weg B → Fr 21:07 Handy nehmen → Chat öffnen (Protokoll-Zeile z255). Dann Sa 23:10 und So 12:40 genauso. Auf Samsung/Handy quer (385×833).
+- **Hinweise zur Ursache (Verdacht, nicht geprüft):** In `spiel/phone.js` gibt es das Gruppen-Menü `.c-menue` und den Dialog `.c-dialog` („Benachr. stummschalten“, Z. ~71–72, Animation `gruppeStumm` Z. ~627–641). Die CSS-Zustände `menue`/`dialog` auf `[data-app=chat]` werden nur am Ende der Animation und im `reset` (Z. ~641) entfernt. Prüfen: Wird beim normalen Chat-Öffnen (Funktion `chat()`) der Zustand nicht zurückgesetzt, oder blitzt das Menü kurz durch den Übergang beim Öffnen (Überblenden)?
+- **Pflicht-Prüfung:** Automatischer Test, der bei **jedem** Chat-Öffnen (alle Chats, alle Wege, Sprungmenü-Szenen via `t_sprung.py`) prüft, ob `.c-menue`/`.c-dialog` je sichtbar werden (Opacity/Visibility per Frame-Aufnahme oder `MutationObserver`). Ergebnis als Liste aller Fundstellen, dann beheben, dann Test grün.
+
+## W02 · Lynn-Nahbild in der Stift-/Laserpointer-Rückblende (Seminar) · **Zähler: 4+** · WIEDER GEMELDET
+- **Wo:** Fr 21:07, Rückblende Seminar (`SEMINAR_FLASHBACK`). Im Protokoll: N38a traum → N38b gesicht → **N38n weich** → LP2 → N38 pose → LP11 → LP3 → LP5 → LP7 → …
+- **Patricks Sätze:** 25.11. „Bild zu nah, sie soll weiter weg sein und zu ihm schauen“ (N38c) · 26.11. Gesichter Schritt für Schritt, nie springen · 28.11. „LP6 (Nahbild) raus“ · heute: „…es gibt immer noch dieses Zwischenbild, wo sie **näher an ihm dran** ist bei der Stiftszene, wo ich gesagt habe, das soll behoben werden.“
+- **Befund:** `N38n` = „Lynn ganz nah, Grinsen hinter den Fingern“ (`bilder.js` Z. ~180) steht noch in `story.txt` (`@bild N38n weich`, direkt nach `@bild N38b gesicht` / `@gesicht N38bl`). LP6 wurde am 28.11. entfernt, N38c am 25.11. – **N38n wurde nie rausgenommen.** Auch prüfen: LP10, N38c, N14c/N14d (ebenfalls Nahbilder in anderen Szenen, siehe W06) und ob irgendein anderer Pfad (`@rufe`, Sprungmenü) ein Nahbild nachlädt.
+- **Fix-Vorschlag (kleinster Eingriff, kein Text):** `@bild N38n weich` streichen; dort bleibt N38b (kichern) bis LP2. Danach mit Patrick klären, ob der Gesichtswechsel N38b → LP2 ohne Zwischenbild natürlich genug wirkt (sonst Gemini-Zwischenbild „Lynn weit, Grinsen“).
+- **Nachspielen:** Weg B (oder jeder Weg, der die Rückblende hat) Fr 21:07 → Bildfolge mitschneiden (`t_film.py SEMINAR_FLASHBACK`). Nachher-Beweis: Bildliste der Szene enthält weder N38c, N38n noch LP6.
+
+## W03 · Schwarzbild fehlt / Bildwechsel zu abrupt / Schwarzblitze zwischen Bildern · **Zähler: 6+** · WIEDER GEMELDET
+- **Wo (alle gemeldeten Stellen):**
+  - Sa 23:10 → (Bett N02 schnitt) „Er spannt schon wieder im Bett“ – heute
+  - So Anfang und vor „Check. Check. Check.“ kurzes Schwarz (26.11. A2-4)
+  - Sa/So Zeitraffer: Schwarzbilder zwischendurch (22.11.)
+  - Abschied nach Feuerlöscher: zu schnell (26.11. A2-20)
+  - Abschied Musikwechsel zu abrupt (22.11.)
+  - Schwarzblitze zwischen Bildern, „nur Mund auf Schwarz“, dunkler werden zwischen Gesichtern, Helligkeit springt (26.11. abends, 6 Meldungen)
+  - nach Schwarzbild kurz das alte Bild (26.11.)
+- **Patricks Satz heute:** „Er spannt schon wieder im Bett hier. Wenn es so schlagartig wechselt muss dazwischen ein schwarzbild sein“
+- **Status:** 26.11. „Überblenden ohne Abdunkeln“ gebaut; heute trotzdem wieder abrupter Wechsel Tag-Bild (SO langsam) → Nacht-Bett (N02 schnitt) bei Sa 19:30 → 23:10. Regel (Patrick): **Wechsel zwischen sehr verschiedenen Bildern (Tag ↔ Nacht, Ort ↔ Ort, Zeitsprung) = kurzes Schwarz dazwischen; Wechsel zwischen ähnlichen Bildern (Gesicht ↔ Gesicht) = weich ohne Schwarz.**
+- **Pflicht-Prüfung:** Automatisch alle `@karte`-/`@raum`-/`@uhr`-Zeitsprünge und alle Bildwechsel mit `schnitt` zwischen verschiedener Stimmung (`stimmung:` in `bilder.js`) finden, Liste ausgeben, entscheiden (Schwarz ja/nein), beheben.
+
+## W04 · Lynn blinzelt/Mundbewegung zu schnell, Animation ruckt · **Zähler: 5** · WIEDER GEMELDET
+- **Wo:** Balkon (N14d/N14c „Schon alle vier Farben durch?“), Flur N19, Küchenfoto; 22.11.: Z. 1611, 1728, 1742, 1771 „Mund wird größer/verschiebt sich, Hintergrund/Stoff ruckartig hell, Augen ruckartig“.
+- **Patricks Sätze:** 22.11. „langsameres Blinzeln/Mund“ · 25.11. Lynn blinzelt 3× in unter 1 s · 26.11. „Lynn blinzelt zu schnell (Flur)“ · 26.11. „Gesichter springen (Lächeln → schlagartig neutral, Mia nah 1 → 2, Augen ruckartig)“.
+- **Status:** 25.11. ein Blinzel-Zeitgeber + 2,5 s Abstand gebaut; 26.11. Gesichtswechsel 0,45 s; 28.11. Lynn mit Stift blinzelt (Overlay N38z). Heute nicht explizit wieder bei Lynn gemeldet, aber bei Lena (W05) → Rückfall-Prüfung nötig.
+
+## W05 · Lena: Mundbewegung zu schnell / Blinzeln ruckt · **Zähler: 2** · WIEDER GEMELDET
+- **Wo:** Weg B, Sa/Fr 22:20, Lena „Leute, gleich kommt die Torte!“ (z881). Früher: Lena N13L, Z. 1427 „beim Blinzeln ruckt der Kopf, Haarfarbe ändert sich“ (22.11.).
+- **Patricks Satz:** „Zu schnelle mundbewegungen bei Lena ganz langsam“
+- **Hinweis:** 23.11. „Lena-Blinzeln (N13L) ist jetzt nur die Augenpartie“ gebaut. Mund-Overlay: Geschwindigkeit/Takt der `@gesicht`-/`rede`-Wechsel in `engine.js` prüfen; Patrick will sehr langsam (mind. doppelt so lang pro Phase).
+
+## W06 · Sonntagabend: Handy „in der Hand“ obwohl es im Bett liegt, Figur sollte am Tisch sitzen · **Zähler: 4** · WIEDER GEMELDET
+- **Wo:** So 22:31 („… Ich krieg das hin.“, z3844) und So 22:40; früher So 12:40 „Liegen lassen“.
+- **Patricks Sätze:** heute „Er hat das handy in der hand aber es liegt im bett. Er sollte am tisch sitzen hier“ · 25.11. „‚Liegen lassen‘ gedrückt und trotzdem Handy genommen“ · 26.11. „So 22:40: Handy ist schon in der Hand, bevor es vibriert“ · 26.11. „Sonntag ‚Liegen lassen‘: er nimmt es sofort in die Hand“.
+- **Status:** 26.11. „SO4 Liegen lassen ohne Handy in der Hand“ und „erst Bzzz, dann Handy“ gebaut, trotzdem heute wieder (auf Weg B). Betrifft den Bild-/Handy-Zustand pro Weg (B: Bett/Handy; A/C: Tisch). Prüfen: Bildcode und `@handy her`/`@handy weg` an allen So-Stellen, alle Wege.
+
+## W07 · Uhrzeit-Anzeige passt nicht zu Tageslicht / springt · **Zähler: 4** · WIEDER GEMELDET
+- **Wo:** So 22:31/22:40 (heute), So 12:40/Abend (26.11.), So 09:00 → 22:40 (22.11.), Sa 14:20 bei dunklem Zimmer (26.11.).
+- **Patricks Satz heute:** „Außer dem war es davor schon wieder 22 30 obwohl es hell war was soll das“ (vor der Karte „Sonntag. 22:40“, z3854, Bild noch hell).
+- **Hinweis:** Bild-`stimmung` und Uhrzeit (`@uhr`/`@karte`) müssen zusammenpassen: automatische Prüfung „Uhr ≥ 20:00 oder < 06:00 ⇒ Bild nicht `tag`“ und umgekehrt.
+
+## W08 · Musik läuft doppelt / übereinander · **Zähler: 3** · WIEDER GEMELDET
+- **Wo:** Weg B Fr 21:58 nach „Noch fünf Minuten.“ (schlummer 20, z683). Früher: Endmusik läuft nach „Zurück ins Menü“ weiter + zweite startet (22.11.); Lern-Lied über Partymusik (26.11.).
+- **Patricks Satz:** „Die Musik ist doppelt die ganze zeit“
+- **Nachspielen:** Weg B bis 21:58, Ton-Zustand mitschreiben (alle laufenden Tracks, `Ton`-Objekt in `audio.js`). Prüfung: nie zwei Musik-Spuren gleichzeitig (außer bewusst Überblendung ≤ 2 s).
+
+## W09 · Nachrichtenton / Display-Klick trotz stumm bzw. ohne Hand am Handy · **Zähler: 3** · WIEDER GEMELDET
+- **Wo:** Fr 22:20 Sperrbildschirm bei Weg B (z825); 22:38/23:38 Tippton vor Meldung (26.11.); Chat „kleiner Nachrichtenton manchmal“ (26.11.).
+- **Patricks Satz heute:** „Hier kann man den Nachrichten ton trotzdem hören bei jeder Nachricht im sperrbildschirm“
+- **Regel:** stumm = kein Ton, keine Benachrichtigung (`phone.js` Z. ~297, `meta[k].stumm`). Prüfen, ob der Ton an einer anderen Stelle als im Banner (z. B. `Spiel.bzzz` / `Ton.spiele('msg')` im Chat-Tippen) gespielt wird.
+
+## W10 · Handy-Akku-Anzeige unplausibel · **Zähler: 2** · WIEDER GEMELDET
+- **Wo:** Mo 06:40 (nach „einschlafen“ → Wecker). Früher: „Akku immer 34 %“ (26.11. A2-16).
+- **Patricks Satz heute:** „Um 6:40 sollte sein Handy wieder voll sein“ (Handy lädt über Nacht; z4118). Verlauf soll sein: morgens fast voll, über den Tag weniger, nachts nach Party niedrig, **nach der Nacht (Ladegerät) voll**.
+
+## W11 · Schreibtisch/Bett: falsche Perspektive bei Tag/Nacht · **Zähler: 3** · WIEDER GEMELDET
+- **Wo:** So 09:00 (Bild `SO`, z3767) – Patrick heute: „Hier müsste er doch am Schreibtisch sitzen oder nicht? Wieso ist er hier und schaut aufs Bett?“. Früher: So 12:40 „sollte er tagsüber nicht in Ich-Sicht am Tisch sitzen“ (25.11., Gemini E → K10P_tag) und Samstagmorgen „Hintergrund komisch, er sollte im Bett liegen“ (26.11.).
+- **Hinweis:** `SO` ist die Ich-Sicht aus dem Bett bei Tag (Gemini 26.11.). Für So 09:00 beim Lernen braucht es Schreibtisch-Ich-Sicht bei Tag (K10P_tag / Zimmer-Tag) – Bildwahl pro Szene prüfen. Evtl. neues Gemini-Bild (Format siehe `UEBERGABE.md`).
+
+## W12 · Abzeichen: „Hatten wir immer nur 21?“ · **Zähler: 1 (Frage)** · OFFEN (Frage, kein Bug?)
+- **Wo:** Endbildschirm Weg B „Blaues Licht“ (z4556).
+- **Befund:** Die Abzeichenliste (`@abzeichenliste`, `story.txt` Z. 89) hat **21 Einträge** (Leiser, Blaues Licht, Montagabend, Mal schauen, Find’s raus, Senden?, Stumm, Eine Stunde, Zwischen den Jacken, Musst du dabei gewesen sein, § 827, Gar nicht gemerkt, Planen gehört dazu, Ich lern., Rot ist fast leer, Das tut weh, MORITZ!, Laucharm, Konfetti, Außer Reichweite, Fotograf des Jahres). „Hier oder da“ ist nicht mehr in der Liste. Älterer Stand (V8.8) hatte ebenfalls 21 (mit „Hier oder da“, ohne „Fotograf des Jahres“). Zu prüfen: Gibt es Abzeichen im Skript, die vergeben, aber nicht gelistet werden (z. B. `@abzeichen!`-Varianten, Endkarten-Abzeichen)? Patrick fragen, ob mehr erwartet werden. Pflicht-Prüfung: alle `@abzeichen`-Namen in `story.txt` gegen die Liste und gegen `bilder.js` (Abzeichen-Tabelle) abgleichen.
+
+---
+
+# TEIL 2 – NEUE MELDUNGEN VOM 28.11. (Weg B → Blaues Licht, Sitzung 20261128153527_ci3c)
+
+Nicht schon in Teil 1 enthalten:
+
+| Nr | Wo / Zeit | Patricks Satz | Status | Nachspielen |
+|---|---|---|---|---|
+| N-A | Fr 22:20, z825 | siehe W09 (Sperrbildschirm-Ton) | WIEDER GEMELDET | Weg B bis 22:20 |
+| N-B | Fr 22:20, Lena „Torte“ | siehe W05 (Lena-Mund) | WIEDER GEMELDET | Weg B bis 22:20 |
+| N-C | Sa 23:10 | siehe W03 (Bett abrupt) und W01 (Stumm-Schirm) | WIEDER GEMELDET | Weg B bis Sa 23:10 |
+| N-D | So 09:00 | siehe W11 | WIEDER GEMELDET | Weg B bis So 09:00 |
+| N-E | So 22:31/22:40 | siehe W06, W07 | WIEDER GEMELDET | Weg B bis So 22:31 |
+| N-F | Mo 06:40 | siehe W10 | WIEDER GEMELDET | Weg B bis Mo 06:40 |
+| N-G | Ende | siehe W12 | OFFEN | Ende Weg B |
+| N-H | Rückblende Seminar | siehe W02 | WIEDER GEMELDET | Fr 21:07 |
+
+(Alle 12 Protokoll-Flaggen des 28.11. sind damit in W01–W12 untergebracht: Stumm-Schirm ×3 → W01; Musik doppelt → W08; Sperrbildschirm-Ton → W09; Lena-Mund → W05; Bett abrupt → W03; So 09:00 → W11; So 22:31 → W06; 22:30 hell → W07; 6:40 Akku → W10; 21 Abzeichen → W12. Plus Patricks Zusatz Stiftszene → W02.)
+
+---
+
+# TEIL 3 – ÄLTERE MELDUNGEN, EINMAL GEMELDET (Status laut Berichten, NICHT verifiziert)
+
+Quellen: **[22.11.]** `02_testfeedback-22-11-abend.md` · **[23.11.]** `03_testfeedback-23-11-nacht.md` (ENTSCHIEDEN) · **[AUDIT]** `AUDIT.md` (23.11.) · **[25.11.]** `FEHLER_DURCHLAUF_25-11.md` (31 Flaggen) · **[26.11.]** `ENTSCHEIDUNGEN_26-11.md` (47 Flaggen, A2 = Fehler ohne Text) · **[26.11 ab.]** `DURCHLAUF_26-11-ABEND.md` (49 Flaggen/40 Punkte).
+Status: B? = BEHOBEN? (laut Bericht gebaut, nach Meldung nicht wieder aufgetaucht, bitte in Rückfall-Prüfung), E = ENTSCHIEDEN/Text/Bild eingebaut, O = OFFEN.
+Nachspielen: Szene laut „Wo“ über Sprungmenü (`t_sprung.py`/`t_film.py LABEL`).
+
+## 3a – Ton / Musik
+| Nr | Quelle | Wo | Fehler | St |
+|---|---|---|---|---|
+| T01 | 22.11. | Weg zur Party z1106 | Schritte am Ende zu schnell, Ton läuft weiter wenn er steht | B? |
+| T02 | 22.11. | Party z1281 | Jubel/Party-Sound bricht beim Handy-Blick ab → ausklingen | B? |
+| T03 | 22.11. | So z2906 | Schreibsound läuft ins nächste Bild | B? |
+| T04 | 22.11. | Prüfung z645/796 | Tipp-Geräusch ohne Sinn | O |
+| T05 | 22.11. | Mo, Wecker z2576 | Wecker „piept sehr“; letzter Wecker darf aggressiv sein | E |
+| T06 | 25.11. | Abschied Lynn | Umarmungs-Ton klingt nach Klatschen | B? |
+| T07 | 25.11. | Heimweg Treppe | Treppenstufen laufen ewig, dazu Türton (29 s) | B? (4 s) |
+| T08 | AUDIT | alle Wege | `@ton treppenhaus_runter` stumm (Schlüssel `treppe`) | B? |
+| T09 | 25.11. | Mo 06:40 Küche, Prüfungsraum | Raumton rauscht zu laut | B? |
+| T10 | 25.11. | Mo nach Prüfung | Dreimal vibriert bei einer Nachricht | B? |
+| T11 | 26.11 ab. | Lern-Lied über Partymusik | Bass klingt aus, Lied 7 s | B? |
+| T12 | 26.11 ab. | Uhrticken | zu laut, vor Flashback ausklingen | B? |
+| T13 | 26.11 ab. | Durchstreichen | Check-Ton statt Schreib-Ton | B? |
+| T14 | 26.11 ab. | Nacht 00:12 | Partyleute unten brechen ab → ausklingen | B? |
+| T15 | 26.11. A2 | Nacht 00:12 | Schrittgeräusche raus | B? |
+| T16 | 26.11. A2 | Tims Afterparty | Lied klingt gedämpft | B? |
+| T17 | 26.11. A2 | Mo 11:50 | Musik plötzlich weg | B? |
+| T18 | 26.11 ab. | Laserpointer-Ende | Vibrieren reißt ihn aus Flashback (gewollt, gebaut) | E |
+| T19 | 28.11. | Lynn-Flashback „Ja.“ | Endsong zu laut → leise, im Restaurant aus | B? |
+| T20 | 26.11. A2 | Mo 11:50→Abschied | Pause + Schwarz nach Feuerlöscher („Ich verabschiede mich“) | B? (siehe W03) |
+| T21 | 22.11. | Ende → Menü | Endmusik läuft nach „Zurück ins Menü“ weiter + zweite startet | B? (siehe W08) |
+| T22 | AUDIT | Laden | 37,8 MB Töne beim Start (Ladezeit auf Mobilfunk) | O |
+| T23 | AUDIT | AUFBRUCH | `buegel` leer | O |
+
+## 3b – Bild / Übergänge / Overlays
+| Nr | Quelle | Wo | Fehler | St |
+|---|---|---|---|---|
+| B01 | 25.11. | Küchenfoto Lynn Fr | Lynns Gesicht komisch (Zoom, später Gemini D2) | B? |
+| B02 | 25.11. | LP4 → LP10 | Umschwung passt nicht, LP10 näher dran → LP10 raus | B? |
+| B03 | 25.11. | Fr 21:26 | „riesiges Haus“ nach Haustür ergibt keinen Sinn | O (Rückfrage) |
+| B04 | 25.11. | Balkon N14 | Haar-Video verzerrt → raus | B? |
+| B05 | 25.11. | Balkon „Geht schon mal.“ | neues Bild (Winken, N14w2) | E |
+| B06 | 25.11. | Balkonboden „Ich frag.“ | Lächelbild (N34Ll2) | E |
+| B07 | 26.11 ab. | Schwester-Geschichte | Lynn immer gleicher Ausdruck (LNS-Serie, Gemini) | E |
+| B08 | 26.11 ab. | Lenas Story | Lynn im Hintergrund gruselig (B07 ohne Lynn) | E |
+| B09 | 26.11 ab. | Sa morgens | Hintergrund komisch, Bett leer (SO) | B? (siehe W11) |
+| B10 | 26.11. A2 | Prolog „5,0“-Stempel | zu groß, ragt über Blatt; Stempel auf genau die Stelle | B? |
+| B11 | 26.11. A2 | Flur N19 | Lynn lacht übertrieben bei „Du kommst doch noch mit zu Tim“ → N19n | B? |
+| B12 | 26.11. A2 | Mia N35n | Nasenring (Retusche) | B? |
+| B13 | 26.11. A2 | „TIM! DAS IST MEIN LIED!“ | schwarzer Streifen rechts (833 px) | B? |
+| B14 | 26.11 ab. | Schwarz-Szenen | Linie rechts bei Schwarz | B? (Samsung prüfen) |
+| B15 | 26.11 ab. | Lynn-Ende | Bild springt vor Titel | B? |
+| B16 | 26.11. A2 | Chat unten | Bildrahmen im WhatsApp-Chat zu dick | B? |
+| B17 | 26.11 ab. | Start-/Endbildschirm | Tisch verschwindet (konnte nicht nachgestellt werden) | O (Samsung) |
+| B18 | 22.11. | K12 / So 12:40 SO1c/d | Bilder zu dunkel | B? |
+| B19 | 22.11. | N14-Posen | Overlays aus abgedunkelten V8.7-Bildern | B? |
+| B20 | 22.11./23.11. | Haus gegenüber K12N→N02D | Lichter gehen aus und bleiben aus; K12 dunkel heller | B? |
+| B21 | 22.11. | Balkon-Schleife | Vor/zurück statt Schleife | B? (erledigt 22.11.) |
+| B22 | AUDIT | Bild doppelt gesetzt | dasselbe Bild direkt hintereinander (N02, N36, N02D, SO, K10P) → Flackern | O |
+| B23 | AUDIT | Overlays | LP3z kein Blinzel-Overlay; TV1/TV3 heller Strich Schläfe | O |
+| B24 | 28.11. | Lichterkette Balkon | ein Viertel langsamer | B? |
+| B25 | 23.11. | Torte/Live z747 | Becher-Hochwerfen sieht komisch aus | O |
+| B26 | 25.11. | Mia N35s/N35d | Lampe im Hintergrund / Mund-Zwischenbilder | E (Gemini 27.11.) |
+| B27 | 22.11. | Lampe | richtig leuchten, Fenster animieren, Tisch unlogisch | O? |
+| B28 | 22.11. | Abzeichen | Formen/Farben zurück zur Vorlage; Text abgeschnitten | B? |
+| B29 | 22.11. | Prüfung N25 | Lynns Stift liegt noch auf dem Tisch obwohl er schreibt | O |
+| B30 | AUDIT | Laden | 28,9 MB Bilder + 4,3 MB Videos beim Start | O |
+
+## 3c – Handy / Chat / Uhr / Logik
+| Nr | Quelle | Wo | Fehler | St |
+|---|---|---|---|---|
+| H01 | 25.11. | Fr 21:07 | Besser erst „vor einer Stunde“, dann Bzzz, Handy kommt hoch | B? |
+| H02 | 22.11. | Bad z1872 | Vibration vor Nachricht (Nachricht noch nicht da); So z2986 ebenso | B? |
+| H03 | 22.11. | Storys | laden zu spät (Weiterscrollen, Samstag) | B? |
+| H04 | 22.11. | Blaue Haken Lynn L8 z1026 verschwinden | B? |
+| H05 | 26.11 ab. | Gruppen | blaue Haken in Gruppen → grau | B? |
+| H06 | 22.11. | Sa „214 neue Nachrichten“ | stimmt nicht mit Liste (Patrick: lassen) | E |
+| H07 | 22.11. | „Ich tipp aufs Herz“ z2938 | Satz streichen, Herz rot + Pop | B? |
+| H08 | 22.11. | Handy-Knopf | fällt zu wenig auf; Zahl der Benachrichtigungen; Sperrbildschirm-Vorlage | O |
+| H09 | 26.11. A2 | Sperrbildschirm → Chat | Chat antippen lädt kurz | B? |
+| H10 | 26.11 ab. | Sperr-/Banner | Abzeichen hinter dem Handy (So) | B? |
+| H11 | 25.11. | So 12:40 | „Liegen lassen“ gedrückt, trotzdem Handy genommen | WIEDER GEMELDET → W06 |
+| H12 | 25.11. | So 22:40 | „Wie die letzten zwei Male.“ zu früh | B? |
+| H13 | 25.11. | So 01:47 | Mamas Nachricht fehlt im Verzeichnis | B? |
+| H14 | 25.11. | Mo 08:40 | zu wenig Pause zwischen zwei Nachrichten | B? |
+| H15 | 25.11. | Mo Prüfung | Fall drei fehlt obwohl alles gelernt (Lernstand-Logik) | B? |
+| H16 | 26.11. A2 | So Lernplan | Fall 3/5 werden nie abgehakt | B? |
+| H17 | 22.11. | Lernplan So z2897 | drittes Recht leuchtet auf statt durchgestrichen | B? |
+| H18 | 26.11. A2 | Abzeichen „Fotograf des Jahres“ | kommt zu spät | B? |
+| H19 | 26.11. A2 | Sa 10:32 | Mia: „ich weiß nicht mehr was gestern war“ + „DER FORSTER MORITZ“ widerspricht sich → Jonas schreibt | B? |
+| H20 | 26.11. A2 | Akku | siehe W10 | WIEDER GEMELDET |
+| H21 | 26.11. A2 | Sperrbildschirm | Doppel-Bzzz, 3× vibriert | B? |
+| H22 | 26.11 ab. | Sprungmenü | hängt in Unter-Szenen (`@zurueck` ohne Stack) | B? (t_sprung 0 Fehler) |
+| H23 | 26.11 ab. | Mama kommt in der Küche statt vor dem Haus | B? |
+| H24 | 26.11 ab. | Prolog „Handy liegen lassen“ | liegt schon im Bett, vibriert (neue Mikrowahl) | E |
+| H25 | AUDIT | Story-Herz | bleibt rot nach SO4/2. Durchgang | O |
+| H26 | AUDIT | Uhr S3 | springt 23:51 → 23:50 | O |
+| H27 | AUDIT | WhatsApp-Suche | Platzhalter wechselt, Lupe weg; Oma-Chat „Sonntag“-Marke; Galerie-Benachrichtigung ohne Symbol | O |
+| H28 | AUDIT | Lernstand | A-Wege alle lern=6, B/C immer 0 (Schwellen) | B? |
+| H29 | AUDIT | Alle B-Wege enden „Blaues Licht“ | gewollt? | E? |
+| H30 | AUDIT | `S4_LIVE_LOESCHEN`, `SN_UMDREHEN` | nie getestet (t8 meidet „Löschen“/„Umdrehen“) | O |
+| H31 | AUDIT | Antworten „Wie hast du dich gefühlt?“ | nirgends gespeichert | O |
+| H32 | AUDIT | C5 | „Kalt…“ / „Ich hör schon die Musik.“ doppelt | O |
+
+## 3d – Text/Logik, Patrick hat entschieden (nur prüfen, dass eingebaut)
+Aus den Entscheidungslisten: „Ich freu mich so drauf“ streichen · „war ich nicht. war woanders“ streichen · Lynn „schreibt …“ im Verzeichnis · 3–4 stille Meldungen · „… easy.“ statt „die trollt doch“ · „Du nicht.“ · Endsatz „Handy-Knopf kein einziges Mal …“ · „Die Party läuft noch.“ · Balkon: Lynn geht rein während er aufs Handy starrt · „… Nicht morgen.“ · Lerngruppe-Sprüche (ayrton senner/broo/penner senner) · So 00:04 erst hinlegen · Tim schläft auf Sofa (B5) · „Fickt euch einfach“ mit Senden/Löschen · Karteikarte-Satz · Warten-Weg G · Pizza-Ende „Glaub ich nicht“ · Endbildschirm F · D3 „Hm.“ → **Prüfung:** je Punkt `grep` in `story.txt` + Sprungszene.
+
+---
+
+# ZÄHLUNG
+
+- **Teil 1 (wiederholt gemeldet / sicher noch offen): 12 Einträge (W01–W12).** Davon **11 wiederholt gemeldet** (W01–W11; W12 ist die Abzeichen-Frage, einmal) – davon 8 mit Status „laut Bericht behoben, wieder gemeldet“.
+- **Teil 3 (einmal gemeldet): 23 Ton + 30 Bild + 32 Handy/Logik = 85 Einträge**, plus ca. 17 Text-/Bildentscheidungen in 3d (gebündelt).
+- **Gesamt: 97 einzeln nachzuspielende Einträge + 3d-Block.** Die Berichte nennen insgesamt weit über 200 Einzelmeldungen; viele sind Duplikate (zusammengelegt), manche reine Text-/Bildentscheidungen von Patrick.
+
+# Offene Lücken in dieser Liste
+- **24.11.-Testbericht** (Thread „Fehler aus Testbericht“) liegt nur als Zusammenfassung im Projektgedächtnis vor (Sperrbildschirm, Wecker, 214-Flut, Shutdown, Stift, Stempel, Fenster K12, Karussell, LIVE3z = „umgesetzt“). Falls Patrick den Originaltext hat: nachtragen.
+- **Protokoll-Flaggen aus der Claude-App** (nur Start-Eintrag gespeichert) fehlen komplett; nur Samsung-Browser-Sitzungen sind vollständig.
+- Mehrere „B?“ sind nie vom Fehler-Entdecker erneut geprüft worden. Genau dafür die Rückfall-Prüfung.
