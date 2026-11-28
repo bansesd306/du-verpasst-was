@@ -509,7 +509,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 /* Gesichts-Varianten über dem Bild */
 .ebene .innen img.ov-v{position:absolute;inset:auto;object-fit:fill;opacity:0;transition:opacity .7s ease;pointer-events:none}   /* Patrick 26.11.: Lächeln geht weich zurück statt schlagartig */
 .ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.kurz{transition:opacity .18s ease}
-.ebene .innen img.ov-v.klapp{transition:opacity .08s linear}   /* ⚑7: Mund auf/zu beim Reden */
+.ebene .innen img.ov-v.klapp{transition:opacity .11s ease-out}   /* ⚑7: Mund auf/zu beim Reden */
 .ebene .innen.laedt img.ov-v,.ebene .innen.laedt img.fw,.ebene .innen.laedt img.blink{visibility:hidden}   /* Patrick 26.11.: kein Mund auf Schwarz, solange das Bild lädt */
 .ebene .innen img.ov-v.blink{transition:opacity .08s linear}   /* 25.11.: hart umschalten, sonst kurz Geisteraugen */
 .ebene .innen img.ov-v.zu,.ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.fest{opacity:1}
@@ -3368,9 +3368,12 @@ Ich: „Und die drei ghostest du dann alle?“
 @bild N35n gesicht
 @warte .9
 # Patrick 27.11.: ehrlich genervt, leicht beleidigt – kurzer Ruck, dann kurzer Einschub Nahaufnahme und zurück
-@bild MIA_GEN ruck
+# ⚑2 (Philip 28.11.): erst mit Handy böse, dann nimmt sie es runter (MIA_GEN), dann noch mal richtig böse
+@bild MIA_GENh ruck
 Mia: „Denkst du, ich mach sowas?“
-@warte .5
+@warte .3
+@bild MIA_GEN sanft
+@warte .6
 @bild MIA_GENn schnitt
 @warte .55
 @bild MIA_GEN schnitt
@@ -3575,8 +3578,12 @@ Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
 @handy zu
 # V9.2: erst halb wegdrehen
 @bild N14dw geste
+# ⚑9 (Philip 28.11.): mehr Zwischenbilder beim Reingehen (Gemini)
+@bild N14g0 geste
 @bild N14g sanft
-@warte .5
+@bild N14g2 sanft
+@bild N14g3 sanft
+@warte .3
 @ton tuer_auf leise
 @bild N15 langsam
 …
@@ -5203,7 +5210,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 @lernplan haken 1
 # Patrick 26.11. (Flagge): Zeitraffer wie am Freitag (Wusch und Ticken), Uhr läuft mit
 @uhr So 11:10
-@zeitraffer SO1b
+# Philip 28.11.: Zeitraffer wie im Prolog mit mehreren Bildern (Mittag: Stuhl leer, dann wieder am Tisch, Lampe aus)
+@zeitraffer N31b SO1b
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
 @ton bzzz leise
@@ -5250,11 +5258,11 @@ Ich leg das Handy weg. Zwei Tage noch.
   @lernplan stand ok1 ok2
 @ende
 @uhr So 15:50
-@zeitraffer SO1c
+@zeitraffer SO1b SO1c
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
 @lernplan haken 4
 @uhr So 19:20
-@zeitraffer SO1d
+@zeitraffer SO1c SO1d
 @warte 1.6
 @wenn typ=="zuhause" && weg=="A"
   # Neben dem Lernplan liegt noch die alte Klausur. Er schiebt sie unter den Stapel.
@@ -5421,8 +5429,8 @@ Ich krieg das hin.
 ~ Ruhe.
 … !2
 # V8.8 (M): Jonas mittags
-# W07/W11: Mittag am Schreibtisch (wie Weg A)
-@zeitraffer SO1b
+# W07/W11: Mittag am Schreibtisch (wie Weg A); Philip 28.11.: Zeitraffer mit mehreren Bildern wie im Prolog
+@zeitraffer N31b SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
 @setze jonasliegen = 0
@@ -6315,6 +6323,7 @@ const BILDER = {
   MIA_SM: { datei: "img/MIA_SM.webp", text: "Mia, verschmitztes Lächeln (Ausschnitt wie N35n)", stimmung: "party", figur: true },
   MIA_SM2: { datei: "img/MIA_SM2.webp", text: "Mia, verschmitzt, Kopf leicht geneigt", stimmung: "party", figur: true },
   MIA_GEN: { datei: "img/MIA_GEN.webp", text: "Mia genervt, leicht beleidigt (Gemini, Patrick 27.11.)", stimmung: "party", figur: true, blinzeln: "MIA_GENz" },
+  MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand, vor MIA_GEN (Gemini, Philip 28.11., ⚑2)", stimmung: "party", figur: true },
   MIA_GENz: { datei: "img/MIA_GENz.webp", text: "Mia genervt, Augen zu (Blinzeln)", stimmung: "party" },
   MIA_GENn: { datei: "img/MIA_GENn.webp", text: "Mia genervt, Nahaufnahme (kurzer Einschub)", stimmung: "party", figur: true },
   MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand (Reserve)", stimmung: "party", figur: true },
@@ -6334,15 +6343,18 @@ const BILDER = {
   N14m: { datei: "img/N14m.webp", text: "Lynn redet, Mund offen, ohne Hände (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14h: { datei: "img/N14h.webp", text: "Lynn mit Händen, Mund zu (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14rz: { datei: "img/N14rz.webp", text: "Lynn mit Händen, lächelt (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14g0: { datei: "img/N14g0.webp", text: "Lynn dreht sich weiter weg (zwischen N14dw und N14g; Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14g: { datei: "img/N14g.webp", text: "Lynn dreht sich weg und geht", stimmung: "balkon", lichterVon: "N14" },
+  N14g2: { datei: "img/N14g2.webp", text: "Lynn geht weiter nach links (Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", lichterVon: "N14" },
+  N14g3: { datei: "img/N14g3.webp", text: "Lynn halb aus dem Bild links (Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", lichterVon: "N14" },
   N14z: { datei: "img/N14z.webp", text: "Lynn, Augen zu (zum Blinzeln)", stimmung: "balkon" },
   N14b: { datei: "img/N14b.webp", text: "Lynn lacht", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14c: { datei: "img/LNN2.webp", text: "Lynn nah, hört zu, leises Lächeln (Patrick 25.11., ersetzt LNN)", stimmung: "balkon", figur: true, hell: 1.07 },
   N14d: { datei: "img/LNL2.webp", text: "Lynn nah, lächelt frech (Patrick 25.11., ersetzt LNL)", stimmung: "balkon", figur: true, hell: 1.07 },
   N14e: { datei: "img/LNU.webp", text: "Lynn nah, leise überrascht (LNU, Gemini, V8.8)", stimmung: "balkon", figur: true },
-  N14t: { datei: "img/N14t.webp", text: "Lynn redet, Kopf leicht geneigt (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
-  N14s: { datei: "img/N14s.webp", text: "Lynn lächelt still (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
-  N14k: { datei: "img/N14k.webp", text: "Lynn schaut, Mund leicht offen (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
+  N14t: { datei: "img/N14t.webp", text: "Lynn redet, Kopf leicht geneigt (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14s: { datei: "img/N14s.webp", text: "Lynn lächelt still (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14k: { datei: "img/N14k.webp", text: "Lynn schaut, Mund leicht offen (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N15:  { datei: "img/N15.webp", text: "Balkon leer", stimmung: "balkon", lichterVon: "N14" },
   N29b: { datei: "img/N29b.webp", text: "Balkon (Fenster-Fassung) leer, zwei rote Becher auf dem Geländer, drinnen Party (Gemini, V8.8)", stimmung: "balkon" },
   HAUS: { datei: "img/HAUS.webp", text: "Partyhaus von vorn, 5 Stockwerke, Party oben + Balkon mit Lichterkette (Gemini V8.9)", stimmung: "strasse" },
@@ -6369,12 +6381,12 @@ const BILDER = {
   BALKON_LEER: { datei: "img/BALKON_LEER.webp", text: "Balkon leer, Lichterkette, Stadt (Gemini, V8.5 – Reserve)", stimmung: "balkon" },
   N34:  { datei: "img/N34.webp", text: "Er und Lynn von hinten auf dem Balkonboden, großes Fenster, Party drinnen (V8.8)", stimmung: "balkon" },
   N34v: { datei: "img/N34.webp", video: "vid/N34v.mp4", text: "Wie N34, als bewegter Hintergrund (Veo-Video, 4-s-Schleife, V8.8)", stimmung: "balkon" },
-  LNS:  { datei: "img/LNS.webp",  text: "Lynn nah, lächelt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSt: { datei: "img/LNSt.webp", text: "Lynn nah, traurig, Blick gesenkt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSl1: { datei: "img/LNSl1.webp", text: "Lynn nah, lächelt (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.08 },
-  LNSl2: { datei: "img/LNSl2.webp", text: "Lynn nah, kleines Schmunzeln (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSn: { datei: "img/LNSn.webp", text: "Lynn nah, ruhig neutral (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSe: { datei: "img/LNSe.webp", text: "Lynn nah, ernst (Gemini, Patrick 27.11., zweite Fassung in richtiger Größe)", stimmung: "balkon", figur: true, hell: 1.09 },
+  LNS:  { datei: "img/LNS.webp",  text: "Lynn nah, lächelt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSt: { datei: "img/LNSt.webp", text: "Lynn nah, traurig, Blick gesenkt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSl1: { datei: "img/LNSl1.webp", text: "Lynn nah, lächelt (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSl2: { datei: "img/LNSl2.webp", text: "Lynn nah, kleines Schmunzeln (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSn: { datei: "img/LNSn.webp", text: "Lynn nah, ruhig neutral (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSe: { datei: "img/LNSe.webp", text: "Lynn nah, ernst (Gemini, Patrick 27.11., zweite Fassung in richtiger Größe)", stimmung: "balkon", figur: true, hell: 1.07 },
   N34Ll: { datei: "img/N34Ll2.webp", text: "Lynn lächelt, Becher unten, gleiche Position wie N34Lt (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true },
   N34Lm: { datei: "img/N34Lm.webp", text: "Zwischenbild: Becher halb unten (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true },
   N34Llz: { datei: "img/N34Llz.webp", text: "N34Ll mit geschlossenen Augen", stimmung: "balkon", figur: true },
@@ -6489,7 +6501,7 @@ const BILDER = {
 //   TÖNE: Name → Datei (leer = still). vol = Lautstärke (1 = normal)
 //   Neue Datei: in den Ordner ton/ legen und hier eintragen.
 // =====================================================================
-const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4328, 0.0954, 0.1396, 0.313]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.3766, 0.263, 0.2823, 0.5546]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6068, 0.3284, 0.0896, 0.1194]}, "N14ss": {"basis": "N14s", "box": [0.6068, 0.3386, 0.0891, 0.1091]}, "N14ks": {"basis": "N14k", "box": [0.6104, 0.3312, 0.0891, 0.0933]}, "N14hs": {"basis": "N14h", "box": [0.6068, 0.3368, 0.0911, 0.111]}};
+const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4328, 0.0954, 0.1396, 0.313]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.3766, 0.263, 0.2823, 0.5546]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6068, 0.3284, 0.0896, 0.1194]}, "N14ss": {"basis": "N14s", "box": [0.6068, 0.3386, 0.0896, 0.1101]}, "N14ks": {"basis": "N14k", "box": [0.6094, 0.3302, 0.0911, 0.1213]}, "N14hs": {"basis": "N14h", "box": [0.6068, 0.3358, 0.0917, 0.1119]}};
 // Gesichts-Varianten pro Bild: blink (Augen zu), spricht {Sprecher: Variante}, mimik (gelegentlich, wenn niemand spricht)
 const VARIANTEN = {
   N35t: { spricht: { Mia: "N35ts" } },   // V8.9 Gemini-Mund
@@ -8734,13 +8746,17 @@ const Spiel = (() => {
 
   // ---------------- Text ----------------
   function zeigeTextbox(an) { textbox.classList.toggle('an', an); if (!an) { nameEl.classList.remove('an'); } }
-  let lynnHand = 0, lynnHaende = -1;
+  let lynnHand = 0, lynnHaende = -1, lynnZuh = -1;
   const LYNN_POSEN = ['N14', 'N14r', 'N14m', 'N14h', 'N14rz', 'N14t', 'N14s', 'N14k', 'N14gr', 'N14hh'];
   const LYNN_HAENDE = ['N14r', 'N14h', 'N14rz'];
   let gesteGeskriptet = false;
   async function lynnGeste(ins) {
     if (gesteGeskriptet) { gesteGeskriptet = false; return; }
-    if (!aktBild || !LYNN_POSEN.includes(aktBild.code) || Handy.offen) return;
+    // Philip 28.11.: Demo-Varianten, wie lebendig Lynn auf dem Balkon wirkt (V.lynnStil): A = wie V5, B = Mimik beim Zuhören,
+    // C = B + Kamera fährt langsam an ihr Gesicht, wenn sie redet, D = C + jede dritte Zeile ein Schnitt in die Nahaufnahme
+    const stil = V.lynnStil || 'A';
+    const posen = stil === 'A' ? LYNN_POSEN : LYNN_POSEN.concat(stil === 'D' ? ['N14ru', 'N14c'] : ['N14ru']);
+    if (!aktBild || !posen.includes(aktBild.code) || Handy.offen) return;
     // V8.2: seltener und langsamer wechseln (nur jede dritte Lynn-Zeile mit Händen, weiche Überblendung)
     // V8.5: Zwischenposen aus Gemini: N14m (redet, ohne Hände), Hände wechseln zwischen N14r, N14h, N14rz
     // V8.8 (A3): mehr Gesichter (N14t, N14s, N14k) – Lynn wechselt flüssiger, Hände nur jede dritte Zeile
@@ -8750,10 +8766,14 @@ const Spiel = (() => {
     const FOLGE = ['N14', 'N14s', 'H', 'N14k', 'N14', 'N14s', 'H'];
     if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = 'N14h'; } }
     else if (aktBild.code === 'N14s' || aktBild.code === 'N14k' || aktBild.code === 'N14gr') ziel = aktBild.code;   // nach dem Zuhören bleibt der Blick kurz
+    if (stil !== 'A' && ins.sprecher !== 'Lynn') { const ZUH = ['N14s', 'N14gr', 'N14ru', 'N14k', 'N14']; lynnZuh = (lynnZuh + 1) % ZUH.length; ziel = ZUH[lynnZuh]; }
+    const nah = stil === 'D' && ins.sprecher === 'Lynn' && lynnHand % 3 === 1;
+    if (nah) ziel = 'N14c';
     if (BILDER[ziel] && !BILDER[ziel].datei) ziel = 'N14';
     // V9.2 (Patrick 26.11.): Hände nicht plötzlich oben/unten – kurz das Zwischenbild „Hände halb oben“
     if (ziel !== aktBild.code && !schnell && BILDER.N14hh && LYNN_HAENDE.includes(ziel) !== LYNN_HAENDE.includes(aktBild.code) && aktBild.code !== 'N14hh') await zeigeBild('N14hh', 'pose');
-    if (ziel !== aktBild.code) await zeigeBild(ziel, 'geste');
+    if (ziel !== aktBild.code) await zeigeBild(ziel, nah || aktBild.code === 'N14c' ? 'schnitt' : 'geste');
+    if ((stil === 'C' || stil === 'D') && !schnell) { kamera.style.transformOrigin = '63% 30%'; kamera.style.transition = 'transform 3.5s ease-in-out'; kamera.style.transform = ins.sprecher === 'Lynn' ? 'scale(1.07)' : 'scale(1)'; }
   }
   let textZahl = 0;
   async function text(ins) {
@@ -8780,8 +8800,8 @@ const Spiel = (() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
       const jetzt = performance.now();
-      if (jetzt - letzteSilbe > 140) { spEl.classList.remove('spricht'); mundT = 0; return; }
-      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 150 + Math.random() * 110 : 80 + Math.random() * 60); }
+      if (jetzt - letzteSilbe > 220) { spEl.classList.remove('spricht'); mundT = 0; return; }
+      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 260 + Math.random() * 160 : 110 + Math.random() * 60); }   // Philip 28.11.: ruhiger, sonst flattert es
     }, 30) : 0;
     if (klappe) spEl.classList.add('klapp');
     for (let i = 0; i < teile.length; i++) {
@@ -8925,7 +8945,7 @@ const Spiel = (() => {
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
     $('#schwarz').classList.remove('an', 'langsam');
-    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; poolAktiv = null; }
+    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
@@ -8984,7 +9004,9 @@ const Spiel = (() => {
     const v = (typeof VARIANTEN !== 'undefined' && VARIANTEN[code]) || null; if (typeof OVERLAYS === 'undefined') return '';
     const alle = Object.keys(OVERLAYS).filter(k => OVERLAYS[k].basis === code); if (!alle.length) return '';
     const blink = (v && v.blink) || [];
-    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">`; }).join('');
+    // Philip 28.11. (graue Kästen um den Mund): Overlays bekommen denselben Helligkeitsfilter wie ihr Grundbild
+    const be = BILDER[code]; const fl = be && be.hell ? `;filter:saturate(.94) contrast(1.03) brightness(${be.hell})` : '';
+    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%${fl}">`; }).join('');
   }
   function ovEl(k) { return welt.querySelector(`.ebene.an .ov-v[data-k="${k}"]`); }
   let gesichtFest = null, ovZ = 2;
@@ -9959,7 +9981,7 @@ const Spiel = (() => {
   return {
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { zeit, zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
+    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };
 })();
 

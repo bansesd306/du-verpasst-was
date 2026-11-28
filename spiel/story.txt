@@ -1804,9 +1804,12 @@ Ich: „Und die drei ghostest du dann alle?“
 @bild N35n gesicht
 @warte .9
 # Patrick 27.11.: ehrlich genervt, leicht beleidigt – kurzer Ruck, dann kurzer Einschub Nahaufnahme und zurück
-@bild MIA_GEN ruck
+# ⚑2 (Philip 28.11.): erst mit Handy böse, dann nimmt sie es runter (MIA_GEN), dann noch mal richtig böse
+@bild MIA_GENh ruck
 Mia: „Denkst du, ich mach sowas?“
-@warte .5
+@warte .3
+@bild MIA_GEN sanft
+@warte .6
 @bild MIA_GENn schnitt
 @warte .55
 @bild MIA_GEN schnitt
@@ -2011,8 +2014,12 @@ Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
 @handy zu
 # V9.2: erst halb wegdrehen
 @bild N14dw geste
+# ⚑9 (Philip 28.11.): mehr Zwischenbilder beim Reingehen (Gemini)
+@bild N14g0 geste
 @bild N14g sanft
-@warte .5
+@bild N14g2 sanft
+@bild N14g3 sanft
+@warte .3
 @ton tuer_auf leise
 @bild N15 langsam
 …
@@ -3639,7 +3646,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 @lernplan haken 1
 # Patrick 26.11. (Flagge): Zeitraffer wie am Freitag (Wusch und Ticken), Uhr läuft mit
 @uhr So 11:10
-@zeitraffer SO1b
+# Philip 28.11.: Zeitraffer wie im Prolog mit mehreren Bildern (Mittag: Stuhl leer, dann wieder am Tisch, Lampe aus)
+@zeitraffer N31b SO1b
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
 @ton bzzz leise
@@ -3686,11 +3694,11 @@ Ich leg das Handy weg. Zwei Tage noch.
   @lernplan stand ok1 ok2
 @ende
 @uhr So 15:50
-@zeitraffer SO1c
+@zeitraffer SO1b SO1c
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
 @lernplan haken 4
 @uhr So 19:20
-@zeitraffer SO1d
+@zeitraffer SO1c SO1d
 @warte 1.6
 @wenn typ=="zuhause" && weg=="A"
   # Neben dem Lernplan liegt noch die alte Klausur. Er schiebt sie unter den Stapel.
@@ -3857,8 +3865,8 @@ Ich krieg das hin.
 ~ Ruhe.
 … !2
 # V8.8 (M): Jonas mittags
-# W07/W11: Mittag am Schreibtisch (wie Weg A)
-@zeitraffer SO1b
+# W07/W11: Mittag am Schreibtisch (wie Weg A); Philip 28.11.: Zeitraffer mit mehreren Bildern wie im Prolog
+@zeitraffer N31b SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
 @setze jonasliegen = 0

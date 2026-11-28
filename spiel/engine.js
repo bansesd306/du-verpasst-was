@@ -239,13 +239,17 @@ const Spiel = (() => {
 
   // ---------------- Text ----------------
   function zeigeTextbox(an) { textbox.classList.toggle('an', an); if (!an) { nameEl.classList.remove('an'); } }
-  let lynnHand = 0, lynnHaende = -1;
+  let lynnHand = 0, lynnHaende = -1, lynnZuh = -1;
   const LYNN_POSEN = ['N14', 'N14r', 'N14m', 'N14h', 'N14rz', 'N14t', 'N14s', 'N14k', 'N14gr', 'N14hh'];
   const LYNN_HAENDE = ['N14r', 'N14h', 'N14rz'];
   let gesteGeskriptet = false;
   async function lynnGeste(ins) {
     if (gesteGeskriptet) { gesteGeskriptet = false; return; }
-    if (!aktBild || !LYNN_POSEN.includes(aktBild.code) || Handy.offen) return;
+    // Philip 28.11.: Demo-Varianten, wie lebendig Lynn auf dem Balkon wirkt (V.lynnStil): A = wie V5, B = Mimik beim Zuhören,
+    // C = B + Kamera fährt langsam an ihr Gesicht, wenn sie redet, D = C + jede dritte Zeile ein Schnitt in die Nahaufnahme
+    const stil = V.lynnStil || 'A';
+    const posen = stil === 'A' ? LYNN_POSEN : LYNN_POSEN.concat(stil === 'D' ? ['N14ru', 'N14c'] : ['N14ru']);
+    if (!aktBild || !posen.includes(aktBild.code) || Handy.offen) return;
     // V8.2: seltener und langsamer wechseln (nur jede dritte Lynn-Zeile mit Händen, weiche Überblendung)
     // V8.5: Zwischenposen aus Gemini: N14m (redet, ohne Hände), Hände wechseln zwischen N14r, N14h, N14rz
     // V8.8 (A3): mehr Gesichter (N14t, N14s, N14k) – Lynn wechselt flüssiger, Hände nur jede dritte Zeile
@@ -255,10 +259,14 @@ const Spiel = (() => {
     const FOLGE = ['N14', 'N14s', 'H', 'N14k', 'N14', 'N14s', 'H'];
     if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = 'N14h'; } }
     else if (aktBild.code === 'N14s' || aktBild.code === 'N14k' || aktBild.code === 'N14gr') ziel = aktBild.code;   // nach dem Zuhören bleibt der Blick kurz
+    if (stil !== 'A' && ins.sprecher !== 'Lynn') { const ZUH = ['N14s', 'N14gr', 'N14ru', 'N14k', 'N14']; lynnZuh = (lynnZuh + 1) % ZUH.length; ziel = ZUH[lynnZuh]; }
+    const nah = stil === 'D' && ins.sprecher === 'Lynn' && lynnHand % 3 === 1;
+    if (nah) ziel = 'N14c';
     if (BILDER[ziel] && !BILDER[ziel].datei) ziel = 'N14';
     // V9.2 (Patrick 26.11.): Hände nicht plötzlich oben/unten – kurz das Zwischenbild „Hände halb oben“
     if (ziel !== aktBild.code && !schnell && BILDER.N14hh && LYNN_HAENDE.includes(ziel) !== LYNN_HAENDE.includes(aktBild.code) && aktBild.code !== 'N14hh') await zeigeBild('N14hh', 'pose');
-    if (ziel !== aktBild.code) await zeigeBild(ziel, 'geste');
+    if (ziel !== aktBild.code) await zeigeBild(ziel, nah || aktBild.code === 'N14c' ? 'schnitt' : 'geste');
+    if ((stil === 'C' || stil === 'D') && !schnell) { kamera.style.transformOrigin = '63% 30%'; kamera.style.transition = 'transform 3.5s ease-in-out'; kamera.style.transform = ins.sprecher === 'Lynn' ? 'scale(1.07)' : 'scale(1)'; }
   }
   let textZahl = 0;
   async function text(ins) {
@@ -285,8 +293,8 @@ const Spiel = (() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
       const jetzt = performance.now();
-      if (jetzt - letzteSilbe > 140) { spEl.classList.remove('spricht'); mundT = 0; return; }
-      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 150 + Math.random() * 110 : 80 + Math.random() * 60); }
+      if (jetzt - letzteSilbe > 220) { spEl.classList.remove('spricht'); mundT = 0; return; }
+      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 260 + Math.random() * 160 : 110 + Math.random() * 60); }   // Philip 28.11.: ruhiger, sonst flattert es
     }, 30) : 0;
     if (klappe) spEl.classList.add('klapp');
     for (let i = 0; i < teile.length; i++) {
@@ -430,7 +438,7 @@ const Spiel = (() => {
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
     $('#schwarz').classList.remove('an', 'langsam');
-    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; poolAktiv = null; }
+    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
@@ -489,7 +497,9 @@ const Spiel = (() => {
     const v = (typeof VARIANTEN !== 'undefined' && VARIANTEN[code]) || null; if (typeof OVERLAYS === 'undefined') return '';
     const alle = Object.keys(OVERLAYS).filter(k => OVERLAYS[k].basis === code); if (!alle.length) return '';
     const blink = (v && v.blink) || [];
-    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">`; }).join('');
+    // Philip 28.11. (graue Kästen um den Mund): Overlays bekommen denselben Helligkeitsfilter wie ihr Grundbild
+    const be = BILDER[code]; const fl = be && be.hell ? `;filter:saturate(.94) contrast(1.03) brightness(${be.hell})` : '';
+    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%${fl}">`; }).join('');
   }
   function ovEl(k) { return welt.querySelector(`.ebene.an .ov-v[data-k="${k}"]`); }
   let gesichtFest = null, ovZ = 2;
@@ -1464,7 +1474,7 @@ const Spiel = (() => {
   return {
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { zeit, zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
+    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };
 })();
 
