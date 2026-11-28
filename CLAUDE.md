@@ -20,7 +20,7 @@
 **Rückfall-Prüfung (seit 28.11., Pflicht vor jeder Veröffentlichung):** `cd spiel && python3 t_rueckfall.py --k 3 --aus ../audit/rueckfall/<name>` → Tabelle Fehler-Nr → grün/rot (`ergebnis.md`). Jede neue Meldung von Patrick = neue Regel (`REGELN` in `t_rueckfall.py`, Prüfung im Mitschreiber `t_rueckfall_rec.js`). Dazu `t_protokoll.py` (⚑-Speichern), `t_iphone.py PORT` (Speicher iPhone), `t_video.py`/`t_frames.py` (Bild-für-Bild-Beweis). Stand und Beweise: `docs/FEHLERLISTE.md` (oben), offene Fragen: `docs/FRAGEN_AN_PATRICK.md`.
 
 ## Veröffentlichen
-- Test-Link (privat): Artefakt-Slug `2nowNrHNp443dXNKWcG6QF (seit 26.11.; davor 8WcdYdUJ56NqUcna4CG6Xu)`. Alle Dateien aus `dist/` hochladen (Overlay-Bilder werden dynamisch geladen!). Öffentlicher Link V5 nur mit Philips Okay ersetzen.
+- Test-Link (privat, neuer Account seit 28.11. abends): https://claude.ai/artifact/KAznwqctWjqKjc6YKAURw2 (Fähigkeit `db`, in 3 Teilen hochladen, ohne `testversion.html`). Alter Account: `2nowNrHNp443dXNKWcG6QF`. Alle Dateien aus `dist/` hochladen (Overlay-Bilder werden dynamisch geladen!). Öffentlicher Link V5 nur mit Philips Okay ersetzen.
 - Galerie: Artefakt-Slug `26fa13a7-d8e2-4e18-b7fb-15d961d90eaf`, Projekt-Doc `claude/bilder-liste.md`.
 
 ## Story-Datei (Philips Textquelle, seit 20.11. abends)

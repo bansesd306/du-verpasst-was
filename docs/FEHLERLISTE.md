@@ -40,6 +40,8 @@ Neu beim Prüfen gefunden und behoben: **H26** Uhr lief auf dem Balkon-Weg zurü
 
 Teil 3 kurz: **T08, T21, T23, B09, H05, H11, H20, H25, H26, H30, H31, H32** per Regel/Code geprüft bzw. behoben. **T22/B30** gemessen: ~26 MB werden im Hintergrund in Spielreihenfolge nachgeladen, der Start wartet nicht darauf. **B22** gezählt: K10P/SO werden mit `langsam` erneut gesetzt; identische Bilder baut die Engine nicht neu auf (kein Flackern sichtbar) → kein Handlungsbedarf. **H27** Galerie-Symbol vorhanden. Offen mit Grund: **B25, B29** (bräuchten neue Gemini-Bilder), **B03** (Rückfrage), **B17** (nur auf Samsung, nicht nachstellbar), **T04/H08/B27** (Wunsch/Geschmack, nicht automatisch prüfbar). Fragen gesammelt in `docs/FRAGEN_AN_PATRICK.md`.
 
+**Gesamt (38 Meldungen):** 16 behoben mit Beweis · 15 nur geprüft (kein Fehler) · 7 offen mit Grund. Schlussprüfung: `t_rueckfall` 19/19 grün (`audit/rueckfall/nachher_final/`), `t8` alle Wege bis zum Ende, `t_sprung` 178 Szenen × 5 Wege ohne Spielfehler. Gleiche Regeln auf der alten Version 7 (30 Wege): **7 von 19 grün** (`audit/rueckfall/vorher_version7_final/`) – rot waren W01, W02, W03, W05, W07, W08, W09, W10, W11, DATEIEN, H26, H32. **Neuer Test-Link (28.11. abends):** https://claude.ai/artifact/KAznwqctWjqKjc6YKAURw2 (441 Dateien, ⚑-Protokoll an).
+
 ---
 
 # TEIL 1 – WIEDERHOLT GEMELDET (zuerst abarbeiten)
