@@ -1,0 +1,797 @@
+{"t":"03:55:54.623","s":"20:04","z":34,"typ":"start","x":{"sitzung":"20261128025554_80zf","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Mobile Safari/537.36","bildschirm":"385x833"}}
+{"t":"03:56:04.258","s":"20:04","z":136,"typ":"karte","x":"Freitag, 11. Januar. 20:04. Noch 60 Stunden."}
+{"t":"03:56:19.170","s":"20:04","z":138,"typ":"bild","x":"B05"}
+{"t":"03:56:19.688","s":"20:04","z":141,"typ":"text","x":"Seit zehn Uhr morgens sitze ich hier."}
+{"t":"03:56:21.169","s":"20:04","z":142,"typ":"bild","x":"N31a schnitt"}
+{"t":"03:56:22.191","s":"20:04","z":142,"typ":"bild","x":"N31b schnitt"}
+{"t":"03:56:23.204","s":"20:04","z":142,"typ":"bild","x":"N31c schnitt"}
+{"t":"03:56:24.218","s":"20:04","z":142,"typ":"bild","x":"N31d schnitt"}
+{"t":"03:56:26.609","s":"20:04","z":144,"typ":"text","x":"… Okay. Seit zehn Uhr morgens bin ich wach."}
+{"t":"03:56:28.479","s":"20:04","z":145,"typ":"text","x":"… Aber seit einer Stunde läuft’s."}
+{"t":"03:56:30.460","s":"20:04","z":146,"typ":"bild","x":"B05"}
+{"t":"03:56:30.965","s":"20:04","z":147,"typ":"text","x":"Und das Verrückte ist: Ich versteh’s langsam."}
+{"t":"03:56:34.602","s":"20:04","z":148,"typ":"text","x":"Deliktsrecht. Ergibt plötzlich alles Sinn."}
+{"t":"03:56:35.861","s":"20:04","z":150,"typ":"bild","x":"L4"}
+{"t":"03:56:36.446","s":"20:04","z":152,"typ":"text","x":"„A schießt im Hinterhof einen Ball gegen das Küchenfenster von B. Die Scheibe zerbricht.“"}
+{"t":"03:56:39.075","s":"20:04","z":155,"typ":"text","x":"Fremdes Eigentum verletzt. Check."}
+{"t":"03:56:41.999","s":"20:04","z":156,"typ":"text","x":"Durch sein Handeln. Kausal. Check."}
+{"t":"03:56:43.243","s":"20:04","z":157,"typ":"text","x":"Rechtswidrig. Fahrlässig. Check, check."}
+{"t":"03:56:44.134","s":"20:04","z":158,"typ":"bild","x":"K10H"}
+{"t":"03:56:44.748","s":"20:04","z":159,"typ":"text","x":"Schaden: eine Scheibe."}
+{"t":"03:56:45.832","s":"20:04","z":160,"typ":"text","x":"§ 823 Absatz 1."}
+{"t":"03:56:46.721","s":"20:04","z":161,"typ":"text","x":"…"}
+{"t":"03:56:49.661","s":"20:04","z":162,"typ":"text","x":"Ha."}
+{"t":"03:56:50.284","s":"20:04","z":163,"typ":"text","x":"Ich musste nicht mal nachschauen."}
+{"t":"03:56:52.142","s":"20:04","z":164,"typ":"text","x":"Ich glaub wirklich, diesmal wird’s was."}
+{"t":"03:56:54.288","s":"20:04","z":165,"typ":"text","x":"Es macht fast schon Spaß."}
+{"t":"03:56:56.178","s":"20:04","z":166,"typ":"text","x":"Ja. Natürlich macht es Spaß. Ich könnte mir nichts Besseres vorstellen."}
+{"t":"03:56:58.641","s":"20:04","z":167,"typ":"text","x":"…"}
+{"t":"03:57:00.230","s":"20:04","z":168,"typ":"bild","x":"N03"}
+{"t":"03:57:00.811","s":"20:04","z":170,"typ":"text","x":"Der erste Versuch war schon lustig."}
+{"t":"03:57:02.089","s":"20:04","z":172,"typ":"text","x":"Beim zweiten konnte ich mich gar nicht mehr einkriegen vor Lachen."}
+{"t":"03:57:06.035","s":"20:04","z":173,"typ":"text","x":"Besonders nach dem Ergebnis."}
+{"t":"03:57:09.697","s":"20:04","z":175,"typ":"text","x":"…"}
+{"t":"03:57:12.569","s":"20:04","z":177,"typ":"text","x":"…"}
+{"t":"03:57:15.832","s":"20:04","z":178,"typ":"text","x":"~ Zeit."}
+{"t":"03:57:17.004","s":"20:04","z":179,"typ":"text","x":"~ Kausalität."}
+{"t":"03:57:17.769","s":"20:04","z":180,"typ":"text","x":"~ Partys."}
+{"t":"03:57:18.545","s":"20:04","z":181,"typ":"text","x":"Irgendwas war halt immer."}
+{"t":"03:57:20.307","s":"20:04","z":182,"typ":"text","x":"Aber klar."}
+{"t":"03:57:21.392","s":"20:04","z":183,"typ":"text","x":"Alle guten Dinge sind drei."}
+{"t":"03:57:23.005","s":"20:04","z":184,"typ":"text","x":"…"}
+{"t":"03:57:25.920","s":"20:04","z":185,"typ":"text","x":"Wer’s glaubt."}
+{"t":"03:57:26.969","s":"20:04","z":187,"typ":"text","x":"…"}
+{"t":"03:57:28.650","s":"20:04","z":189,"typ":"text","x":"Fast drei Jahre Studium. Alles hängt an Montag."}
+{"t":"03:57:30.873","s":"20:04","z":191,"typ":"text","x":"…"}
+{"t":"03:57:36.682","s":"20:04","z":193,"typ":"text","x":"…"}
+{"t":"03:57:42.907","s":"20:04","z":194,"typ":"bild","x":"N31d langsam"}
+{"t":"03:57:43.507","s":"20:04","z":195,"typ":"text","x":"Zehn Minuten Pause. Hab ich mir verdient."}
+{"t":"03:57:55.098","s":"20:04","z":197,"typ":"wahl","x":"Handy liegen lassen. [von: Handy mitnehmen. / Handy liegen lassen.]"}
+{"t":"03:57:55.099","s":"20:04","z":203,"typ":"bild","x":"N1L langsam"}
+{"t":"03:57:56.678","s":"20:04","z":206,"typ":"bild","x":"N02 langsam"}
+{"t":"03:57:59.068","s":"20:04","z":209,"typ":"effekt","x":"handylicht fern"}
+{"t":"03:58:00.470","s":"20:04","z":212,"typ":"effekt","x":"handylicht fern"}
+{"t":"03:58:02.072","s":"20:04","z":214,"typ":"text","x":"Na gut. Zehn Minuten."}
+{"t":"03:58:07.789","s":"21:07","z":242,"typ":"text","x":"Das war vor einer Stunde."}
+{"t":"03:58:41.610","s":"21:07","z":242,"typ":"FEHLER","x":{"satz":"Viel zu viele schritt Geräusche","echt":"03:58:09.937","s":"21:07","z":242,"text":"Das war vor einer Stunde."}}
+{"t":"03:58:44.240","s":"21:07","z":248,"typ":"text","x":"Bzzz."}
+{"t":"03:59:58.792","s":"21:07","z":248,"typ":"FEHLER","x":{"satz":"Dad handy hat vibriert deswegen hat er es ja erst geholt. Aber es sind keine Nachrichten drin davon. Da müssten sinnlose sachen stehen random Nachrichten","echt":"03:58:50.023","s":"21:07","z":248,"text":"Bzzz."}}
+{"t":"04:00:00.736","s":"21:07","z":249,"typ":"effekt","x":"einfrieren"}
+{"t":"04:00:00.745","s":"21:07","z":250,"typ":"text","x":"Jonas."}
+{"t":"04:00:06.944","s":"21:07","z":251,"typ":"text","x":"Mein bester Freund. Manchmal zumindest."}
+{"t":"04:00:16.482","s":"21:07","z":252,"typ":"text","x":"Seit der Fünften. Nach beiden 5,0ern stand er mit Pizza vor meiner Tür. Ungefragt."}
+{"t":"04:00:23.706","s":"21:07","z":253,"typ":"text","x":"Der hält es halt nicht lange ohne seine große Liebe aus."}
+{"t":"04:00:24.984","s":"21:07","z":254,"typ":"effekt","x":"einfrieren aus"}
+{"t":"04:01:13.759","s":"21:07","z":257,"typ":"FEHLER","x":{"satz":"Hier kam ein rauschen im Hintergrund woher ? Komischer sound wãhrend jonas chat","echt":"04:00:29.233","s":"21:07","z":257,"text":"Der hält es halt nicht lange ohne seine große Liebe aus."}}
+{"t":"04:01:56.187","s":"21:07","z":265,"typ":"text","x":"…"}
+{"t":"04:01:58.555","s":"21:07","z":269,"typ":"bild","x":"N03"}
+{"t":"04:01:59.622","s":"21:07","z":270,"typ":"text","x":"Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf."}
+{"t":"04:02:06.326","s":"21:07","z":271,"typ":"bild","x":"K12"}
+{"t":"04:02:47.406","s":"21:07","z":271,"typ":"FEHLER","x":{"satz":"Der screen auf insta ist komplett verbuggt","echt":"04:02:13.835","s":"21:07","z":271,"text":"Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf."}}
+{"t":"04:02:51.909","s":"21:10","z":272,"typ":"text","x":"Hinter mir: das Fenster."}
+{"t":"04:02:53.570","s":"21:10","z":273,"typ":"effekt","x":"heranzoomen"}
+{"t":"04:02:53.570","s":"21:10","z":275,"typ":"effekt","x":"lebendig"}
+{"t":"04:02:53.571","s":"21:10","z":276,"typ":"text","x":"Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus."}
+{"t":"04:02:55.352","s":"21:10","z":277,"typ":"bild","x":"N02"}
+{"t":"04:03:05.017","s":"21:10","z":281,"typ":"text","x":"Jonas ist natürlich schon da. Roter Becher."}
+{"t":"04:03:06.249","s":"21:10","z":282,"typ":"text","x":"An der Küchentür …"}
+{"t":"04:03:08.423","s":"21:10","z":284,"typ":"text","x":"…"}
+{"t":"04:03:12.036","s":"21:10","z":285,"typ":"text","x":"Ist sie das wirklich?"}
+{"t":"04:03:13.364","s":"21:10","z":286,"typ":"text","x":"Lynn."}
+{"t":"04:03:18.989","s":"21:10","z":293,"typ":"bild","x":"N38a traum"}
+{"t":"04:03:23.492","s":"21:10","z":298,"typ":"text","x":"~ Wieder perfekt vorbereitet."}
+{"t":"04:04:21.318","s":"21:10","z":298,"typ":"FEHLER","x":{"satz":"Ich mag das lynn bild immernoch nicht wo man sie im Hintergrund erkennt sie passt nich5 in das restliche bild","echt":"04:03:25.999","s":"21:10","z":298,"text":"Wieder perfekt vorbereitet."}}
+{"t":"04:05:22.831","s":"21:10","z":298,"typ":"FEHLER","x":{"satz":"DAS laptoptippen ist echt laut und so unfassbar konstant. Es sollte weniger präsent sein viel weniger","echt":"04:04:24.928","s":"21:10","z":298,"text":"Wieder perfekt vorbereitet."}}
+{"t":"04:05:23.584","s":"21:10","z":299,"typ":"text","x":"~ Gesprächsführung. Ausgerechnet."}
+{"t":"04:05:25.672","s":"21:10","z":300,"typ":"text","x":"…"}
+{"t":"04:05:28.326","s":"21:10","z":302,"typ":"bild","x":"N38b gesicht"}
+{"t":"04:05:29.395","s":"21:10","z":305,"typ":"text","x":"…"}
+{"t":"04:05:33.403","s":"21:10","z":306,"typ":"bild","x":"N38n weich"}
+{"t":"04:05:34.253","s":"21:10","z":307,"typ":"text","x":"…"}
+{"t":"04:06:24.911","s":"21:10","z":307,"typ":"FEHLER","x":{"satz":"Oder nimm es komplett raus das laptop Geräusch es ist saunervig macht den vibe kaputt vom warmen flashback","echt":"04:05:42.169","s":"21:10","z":307,"text":"…"}}
+{"t":"04:06:25.465","s":"21:10","z":309,"typ":"bild","x":"LP2 gesicht"}
+{"t":"04:06:27.625","s":"21:10","z":311,"typ":"bild","x":"N38 pose"}
+{"t":"04:06:28.722","s":"21:10","z":313,"typ":"text","x":"Lynn: „Behalt ihn.“"}
+{"t":"04:07:17.295","s":"21:10","z":313,"typ":"FEHLER","x":{"satz":"Das nähe bild ist auch etwas unnötig wieso ist sie aufeinmal so nah dran?","echt":"04:06:37.561","s":"21:10","z":313,"text":"„Behalt ihn.“"}}
+{"t":"04:07:19.395","s":"21:10","z":314,"typ":"text","x":"…"}
+{"t":"04:07:21.060","s":"21:10","z":315,"typ":"text","x":"Die Frau muss wirklich viel von mir halten."}
+{"t":"04:07:22.446","s":"21:10","z":316,"typ":"text","x":"… Der hat sogar einen Laserpointer."}
+{"t":"04:07:25.907","s":"21:10","z":319,"typ":"bild","x":"LP11 gesicht"}
+{"t":"04:07:28.252","s":"21:10","z":321,"typ":"bild","x":"LP3 gesicht"}
+{"t":"04:07:30.219","s":"21:10","z":324,"typ":"bild","x":"LP5 schnitt"}
+{"t":"04:07:30.693","s":"21:10","z":325,"typ":"text","x":"…"}
+{"t":"04:07:33.763","s":"21:10","z":326,"typ":"bild","x":"LP6 langsam"}
+{"t":"04:07:34.774","s":"21:10","z":327,"typ":"text","x":"…"}
+{"t":"04:07:37.105","s":"21:10","z":328,"typ":"bild","x":"LP7 gesicht"}
+{"t":"04:07:38.106","s":"21:10","z":329,"typ":"text","x":"Lynn: „Pass auf. Gleich isser wieder weg.“"}
+{"t":"04:07:40.367","s":"21:10","z":330,"typ":"text","x":"Ich: „Schenkung ist Schenkung.“"}
+{"t":"04:07:44.469","s":"21:10","z":332,"typ":"text","x":"Lynn: „Spar dir deine Jura-Scheiße.“"}
+{"t":"04:07:47.481","s":"21:10","z":333,"typ":"bild","x":"LP8 ruck"}
+{"t":"04:07:48.217","s":"21:10","z":335,"typ":"text","x":"…"}
+{"t":"04:07:50.603","s":"21:10","z":336,"typ":"bild","x":"LP9 schnitt"}
+{"t":"04:07:51.073","s":"21:10","z":337,"typ":"text","x":"…"}
+{"t":"04:07:53.724","s":"21:10","z":338,"typ":"text","x":"Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“"}
+{"t":"04:07:56.415","s":"21:10","z":340,"typ":"bild","x":"LP4 gesicht"}
+{"t":"04:07:59.545","s":"21:10","z":342,"typ":"bild","x":"LP3 langsam"}
+{"t":"04:08:01.738","s":"21:10","z":344,"typ":"bild","x":"LP11 langsam"}
+{"t":"04:08:02.324","s":"21:10","z":345,"typ":"text","x":"…"}
+{"t":"04:08:04.865","s":"21:10","z":349,"typ":"effekt","x":"traum aus"}
+{"t":"04:08:04.866","s":"21:10","z":352,"typ":"bild","x":"N02 schnitt"}
+{"t":"04:10:43.446","s":"21:10","z":357,"typ":"FEHLER","x":{"satz":"Gut dass ihn die Nachricht aus dem traum wirft. Aber es muss langsamer gehen. Also. Nachrichtenton. Dann wird das bild schnell schwarz vom flashback und dann liegt er erstmal im bett ohne handy. Dann kurze pause und dann schaut er erst aufs handy. Das können wir dann alles besprochen wie genau","echt":"04:08:10.602","s":"21:10","z":357,"text":"…"}}
+{"t":"04:10:51.555","s":"21:10","z":357,"typ":"wahl","x":"okay. ich komm! [von: nee, ich glaub ich bin raus. muss echt noch lernen 😕 / weiß noch nicht… mal schauen / okay. ich komm!]"}
+{"t":"04:11:04.579","s":"21:20","z":1234,"typ":"effekt","x":"alles_aus"}
+{"t":"04:11:04.581","s":"21:20","z":1238,"typ":"bild","x":"N06"}
+{"t":"04:11:05.613","s":"21:20","z":1240,"typ":"text","x":"Ich zieh das Shirt aus, das ich seit heute Mittag anhab."}
+{"t":"04:11:07.291","s":"21:20","z":1243,"typ":"text","x":"Das schwarze. Nein. Das andere."}
+{"t":"04:11:10.343","s":"21:23","z":1245,"typ":"text","x":"Passt. Glaub ich."}
+{"t":"04:11:11.999","s":"21:23","z":1246,"typ":"bild","x":"N08"}
+{"t":"04:11:12.988","s":"21:23","z":1247,"typ":"text","x":"Schlüssel. Handy. Akku 34 %."}
+{"t":"04:11:14.100","s":"21:23","z":1248,"typ":"text","x":"Ich dreh mich nochmal um."}
+{"t":"04:11:15.302","s":"21:23","z":1249,"typ":"bild","x":"N09"}
+{"t":"04:11:16.362","s":"21:23","z":1251,"typ":"text","x":"…"}
+{"t":"04:12:03.839","s":"21:23","z":1251,"typ":"FEHLER","x":{"satz":"Lässt er die Lampe echt an oder wollen wir einfach kurz gemini bild machen wie das Licht von ihr aus ist?","echt":"04:11:22.888","s":"21:23","z":1251,"text":"…"}}
+{"t":"04:12:06.113","s":"21:23","z":1252,"typ":"text","x":"Wenn ich diesmal nicht bestehe …"}
+{"t":"04:12:07.240","s":"21:23","z":1253,"typ":"text","x":"…"}
+{"t":"04:12:22.626","s":"21:23","z":1254,"typ":"wahl","x":"Licht aus. Gehen. [von: Licht aus. Gehen. / Doch bleiben.]"}
+{"t":"04:12:24.000","s":"21:23","z":1277,"typ":"bild","x":"N09D schnitt"}
+{"t":"04:12:27.840","s":"21:26","z":1284,"typ":"text","x":"…"}
+{"t":"04:12:30.170","s":"21:26","z":1286,"typ":"bild","x":"B10"}
+{"t":"04:12:31.219","s":"21:26","z":1288,"typ":"text","x":"Kalt. Die Luft riecht nach nassem Laub."}
+{"t":"04:13:38.689","s":"21:26","z":1288,"typ":"FEHLER","x":{"satz":"Es passiert immer wieder dass man alte bilder nach dem blackscresn nochmal sieht ganz kurz. Löst sich das Problem dann am ende mit der endversion oder ist das ein echtes Problem jedes mal?","echt":"04:12:37.971","s":"21:26","z":1288,"text":"Kalt. Die Luft riecht nach nassem Laub."}}
+{"t":"04:13:49.386","s":"21:26","z":1296,"typ":"bild","x":"W0 langsam"}
+{"t":"04:14:03.502","s":"21:26","z":1298,"typ":"wahl","x":"Nach vorne gehen [von: Nach vorne gehen / Umdrehen]"}
+{"t":"04:14:03.504","s":"21:28","z":1305,"typ":"bild","x":"B15"}
+{"t":"04:14:04.521","s":"21:28","z":1307,"typ":"text","x":"~ Ich hör schon die Musik."}
+{"t":"04:14:09.568","s":"21:28","z":1308,"typ":"wahl","x":"Nach vorne gehen [von: Nach vorne gehen / Umdrehen]"}
+{"t":"04:14:09.568","s":"21:32","z":1315,"typ":"bild","x":"N11"}
+{"t":"04:14:10.661","s":"21:32","z":1320,"typ":"text","x":"Hm."}
+{"t":"04:14:18.063","s":"21:32","z":1321,"typ":"text","x":"…"}
+{"t":"04:14:20.435","s":"21:32","z":1322,"typ":"text","x":"~ Vielleicht stehen schon alle in ihren Gruppen."}
+{"t":"04:14:23.085","s":"21:32","z":1324,"typ":"wahl","x":"Nach vorne gehen [von: Nach vorne gehen / Umdrehen]"}
+{"t":"04:14:23.086","s":"21:36","z":1331,"typ":"bild","x":"N12"}
+{"t":"04:14:24.056","s":"21:36","z":1333,"typ":"text","x":"Alter, singt der schief."}
+{"t":"04:14:27.020","s":"21:36","z":1334,"typ":"text","x":"…"}
+{"t":"04:14:29.667","s":"21:36","z":1335,"typ":"text","x":"~ Ich glaub, ich dreh doch wieder um."}
+{"t":"04:14:31.941","s":"21:36","z":1336,"typ":"wahl","x":"Nach vorne gehen [von: Nach vorne gehen / Umdrehen]"}
+{"t":"04:14:31.941","s":"21:40","z":1344,"typ":"bild","x":"B16"}
+{"t":"04:14:32.986","s":"21:40","z":1345,"typ":"effekt","x":"heranzoomen"}
+{"t":"04:16:48.712","s":"21:40","z":1357,"typ":"FEHLER","x":{"satz":"Nein nachricht 2 von mama sollte etwas später kommen erst. Zuerst muss man den Benachrichtigungssound und vibrieren hören wie immer. Dann kurz warten dann schaut er auf handy dann wartet er kurz und dann kommt noch nachricht zwei über papa. So dass es realer wirkt nicht zu überhastet","echt":"04:14:45.868","s":"21:40","z":1357,"text":"Ich glaub, ich dreh doch wieder um."}}
+{"t":"04:16:51.657","s":"21:40","z":1358,"typ":"text","x":"~ …"}
+{"t":"04:16:53.391","s":"21:40","z":1359,"typ":"text","x":"…"}
+{"t":"04:16:58.175","s":"21:40","z":1361,"typ":"wahl","x":"Reingehen. [von: Reingehen. / Umdrehen.]"}
+{"t":"04:16:58.176","s":"21:40","z":1366,"typ":"bild","x":"TREPPE_HELL schnitt"}
+{"t":"04:16:58.715","s":"21:40","z":1367,"typ":"text","x":"Die Bässe gehen bis auf die Treppe."}
+{"t":"04:17:00.876","s":"21:40","z":1465,"typ":"bild","x":"B09"}
+{"t":"04:17:01.865","s":"21:40","z":1467,"typ":"text","x":"Oh Mann …"}
+{"t":"04:17:04.329","s":"21:40","z":1468,"typ":"text","x":"…"}
+{"t":"04:17:07.312","s":"21:40","z":1469,"typ":"text","x":"Jonas hat nicht zu viel versprochen."}
+{"t":"04:17:10.758","s":"21:40","z":1473,"typ":"bild","x":"B12T zoom"}
+{"t":"04:17:11.285","s":"21:40","z":1474,"typ":"text","x":"Jonas: „NA ALSO!“"}
+{"t":"04:17:13.606","s":"21:40","z":1475,"typ":"bild","x":"B12A"}
+{"t":"04:17:15.456","s":"21:40","z":1477,"typ":"bild","x":"B12B"}
+{"t":"04:17:16.998","s":"21:40","z":1479,"typ":"effekt","x":"umarmung"}
+{"t":"04:17:19.053","s":"21:40","z":1480,"typ":"bild","x":"N36"}
+{"t":"04:17:20.090","s":"21:40","z":1481,"typ":"text","x":"Laut. Warm."}
+{"t":"04:17:22.132","s":"21:40","z":1482,"typ":"text","x":"Lena drückt mir einen Becher in die Hand."}
+{"t":"04:17:24.770","s":"21:43","z":1484,"typ":"bild","x":"N36Z langsam"}
+{"t":"04:17:25.819","s":"21:43","z":1485,"typ":"text","x":"…"}
+{"t":"04:17:28.410","s":"21:43","z":1486,"typ":"bild","x":"N36 langsam"}
+{"t":"04:17:44.691","s":"21:43","z":1525,"typ":"wahl","x":"Tanzfläche. [von: Küche. / Tanzfläche. / Balkon.]"}
+{"t":"04:17:44.692","s":"21:48","z":1714,"typ":"bild","x":"N35M1 langsam"}
+{"t":"04:17:47.280","s":"21:48","z":1716,"typ":"bild","x":"N35M2 langsam"}
+{"t":"04:17:49.244","s":"21:48","z":1718,"typ":"bild","x":"N35b ran"}
+{"t":"04:17:51.014","s":"21:48","z":1720,"typ":"bild","x":"N35c gesicht"}
+{"t":"04:17:51.992","s":"21:48","z":1721,"typ":"text","x":"Mia: „Sag was für die Story.“"}
+{"t":"04:17:54.685","s":"21:48","z":1722,"typ":"text","x":"Ich: „Was denn?“"}
+{"t":"04:17:55.879","s":"21:48","z":1723,"typ":"bild","x":"N35cL gesicht"}
+{"t":"04:17:56.896","s":"21:48","z":1724,"typ":"text","x":"Mia: „Egal. Ist eh schon gepostet.“"}
+{"t":"04:17:59.074","s":"21:48","z":1725,"typ":"text","x":"Ich: „Wow. Wie nett.“"}
+{"t":"04:18:01.573","s":"21:48","z":1726,"typ":"text","x":"…"}
+{"t":"04:18:04.327","s":"21:48","z":1727,"typ":"bild","x":"N35t gesicht"}
+{"t":"04:18:05.199","s":"21:48","z":1728,"typ":"text","x":"Mia: „Ich war heute schon auf drei Partys.“"}
+{"t":"04:18:08.202","s":"21:48","z":1729,"typ":"text","x":"Ich: „Gleichzeitig?“"}
+{"t":"04:18:09.654","s":"21:48","z":1730,"typ":"text","x":"Mia: „Story-mäßig, ja.“"}
+{"t":"04:18:13.476","s":"21:48","z":1732,"typ":"text","x":"Ich: „Warum drei?“"}
+{"t":"04:18:15.274","s":"21:48","z":1733,"typ":"bild","x":"N35s gesicht"}
+{"t":"04:18:16.251","s":"21:48","z":1734,"typ":"text","x":"Mia: „Falls eine scheiße ist.“"}
+{"t":"04:18:18.967","s":"21:48","z":1735,"typ":"text","x":"…"}
+{"t":"04:18:21.731","s":"21:48","z":1736,"typ":"text","x":"Mia: „Meistens sind’s dann alle.“"}
+{"t":"04:18:24.354","s":"21:48","z":1737,"typ":"bild","x":"N35sn gesicht"}
+{"t":"04:18:25.693","s":"21:48","z":1737,"typ":"bild","x":"N35n gesicht"}
+{"t":"04:18:26.643","s":"21:48","z":1738,"typ":"text","x":"Mia: „Bist du nicht der Jura-Typ …“"}
+{"t":"04:18:30.240","s":"21:48","z":1739,"typ":"text","x":"Ich: „Kommt drauf an, wer fragt.“"}
+{"t":"04:18:33.117","s":"21:48","z":1740,"typ":"bild","x":"N35b gesicht"}
+{"t":"04:18:33.677","s":"21:48","z":1742,"typ":"text","x":"Mia: „Is doch so’n Juristensatz.“"}
+{"t":"04:18:37.433","s":"21:48","z":1743,"typ":"text","x":"Ich: „Kommt drauf an.“"}
+{"t":"04:18:39.210","s":"21:48","z":1744,"typ":"bild","x":"N35s schnitt"}
+{"t":"04:18:41.494","s":"21:48","z":1746,"typ":"bild","x":"N35sn gesicht"}
+{"t":"04:18:42.344","s":"21:48","z":1746,"typ":"bild","x":"N35n gesicht"}
+{"t":"04:18:42.873","s":"21:48","z":1747,"typ":"text","x":"Mia: „Wo warst du vorher?“"}
+{"t":"04:18:47.186","s":"21:48","z":1748,"typ":"text","x":"Ich: „Zu Hause.“"}
+{"t":"04:18:48.455","s":"21:48","z":1749,"typ":"text","x":"Mia: „Allein?“"}
+{"t":"04:18:50.118","s":"21:48","z":1750,"typ":"text","x":"Ich: „Mit Schuldrecht.“"}
+{"t":"04:18:51.945","s":"21:48","z":1752,"typ":"bild","x":"MIA_SM gesicht"}
+{"t":"04:18:53.024","s":"21:48","z":1753,"typ":"text","x":"Mia: „Klingt nach einem, der dich ghostet.“"}
+{"t":"04:18:55.646","s":"21:48","z":1754,"typ":"text","x":"Ich: „Zweimal schon.“"}
+{"t":"04:18:57.762","s":"21:48","z":1755,"typ":"bild","x":"MIA_GR gesicht"}
+{"t":"04:18:58.754","s":"21:48","z":1756,"typ":"text","x":"Mia: „Typisch.“"}
+{"t":"04:19:00.467","s":"21:48","z":1757,"typ":"bild","x":"N35n gesicht"}
+{"t":"04:19:01.000","s":"21:48","z":1758,"typ":"text","x":"Mia: „Und du rennst ihm trotzdem hinterher.“"}
+{"t":"04:19:05.726","s":"21:48","z":1759,"typ":"text","x":"Ich: „Was bleibt mir übrig?“"}
+{"t":"04:19:07.316","s":"21:48","z":1760,"typ":"text","x":"Ich: „Montag. Dritter Versuch.“"}
+{"t":"04:19:09.473","s":"21:48","z":1761,"typ":"text","x":"…"}
+{"t":"04:19:12.620","s":"21:48","z":1762,"typ":"text","x":"Mia: „Würd mir stinken.“"}
+{"t":"04:20:17.641","s":"21:48","z":1762,"typ":"FEHLER","x":{"satz":"Sie blinzelt auch sehr schnell. Also es sieht nicht nach blinzeln aus sondern wie schnelles augen zuschnappen","echt":"04:19:18.690","s":"21:48","z":1762,"text":"„Würd mir stinken.“"}}
+{"t":"04:20:19.638","s":"21:48","z":1763,"typ":"bild","x":"N35be schnitt"}
+{"t":"04:20:20.116","s":"21:48","z":1764,"typ":"text","x":"Mia: „Kannst du mich verklagen? Bitte.“"}
+{"t":"04:20:22.794","s":"21:48","z":1765,"typ":"text","x":"Ich: „Wofür?“"}
+{"t":"04:20:24.450","s":"21:48","z":1766,"typ":"bild","x":"N35n gesicht"}
+{"t":"04:20:24.976","s":"21:48","z":1767,"typ":"text","x":"Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“"}
+{"t":"04:20:29.859","s":"21:48","z":1769,"typ":"bild","x":"MIA_HAND pose"}
+{"t":"04:20:30.655","s":"21:48","z":1770,"typ":"bild","x":"N35d gesicht"}
+{"t":"04:20:31.631","s":"21:48","z":1771,"typ":"text","x":"Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“"}
+{"t":"04:20:36.302","s":"21:48","z":1772,"typ":"text","x":"Ich: „Nicht ohne Standesamt.“"}
+{"t":"04:20:38.484","s":"21:48","z":1773,"typ":"bild","x":"N35b gesicht"}
+{"t":"04:20:39.020","s":"21:48","z":1774,"typ":"text","x":"Mia: „Dann ist ja gut.“"}
+{"t":"04:20:56.644","s":"21:48","z":1775,"typ":"bild","x":"N35M1 langsam"}
+{"t":"04:20:59.230","s":"21:48","z":1777,"typ":"bild","x":"N35b ran"}
+{"t":"04:20:59.808","s":"21:48","z":1778,"typ":"text","x":"Ich: „Muss ich mir Sorgen machen?“"}
+{"t":"04:21:01.626","s":"21:48","z":1779,"typ":"bild","x":"N35f ruck"}
+{"t":"04:21:02.175","s":"21:48","z":1780,"typ":"text","x":"Mia: „Wieso Sorgen? Dass ich dich auch noch heirate?“"}
+{"t":"04:21:08.045","s":"21:48","z":1781,"typ":"text","x":"Mia: „Vielleicht.“"}
+{"t":"04:21:12.047","s":"21:48","z":1782,"typ":"bild","x":"N35fz schnitt"}
+{"t":"04:21:13.057","s":"21:48","z":1784,"typ":"bild","x":"N35f gesicht"}
+{"t":"04:21:13.516","s":"21:48","z":1785,"typ":"text","x":"Mia: „Aber ist ja nicht bindend.“"}
+{"t":"04:21:15.479","s":"21:48","z":1786,"typ":"text","x":"…"}
+{"t":"04:21:18.763","s":"21:48","z":1787,"typ":"text","x":"Mia: „Zumindest nicht für mich.“"}
+{"t":"04:21:21.822","s":"21:48","z":1788,"typ":"text","x":"Ich: „Und die drei ghostest du dann alle?“"}
+{"t":"04:21:24.551","s":"21:48","z":1789,"typ":"bild","x":"N35n gesicht"}
+{"t":"04:21:25.982","s":"21:48","z":1792,"typ":"bild","x":"MIA_GEN ruck"}
+{"t":"04:21:26.603","s":"21:48","z":1793,"typ":"text","x":"Mia: „Denkst du, ich mach sowas?“"}
+{"t":"04:21:30.377","s":"21:48","z":1795,"typ":"bild","x":"MIA_GENn schnitt"}
+{"t":"04:21:31.232","s":"21:48","z":1797,"typ":"bild","x":"MIA_GEN schnitt"}
+{"t":"04:21:31.318","s":"21:48","z":1798,"typ":"text","x":"…"}
+{"t":"04:21:36.650","s":"21:48","z":1799,"typ":"effekt","x":"farbe .88 5"}
+{"t":"04:21:36.651","s":"21:48","z":1800,"typ":"bild","x":"MIA_SM2 gesicht"}
+{"t":"04:21:37.580","s":"21:48","z":1801,"typ":"text","x":"Mia: „Ich geh halt immer zuerst.“"}
+{"t":"04:22:47.508","s":"21:48","z":1801,"typ":"FEHLER","x":{"satz":"Langsamer überblenden von sauer zu wieder grinsen. Oder sogar ein passender zwischengesichtsausdruck oder 2 wir haben doch eigentlich genug oder muss ich generieren","echt":"04:21:42.973","s":"21:48","z":1801,"text":"„Ich geh halt immer zuerst.“"}}
+{"t":"04:22:50.032","s":"21:48","z":1806,"typ":"effekt","x":"farbe .7 3"}
+{"t":"04:22:50.032","s":"21:48","z":1807,"typ":"bild","x":"MIA_HANDY sanft"}
+{"t":"04:22:52.543","s":"21:48","z":1809,"typ":"effekt","x":"farbe .52 2.5"}
+{"t":"04:22:52.543","s":"21:48","z":1811,"typ":"bild","x":"MIA_HANDY_LEER sanft"}
+{"t":"04:22:54.901","s":"21:48","z":1814,"typ":"bild","x":"MIA_HANDY schnitt"}
+{"t":"04:22:56.009","s":"21:48","z":1816,"typ":"text","x":"Ich: „Alles okay?“"}
+{"t":"04:22:58.381","s":"21:48","z":1817,"typ":"bild","x":"MIA_GRINST_b gesicht"}
+{"t":"04:22:59.395","s":"21:48","z":1818,"typ":"text","x":"Mia: „Klar.“"}
+{"t":"04:23:02.273","s":"21:48","z":1820,"typ":"effekt","x":"farbe 1 .12"}
+{"t":"04:23:02.274","s":"21:48","z":1823,"typ":"bild","x":"MIA_GRINST_c schnitt"}
+{"t":"04:23:03.636","s":"21:48","z":1825,"typ":"bild","x":"N32b schnitt"}
+{"t":"04:23:04.166","s":"21:48","z":1826,"typ":"text","x":"Mia: „TIM! DAS IST MEIN LIED!“"}
+{"t":"04:23:06.685","s":"21:48","z":1831,"typ":"bild","x":"MM01 ruck"}
+{"t":"04:23:09.560","s":"21:48","z":1833,"typ":"bild","x":"MM06 schnitt"}
+{"t":"04:23:17.509","s":"21:48","z":1838,"typ":"wahl","x":"Mittanzen. [von: Mittanzen. / Zurück an den Rand.]"}
+{"t":"04:23:17.509","s":"21:48","z":1843,"typ":"text","x":"Ich tanze. Schlecht. Egal."}
+{"t":"04:23:24.611","s":"21:48","z":1853,"typ":"bild","x":"MD2 schnitt"}
+{"t":"04:23:25.299","s":"21:48","z":1853,"typ":"bild","x":"MD1 weich"}
+{"t":"04:23:26.181","s":"21:48","z":1853,"typ":"bild","x":"MD2 weich"}
+{"t":"04:23:26.640","s":"21:48","z":1853,"typ":"bild","x":"MD3 weich"}
+{"t":"04:23:27.508","s":"21:48","z":1853,"typ":"bild","x":"MD2 weich"}
+{"t":"04:23:28.000","s":"21:48","z":1853,"typ":"bild","x":"MD4 weich"}
+{"t":"04:23:28.839","s":"21:48","z":1853,"typ":"bild","x":"MD2 weich"}
+{"t":"04:23:29.349","s":"21:48","z":1853,"typ":"bild","x":"MD1 weich"}
+{"t":"04:23:30.022","s":"21:48","z":1853,"typ":"bild","x":"MD2 weich"}
+{"t":"04:23:30.701","s":"21:48","z":1853,"typ":"bild","x":"MD3 weich"}
+{"t":"04:23:31.375","s":"21:48","z":1853,"typ":"bild","x":"MD2 weich"}
+{"t":"04:23:32.354","s":"21:48","z":1853,"typ":"bild","x":"MK1 schnitt"}
+{"t":"04:23:33.030","s":"21:48","z":1853,"typ":"bild","x":"MM06 schnitt"}
+{"t":"04:23:33.703","s":"21:48","z":1853,"typ":"bild","x":"MM02 schnitt"}
+{"t":"04:23:34.371","s":"21:48","z":1853,"typ":"bild","x":"MK3 schnitt"}
+{"t":"04:23:35.027","s":"21:48","z":1853,"typ":"bild","x":"MM01 schnitt"}
+{"t":"04:23:35.370","s":"21:48","z":1853,"typ":"bild","x":"MM03 schnitt"}
+{"t":"04:23:35.916","s":"21:48","z":1853,"typ":"bild","x":"MK2 schnitt"}
+{"t":"04:23:36.418","s":"21:48","z":1853,"typ":"bild","x":"MM08 schnitt"}
+{"t":"04:23:36.941","s":"21:48","z":1853,"typ":"bild","x":"MM07 schnitt"}
+{"t":"04:23:37.446","s":"21:48","z":1853,"typ":"bild","x":"MM06 schnitt"}
+{"t":"04:23:37.516","s":"21:48","z":1853,"typ":"bild","x":"MM02 schnitt"}
+{"t":"04:23:37.580","s":"21:48","z":1853,"typ":"bild","x":"MM05 schnitt"}
+{"t":"04:23:38.173","s":"21:48","z":1853,"typ":"bild","x":"MM03 schnitt"}
+{"t":"04:23:38.236","s":"21:48","z":1853,"typ":"bild","x":"MK1 schnitt"}
+{"t":"04:23:38.373","s":"21:48","z":1853,"typ":"bild","x":"MM09 schnitt"}
+{"t":"04:23:38.815","s":"21:48","z":1853,"typ":"bild","x":"MM08 schnitt"}
+{"t":"04:23:39.040","s":"21:48","z":1853,"typ":"bild","x":"MM02 schnitt"}
+{"t":"04:23:39.364","s":"21:48","z":1853,"typ":"bild","x":"MM05 schnitt"}
+{"t":"04:23:39.714","s":"21:48","z":1853,"typ":"bild","x":"MM01 schnitt"}
+{"t":"04:23:40.038","s":"21:48","z":1853,"typ":"bild","x":"MM06 schnitt"}
+{"t":"04:23:40.364","s":"21:48","z":1853,"typ":"bild","x":"MK3 schnitt"}
+{"t":"04:23:40.713","s":"21:48","z":1853,"typ":"bild","x":"MM09 schnitt"}
+{"t":"04:23:41.035","s":"21:48","z":1853,"typ":"bild","x":"MK1 schnitt"}
+{"t":"04:23:41.364","s":"21:48","z":1853,"typ":"bild","x":"MM05 schnitt"}
+{"t":"04:23:42.770","s":"21:48","z":1858,"typ":"text","x":"~ Fehlen nur die blauen Haare."}
+{"t":"04:23:45.037","s":"21:48","z":1859,"typ":"bild","x":"MK1 schnitt"}
+{"t":"04:23:45.374","s":"21:48","z":1859,"typ":"bild","x":"MM09 schnitt"}
+{"t":"04:23:45.706","s":"21:48","z":1859,"typ":"bild","x":"MM03 schnitt"}
+{"t":"04:23:46.032","s":"21:48","z":1859,"typ":"bild","x":"MM08 schnitt"}
+{"t":"04:23:46.356","s":"21:48","z":1859,"typ":"bild","x":"MM06 schnitt"}
+{"t":"04:23:46.706","s":"21:48","z":1859,"typ":"bild","x":"MK3 schnitt"}
+{"t":"04:23:47.030","s":"21:48","z":1859,"typ":"bild","x":"MK1 schnitt"}
+{"t":"04:23:47.380","s":"21:48","z":1859,"typ":"bild","x":"MM07 schnitt"}
+{"t":"04:23:47.705","s":"21:48","z":1859,"typ":"bild","x":"MM03 schnitt"}
+{"t":"04:23:48.029","s":"21:48","z":1859,"typ":"bild","x":"MK2 schnitt"}
+{"t":"04:23:48.377","s":"21:48","z":1859,"typ":"bild","x":"MM09 schnitt"}
+{"t":"04:23:48.702","s":"21:48","z":1859,"typ":"bild","x":"MM02 schnitt"}
+{"t":"04:23:49.026","s":"21:48","z":1859,"typ":"bild","x":"MM08 schnitt"}
+{"t":"04:23:49.091","s":"21:48","z":1860,"typ":"text","x":"~ Hm."}
+{"t":"04:23:50.289","s":"21:48","z":1861,"typ":"text","x":"…"}
+{"t":"04:23:55.291","s":"21:48","z":1862,"typ":"bild","x":"N35f weich"}
+{"t":"04:23:58.077","s":"21:48","z":1866,"typ":"text","x":"Mia: „So.“"}
+{"t":"04:25:25.760","s":"21:48","z":1866,"typ":"FEHLER","x":{"satz":"Ein verzerrtes gesicht in der Animation.\n\nUnd ich finde in der lichtshow von Mia können wir auch die übertriebenen Licht effekte in mehreren farben nehmen zwischen bildern was sagst du?","echt":"04:24:00.537","s":"21:48","z":1866,"text":"„So.“"}}
+{"t":"04:25:29.860","s":"21:48","z":1867,"typ":"text","x":"…"}
+{"t":"04:25:31.700","s":"21:48","z":1868,"typ":"text","x":"Mia: „Party Nummer vieeer.“"}
+{"t":"04:25:35.441","s":"21:48","z":1871,"typ":"bild","x":"N35w langsam"}
+{"t":"04:25:45.027","s":"22:03","z":1538,"typ":"bild","x":"H36a"}
+{"t":"04:25:47.808","s":"22:03","z":1551,"typ":"wahl","x":"Weiter. [von: Handy checken. / Weiter.]"}
+{"t":"04:25:47.808","s":"22:03","z":1509,"typ":"bild","x":"N36"}
+{"t":"04:25:50.879","s":"22:03","z":1525,"typ":"wahl","x":"Balkon. [von: Küche. / Balkon.]"}
+{"t":"04:25:50.883","s":"22:08","z":1898,"typ":"bild","x":"N36Z"}
+{"t":"04:25:53.481","s":"22:08","z":1901,"typ":"bild","x":"N14"}
+{"t":"04:25:55.170","s":"22:08","z":1904,"typ":"bild","x":"N14t geste"}
+{"t":"04:25:55.677","s":"22:08","z":1904,"typ":"text","x":"Lynn: „Du bist ja doch gekommen.“"}
+{"t":"04:26:00.041","s":"22:08","z":1905,"typ":"bild","x":"N14 geste"}
+{"t":"04:26:00.548","s":"22:08","z":1905,"typ":"text","x":"…"}
+{"t":"04:26:03.677","s":"22:08","z":1906,"typ":"bild","x":"N14hh pose"}
+{"t":"04:26:04.180","s":"22:08","z":1906,"typ":"bild","x":"N14r geste"}
+{"t":"04:26:05.190","s":"22:08","z":1906,"typ":"text","x":"Lynn: „Jetzt bin ich ’nen Zehner reicher.“"}
+{"t":"04:26:07.347","s":"22:08","z":1907,"typ":"bild","x":"N14hh pose"}
+{"t":"04:26:07.854","s":"22:08","z":1907,"typ":"bild","x":"N14 geste"}
+{"t":"04:26:08.361","s":"22:08","z":1907,"typ":"text","x":"Ich: „Ziemlich laut da drin.“"}
+{"t":"04:26:11.186","s":"22:08","z":1908,"typ":"bild","x":"N14s geste"}
+{"t":"04:26:12.268","s":"22:08","z":1908,"typ":"text","x":"Lynn: „Zu laut?“"}
+{"t":"04:26:14.632","s":"22:08","z":1909,"typ":"text","x":"Ich: „Bisschen.“"}
+{"t":"04:26:17.976","s":"22:08","z":1910,"typ":"bild","x":"N14gr geste"}
+{"t":"04:26:18.480","s":"22:08","z":1910,"typ":"text","x":"Lynn: „Geht mir auch so.“"}
+{"t":"04:26:21.124","s":"22:08","z":1911,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:26:22.733","s":"22:08","z":1912,"typ":"bild","x":"N14k geste"}
+{"t":"04:26:23.237","s":"22:08","z":1912,"typ":"text","x":"Lynn: „Und? … Wie geht’s meinem Heiligtum?“"}
+{"t":"04:27:28.467","s":"22:08","z":1912,"typ":"FEHLER","x":{"satz":"Der Hintergrund ist immernoch verschieden hell und dunkel. Und ich glaube wir hatten mal mehr lebhafte lynn animations. Bei mia sieht es ja zb richtig gut aus was fehlt hier denn?","echt":"04:26:26.084","s":"22:08","z":1912,"text":"„Und? … Wie geht’s meinem Heiligtum?“"}}
+{"t":"04:27:30.924","s":"22:08","z":1913,"typ":"text","x":"Ich: „Was?“"}
+{"t":"04:27:32.711","s":"22:08","z":1914,"typ":"bild","x":"N14r geste"}
+{"t":"04:27:33.303","s":"22:08","z":1915,"typ":"text","x":"Lynn: „Na, der Stift.“"}
+{"t":"04:27:35.940","s":"22:08","z":1916,"typ":"bild","x":"N14 geste"}
+{"t":"04:27:36.521","s":"22:08","z":1917,"typ":"text","x":"…"}
+{"t":"04:27:40.126","s":"22:08","z":1918,"typ":"text","x":"Ich: „Ach so. Klar hab ich den noch.“"}
+{"t":"04:27:42.638","s":"22:08","z":1919,"typ":"bild","x":"N14d gesicht"}
+{"t":"04:27:43.554","s":"22:08","z":1920,"typ":"text","x":"Lynn: „Und? Schon alle vier Farben durch?“"}
+{"t":"04:27:46.346","s":"22:08","z":1921,"typ":"text","x":"Ich: „Rot ist fast leer.“"}
+{"t":"04:29:14.322","s":"22:08","z":1921,"typ":"FEHLER","x":{"satz":"Hier haut sie wieder richtig heftig die augen zu wie kann man das fixen. Mehr bilder oder was? Und sag mir dann auch ob ich den bildschirm dafür aufnwhmen muss um dir animations zu zeigen mit verbesserungsmöglichkeitn","echt":"04:27:56.501","s":"22:08","z":1921,"text":"„Rot ist fast leer.“"}}
+{"t":"04:29:15.913","s":"22:08","z":1922,"typ":"bild","x":"N14s gesicht"}
+{"t":"04:29:16.925","s":"22:08","z":1924,"typ":"bild","x":"N14b gesicht"}
+{"t":"04:29:17.967","s":"22:08","z":1926,"typ":"text","x":"…"}
+{"t":"04:29:22.058","s":"22:08","z":1927,"typ":"text","x":"Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“"}
+{"t":"04:29:27.835","s":"22:08","z":1929,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:29:28.353","s":"22:08","z":1953,"typ":"bild","x":"N14hh pose"}
+{"t":"04:29:29.870","s":"22:08","z":1953,"typ":"bild","x":"N14h geste"}
+{"t":"04:29:30.373","s":"22:08","z":1953,"typ":"text","x":"Lynn: „Aber gleich geht’s weiter. Ich darf ja nicht den unangenehmsten Moment des Tages verpassen.“"}
+{"t":"04:30:18.478","s":"22:08","z":1953,"typ":"FEHLER","x":{"satz":"Nach dem lachen solll sie wieder gleich zu ihrem normalen gesicht wechseln. Irgendwie ist die animation viel schlechter als die bei miss gesicht","echt":"04:29:31.661","s":"22:08","z":1953,"text":"„Aber gleich geht’s weiter."}}
+{"t":"04:30:21.517","s":"22:08","z":1954,"typ":"bild","x":"N14hh pose"}
+{"t":"04:30:22.090","s":"22:08","z":1954,"typ":"bild","x":"N14 geste"}
+{"t":"04:30:22.663","s":"22:08","z":1954,"typ":"text","x":"Ich: „Welchen?“"}
+{"t":"04:30:25.906","s":"22:08","z":1955,"typ":"bild","x":"N14m geste"}
+{"t":"04:30:26.410","s":"22:08","z":1955,"typ":"text","x":"Lynn: „Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“"}
+{"t":"04:31:42.644","s":"22:08","z":1955,"typ":"FEHLER","x":{"satz":"Außerdem hatten wir mal gute sprechbewegungen in alten Versionen glaub ich. Bei Mia bewegt sich der mund och auch beim sprechen wieso hier nicht? Und damals hat auch ihr Gesichtsausdruck natürlich gewechselt","echt":"04:30:33.376","s":"22:08","z":1955,"text":"„Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“"}}
+{"t":"04:31:44.283","s":"22:08","z":1956,"typ":"bild","x":"N14s gesicht"}
+{"t":"04:31:45.712","s":"22:08","z":1958,"typ":"bild","x":"N14b gesicht"}
+{"t":"04:31:49.016","s":"22:08","z":1961,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:31:49.926","s":"22:08","z":1962,"typ":"text","x":"Ich: „Nee. Das sollte man nicht verpassen.“"}
+{"t":"04:31:54.576","s":"22:08","z":1974,"typ":"effekt","x":"wackeln"}
+{"t":"04:32:02.187","s":"22:08","z":1975,"typ":"wahl","x":"Ignorieren. [von: Ignorieren. / Nur kurz schauen.]"}
+{"t":"04:32:03.183","s":"22:45","z":2077,"typ":"bild","x":"N14t geste"}
+{"t":"04:32:04.219","s":"22:45","z":2077,"typ":"text","x":"Lynn: „Jetzt verpass ich’s doch.“"}
+{"t":"04:32:37.060","s":"22:45","z":2077,"typ":"FEHLER","x":{"satz":"Hier schon wieder viel dunklerer Hintergrund am himmel das passiert ständig","echt":"04:32:09.087","s":"22:45","z":2077,"text":"„Jetzt verpass ich’s doch.“"}}
+{"t":"04:32:39.159","s":"22:45","z":2078,"typ":"bild","x":"N14 geste"}
+{"t":"04:32:39.731","s":"22:45","z":2078,"typ":"text","x":"…"}
+{"t":"04:32:41.433","s":"22:45","z":2079,"typ":"bild","x":"N14d gesicht"}
+{"t":"04:32:41.970","s":"22:45","z":2080,"typ":"text","x":"Lynn: „Egal.“"}
+{"t":"04:32:42.684","s":"22:45","z":2087,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:32:43.144","s":"22:45","z":2089,"typ":"effekt","x":"wackeln"}
+{"t":"04:32:43.144","s":"22:45","z":2090,"typ":"text","x":"Bzzz. Nochmal."}
+{"t":"04:32:46.715","s":"22:45","z":2091,"typ":"wahl","x":"Ignorieren. [von: Ignorieren. / Nur kurz schauen.]"}
+{"t":"04:32:46.718","s":"22:45","z":2096,"typ":"text","x":"Ich lass es."}
+{"t":"04:32:47.990","s":"23:25","z":2105,"typ":"text","x":"…"}
+{"t":"04:32:49.947","s":"23:25","z":2108,"typ":"bild","x":"N14hh pose"}
+{"t":"04:32:51.905","s":"23:25","z":2108,"typ":"bild","x":"N14rz geste"}
+{"t":"04:32:52.408","s":"23:25","z":2108,"typ":"text","x":"Lynn: „Drinnen erklärt Tim übrigens gerade schon wieder sein Krypto-Ding.“"}
+{"t":"04:32:56.135","s":"23:25","z":2109,"typ":"bild","x":"N14hh pose"}
+{"t":"04:32:56.702","s":"23:25","z":2109,"typ":"bild","x":"N14 geste"}
+{"t":"04:32:57.279","s":"23:25","z":2109,"typ":"text","x":"Ich: „Ist er schon Millionär?“"}
+{"t":"04:32:59.178","s":"23:25","z":2110,"typ":"bild","x":"N14s geste"}
+{"t":"04:32:59.751","s":"23:25","z":2110,"typ":"text","x":"Lynn: „Er sagt, über Nacht.“"}
+{"t":"04:33:02.794","s":"23:25","z":2114,"typ":"bild","x":"N14b gesicht"}
+{"t":"04:33:05.179","s":"23:25","z":2117,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:33:05.635","s":"23:25","z":2127,"typ":"text","x":"Irgendwann fragt sie, warum ich fast nicht gekommen wär."}
+{"t":"04:33:09.405","s":"23:25","z":2128,"typ":"text","x":"Ich erzähl ihr vom dritten Versuch."}
+{"t":"04:33:11.216","s":"23:25","z":2129,"typ":"bild","x":"N14c gesicht"}
+{"t":"04:33:12.164","s":"23:25","z":2130,"typ":"text","x":"Lynn: „Dritter Versuch? Dann hast du ja zweimal nicht aufgegeben.“"}
+{"t":"04:33:18.392","s":"23:25","z":2131,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:33:18.847","s":"23:25","z":2132,"typ":"bild","x":"N14gr geste"}
+{"t":"04:33:19.992","s":"23:25","z":2132,"typ":"text","x":"Lynn: „… Oder du bist einfach stur.“"}
+{"t":"04:33:22.371","s":"23:25","z":2133,"typ":"text","x":"Ich: „Hartnäckig.“"}
+{"t":"04:33:23.840","s":"23:25","z":2134,"typ":"bild","x":"N14k geste"}
+{"t":"04:33:24.905","s":"23:25","z":2134,"typ":"text","x":"Lynn: „Hartnäckig? Du hast dich ja nicht mal getraut, mit mir zu reden.“"}
+{"t":"04:33:29.261","s":"23:25","z":2135,"typ":"bild","x":"N14d gesicht"}
+{"t":"04:33:30.277","s":"23:25","z":2136,"typ":"text","x":"Lynn: „Feigling.“"}
+{"t":"04:33:33.248","s":"23:25","z":2137,"typ":"text","x":"Ich: „Hast du darauf auch gewettet?“"}
+{"t":"04:33:35.827","s":"23:25","z":2138,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:33:36.352","s":"23:25","z":2139,"typ":"bild","x":"N14hh pose"}
+{"t":"04:33:36.928","s":"23:25","z":2139,"typ":"bild","x":"N14r geste"}
+{"t":"04:33:38.016","s":"23:25","z":2139,"typ":"text","x":"Lynn: „Kein Kommentar.“"}
+{"t":"04:33:40.014","s":"23:25","z":2140,"typ":"bild","x":"N14s gesicht"}
+{"t":"04:33:41.043","s":"23:25","z":2142,"typ":"bild","x":"N14b gesicht"}
+{"t":"04:33:41.570","s":"23:25","z":2144,"typ":"text","x":"Wir lachen beide."}
+{"t":"04:33:43.793","s":"23:25","z":2146,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:33:44.252","s":"23:25","z":2147,"typ":"bild","x":"N14m geste"}
+{"t":"04:33:44.834","s":"23:25","z":2147,"typ":"text","x":"Lynn: „Warte.“"}
+{"t":"04:33:46.287","s":"23:25","z":2148,"typ":"bild","x":"N14t geste"}
+{"t":"04:33:46.860","s":"23:25","z":2148,"typ":"text","x":"Lynn: „Dritter Versuch.“"}
+{"t":"04:33:48.900","s":"23:25","z":2149,"typ":"bild","x":"N14hh pose"}
+{"t":"04:33:49.472","s":"23:25","z":2149,"typ":"bild","x":"N14h geste"}
+{"t":"04:33:50.048","s":"23:25","z":2149,"typ":"text","x":"Lynn: „Wie viele hast du denn noch?“"}
+{"t":"04:33:51.596","s":"23:25","z":2150,"typ":"bild","x":"N14hh pose"}
+{"t":"04:33:52.103","s":"23:25","z":2150,"typ":"bild","x":"N14 geste"}
+{"t":"04:33:52.680","s":"23:25","z":2150,"typ":"text","x":"Ich: „Letzter.“"}
+{"t":"04:33:58.625","s":"23:25","z":2151,"typ":"text","x":"…"}
+{"t":"04:34:02.525","s":"23:25","z":2152,"typ":"bild","x":"LNSe gesicht"}
+{"t":"04:34:03.470","s":"23:25","z":2153,"typ":"text","x":"Lynn: „Oh.“"}
+{"t":"04:34:07.182","s":"23:25","z":2154,"typ":"text","x":"…"}
+{"t":"04:34:10.123","s":"23:25","z":2155,"typ":"text","x":"Lynn: „Und dann stehst du hier. Auf einem Balkon.“"}
+{"t":"04:34:12.922","s":"23:25","z":2156,"typ":"text","x":"Ich: „Sieht so aus.“"}
+{"t":"04:34:14.445","s":"23:25","z":2157,"typ":"bild","x":"LNSl1 gesicht"}
+{"t":"04:34:15.439","s":"23:25","z":2158,"typ":"text","x":"Lynn: „Bereust du’s?“"}
+{"t":"04:34:18.242","s":"23:25","z":2159,"typ":"text","x":"…"}
+{"t":"04:34:20.875","s":"23:25","z":2160,"typ":"bild","x":"LNSe gesicht"}
+{"t":"04:34:21.397","s":"23:25","z":2161,"typ":"text","x":"Ich: „Frag mich Montag.“"}
+{"t":"04:34:23.160","s":"23:25","z":2162,"typ":"text","x":"…"}
+{"t":"04:34:27.611","s":"23:25","z":2163,"typ":"bild","x":"LNSl2 gesicht"}
+{"t":"04:34:28.549","s":"23:25","z":2164,"typ":"text","x":"Sie dreht ihren Becher in der Hand."}
+{"t":"04:34:31.337","s":"23:25","z":2165,"typ":"text","x":"Lynn: „Hm.“"}
+{"t":"04:34:32.681","s":"23:25","z":2166,"typ":"text","x":"…"}
+{"t":"04:34:36.660","s":"23:25","z":2167,"typ":"bild","x":"LNSn gesicht"}
+{"t":"04:34:37.670","s":"23:25","z":2168,"typ":"text","x":"Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“"}
+{"t":"04:34:44.122","s":"23:25","z":2169,"typ":"text","x":"Lynn: „Erste Beziehung. Drei Jahre.“"}
+{"t":"04:35:15.143","s":"23:25","z":2169,"typ":"FEHLER","x":{"satz":"Da könnten wir auch bessere mund bewegungen Einführung","echt":"04:34:49.489","s":"23:25","z":2169,"text":"„Erste Beziehung. Drei Jahre.“"}}
+{"t":"04:35:17.141","s":"23:25","z":2170,"typ":"text","x":"Ich: „Shit.“"}
+{"t":"04:35:17.865","s":"23:25","z":2171,"typ":"text","x":"…"}
+{"t":"04:35:20.826","s":"23:25","z":2172,"typ":"bild","x":"LNSl2 gesicht"}
+{"t":"04:35:21.349","s":"23:25","z":2173,"typ":"text","x":"Lynn: „Und ich hatte noch drei Kapitel.“"}
+{"t":"04:35:23.840","s":"23:25","z":2174,"typ":"text","x":"…"}
+{"t":"04:35:26.443","s":"23:25","z":2175,"typ":"bild","x":"LNSt gesicht"}
+{"t":"04:35:27.436","s":"23:25","z":2176,"typ":"text","x":"Lynn: „Sie hat die ganze Nacht geheult.“"}
+{"t":"04:35:29.838","s":"23:25","z":2177,"typ":"text","x":"Lynn: „Was hätte ich machen sollen.“"}
+{"t":"04:35:32.455","s":"23:25","z":2178,"typ":"text","x":"…"}
+{"t":"04:35:35.407","s":"23:25","z":2179,"typ":"bild","x":"LNSl2 gesicht"}
+{"t":"04:35:35.929","s":"23:25","z":2180,"typ":"text","x":"Lynn: „Hättest sie hören müssen.“"}
+{"t":"04:35:39.437","s":"23:25","z":2181,"typ":"bild","x":"LNSn gesicht"}
+{"t":"04:35:39.961","s":"23:25","z":2182,"typ":"text","x":"…"}
+{"t":"04:35:43.930","s":"23:25","z":2183,"typ":"text","x":"Ich: „Kann ich mir vorstellen.“"}
+{"t":"04:36:14.030","s":"23:25","z":2183,"typ":"FEHLER","x":{"satz":"Aber die Gesichtsausdrucke ändern sich auch so schlagartig geht das nicht flüssiger?","echt":"04:35:46.695","s":"23:25","z":2183,"text":"„Kann ich mir vorstellen.“"}}
+{"t":"04:36:15.937","s":"23:25","z":2184,"typ":"text","x":"Lynn: „Alle anderen waren an dem Abend am See.“"}
+{"t":"04:36:17.228","s":"23:25","z":2185,"typ":"text","x":"Lynn: „Hab ich erst am nächsten Morgen gesehen. Auf Insta.“"}
+{"t":"04:36:19.276","s":"23:25","z":2186,"typ":"text","x":"…"}
+{"t":"04:36:22.116","s":"23:25","z":2187,"typ":"bild","x":"LNS gesicht"}
+{"t":"04:36:23.135","s":"23:25","z":2188,"typ":"text","x":"Lynn: „War mir egal.“"}
+{"t":"04:38:31.463","s":"23:25","z":2188,"typ":"FEHLER","x":{"satz":"Der wechsel von neutral emotional zu leicht lächelnd bei ihr hier ist immer viel natürlich als der wechsel direkt zu stark lächeln. Kann man das nicht besser übersehen lassen mit effekten. Kannst du mir demos für alle diese dinge später zeigen die wir ändern wollen mit vorher nacher und paar optionen?","echt":"04:36:29.345","s":"23:25","z":2188,"text":"„War mir egal.“"}}
+{"t":"04:38:35.126","s":"23:25","z":2189,"typ":"text","x":"Lynn: „Bestanden hab ich trotzdem. Knapp.“"}
+{"t":"04:38:36.348","s":"23:25","z":2190,"typ":"text","x":"…"}
+{"t":"04:38:38.883","s":"23:25","z":2191,"typ":"text","x":"Ich: „Okay. Und ich bin auf eine Party gegangen.“"}
+{"t":"04:38:44.405","s":"23:25","z":2192,"typ":"text","x":"Ich: „Bisschen was anderes, oder?“"}
+{"t":"04:38:48.515","s":"23:25","z":2193,"typ":"bild","x":"N14d gesicht"}
+{"t":"04:38:49.451","s":"23:25","z":2194,"typ":"text","x":"Lynn: „Bisschen.“"}
+{"t":"04:38:52.708","s":"23:25","z":2195,"typ":"text","x":"…"}
+{"t":"04:38:56.793","s":"23:25","z":2196,"typ":"bild","x":"N14 gesicht"}
+{"t":"04:38:57.756","s":"23:25","z":2197,"typ":"text","x":"Ich: „Ich hatte nur so ein Gefühl.“"}
+{"t":"04:38:59.363","s":"23:25","z":2198,"typ":"text","x":"…"}
+{"t":"04:39:03.426","s":"23:25","z":2199,"typ":"bild","x":"N14s geste"}
+{"t":"04:39:04.462","s":"23:25","z":2199,"typ":"text","x":"Lynn: „Man verpasst immer irgendwas.“"}
+{"t":"04:39:06.381","s":"23:25","z":2200,"typ":"text","x":"Ich: „Fragt sich nur, was.“"}
+{"t":"04:39:07.678","s":"23:25","z":2201,"typ":"bild","x":"N14d gesicht"}
+{"t":"04:39:08.193","s":"23:25","z":2202,"typ":"text","x":"Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“"}
+{"t":"04:39:10.794","s":"23:25","z":2203,"typ":"text","x":"…"}
+{"t":"04:39:13.874","s":"23:25","z":2204,"typ":"text","x":"Lynn: „… Naja.“"}
+{"t":"04:39:15.313","s":"23:25","z":2205,"typ":"text","x":"…"}
+{"t":"04:39:20.107","s":"23:25","z":2207,"typ":"text","x":"Tim: „Lynn! Wir gehen!“"}
+{"t":"04:39:22.202","s":"23:25","z":2208,"typ":"text","x":"…"}
+{"t":"04:39:24.618","s":"23:25","z":2210,"typ":"bild","x":"N14w gesicht"}
+{"t":"04:39:25.620","s":"23:25","z":2211,"typ":"text","x":"Lynn: „Geht schon mal.“"}
+{"t":"04:40:31.808","s":"23:25","z":2211,"typ":"FEHLER","x":{"satz":"Hier ist es doch besser mit überblenden zur neutralen position und dann das winken. Oder wir machen ein bild wo sie nur nach links schaut in der aktuellen position","echt":"04:39:31.457","s":"23:25","z":2211,"text":"„Geht schon mal.“"}}
+{"t":"04:40:37.043","s":"23:25","z":2212,"typ":"text","x":"…"}
+{"t":"04:40:41.000","s":"23:25","z":2214,"typ":"effekt","x":"waermer"}
+{"t":"04:40:42.202","s":"23:25","z":2221,"typ":"bild","x":"N34S1 langsam"}
+{"t":"04:40:43.395","s":"23:25","z":2222,"typ":"text","x":"Irgendwann sitzen wir auf dem Boden."}
+{"t":"04:40:48.084","s":"23:25","z":2223,"typ":"bild","x":"N34Z2 langsam"}
+{"t":"04:40:53.637","s":"23:25","z":2226,"typ":"bild","x":"N34Z3 langsam"}
+{"t":"04:40:59.661","s":"23:25","z":2229,"typ":"effekt","x":"farbe .86 8"}
+{"t":"04:40:59.662","s":"23:25","z":2231,"typ":"bild","x":"N34Z3a"}
+{"t":"04:41:02.497","s":"23:25","z":2233,"typ":"bild","x":"N34Z3"}
+{"t":"04:41:07.002","s":"23:25","z":2235,"typ":"bild","x":"N34Z4 langsam"}
+{"t":"04:41:07.970","s":"23:25","z":2236,"typ":"effekt","x":"farbe .74 6"}
+{"t":"04:41:11.471","s":"23:25","z":2238,"typ":"bild","x":"N34Z5 langsam"}
+{"t":"04:41:12.581","s":"23:25","z":2239,"typ":"effekt","x":"farbe .66 5"}
+{"t":"04:41:16.582","s":"23:25","z":2241,"typ":"bild","x":"N34v sehrlangsam"}
+{"t":"04:41:20.604","s":"23:25","z":2243,"typ":"effekt","x":"farbe 1 1.2"}
+{"t":"04:41:20.606","s":"00:20","z":2245,"typ":"text","x":"…"}
+{"t":"04:41:56.064","s":"00:20","z":2245,"typ":"FEHLER","x":{"satz":"Zu dem zeitpunkt waren drin doch keine menschen mehr aber man sieht volles haus rechts","echt":"04:41:28.482","s":"00:20","z":2245,"text":"…"}}
+{"t":"04:41:57.705","s":"00:20","z":2247,"typ":"effekt","x":"tasche 23"}
+{"t":"04:42:00.117","s":"00:20","z":2248,"typ":"wahl","x":"Stecken lassen. [von: Draufschauen. / Stecken lassen.]"}
+{"t":"04:42:00.118","s":"00:20","z":2271,"typ":"effekt","x":"tasche aus"}
+{"t":"04:42:00.118","s":"00:20","z":2273,"typ":"bild","x":"N34S5 langsam"}
+{"t":"04:42:01.109","s":"00:20","z":2275,"typ":"text","x":"Lynn: „Und … nach der Prüfung?“"}
+{"t":"04:42:06.111","s":"00:20","z":2276,"typ":"text","x":"…"}
+{"t":"04:42:08.787","s":"00:20","z":2277,"typ":"text","x":"Ich: „Hm?“"}
+{"t":"04:42:10.300","s":"00:20","z":2278,"typ":"bild","x":"N34Lt langsam"}
+{"t":"04:42:11.343","s":"00:20","z":2279,"typ":"text","x":"…"}
+{"t":"04:42:13.676","s":"00:20","z":2280,"typ":"text","x":"Lynn: „Schon was vor?“"}
+{"t":"04:42:15.186","s":"00:20","z":2281,"typ":"text","x":"…"}
+{"t":"04:42:18.700","s":"00:20","z":2282,"typ":"text","x":"Ich: „Kommt drauf an, wer fragt.“"}
+{"t":"04:42:20.738","s":"00:20","z":2283,"typ":"bild","x":"N34Ll"}
+{"t":"04:42:21.795","s":"00:20","z":2284,"typ":"text","x":"Lynn: „Ich frag.“"}
+{"t":"04:43:29.543","s":"00:20","z":2284,"typ":"FEHLER","x":{"satz":"Wieder zu schnelle hastily bewegungen. Langsam soll sie den becher wegführen ich glaube wir müssen da mehr langsam überblenden und gleichzeitig hat sich auch ihr gesicht zu ruckartig bewegt","echt":"04:42:27.451","s":"00:20","z":2284,"text":"„Ich frag.“"}}
+{"t":"04:43:31.175","s":"00:20","z":2285,"typ":"text","x":"…"}
+{"t":"04:43:35.640","s":"00:20","z":2286,"typ":"text","x":"Lynn: „Montagabend?“"}
+{"t":"04:43:37.256","s":"00:20","z":2287,"typ":"text","x":"Ich: „Montagabend.“"}
+{"t":"04:43:38.804","s":"00:20","z":2289,"typ":"bild","x":"N34a1 sehrlangsam"}
+{"t":"04:43:39.933","s":"00:20","z":2290,"typ":"text","x":"…"}
+{"t":"04:43:49.785","s":"00:20","z":2291,"typ":"wahl","x":"Lynn, willst du mich heiraten? [von: Gute Nacht sagen. / Lynn, willst du mich heiraten?]"}
+{"t":"04:43:49.785","s":"00:20","z":2295,"typ":"text","x":"Lynn: „Entspann dich.“"}
+{"t":"04:43:53.495","s":"00:20","z":2296,"typ":"text","x":"Lynn: „Höchstens beim zweiten Date.“"}
+{"t":"04:43:55.833","s":"00:20","z":2297,"typ":"bild","x":"N34a2 sehrlangsam"}
+{"t":"04:43:56.823","s":"00:20","z":2299,"typ":"text","x":"…"}
+{"t":"04:44:02.601","s":"00:20","z":2300,"typ":"bild","x":"N34b sehrlangsam"}
+{"t":"04:44:08.579","s":"00:20","z":2302,"typ":"text","x":"…"}
+{"t":"04:44:13.394","s":"00:20","z":2303,"typ":"bild","x":"N14e"}
+{"t":"04:44:14.433","s":"00:20","z":2304,"typ":"effekt","x":"heranzoomen 3.5"}
+{"t":"04:44:14.434","s":"00:20","z":2305,"typ":"text","x":"Lynn: „Oh.“"}
+{"t":"04:44:16.504","s":"00:20","z":2306,"typ":"text","x":"Lynn: „Alle weg.“"}
+{"t":"04:44:21.255","s":"01:58","z":2311,"typ":"text","x":"~ Zwei?"}
+{"t":"04:44:22.469","s":"01:58","z":2315,"typ":"text","x":"Drinnen fegt Lena schon Konfetti zusammen."}
+{"t":"04:44:28.225","s":"01:58","z":2317,"typ":"effekt","x":"waermer aus"}
+{"t":"04:44:28.225","s":"01:58","z":2320,"typ":"text","x":"Zum Abschied umarmt sie mich."}
+{"t":"04:44:34.931","s":"01:58","z":2719,"typ":"effekt","x":"alles_aus"}
+{"t":"04:44:34.931","s":"01:58","z":2723,"typ":"bild","x":"TREPPE schnitt"}
+{"t":"04:44:35.548","s":"01:58","z":2725,"typ":"text","x":"…"}
+{"t":"04:45:23.970","s":"01:58","z":2725,"typ":"FEHLER","x":{"satz":"Umschwung zur Treppe geht viel zu schnell mit sound auch. Das bild springtime brutal in diese szene","echt":"04:44:44.044","s":"01:58","z":2725,"text":"…"}}
+{"t":"04:45:25.878","s":"01:58","z":2726,"typ":"bild","x":"HAUS langsam"}
+{"t":"04:45:26.932","s":"01:58","z":2727,"typ":"text","x":"…"}
+{"t":"04:45:32.352","s":"01:58","z":2729,"typ":"bild","x":"B14"}
+{"t":"04:45:36.506","s":"02:10","z":2742,"typ":"bild","x":"N07 langsam"}
+{"t":"04:45:40.488","s":"02:10","z":2938,"typ":"effekt","x":"alles_aus"}
+{"t":"04:45:40.489","s":"02:10","z":2940,"typ":"karte","x":"auto Sa 01:14"}
+{"t":"04:45:49.595","s":"02:10","z":2942,"typ":"bild","x":"N02D"}
+{"t":"04:46:51.032","s":"02:10","z":2947,"typ":"FEHLER","x":{"satz":"Nicht so schnell wechseln. Zuerst soll er sein zeug ausziehen dann im bett entspannt liegen Licht aus und dann erst das handy in die hand","echt":"04:45:57.197","s":"02:10","z":2947,"text":"…"}}
+{"t":"04:46:57.459","s":"02:10","z":2955,"typ":"text","x":"…"}
+{"t":"04:46:59.067","s":"02:10","z":2956,"typ":"text","x":"Ich bin auf keinem Foto."}
+{"t":"04:47:03.443","s":"02:10","z":2958,"typ":"text","x":"…"}
+{"t":"04:47:06.431","s":"02:10","z":2959,"typ":"text","x":"Egal."}
+{"t":"04:47:06.900","s":"02:10","z":2960,"typ":"text","x":"…"}
+{"t":"04:47:13.956","s":"02:10","z":2979,"typ":"wahl","x":"Handy weglegen. [von: Weiterscrollen. / Handy weglegen.]"}
+{"t":"04:47:14.362","s":"02:10","z":3011,"typ":"text","x":"Mia."}
+{"t":"04:47:15.257","s":"02:10","z":3013,"typ":"text","x":"… Ach du Scheiße."}
+{"t":"04:47:15.820","s":"02:10","z":3014,"typ":"text","x":"Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt."}
+{"t":"04:47:16.370","s":"02:10","z":3015,"typ":"text","x":"Unterhaltsam ist sie auf jeden Fall."}
+{"t":"04:47:17.344","s":"02:10","z":3016,"typ":"text","x":"Und bestimmt nicht nur wild."}
+{"t":"04:47:18.641","s":"02:10","z":3055,"typ":"text","x":"Keine Ahnung, ob das heute schlau war."}
+{"t":"04:47:21.050","s":"02:10","z":3056,"typ":"text","x":"Aber es fühlt sich verdammt gut an."}
+{"t":"04:47:23.200","s":"02:10","z":3057,"typ":"text","x":"Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab."}
+{"t":"04:47:31.668","s":"02:10","z":3058,"typ":"text","x":"Ich hör immer noch, wie sie über Tims Krypto-Ding lacht."}
+{"t":"04:47:35.545","s":"02:10","z":3059,"typ":"text","x":"Ob sie auch noch lacht, wenn er morgen wirklich Millionär ist?"}
+{"t":"04:47:39.348","s":"02:10","z":3060,"typ":"text","x":"Naja."}
+{"t":"04:47:40.404","s":"02:10","z":3061,"typ":"text","x":"Manchmal fühlt sich ein Moment einfach unendlich an. Obwohl man weiß, dass er irgendwann aufhören muss."}
+{"t":"04:47:46.198","s":"02:10","z":3062,"typ":"text","x":"Aber vielleicht vergisst man eben genau das."}
+{"t":"04:47:54.612","s":"02:10","z":3063,"typ":"text","x":"…"}
+{"t":"04:47:56.427","s":"02:10","z":3064,"typ":"text","x":"Oder will es vergessen."}
+{"t":"04:48:00.631","s":"02:10","z":3065,"typ":"text","x":"Und lässt es einfach zu."}
+{"t":"04:48:04.133","s":"02:10","z":3066,"typ":"text","x":"Auf einmal war es zwei Uhr. Gar nicht gemerkt."}
+{"t":"04:48:08.320","s":"02:10","z":3067,"typ":"text","x":"…"}
+{"t":"04:48:12.179","s":"02:10","z":3068,"typ":"text","x":"Aber schön."}
+{"t":"04:48:14.193","s":"02:10","z":3069,"typ":"text","x":"Ich glaub, heute hab ich mal nichts verpasst."}
+{"t":"04:48:18.089","s":"02:10","z":3070,"typ":"text","x":"Egal, was draus wird. Daran werd ich mich erinnern."}
+{"t":"04:48:39.037","s":"02:10","z":3071,"typ":"text","x":"Verdammte Scheiße, aber wenn’s nichts wird …"}
+{"t":"04:48:42.044","s":"02:10","z":3072,"typ":"text","x":"…"}
+{"t":"04:48:46.521","s":"02:10","z":3073,"typ":"text","x":"dann bleibt das unter uns."}
+{"t":"04:48:53.507","s":"02:10","z":3074,"typ":"text","x":"Ich hab jetzt sogar ein bisschen mehr Bock zu lernen."}
+{"t":"04:48:58.543","s":"02:10","z":3075,"typ":"text","x":"Und falls das alles schiefgeht …"}
+{"t":"04:49:38.445","s":"02:10","z":3076,"typ":"text","x":"kommt Jonas wieder mit Pizza."}
+{"t":"04:49:40.632","s":"02:10","z":3078,"typ":"text","x":"…"}
+{"t":"04:49:43.618","s":"02:10","z":3079,"typ":"effekt","x":"einschlafen"}
+{"t":"04:49:50.722","s":"02:10","z":3093,"typ":"karte","x":"Samstag. 10:32. Noch 46 Stunden."}
+{"t":"04:49:58.838","s":"10:32","z":3103,"typ":"bild","x":"SO langsam"}
+{"t":"04:49:59.860","s":"10:32","z":3107,"typ":"text","x":"…"}
+{"t":"04:51:05.178","s":"10:32","z":3107,"typ":"FEHLER","x":{"satz":"Der vogelsound ist etwas zu laut. Und mit ihm kommt immer ein komischer rauschen. Das rauschen sollte auch viel leiser sein das nervt","echt":"04:50:18.252","s":"10:32","z":3107,"text":"…"}}
+{"t":"04:51:17.728","s":"10:32","z":3121,"typ":"text","x":"214 neue Nachrichten."}
+{"t":"04:51:52.414","s":"10:32","z":3213,"typ":"text","x":"…"}
+{"t":"04:51:56.537","s":"10:32","z":3214,"typ":"wahl","x":"Anschauen. [von: Anschauen. / Nicht.]"}
+{"t":"04:52:01.552","s":"10:32","z":3223,"typ":"text","x":"~ Der linke ist meiner."}
+{"t":"04:52:03.305","s":"10:32","z":3224,"typ":"text","x":"…"}
+{"t":"04:52:39.204","s":"10:32","z":3358,"typ":"wahl","x":"Phänomenal. [von: Scheiße. / Beschissen. / Phänomenal.]"}
+{"t":"04:54:53.365","s":"10:32","z":3407,"typ":"FEHLER","x":{"satz":"Hier kommt schon wieder oder sogar immernoch der nachrichtensound bevor die Nachricht von lena kommt. Also muss die nachricht schon da sein wenn er in WhatsApp reinschaut. Aber er hört sound geht rein dann ist keine nachricht da und dann kommt wieder sound und die nachricht kommt an","echt":"04:53:12.647","s":"10:32","z":3407,"text":"Senden?"}}
+{"t":"04:55:02.788","s":"10:32","z":3414,"typ":"text","x":"Ich leg das Handy weg. Zwei Tage noch."}
+{"t":"04:55:04.888","s":"10:32","z":3443,"typ":"bild","x":"TAG1 langsam"}
+{"t":"04:55:16.198","s":"18:45","z":3461,"typ":"bild","x":"N31d langsam"}
+{"t":"04:56:37.307","s":"18:47","z":3463,"typ":"FEHLER","x":{"satz":"Ich habe in der handy knopf Funktion auf die Nachricht von Mama getippt. Dann hab ich sie gelesen aber dazwischen hat man kurz einen komischen screen gesehen vom Benachrichtigungen stummschalten Bildschirm","echt":"04:55:33.776","s":"18:47","z":3463,"text":"Ich leg das Handy weg. Zwei Tage noch."}}
+{"t":"04:56:41.509","s":"18:52","z":3473,"typ":"karte","x":"Samstag. 23:10. Noch 33 Stunden."}
+{"t":"04:56:49.773","s":"23:10","z":3499,"typ":"bild","x":"K10P schnitt"}
+{"t":"04:56:53.380","s":"23:10","z":3504,"typ":"bild","x":"K10O geste"}
+{"t":"04:57:02.319","s":"23:10","z":3509,"typ":"wahl","x":"Weiterlernen. [von: Story anschauen. / Weiterlernen.]"}
+{"t":"04:57:02.322","s":"23:10","z":3524,"typ":"bild","x":"K10P geste"}
+{"t":"04:57:03.124","s":"23:10","z":3527,"typ":"text","x":"…"}
+{"t":"04:57:05.867","s":"23:10","z":3528,"typ":"text","x":"~ Montag."}
+{"t":"04:57:06.467","s":"23:10","z":3530,"typ":"text","x":"~ Letzter."}
+{"t":"04:57:07.514","s":"23:10","z":3540,"typ":"bild","x":"N1 schnitt"}
+{"t":"04:57:10.788","s":"23:10","z":3546,"typ":"text","x":"~ Ein Tag."}
+{"t":"04:57:12.193","s":"23:10","z":3547,"typ":"text","x":"…"}
+{"t":"04:57:15.265","s":"23:10","z":3548,"typ":"text","x":"~ Ein Tag reicht."}
+{"t":"04:57:17.011","s":"23:10","z":3549,"typ":"text","x":"…"}
+{"t":"04:57:20.409","s":"23:10","z":3550,"typ":"text","x":"~ Muss reichen."}
+{"t":"04:57:59.906","s":"23:10","z":3550,"typ":"FEHLER","x":{"satz":"Müsste er in diesen Szenen nicht eigentlich eher im bett sitzen oder am tisch. Oder wieso ist es das bild dass man sieht. ?","echt":"04:57:22.326","s":"23:10","z":3550,"text":"Muss reichen."}}
+{"t":"04:58:50.604","s":"23:10","z":3550,"typ":"FEHLER","x":{"satz":"Wieso ist gerade der sound an wenn leute reden es hört sich etwas wie in einem öffentlichen platz an und nicht abend im zimmer","echt":"04:58:07.561","s":"23:10","z":3550,"text":"Muss reichen."}}
+{"t":"04:58:55.297","s":"09:00","z":3560,"typ":"karte","x":"Sonntag. 09:00. Noch 24 Stunden."}
+{"t":"04:59:00.752","s":"09:00","z":3573,"typ":"bild","x":"SO1a langsam"}
+{"t":"04:59:02.765","s":"11:10","z":3578,"typ":"bild","x":"SO1b schnitt"}
+{"t":"04:59:49.417","s":"12:40","z":3601,"typ":"FEHLER","x":{"satz":"Hier ist der sound wieder an was ist das für einer ich weiß nicht woher der ist und ob der ok ist. Aber ich dachte wir haben bessere zimmer sounds","echt":"04:59:13.212","s":"12:40","z":3601,"text":"Muss reichen."}}
+{"t":"05:00:00.256","s":"12:40","z":3608,"typ":"text","x":"~ Sonntag."}
+{"t":"05:00:01.290","s":"12:40","z":3609,"typ":"text","x":"~ Keiner postet was."}
+{"t":"05:00:02.204","s":"12:40","z":3610,"typ":"text","x":"~ Alle liegen im Bett und bereuen."}
+{"t":"05:00:03.898","s":"12:40","z":3614,"typ":"text","x":"…"}
+{"t":"05:00:07.792","s":"12:40","z":3615,"typ":"text","x":"~ Ruhe."}
+{"t":"05:00:08.516","s":"12:40","z":3618,"typ":"text","x":"…"}
+{"t":"05:00:11.927","s":"15:50","z":3625,"typ":"bild","x":"SO1c schnitt"}
+{"t":"05:00:13.950","s":"19:20","z":3629,"typ":"bild","x":"SO1d schnitt"}
+{"t":"05:00:17.495","s":"19:20","z":3641,"typ":"text","x":"…"}
+{"t":"05:00:19.434","s":"19:20","z":3643,"typ":"text","x":"„Lynn kauft bei V einen gebrauchten Laptop …“"}
+{"t":"05:00:25.105","s":"19:20","z":3648,"typ":"text","x":"Check. Check. Check."}
+{"t":"05:00:26.218","s":"20:35","z":3652,"typ":"bild","x":"K10P"}
+{"t":"05:00:26.787","s":"20:35","z":3654,"typ":"text","x":"Es liegt da seit Mittag."}
+{"t":"05:00:57.128","s":"20:35","z":3660,"typ":"FEHLER","x":{"satz":"Ich glaube das ist ein neuer Bug mit dem sound davor war der hier nicht und normal glaube ich","echt":"05:00:32.290","s":"20:35","z":3660,"text":"Es liegt da seit Mittag."}}
+{"t":"05:01:01.971","s":"20:35","z":3660,"typ":"wahl","x":"Liegen lassen. [von: Handy umdrehen. / Liegen lassen.]"}
+{"t":"05:01:04.576","s":"20:35","z":3688,"typ":"effekt","x":"handylicht kurz"}
+{"t":"05:01:07.279","s":"20:35","z":3744,"typ":"text","x":"Ich krieg das hin."}
+{"t":"05:01:08.194","s":"20:35","z":3746,"typ":"text","x":"…"}
+{"t":"05:01:14.012","s":"20:35","z":3748,"typ":"text","x":"…"}
+{"t":"05:01:17.120","s":"20:35","z":3842,"typ":"karte","x":"Sonntag. 22:40. Noch 10 Stunden."}
+{"t":"05:01:22.928","s":"22:40","z":3845,"typ":"effekt","x":"farbe .94 0 kuehl"}
+{"t":"05:01:22.928","s":"22:40","z":3846,"typ":"bild","x":"K10P schnitt"}
+{"t":"05:01:23.752","s":"22:40","z":3850,"typ":"bild","x":"K10O geste"}
+{"t":"05:01:31.107","s":"22:40","z":3856,"typ":"bild","x":"K10P geste"}
+{"t":"05:01:34.926","s":"22:40","z":3862,"typ":"bild","x":"K10O geste"}
+{"t":"05:01:45.543","s":"22:40","z":3870,"typ":"text","x":"~ Wie die letzten zwei Male."}
+{"t":"05:04:57.312","s":"22:40","z":3870,"typ":"FEHLER","x":{"satz":"Wenn man im sperrbildschirm auf die Nachrichten tippt also auch wenn er das macht ohne dass man es selbst über den handy knopf macht, müsste er direkt zu WhatsApp gelangen und nicht zum homescreen zwischwndurch. Er kommt dann direkt in den chat den er im sperrbildschirm angetippt hat. Gilt auch für instagram. Können wir auch schnell die Funktion hinzufügen dass man das handy entsperren kann oben beim handy knopf. Und dann kann man ja auf WhatsApp oder instagram gehen oder was du einrichten kannst was sinn ergibt.","echt":"05:01:50.861","s":"22:40","z":3870,"text":"Wie die letzten zwei Male."}}
+{"t":"05:05:12.600","s":"22:40","z":3873,"typ":"bild","x":"K10P geste"}
+{"t":"05:05:13.000","s":"22:40","z":3874,"typ":"text","x":"…"}
+{"t":"05:05:16.871","s":"22:40","z":3876,"typ":"bild","x":"K10O geste"}
+{"t":"05:07:14.629","s":"22:40","z":3883,"typ":"FEHLER","x":{"satz":"Ok Allgemeine Kritik für alles: wenn eine Nachricht ankommt und er im spiel automatisch draufschaut. Muss es länger dauern zwischen nachricht kommt an und er nimmt das handy und schaut drauf. Hier gerade ist das wieder aufgefallen dass er viel zu schnell direkt das handy nimmt","echt":"05:05:29.755","s":"22:40","z":3883,"text":"…"}}
+{"t":"05:08:35.592","s":"22:40","z":3888,"typ":"FEHLER","x":{"satz":"Der witz ist schon sehr hart ich weiß nicht ob der ok ist. Vielleicht sollte mara das gleich kritisieren . Oder sogar broo übertreib nicht schreiben. Was denskt du?","echt":"05:07:33.592","s":"22:40","z":3888,"text":"…"}}
+{"t":"05:08:36.119","s":"22:40","z":3889,"typ":"text","x":"…"}
+{"t":"05:08:38.812","s":"22:40","z":3890,"typ":"text","x":"~ … aus dem letzten Durchgang."}
+{"t":"05:08:39.458","s":"22:40","z":3901,"typ":"text","x":"…"}
+{"t":"05:08:54.563","s":"22:40","z":3905,"typ":"text","x":"…"}
+{"t":"05:09:04.540","s":"22:40","z":3907,"typ":"wahl","x":"Aufmachen. [von: Aufmachen. / Gruppe stummschalten.]"}
+{"t":"05:09:08.797","s":"23:50","z":3932,"typ":"text","x":"~ … Kenn ich. Das hab ich heute durch."}
+{"t":"05:09:16.226","s":"23:50","z":3938,"typ":"text","x":"~ … Saldotheorie. Hatte ich auch."}
+{"t":"05:09:24.622","s":"23:50","z":3945,"typ":"text","x":"~ … easy."}
+{"t":"05:09:31.368","s":"23:50","z":3948,"typ":"bild","x":"K10P geste"}
+{"t":"05:09:33.139","s":"23:50","z":3961,"typ":"bild","x":"N02D schnitt"}
+{"t":"05:10:30.725","s":"01:12","z":3993,"typ":"FEHLER","x":{"satz":"Vom Tisch zum Bett ist der Übergang schon wieder zu schlagartig. Vielleicht blackscresn dazwischen und dann langsam bild einblenden oder was denkst du?","echt":"05:09:37.688","s":"01:12","z":3993,"text":"… easy."}}
+{"t":"05:10:30.791","s":"01:12","z":3995,"typ":"text","x":"Wecker auf 6:30."}
+{"t":"05:10:33.156","s":"01:12","z":3996,"typ":"text","x":"…"}
+{"t":"05:12:12.134","s":"01:12","z":3996,"typ":"FEHLER","x":{"satz":"Hier sollte lena Geburtstag Gruppe nur einmal stehen und wenn mehr Nachrichten drin sind in einer. Chats sind im sperrbildschirm ja immer zusammengefasst du weißt ja wie oder","echt":"05:10:46.790","s":"01:12","z":3996,"text":"…"}}
+{"t":"05:12:13.827","s":"01:12","z":3997,"typ":"text","x":"Noch einer auf 6:35."}
+{"t":"05:12:15.041","s":"01:12","z":3998,"typ":"text","x":"…"}
+{"t":"05:12:16.849","s":"01:12","z":3999,"typ":"text","x":"Noch einer auf 6:40."}
+{"t":"05:12:18.223","s":"01:12","z":4005,"typ":"text","x":"…"}
+{"t":"05:12:26.027","s":"01:47","z":4009,"typ":"text","x":"Ich schau nur, wie spät es ist."}
+{"t":"05:12:41.979","s":"01:47","z":4014,"typ":"wahl","x":"Augen zu. [von: Lesen. / Augen zu.]"}
+{"t":"05:12:42.387","s":"01:47","z":4036,"typ":"text","x":"…"}
+{"t":"05:12:45.905","s":"01:47","z":4038,"typ":"text","x":"~ Noch fünf Stunden."}
+{"t":"05:12:46.447","s":"01:47","z":4039,"typ":"text","x":"~ Wenn ich jetzt einschlafe."}
+{"t":"05:12:47.223","s":"01:47","z":4041,"typ":"text","x":"~ Letzter."}
+{"t":"05:12:48.006","s":"01:47","z":4043,"typ":"text","x":"…"}
+{"t":"05:12:53.375","s":"01:47","z":4045,"typ":"effekt","x":"einschlafen"}
+{"t":"05:13:25.641","s":"06:40","z":4078,"typ":"bild","x":"MO_KAFFEE"}
+{"t":"05:13:28.820","s":"06:40","z":4085,"typ":"text","x":"~ Kaffee. Jacke. Los."}
+{"t":"05:13:31.120","s":"06:40","z":4086,"typ":"text","x":"…"}
+{"t":"05:13:33.134","s":"06:40","z":4112,"typ":"effekt","x":"farbe 1 0.1"}
+{"t":"05:13:33.138","s":"06:40","z":4114,"typ":"karte","x":"Montag. 08:40. Noch 20 Minuten."}
+{"t":"05:13:38.508","s":"08:40","z":4116,"typ":"bild","x":"N25V"}
+{"t":"05:13:39.014","s":"08:40","z":4118,"typ":"text","x":"…"}
+{"t":"05:13:41.973","s":"08:40","z":4119,"typ":"text","x":"Hinter mir: „Kommt bestimmt Bereicherungsrecht.“"}
+{"t":"05:13:45.334","s":"08:40","z":4124,"typ":"text","x":"~ Hab ich."}
+{"t":"05:13:46.009","s":"08:40","z":4133,"typ":"text","x":"~ Ich les die Karteikarte von dem vor mir. Nichts bleibt hängen."}
+{"t":"05:13:47.201","s":"08:40","z":4134,"typ":"text","x":"…"}
+{"t":"05:13:53.109","s":"08:40","z":4135,"typ":"text","x":"~ Das wird was."}
+{"t":"05:14:06.727","s":"08:40","z":4161,"typ":"text","x":"…"}
+{"t":"05:15:10.203","s":"08:40","z":4161,"typ":"FEHLER","x":{"satz":"Hier wäre doch gut wenn er zuerst die nachricht von mama sieht im chat. Dann steckt er handy schon weg. Pause. Kurz bevor er dann los muss vibriert es wieder er schaut drauf und es ist lynn","echt":"05:14:14.188","s":"08:40","z":4161,"text":"…"}}
+{"t":"05:15:12.137","s":"08:40","z":4163,"typ":"text","x":"Senner: „Bitte reinkommen.“"}
+{"t":"05:15:13.286","s":"08:58","z":4167,"typ":"bild","x":"N25 langsam"}
+{"t":"05:15:14.321","s":"08:58","z":4170,"typ":"text","x":"…"}
+{"t":"05:15:18.180","s":"08:58","z":4171,"typ":"text","x":"Der Prüfungsraum ist still. Nur Papier und Stifte."}
+{"t":"05:15:22.175","s":"08:58","z":4172,"typ":"text","x":"Aufgabe 1."}
+{"t":"05:15:23.158","s":"08:58","z":4175,"typ":"bild","x":"N25B weich"}
+{"t":"05:15:25.348","s":"08:58","z":4177,"typ":"text","x":"Blau."}
+{"t":"05:15:26.314","s":"08:58","z":4180,"typ":"text","x":"„LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“"}
+{"t":"05:17:15.851","s":"08:58","z":4185,"typ":"FEHLER","x":{"satz":"Hier schreibt ja lynn. Das funktioniert aber besser wenn wir L schreiben und das Lynn dann schnell zu L machen am anfang. Wie schon in der einen lernszene. Aber kommt das dann nie 2 mal vor? Dann machen wirs. Sonst einfach hier an der Stelle weg","echt":"05:15:46.825","s":"08:58","z":4185,"text":"„A könnte gegen B einen Anspruch aus § 823 I BGB haben.“"}}
+{"t":"05:17:21.532","s":"08:58","z":4195,"typ":"bild","x":"N25 weich"}
+{"t":"05:17:27.357","s":"11:50","z":4200,"typ":"bild","x":"N25L langsam"}
+{"t":"05:17:28.316","s":"11:50","z":4201,"typ":"text","x":"Senner: „Noch zehn Minuten.“"}
+{"t":"05:17:48.727","s":"11:50","z":4237,"typ":"FEHLER","x":{"satz":"Keine phantomvibration auf dem lynn Weg?","echt":"05:17:32.779","s":"11:50","z":4237,"text":"„Noch zehn Minuten.“"}}
+{"t":"05:17:48.785","s":"11:50","z":4254,"typ":"text","x":"Fall drei. Halb."}
+{"t":"05:17:50.568","s":"11:50","z":4256,"typ":"text","x":"…"}
+{"t":"05:17:53.291","s":"11:50","z":4257,"typ":"text","x":"~ Eins und zwei sollten passen."}
+{"t":"05:17:54.241","s":"11:50","z":4258,"typ":"text","x":"~ Wird schon."}
+{"t":"05:17:54.771","s":"11:50","z":4260,"typ":"text","x":"~ Ich denk an zwei Uhr."}
+{"t":"05:17:55.274","s":"11:50","z":4262,"typ":"text","x":"…"}
+{"t":"05:18:00.220","s":"11:50","z":4304,"typ":"text","x":"…"}
+{"t":"05:18:02.383","s":"11:50","z":4305,"typ":"text","x":"…"}
+{"t":"05:18:08.813","s":"11:50","z":4310,"typ":"bild","x":"N09T langsam"}
+{"t":"05:18:09.851","s":"11:50","z":4312,"typ":"text","x":"Zu Hause …"}
+{"t":"05:18:13.591","s":"11:50","z":4313,"typ":"text","x":"…"}
+{"t":"05:18:16.690","s":"11:50","z":4314,"typ":"text","x":"Endlich."}
+{"t":"05:18:18.645","s":"11:50","z":4315,"typ":"text","x":"…"}
+{"t":"05:18:21.284","s":"11:50","z":4316,"typ":"text","x":"Oh Mann."}
+{"t":"05:18:22.266","s":"11:50","z":4317,"typ":"text","x":"Ich …"}
+{"t":"05:18:23.434","s":"11:50","z":4327,"typ":"text","x":"… weiß nicht mal, wie’s gelaufen ist."}
+{"t":"05:18:25.898","s":"11:50","z":4329,"typ":"text","x":"…"}
+{"t":"05:18:29.040","s":"11:50","z":4330,"typ":"text","x":"Und jetzt wieder warten, bis –"}
+{"t":"05:18:43.739","s":"11:50","z":4446,"typ":"karte","x":"Montag. 19:30."}
+{"t":"05:18:48.975","s":"19:30","z":4449,"typ":"bild","x":"LD1 langsam"}
+{"t":"05:18:49.484","s":"19:30","z":4450,"typ":"text","x":"Lynn: „Und?“"}
+{"t":"05:20:33.642","s":"19:30","z":4450,"typ":"FEHLER","x":{"satz":"Denkst du der direkte Übergang wäre besser. Also er liest die Nachricht im chat und das bild geht in das lynn Restaurant über direkt. Also langsam Übergang. Dann steht im chat Und? Und amn ist direkt ohne cut in der Szene wo sie das fragt.","echt":"05:18:58.759","s":"19:30","z":4450,"text":"„Und?“"}}
+{"t":"05:20:36.005","s":"19:30","z":4451,"typ":"text","x":"Ich: „Weiß ich in sechs Wochen.“"}
+{"t":"05:20:37.739","s":"19:30","z":4452,"typ":"text","x":"Lynn: „Und gefühlt?“"}
+{"t":"05:20:38.880","s":"19:30","z":4453,"typ":"text","x":"Ich: „Gefühlt hab ich an zwei Uhr gedacht.“"}
+{"t":"05:20:41.331","s":"19:30","z":4454,"typ":"text","x":"Lynn: „Das kam bestimmt nicht dran.“"}
+{"t":"05:20:43.447","s":"19:30","z":4457,"typ":"text","x":"…"}
+{"t":"05:20:47.099","s":"19:30","z":4461,"typ":"text","x":"…"}
+{"t":"05:20:50.191","s":"19:30","z":4463,"typ":"text","x":"Ich: „Worauf hattest du eigentlich gewettet? Freitag.“"}
+{"t":"05:20:53.554","s":"19:30","z":4464,"typ":"text","x":"Lynn: „Dass du kommst.“"}
+{"t":"05:20:58.102","s":"19:30","z":4465,"typ":"text","x":"Ich: „Und gegen wen?“"}
+{"t":"05:20:59.378","s":"19:30","z":4467,"typ":"text","x":"Lynn: „Jonas.“"}
+{"t":"05:21:02.003","s":"19:30","z":4468,"typ":"text","x":"…"}
+{"t":"05:21:04.426","s":"19:30","z":4470,"typ":"text","x":"Lynn: „Ich glaub, der wollte verlieren.“"}
+{"t":"05:21:06.988","s":"19:30","z":4472,"typ":"text","x":"Ich: „Du nicht.“"}
+{"t":"05:21:09.077","s":"19:30","z":4473,"typ":"text","x":"…"}
+{"t":"05:21:11.409","s":"19:30","z":4475,"typ":"text","x":"Lynn: „Ich wollt dir übrigens schreiben. Zweimal.“"}
+{"t":"05:21:16.244","s":"19:30","z":4476,"typ":"text","x":"Ich: „Und?“"}
+{"t":"05:21:20.254","s":"19:30","z":4478,"typ":"text","x":"Lynn: „Hab’s wieder gelöscht.“"}
+{"t":"05:21:22.859","s":"19:30","z":4480,"typ":"text","x":"Ich: „… Kenn ich.“"}
+{"t":"05:21:24.923","s":"19:30","z":4482,"typ":"text","x":"Lynn: „Und Freitag.“"}
+{"t":"05:21:29.811","s":"19:30","z":4486,"typ":"effekt","x":"traum"}
+{"t":"05:21:29.812","s":"19:30","z":4487,"typ":"bild","x":"N34Z3 langsam"}
+{"t":"05:21:33.875","s":"19:30","z":4489,"typ":"text","x":"Lynn: „Auf dem Balkon.“"}
+{"t":"05:21:36.570","s":"19:30","z":4490,"typ":"text","x":"…"}
+{"t":"05:21:39.914","s":"19:30","z":4491,"typ":"bild","x":"N34Z3a langsam"}
+{"t":"05:21:41.001","s":"19:30","z":4492,"typ":"text","x":"Lynn: „Denkst du, ich hab’s nicht gemerkt?“"}
+{"t":"05:21:43.266","s":"19:30","z":4493,"typ":"text","x":"…"}
+{"t":"05:21:47.162","s":"19:30","z":4494,"typ":"text","x":"Lynn: „Ich sag doch.“"}
+{"t":"05:21:48.763","s":"19:30","z":4495,"typ":"text","x":"…"}
+{"t":"05:21:51.257","s":"19:30","z":4496,"typ":"bild","x":"N34Z3 langsam"}
+{"t":"05:21:51.841","s":"19:30","z":4497,"typ":"text","x":"…"}
+{"t":"05:21:55.704","s":"19:30","z":4498,"typ":"text","x":"Lynn: „Feigling.“"}
+{"t":"05:21:59.717","s":"19:30","z":4499,"typ":"text","x":"…"}
+{"t":"05:22:05.003","s":"19:30","z":4502,"typ":"text","x":"Lynn: „Und …“"}
+{"t":"05:22:06.548","s":"19:30","z":4503,"typ":"text","x":"…"}
+{"t":"05:22:10.330","s":"19:30","z":4504,"typ":"text","x":"Lynn: „Traust du dich nächstes Mal?“"}
+{"t":"05:22:12.441","s":"19:30","z":4505,"typ":"text","x":"…"}
+{"t":"05:22:15.680","s":"19:30","z":4506,"typ":"effekt","x":"traum aus"}
+{"t":"05:22:15.680","s":"19:30","z":4507,"typ":"effekt","x":"vorstellung"}
+{"t":"05:22:15.680","s":"19:30","z":4508,"typ":"bild","x":"N34ZA sehrlangsam"}
+{"t":"05:22:20.140","s":"19:30","z":4510,"typ":"text","x":"Ich: „Ja.“"}
+{"t":"05:22:52.670","s":"19:30","z":4510,"typ":"FEHLER","x":{"satz":"Der lichtring vom flashback bleibt im blackscreen und allgemein. Der muss weg zwischendrin","echt":"05:22:20.859","s":"19:30","z":4510,"text":"„Ja.“"}}
+{"t":"05:22:57.976","s":"19:30","z":4512,"typ":"bild","x":"N34ZB sehrlangsam"}
+{"t":"05:23:03.028","s":"19:30","z":4514,"typ":"effekt","x":"vorstellung aus weich"}
+{"t":"05:23:04.844","s":"19:30","z":4517,"typ":"bild","x":"LD1 langsam"}
+{"t":"05:23:05.376","s":"19:30","z":4519,"typ":"text","x":"…"}
+{"t":"05:23:10.786","s":"19:30","z":4523,"typ":"text","x":"Lynn: „Unwichtig?“"}
+{"t":"05:23:13.007","s":"19:30","z":4524,"typ":"text","x":"…"}
+{"t":"05:23:15.670","s":"19:30","z":4526,"typ":"text","x":"Ich: „…“"}
+{"t":"05:23:16.930","s":"19:30","z":4529,"typ":"text","x":"…"}
+{"t":"05:26:27.903","s":"19:30","z":4531,"typ":"FEHLER","x":{"satz":"Das lied ist so schön das könnte man auch ganz leise bei der Entscheidung abspielen wenn er ja sagt bei der arm umlegen Szene. Dass es nach dem ja ganz leise angeht und bis zum flshback zurück geht. Außerdem geht der übergang am ende zu schnell. Das letzte bild sollte ganz langsam ausblenden und dann wenn es ganz schwarz ist kommt erst das du verpasst was. Der endsong sollte übrigens auch wieder losgehen wenn er vorbei ist und man noch im endscrenn ist.","echt":"05:23:39.822","s":"19:30","z":4531,"text":"…"}}
+{"t":"05:26:31.792","s":"19:30","z":4535,"typ":"ende","x":"Montagabend · Punkte 1 · Weg C → Tanzfläche + Balkon → Gar nicht gemerkt → Montagabend"}
+{"t":"05:27:02.107","s":"19:30","z":4535,"typ":"gefuehl","x":"Montagabend: Erleichtert."}

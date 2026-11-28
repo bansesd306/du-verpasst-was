@@ -1,0 +1,2549 @@
+# „Du verpasst was.“ – kompletter Spieltext, lesbar
+# Legende: „Name: …“ = Figur spricht · „~ …“ = innerer Gedanke · „? …“ = Wahlmöglichkeit für den Spieler · [♪ …] = Musik · [Ton …] = Geräusch · [Handy …] = Chat/Meldung auf dem Handy · [Uhr …] = Uhrzeit im Spiel · → = Sprung zu Szene
+# Ich-Erzähler: Student, lernt für eine Jura-Prüfung am Montag (zweimal durchgefallen: 5,0). Freitagabend feiert Lena Geburtstag.
+
+[Bildschirmtext start_hinweis] Kopfhörer, Ton an, Querformat · ca. 20 Minuten
+[Bildschirmtext start_tippen] Tippen zum Starten
+[Bildschirmtext zurueck] Hättest du wohl gern, oder?
+[Bildschirmtext senden_frage] Senden?
+[Bildschirmtext senden_nein] … oder doch nicht.
+[Bildschirmtext gefuehl_frage] Wie hast du dich gerade gefühlt?
+[Bildschirmtext gefuehl_1] Als hätte ich was verpasst.
+[Bildschirmtext gefuehl_2] Erleichtert.
+[Bildschirmtext gefuehl_3] Weiß nicht.
+[Bildschirmtext enden_verpasst] Du hast {n} von 3 Enden verpasst. Schade.
+[Bildschirmtext entscheidungen] Du hast {x} von {y} Entscheidungen nie getroffen.
+[Bildschirmtext verpasst_liste] Du hast verpasst:
+[Bildschirmtext verpasst_geburtstag] Lenas Party des Jahres
+[Bildschirmtext verpasst_lied] Lena heult bei Happy Birthday
+[Bildschirmtext verpasst_feuerloescher] Die Feuerlöscher-Eskalation
+[Bildschirmtext verpasst_mia] Mias Crashout auf der Tanzfläche
+[Bildschirmtext verpasst_tim] Tims Absturz auf Lenas Teppich
+[Bildschirmtext verpasst_afterparty] Tims Afterparty bis 3 Uhr
+[Bildschirmtext verpasst_lynn] Lynn
+[Bildschirmtext beenden] Beenden
+[Bildschirmtext nochmal_knopf] Nochmal
+[Bildschirmtext beenden_1] Sicher, dass du nichts verpasst hast?
+[Bildschirmtext beenden_1_ja] Ja … glaub schon
+[Bildschirmtext beenden_1_nein] Nein, nochmal
+[Bildschirmtext beenden_2] Ganz sicher? Da waren noch {n} Enden. Und Lynn.
+[Bildschirmtext beenden_2_ja] Ja. Ich hoff’s.
+[Bildschirmtext beenden_2_nein] Okay, nochmal
+[Bildschirmtext beenden_3] Glaub mir.
+[Bildschirmtext nochmal] Wusst ich’s doch.
+[Bildschirmtext menue_spielen] Spielen
+[Bildschirmtext menue_abzeichen] Abzeichen
+[Bildschirmtext menue_credits] Mitwirkende
+[Bildschirmtext menue_enden] Enden gefunden: {n} von 3
+[Bildschirmtext ende_nr] Ende {x} von 3
+[Bildschirmtext credits] <b>Idee und Story:</b> Philip // <b>Lernbaustein:</b> Psychologie der Digitalisierung, KSH München // <b>Bilder:</b> KI-generiert (Gemini, Perchance), bearbeitet und hochskaliert // <b>Musik:</b> „Lost in FOMO“ (Royect), „Dance Until Dark“ (DJDoblina), „Club Trance“ (HumanStudioed), „Club Party Dance“ (mondamusic), „Melancholy Lofi“ (zephiramusic), „Lofi Restaurant“ (Alex Morgan), „Warm“ (Andrii G.), „Muffled Party“ (mccrunchy) – Pixabay // <b>Mias Lied:</b> KI-generiert // <b>Geräusche:</b> Pixabay (freesound_community u. a.) // <b>Schriften:</b> Bricolage Grotesque, Caveat, Patrick Hand, Reenie Beanie (SIL Open Font License), Permanent Marker (Apache 2.0) – Google Fonts // <b>Umsetzung:</b> mit Claude
+
+--- Szene PROLOG ---
+
+======== Prolog ========
+[Einblendung] Freitag, 11. Januar. 20:04. Noch 60 Stunden.
+[Uhr 20:04]
+[Ton Raumton nacht]
+[Ton Lampe summt an]
+Seit zehn Uhr morgens sitze ich hier.
+… Okay. Seit zehn Uhr morgens bin ich wach.
+… Aber seit einer Stunde läuft’s.
+Und das Verrückte ist: Ich versteh’s langsam.
+Deliktsrecht. Ergibt plötzlich alles Sinn.
+[Ton blaettern]
+„A schießt im Hinterhof einen Ball gegen das Küchenfenster von B. Die Scheibe zerbricht.“
+Fremdes Eigentum verletzt. Check.
+Durch sein Handeln. Kausal. Check.
+Rechtswidrig. Fahrlässig. Check, check.
+Schaden: eine Scheibe.
+§ 823 Absatz 1.
+…
+Ha.
+Ich musste nicht mal nachschauen.
+Ich glaub wirklich, diesmal wird’s was.
+Es macht fast schon Spaß.
+Ja. Natürlich macht es Spaß. Ich könnte mir nichts Besseres vorstellen.
+…
+[Ton blaettern]
+Der erste Versuch war schon lustig.
+Beim zweiten konnte ich mich gar nicht mehr einkriegen vor Lachen.
+Besonders nach dem Ergebnis.
+…
+…
+~ Zeit.
+~ Kausalität.
+~ Partys.
+Irgendwas war halt immer.
+Aber klar.
+Alle guten Dinge sind drei.
+…
+Wer’s glaubt.
+[Zettel] Dritter und letzter Versuch. Mo, 14.01., 9:00 Uhr · Prüfer: Herr Senner
+…
+Fast drei Jahre Studium. Alles hängt an Montag.
+[Ton Uhr tickt an]
+…
+[Ton Uhr tickt aus]
+…
+Zehn Minuten Pause. Hab ich mir verdient.
+[Ton handy_ablegen]
+[Ton decke1]
+→ K1
+
+--- Szene K1 ---
+
+======== Kapitel 1 ========
+[Uhr 21:07]
+Das war vor einer Stunde.
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | ey, lena feiert doch heute!! 🎉
+Bzzz.
+Jonas.
+Mein bester Freund. Manchmal zumindest.
+Seit der Fünften. Nach beiden 5,0 stand er mit Pizza vor meiner Tür. Ungefragt.
+Der hält es halt nicht lange ohne seine große Liebe aus.
+[Handy-Chat] Jonas: ey, lena feiert doch heute!! 🎉
+[Handy-Chat] Jonas: alle kommen. echt alle
+[Handy-Chat] Jonas: bist du dabei??
+[Handy: ich tippe] junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+[Handy-Chat] Jonas: klar
+[Handy-Chat] Jonas: so wie die letzten 2 male? 😂
+[Handy-Chat] Jonas: EINE stunde. du kommst eh nicht weiter heute. glaub mir, du verpasst was
+…
+Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf.
+Hinter mir: das Fenster.
+Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus.
+Jonas ist natürlich schon da. Roter Becher.
+An der Küchentür …
+…
+Ist sie das wirklich?
+Lynn.
+[♪ Musik aus]
+[Ton Raumton tag]
+[Ton Seminar (Laptop-Tippen, Murmeln) an]
+~ Wieder perfekt vorbereitet.
+~ Gesprächsführung. Ausgerechnet.
+…
+…
+[Ton lynn_lacht1]
+…
+…
+[Ton stift]
+Lynn: „Behalt ihn.“
+…
+Die Frau muss wirklich viel von mir halten.
+… Der hat sogar einen Laserpointer.
+[Ton display_klick]
+…
+…
+Lynn: „Pass auf. Gleich isser wieder weg.“
+Ich: „Schenkung ist Schenkung.“
+Lynn: „Spar dir deine Jura-Scheiße.“
+[Ton stift]
+…
+…
+Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
+…
+…
+…
+[Ton Seminar (Laptop-Tippen, Murmeln) aus]
+[Ton Raumton nacht]
+[Handy-Chat] Jonas: hallo?? 😄
+?? „nee, ich glaub ich bin raus. muss echt noch lernen 😕“ -> S18_A
+?? „weiß noch nicht… mal schauen“ -> S18_B
+?? „okay. ich komm!“ -> S18_C
+
+--- Szene S18_A ---
+[Handy-Chat] Jonas: schwach 😕
+→ KAP2_A
+
+--- Szene S18_B ---
+[Abzeichen: Mal schauen]
+→ KAP2_B
+
+--- Szene S18_C ---
+[Handy-Chat] Jonas: JAAAA 🔥
+[Uhr 21:20]
+→ AUFBRUCH
+
+--- Szene KAP2_A ---
+[Ton Bass von irgendwo, kaum hörbar an]
+
+======== Kapitel 2 ========
+[Uhr 21:20]
+→ L2
+
+--- Szene KAP2_B ---
+[Ton Bass von irgendwo, kaum hörbar an]
+
+======== Kapitel 2 ========
+[Uhr 21:20]
+→ S2
+
+--- Szene L1 ---
+[Ton Lampe summt an]
+[wenn !l1]
+Okay. Kapitel vier.
+[Ton handy_ablegen]
+[ende wenn]
+[wenn !l1b]
+? „Kurz aufs Handy.“ -> L1B_HANDY
+? „Nein.“ -> L1B_NEIN
+[ende wenn]
+
+--- Szene L1B_HANDY ---
+…
+
+--- Szene L1B_NEIN ---
+
+--- Szene S1 ---
+[wenn !s1]
+Ich bleib erst mal liegen. Ich entscheide später.
+[Ton bzzz]
+[Handy-Meldung] Galerie | Erinnerungen | Heute vor einem Jahr 🎂
+…
+…
+[ende wenn]
+
+--- Szene WEITER_ZUHAUSE ---
+[Ton Bass von irgendwo, kaum hörbar an]
+[wenn weg=="A"]
+[wenn uhr<=21:30]
+→ L2
+[ende wenn]
+[wenn uhr<=21:58]
+→ L3
+[ende wenn]
+[wenn uhr<=22:20]
+→ L4
+[ende wenn]
+[wenn uhr<=22:45]
+→ ANRUF_A
+[ende wenn]
+[wenn lynnGeschrieben]
+→ L10
+[ende wenn]
+[wenn uhr<23:10]
+→ A_OHNEFLOW
+[ende wenn]
+[wenn uhr>=23:30]
+→ L9_LICHTAUS
+[ende wenn]
+→ L9
+[ende wenn]
+[wenn uhr<=21:30]
+→ S2
+[ende wenn]
+[wenn uhr<=21:58]
+→ S3
+[ende wenn]
+[wenn uhr<=22:20]
+→ S4
+[ende wenn]
+→ B_UEBER
+
+--- Szene CHECK_WOBLEIBST ---
+[wenn zugesagt && zurueck && !wobleibst]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | wo bleibst du?? 😂
+[Handy-Meldung] aus
+[ende wenn]
+
+--- Szene L2 ---
+[Uhr 21:30]
+[Ton blaettern]
+„V stellt einen Kühlschrank online, tippt aber 9 statt 900 Euro …“
+Irrtum. Anfechtung. § 119.
+Keine Sorge, V. Ich hab dich.
+…
+Ha.
+Ich schieb das Handy ein Stück weiter weg.
+Drei von drei.
+→ L3
+
+--- Szene S2 ---
+[Uhr 21:30]
+Gleich fang ich an.
+[Ton treppe]
+[Ton gelaechter]
+[Ton Bass von oben (Nachbarn) an]
+…
+~ Sogar die von oben.
+…
+? „Aufstehen und lernen.“ -> S2_AUF
+? „Noch fünf Minuten.“ -> S2_SCHLUMMER
+
+--- Szene S2_AUF ---
+[Ton Bass von oben (Nachbarn) aus]
+→ L2
+
+--- Szene S2_SCHLUMMER ---
+Fünf Minuten.
+~ Zweimal 5,0.
+…
+~ Nur kurz.
+…
+~ Planen gehört ja auch zum Lernen dazu.
+…
+[Abzeichen: Planen gehört dazu]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: 📊 PIZZA 🍕 wer will was
+…
+[Handy-Chat] Jonas: einer fehlt noch 👀
+…
+? „Abstimmen: Ich bin nicht da.“ -> S2_PIZZA_JA
+? „Nichts tun.“ -> S2_PIZZA_NEIN
+
+--- Szene S2_PIZZA_JA ---
+…
+[Handy-Chat] Jonas: nein 😭
+[Handy-Chat] Jonas: bleibt mehr salami für uns
+…
+→ S3
+
+--- Szene S2_PIZZA_NEIN ---
+…
+→ S3
+
+--- Szene L3 ---
+[Uhr 21:58]
+[Ton bzzz]
+[Handy-Meldung] Instagram | lena.xo | lena.xo hat eine Story gepostet
+Bzzz.
+[Handy-Meldung] aus
+? „Kurz schauen.“ -> L3_SCHAUEN
+? „Weiter.“ -> L3_WEITER
+
+--- Szene L3_SCHAUEN ---
+[♪ Partymusik „Dance Until Dark“, von weit weg]
+[♪ Musik aus]
+→ L3_SCHEMA
+
+--- Szene L3_WEITER ---
+[Ton handy_ablegen]
+→ L3_SCHEMA
+
+--- Szene L3_SCHEMA ---
+[Ton blaettern]
+Nächster Fall.
+[wenn l3geschaut]
+[sonst]
+[ende wenn]
+~ … Wo war ich?
+Nochmal von vorn.
+~ Maaan.
+Check.
+Geht doch.
+→ L4
+
+--- Szene S3 ---
+[Uhr 21:58]
+[Ton bzzz]
+[Handy-Meldung] Instagram | lena.xo | lena.xo hat eine Story gepostet
+Bzzz.
+? „Okay. Ich geh doch.“ -> AUFBRUCH
+? „Noch fünf Minuten.“ -> S3_SCHLUMMER
+
+--- Szene S3_SCHLUMMER ---
+~ Läuft.
+Das meiste kann ich eh.
+[Uhr 22:05]
+[Ton klopfen]
+Sophie: „Bist du da?“
+Ich: „Ja.“
+Sophie: „Ich geh jetzt rüber zu Lena. Kommst du mit?“
+…
+Ich: „Ich lern.“
+…
+Sophie: „Aha.“
+[Ton schritte_holz]
+[Ton haustuer]
+[Ton treppe]
+[Abzeichen: Ich lern.]
+→ S4
+
+--- Szene L4 ---
+[Uhr 22:20]
+„Der 17-jährige K kauft sich von seinem Taschengeld …“
+Check. Check. Check.
+Herr Senner weiß wohl noch nicht, mit wem er es diesmal zu tun hat.
+[wenn !flow]
+[Ton bzzz]
+~ … Nur, wenn’s was mit Jura ist.
+[Handy-Meldung] WhatsApp | Lerngruppe Schuldrecht | Paul: hat irgendwer fall 12 gecheckt?? 😩
+? „Antworten.“ -> L4_PAUL
+? „Wieder umdrehen.“ -> L4_PAUL_NEIN
+[ende wenn]
+→ L4_WEITER
+
+--- Szene L4_PAUL ---
+[Handy: ich tippe] kausalität ist der knackpunkt. schau dir die zweite ursache an
+[Handy-Chat] Paul: EHRENMANN 🙏
+…
+[Handy-Chat] Paul: bist du gar nicht bei lena?
+[Handy: ich tippe] nö. du?
+[Handy-Chat] Paul: nee auch am lernen 😅
+…
+[Handy-Chat] Paul: hast du ihre story gesehen?? krass 🔥
+[wenn selfieGesehen]
+[sonst]
+[ende wenn]
+~ … Was ist daran krass?
+[Handy: ich tippe] was ist daran krass?
+[Handy-Chat] Paul: also sie 💀
+…
+~ Was hab ich auch erwartet.
+…
+[Ton bzzz]
+…
+→ L4_WEITER
+
+--- Szene L4_PAUL_NEIN ---
+…
+
+--- Szene L4_WEITER ---
+[Uhr 22:38]
+[Ton bzzz]
+? „Kurz Fenster auf.“ -> L4B_FENSTER
+? „Weiter.“ -> ANRUF_A
+
+--- Szene L4B_FENSTER ---
+[Ton Wind an]
+[♪ Partymusik von draußen (gedämpft)]
+Kalte Luft.
+Irgendwo weit weg Bässe.
+Unten lacht jemand auf der Straße.
+…
+? „Fenster zu.“ -> L4B_ZU
+? „Jacke holen.“ -> L4B_JACKE
+
+--- Szene L4B_ZU ---
+[Ton haustuer]
+[Ton Wind aus]
+[♪ Musik aus]
+Fenster zu.
+Den Vorhang auch.
+…
+~ Die da draußen haben ihren Abend.
+~ Ich hab meinen.
+…
+→ ANRUF_A
+
+--- Szene L4B_JACKE ---
+[Ton Wind aus]
+[♪ Musik aus]
+→ AUFBRUCH
+
+--- Szene S4 ---
+[Uhr 22:20]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lena | kommst du noch? 🥺 ist auch okay wenn nicht ❤️ | 22:10
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: 🎥 Video
+[Handy-Meldung] Wetter | Wetter | Morgen 4 °C, bewölkt
+[Handy-Meldung] System | Datennutzung | 90 % deines Datenvolumens verbraucht
+[Handy-Meldung] YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
+…
+? „Antworten.“ -> S4_ANTWORT
+? „Später.“ -> S4_SPAETER
+
+--- Szene S4_ANTWORT ---
+[Handy: ich tippe] sorry, muss echt lernen 🙈
+[Handy: ich tippe] bin leider raus 😕
+[Handy: ich tippe] alles gute nochmal!! 🎉
+? „Senden.“ -> S4_GESENDET
+? „Löschen.“ -> S4_GELOESCHT
+
+--- Szene S4_GESENDET ---
+[Handy-Chat] Lena: danke 🥹 lern schön!!
+…
+→ S4_WAHL
+
+--- Szene S4_GELOESCHT ---
+[Abzeichen: Senden?]
+…
+→ S4_WAHL
+
+--- Szene S4_SPAETER ---
+…
+
+--- Szene S4_WAHL ---
+? „Okay. Ich geh doch.“ -> AUFBRUCH
+? „Noch fünf Minuten.“ -> S4_SCHLUMMER
+
+--- Szene S4_SCHLUMMER ---
+Weiter als letztes Mal bin ich schon.
+[Ton bzzz]
+[Handy-Meldung] Instagram | lena.xo | lena.xo ist jetzt live 🔴
+Lena: „Leute, gleich kommt die Torte!“
+? „Senden.“ -> S4_LIVE_SENDEN
+? „Löschen.“ -> S4_LIVE_LOESCHEN
+
+--- Szene S4_LIVE_SENDEN ---
+…
+→ S4_LIVE_ENDE
+
+--- Szene S4_LIVE_LOESCHEN ---
+…
+[Abzeichen: Senden?]
+
+--- Szene S4_LIVE_ENDE ---
+…
+→ B_UEBER
+
+--- Szene ANRUF_A ---
+[Uhr 22:45]
+[wenn flow]
+→ ANRUF_FLOW
+[ende wenn]
+→ ANRUF_NICHTFLOW
+
+--- Szene ANRUF_FLOW ---
+„V verkauft K ein Auto und verschweigt den Unfall …“
+Easy.
+~~ Ha.
+Manchmal ist es echt cool, Dinge zu verstehen.
+~ Kalt.
+[Ton tasse]
+…
+~ Wann hab ich den gemacht?
+[Uhr 23:38]
+…
+[Uhr 23:40]
+→ L5
+
+--- Szene ANRUF_NICHTFLOW ---
+? „Rangehen.“ -> ANRUF_RAN
+? „Ablehnen.“ -> ANRUF_AB
+
+--- Szene ANRUF_RAN ---
+[Abzeichen: Find’s raus]
+[♪ Partymusik „Dance Until Dark“, durchs Telefon]
+[♪ Happy Birthday (alle singen), durchs Telefon]
+Jonas!: „BRO. Wo bist du?!“
+Ich: „Zuhause. Ich lern.“
+Jonas!: „Du lernst?! Es ist Freitag! Hier geht’s übel ab!“
+Jonas!: „Und Lynn hat nach dir gefragt.“
+Ich: „Du verarschst mich.“
+Jonas!: „Find’s raus.“
+Jonas lacht.
+[♪ Musik aus]
+→ DANACH_2245
+
+--- Szene ANRUF_AB ---
+[Handy-Chat] Jonas: ?? 😂
+[Handy-Chat] Jonas: lynn hat nach dir gefragt btw
+[Handy-Chat] Jonas: nur so
+→ DANACH_2245
+
+--- Szene DANACH_2245 ---
+Ich hab ja heute schon was gelernt.
+Okay. Nicht so viel.
+Aber auch nicht nichts.
+[Uhr +2]
+? „Hingehen.“ -> AUFBRUCH
+? „Nein. Bleiben.“ -> A_OHNEFLOW
+
+--- Szene A_OHNEFLOW ---
+[Ton Uhr tickt an]
+…
+„L leiht sich von F ein Fahrrad und fährt es gegen eine Laterne …“
+…
+„L leiht sich von F ein Fahrrad …“
+„Lynn leiht sich …“ ⌫ynn
+…
+[Uhr 23:31]
+[Ton Uhr tickt aus]
+→ L9
+
+--- Szene B_UEBER ---
+[Uhr 22:45]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: WO SEID IHR
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: ICH KANN NICHT MEHR 😭😭
+[Ton bzzz]
+[Handy-Meldung] Instagram | lena.xo | lena.xo hat eine Story gepostet
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: 🎥 Video
+[Ton aufbau_shutdown]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: 🎤 Sprachnachricht (0:47)
+[wenn !jonasAnruf]
+[ende wenn]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: HAHAHAHA
+[Handy-Meldung] Instagram | tim_k97 | hat dir einen Beitrag gesendet
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Lena: 🎂🎂🎂
+[Handy-Meldung] System | Datennutzung | 95 % deines Datenvolumens verbraucht
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Foto
+[wenn !jonasAnruf]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | lynn hat nach dir gefragt btw
+[ende wenn]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: 😂😂😂
+[Handy-Meldung] YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
+[Ton STILLE – alles aus]
+[Ton Raumton nacht]
+…
+~ Hat sie?
+…
+~ Soll ich nicht doch …
+…
+→ B_SCHLUSS
+
+--- Szene B_LAEHM_HIN ---
+→ B_SCHLUSS
+
+--- Szene B_LAEHM_BLEIB ---
+→ B_SCHLUSS
+
+--- Szene B_SCHLUSS ---
+? „Noch fünf Minuten.“ -> B_SCHLUSS2
+
+--- Szene B_SCHLUSS2 ---
+…
+[Ton Bass von oben (Nachbarn) aus]
+[Ton gelaechter]
+[Ton treppe]
+[Ton haustuer]
+→ NACHT_ZUHAUSE
+
+--- Szene L5 ---
+[Ton Bass von irgendwo, kaum hörbar aus]
+[Ton Bass noch leiser an]
+[Uhr 23:40]
+[Handy-Meldung] Telefon | Jonas | 3 verpasste Anrufe
+[Handy-Meldung] WhatsApp | WhatsApp | 47 neue Nachrichten
+[Handy-Meldung] WhatsApp | Jonas | lynn hat nach dir gefragt btw
+…
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty bei mir später?? 🔥
+Natürlich.
+Ich darf den Scheiß nicht versauen.
+Aber Lynn …
+Das eigentlich auch nicht.
+Wieder auf ein dummes Gefühl hören?
+… Und wer sagt eigentlich, dass es dumm ist?
+[Ton Uhr tickt an]
+Sie verschwindet ja nicht.
+… Aber sie hat heute gefragt.
+[♪ Partymusik „Dance Until Dark“, von weit weg]
+~ Was, wenn …
+~ … wir reden.
+…
+[♪ Musik aus]
+[Ton Uhr tickt aus]
+…
+? „Jetzt noch hin.“ -> AUFBRUCH
+?? „Lynn schreiben.“ -> L8_GESENDET chat=Lynn text=„gehst du noch zu tim?“
+? „Handy weg.“ -> L8_HANDYWEG
+
+--- Szene L8_GESENDET ---
+…
+? „Trotzdem hin.“ -> AUFBRUCH
+? „Schlafen.“ -> L10
+
+--- Szene L8_HANDYWEG ---
+[Ton handy_ablegen]
+→ NACHT_ZUHAUSE
+
+--- Szene L9 ---
+[Ton Bass von irgendwo, kaum hörbar aus]
+[Ton Bass noch leiser an]
+[Uhr 23:31]
+[wenn !l9]
+[ende wenn]
+[Ton display_klick]
+Wenn ich jetzt losgehe, bin ich kurz vor zwölf da.
+? „Jetzt noch hin.“ -> AUFBRUCH
+? „Licht aus.“ -> L9_LICHTAUS
+
+--- Szene L9_LICHTAUS ---
+[Ton Bass noch leiser aus]
+[Ton Bass von irgendwo, kaum hörbar aus]
+[Ton lichtschalter]
+→ NACHT_ZUHAUSE
+
+--- Szene L10 ---
+[Uhr Sa 00:50]
+…
+[Ton Herzschlag an]
+…
+…
+Fuck.
+[Ton Herzschlag aus]
+→ NACHT_ZUHAUSE
+
+--- Szene AUFBRUCH ---
+[Ton Bass von irgendwo, kaum hörbar aus]
+[Ton Bass noch leiser aus]
+[wenn umgedreht || zurueck]
+→ AUFBRUCH_ZWEITES
+[ende wenn]
+[Ton buegel]
+Ich zieh das Shirt aus, das ich seit heute Mittag anhab.
+[Ton reissverschluss]
+Das schwarze. Nein. Das andere.
+[Uhr +3]
+Passt. Glaub ich.
+Schlüssel. Handy. Akku 34 %.
+Ich dreh mich nochmal um.
+[Ton Lampe summt an]
+…
+Wenn ich diesmal nicht bestehe …
+…
+? „Licht aus. Gehen.“ -> AUFBRUCH_GEHEN
+? „Doch bleiben.“ -> AUFBRUCH_BLEIBEN
+
+--- Szene AUFBRUCH_ZWEITES ---
+Okay. Diesmal wirklich.
+→ AUFBRUCH_GEHEN
+
+--- Szene AUFBRUCH_BLEIBEN ---
+[Ton Lampe summt aus]
+[wenn weg==""]
+? „Hinsetzen.“ -> ZURUECK_A
+? „Aufs Bett.“ -> ZURUECK_B
+[ende wenn]
+→ WEITER_ZUHAUSE
+
+--- Szene AUFBRUCH_GEHEN ---
+[Ton Lampe summt aus]
+[Ton lichtschalter]
+[Ton tuer_auf]
+[Ton Raumton aus]
+[Ton haustuer]
+[Uhr +3]
+…
+[Ton Wind an]
+Kalt. Die Luft riecht nach nassem Laub.
+→ W0
+
+--- Szene W0 ---
+[Ton schritte]
+? „Nach vorne gehen“ -> W1
+? „Umdrehen“ -> UMDREHEN wenn !umgedreht
+
+--- Szene W1 ---
+[Ton schritte]
+[Uhr +2]
+[♪ Partymusik „Dance Until Dark“, von weit weg]
+~ Ich hör schon die Musik.
+? „Nach vorne gehen“ -> W2
+? „Umdrehen“ -> UMDREHEN wenn !umgedreht
+
+--- Szene W2 ---
+[Ton schritte]
+[Uhr +4]
+[♪ Partymusik „Dance Until Dark“, strasse]
+[wenn uhr>23:10]
+~ Was, wenn die beste Stunde schon vorbei ist?
+[sonst]
+Hm.
+…
+~ Vielleicht stehen schon alle in ihren Gruppen.
+[ende wenn]
+? „Nach vorne gehen“ -> W3
+? „Umdrehen“ -> UMDREHEN wenn !umgedreht
+
+--- Szene W3 ---
+[Ton schritte]
+[Uhr +4]
+[♪ Partymusik „Dance Until Dark“, strasse]
+Alter, singt der schief.
+…
+~ Ich glaub, ich dreh doch wieder um.
+? „Nach vorne gehen“ -> W4
+? „Umdrehen“ -> UMDREHEN wenn !umgedreht
+
+--- Szene W4 ---
+[Ton schritte]
+[Uhr +4]
+[Ton Wind aus]
+[♪ Partymusik „Dance Until Dark“, strasse]
+[wenn !mama]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Mama | Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+[Handy-Meldung] WhatsApp | Mama | Papa sagt auch toi toi toi 🍀
+~ …
+…
+? „Reingehen.“ -> W4_REIN
+? „Umdrehen.“ -> UMDREHEN wenn !umgedreht
+[ende wenn]
+
+--- Szene W4_REIN ---
+Die Bässe gehen bis auf die Treppe.
+→ PARTY_ANKUNFT
+
+--- Szene UMDREHEN ---
+[♪ Partymusik „Dance Until Dark“, von weit weg]
+[wenn wo==3]
+~ … Das war eigentlich ein Witz.
+[sonst]
+~ Soll ich echt zurückgehen?
+[ende wenn]
+[Ton schritte]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: 🎥 Video
+…
+~ Jetzt bin ich schon unterwegs.
+[Ton display_klick]
+? „Doch hin.“ -> UMDREHEN_HIN
+? „Nach Hause.“ -> UMDREHEN_HEIM
+
+--- Szene UMDREHEN_HIN ---
+[Uhr +2]
+[wenn wo==0]
+→ W1
+[ende wenn]
+[wenn wo==1]
+→ W2
+[ende wenn]
+[wenn wo==2]
+→ W3
+[ende wenn]
+→ W4
+
+--- Szene UMDREHEN_HEIM ---
+[♪ Musik aus (langsam)]
+[Ton schritte]
+[Ton Wind aus]
+[Ton tuer_auf]
+[Ton Raumton nacht]
+…
+[Ton lichtschalter]
+…
+[wenn uhr>=23:00]
+→ UMDREHEN_SPAET
+[ende wenn]
+? „Hinsetzen.“ -> ZURUECK_A
+? „Aufs Bett.“ -> ZURUECK_B
+
+--- Szene UMDREHEN_SPAET ---
+[Ton lichtschalter]
+→ NACHT_ZUHAUSE
+
+--- Szene ZURUECK_A ---
+
+======== Kapitel 2 ========
+→ WEITER_ZUHAUSE
+
+--- Szene ZURUECK_B ---
+
+======== Kapitel 2 ========
+→ WEITER_ZUHAUSE
+
+--- Szene PARTY_ANKUNFT ---
+
+======== Kapitel 3 ========
+[wenn ankunft>23:30]
+→ SP1
+[ende wenn]
+[Ton tuer_auf]
+[♪ Partymusik „Dance Until Dark“, laut]
+Oh Mann …
+…
+Jonas hat nicht zu viel versprochen.
+[wenn ankunft>22:45]
+[ende wenn]
+Jonas!: „NA ALSO!“
+Laut. Warm.
+Lena drückt mir einen Becher in die Hand.
+[Uhr +3]
+…
+→ HUB
+
+--- Szene MAMA ---
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Mama | Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+[Handy-Chat] Mama: Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+[Handy-Chat] Mama: Papa sagt auch toi toi toi 🍀
+…
+
+--- Szene HUB ---
+[wenn lynn=="geschaut"]
+[sonst]
+[ende wenn]
+[♪ Partymusik „Dance Until Dark“, laut]
+[wenn besucht>=2]
+[wenn !lied && ankunft<=22:45]
+[Uhr 22:45]
+[♪ Happy Birthday (alle singen), dumpf (durch Wand)]
+[♪ Happy Birthday aus]
+[♪ Partymusik „Dance Until Dark“, laut]
+[ende wenn]
+→ BAD
+[ende wenn]
+? „Küche.“ -> KUECHE wenn !kueche
+? „Tanzfläche.“ -> TANZ wenn !tanz
+? „Balkon.“ -> BALKON wenn !balkon
+
+--- Szene HUB_ZURUECK ---
+[Ton Wind aus]
+[wenn lynn=="geschaut"]
+[sonst]
+[wenn besucht==1]
+[sonst]
+[ende wenn]
+[ende wenn]
+[♪ Partymusik „Dance Until Dark“, laut]
+[wenn !mama && lied]
+[ende wenn]
+[wenn besucht==1]
+? „Handy checken.“ -> HUB_HANDY
+? „Weiter.“ -> HUB_BEN
+[ende wenn]
+→ HUB_BEN
+
+--- Szene HUB_HANDY ---
+[Handy-Meldung] Instagram | x.mia.x | x.mia.x hat eine Story gepostet | vor 20 Min.
+~ Ich bin doch hier.
+Ich steck es wieder ein.
+→ HUB_BEN
+
+--- Szene HUB_BEN ---
+[wenn lynn=="geschaut" && !ben]
+Ben erzählt Lynn irgendwas. Sie lacht.
+[Ton herzschlag]
+[Ton herzschlag]
+…
+[ende wenn]
+→ HUB
+
+--- Szene KUECHE ---
+[Uhr +5]
+[wenn k1=="raus"]
+Jonas: „‚Ich bin raus. Muss eeecht noch leeernen.‘“
+[ende wenn]
+[wenn k1=="mal"]
+Jonas: „‚Weiß noch nicht … mal schauuun.‘“
+[ende wenn]
+[wenn k1!="raus" && k1!="mal"]
+Jonas: „‚Geh mir nicht auf den Sack, ich muss leeernen.‘“
+[ende wenn]
+…
+Jonas: „Schön, dass du da bist. Glaub mir.“
+Ich: „Du bist so hacke.“
+Jonas: „Ich mein’s ernst.“
+Ich: „… Ich weiß.“
+Jonas: „Montag ist der letzte, oder?“
+Ich: „Danke für die Erinnerung.“
+Jonas: „Deswegen bist du ja hier. Damit du mal nicht dran denkst.“
+Ich: „Klappt super.“
+[wenn lynn==""]
+Jonas: „Und, schon mit ihr geredet?“
+Ich: „Klar, dass du das direkt fragst.“
+…
+Jonas: „Junge.“
+…
+Jonas: „Weißt du, wie oft ich den Namen in den letzten Tagen hören musste?“
+Jonas: „Mach mal.“
+Ich: „Wenn’s so leicht wäre.“
+Ich: „Sorry, dass ich mir noch nicht die halbe Bar hinter den Schädel gekippt hab.“
+[ende wenn]
+…
+[Uhr +5]
+Jemand erzählt von letztem Wochenende. Alle lachen.
+Ich war da nicht dabei.
+…
+Ich lache trotzdem mit.
+„Weißt du noch, als –“ „HAHA, ja!“
+Ich weiß nicht.
+[Ton glas]
+[Ton johlen]
+Tim lässt sein Bier auf Lenas Teppich fallen.
+…
+Starke Leistung.
+Fremdes Eigentum. Kausal. Fahrlässig. Check, check.
+Jonas: „Der ist so dicht, der kann nix dafür.“
+~ … doch. § 827 Satz 2.
+[Abzeichen: § 827]
+…
+~ Ich sag doch, ich versteh’s.
+[Uhr +5]
+[wenn !lied]
+[Uhr 22:45]
+[♪ Partymusik „Dance Until Dark“, leise]
+[♪ Happy Birthday (alle singen)]
+…
+Ich singe mit.
+[wenn !mama]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Mama | Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+[Handy-Meldung] WhatsApp | Mama | Papa sagt auch toi toi toi 🍀
+~ Noch 58 Stunden.
+…
+[ende wenn]
+[♪ Happy Birthday aus]
+[Ton kerze]
+[Ton johlen]
+[♪ Partymusik „Dance Until Dark“, laut]
+…
+[sonst]
+Die Torte ist schon angeschnitten, Lena hat noch Sahne an der Backe.
+[ende wenn]
+Lena: „Du bist wirklich gekommen.“
+Ich: „Alles Gute, Lena.“
+[Ton umarmung]
+Lena: „Ich hatte echt Angst, dass keiner kommt.“
+Ich: „Es sind alle da.“
+Lena: „Ja. Aber du nicht.“
+…
+Lena: „Bis gerade.“
+…
+Lena: „Jetzt bleibst du aber auch.“
+…
+→ HUB_ZURUECK
+
+--- Szene TANZ ---
+[Uhr +5]
+Mia: „Sag was für die Story.“
+Ich: „Was denn?“
+Mia: „Egal. Ist eh schon gepostet.“
+Ich: „Wow. Wie nett.“
+…
+Mia: „Ich war heute schon auf drei Partys.“
+Ich: „Gleichzeitig?“
+Mia: „Story-mäßig, ja.“
+Ich: „Warum drei?“
+Mia: „Falls eine scheiße ist.“
+…
+Mia: „Meistens sind’s dann alle.“
+Mia: „Bist du nicht der Jura-Typ …“
+Ich: „Kommt drauf an, wer fragt.“
+Mia: „Is doch son Juristensatz.“
+Ich: „Kommt drauf an.“
+Mia: „Wo warst du vorher?“
+Ich: „Zuhause.“
+Mia: „Allein?“
+Ich: „Mit Schuldrecht.“
+Mia: „Klingt nach einem, der dich ghostet.“
+Ich: „Zweimal schon.“
+Mia: „Typisch.“
+Mia: „Und du rennst ihm trotzdem hinterher.“
+Ich: „Was bleibt mir übrig?“
+Ich: „Montag. Dritter Versuch.“
+…
+Mia: „Würd mir stinken.“
+Mia: „Kannst du mich verklagen? Bitte.“
+Ich: „Wofür?“
+Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“
+Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“
+Ich: „Nicht ohne Standesamt.“
+Mia: „Dann ist ja gut.“
+Ich: „Muss ich mir Sorgen machen?“
+Mia: „Wieso Sorgen? Dass ich dich auch noch heirate?“
+Mia: „Vielleicht.“
+Mia: „Aber ist ja nicht bindend.“
+…
+Mia: „Zumindest nicht für mich.“
+Ich: „Und die drei ghostest du dann alle?“
+Mia: „Denkst du, ich mach sowas?“
+…
+Mia: „Ich geh halt immer zuerst.“
+[♪ Partymusik „Dance Until Dark“, mittel]
+Ich: „Alles okay?“
+Mia: „Klar.“
+[♪ Partymusik „Dance Until Dark“, laut]
+Mia!: „TIM! DAS IST MEIN LIED!“
+[♪ Musik aus]
+[♪ Mias Lied (KI-Song)]
+[♪ Mias Lied (KI-Song), dumpf (durch Wand)]
+? „Mittanzen.“ -> TANZ_MIT
+? „Zurück an den Rand.“ -> TANZ_RAND
+
+--- Szene TANZ_MIT ---
+Ich tanze. Schlecht. Egal.
+→ TANZ_SHOW
+
+--- Szene TANZ_RAND ---
+Ich geh zwei Schritte zurück.
+Alle Hände oben. Meine nicht.
+→ TANZ_SHOW
+
+--- Szene TANZ_SHOW ---
+~ Hm.
+…
+~ Fehlen nur die blauen Haare.
+Mia: „So.“
+…
+Mia: „Party Nummer vieeer.“
+[♪ Mias Lied (KI-Song), leise]
+[Uhr +15]
+[♪ Mias Lied (KI-Song), stumm]
+→ TANZ_ENDE
+
+--- Szene TANZ_ENDE ---
+[♪ Partymusik „Dance Until Dark“, laut]
+[wenn !lied && uhr>=22:45 && ankunft<=22:45]
+[♪ Happy Birthday (alle singen), dumpf (durch Wand)]
+[♪ Happy Birthday aus]
+[ende wenn]
+→ HUB_ZURUECK
+
+--- Szene BALKON ---
+[♪ Partymusik „Dance Until Dark“, durch die Tür]
+[Uhr +5]
+[Ton tuer_auf]
+[Ton Wind an]
+Lynn: „Du bist ja doch gekommen.“
+…
+Lynn: „Jetzt bin ich ’nen Zehner reicher.“
+Ich: „Ziemlich laut da drin.“
+Lynn: „Zu laut?“
+Ich: „Bisschen.“
+Lynn: „Geht mir auch so.“
+Lynn: „Und? … Wie geht’s meinem Heiligtum?“
+Ich: „Was?“
+Lynn: „Na, der Stift.“
+…
+Ich: „Ach so. Klar hab ich den noch.“
+Lynn: „Und? Schon alle vier Farben durch?“
+Ich: „Rot ist fast leer.“
+[Ton lynn_lacht1]
+…
+Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
+[Abzeichen: Rot ist fast leer]
+[wenn gesungen]
+Lynn: „Warst du das vorhin? Beim Lied?“
+Lynn: „Der so falsch gesungen hat?“
+…
+Ich: „Wow.“
+Ich: „Das tut weh.“
+[Ton lynn_lacht2]
+…
+[Abzeichen: Das tut weh]
+[ende wenn]
+[wenn ankunft>22:45]
+Lynn: „Du hast das Lied verpasst.“
+Ich: „Schlimm?“
+Lynn: „Lena hat geweint.“
+…
+Lynn: „Lena halt.“
+[ende wenn]
+[wenn !lied]
+Lynn: „Aber gleich geht’s weiter. Ich darf ja nicht den unangenehmsten Moment des Tages verpassen.“
+Ich: „Welchen?“
+Lynn: „Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“
+[Ton lynn_lacht2]
+Ich: „Nee. Das sollte man nicht verpassen.“
+[ende wenn]
+[Ton bzzz]
+? „Ignorieren.“ -> BALKON_IGN1
+? „Nur kurz schauen.“ -> BALKON_SCHAUEN
+
+--- Szene BALKON_SCHAUEN ---
+[Handy-Meldung] Wetter | Wetter · Morgen 4 °C |
+Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
+[Ton tuer_auf]
+…
+Morgen 4 Grad.
+…
+Sie kommt nicht wieder.
+Ich stehe eine Weile allein draußen.
+[wenn !lied && ankunft<=22:45 && uhr>=22:37]
+[Uhr 22:45]
+[♪ Happy Birthday (alle singen), dumpf (durch Wand)]
+Drinnen singen alle Happy Birthday.
+[♪ Happy Birthday aus]
+[Uhr +2]
+[sonst]
+[Uhr +10]
+[ende wenn]
+Irgendwann gehe ich rein.
+→ HUB_ZURUECK
+
+--- Szene BALKON_IGN1 ---
+[wenn !lied && ankunft<=22:45]
+[Uhr 22:45]
+[♪ Happy Birthday (alle singen), dumpf (durch Wand)]
+Lynn: „Jetzt verpass ich’s doch.“
+…
+Lynn: „Egal.“
+[♪ Happy Birthday aus]
+[sonst]
+Lynn: „Wichtig?“
+Ich: „Nah.“
+[ende wenn]
+[Ton bzzz]
+Bzzz. Nochmal.
+? „Ignorieren.“ -> GM_START
+? „Nur kurz schauen.“ -> BALKON_SCHAUEN
+
+--- Szene GM_START ---
+Ich lass es.
+…
+Lynn: „Drinnen erklärt Tim übrigens gerade schon wieder sein Krypto-Ding.“
+Ich: „Ist er schon Millionär?“
+Lynn: „Er sagt, über Nacht.“
+[Ton lynn_lacht1]
+Irgendwann fragt sie, warum ich fast nicht gekommen wär.
+Ich erzähl ihr vom dritten Versuch.
+Lynn: „Dritter Versuch? Dann hast du ja zweimal nicht aufgegeben.“
+Lynn: „… Oder du bist einfach stur.“
+Ich: „Hartnäckig.“
+Lynn: „Hartnäckig? Du hast dich ja nicht mal getraut, mit mir zu reden.“
+Lynn: „Feigling.“
+Ich: „Hast du darauf auch gewettet?“
+Lynn: „Kein Kommentar.“
+[Ton lynn_lacht2]
+Wir lachen beide.
+Lynn: „Warte.“
+Lynn: „Dritter Versuch.“
+Lynn: „Wie viele hast du denn noch?“
+Ich: „Letzter.“
+…
+Lynn: „Oh.“
+…
+Lynn: „Und dann stehst du hier. Auf einem Balkon.“
+Ich: „Sieht so aus.“
+Lynn: „Bereust du’s?“
+…
+Ich: „Frag mich Montag.“
+…
+Sie dreht ihren Becher in der Hand.
+Lynn: „Hm.“
+…
+Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“
+Lynn: „Erste Beziehung. Drei Jahre.“
+Ich: „Shit.“
+…
+Lynn: „Und ich hatte noch drei Kapitel.“
+…
+Lynn: „Sie hat die ganze Nacht geheult.“
+Lynn: „Was hätte ich machen sollen.“
+…
+Lynn: „Hättest sie hören müssen.“
+…
+Ich: „Kann ich mir vorstellen.“
+Lynn: „Alle anderen waren an dem Abend am See.“
+Lynn: „Hab ich erst am nächsten Morgen gesehen. Auf Insta.“
+…
+Lynn: „War mir egal.“
+Lynn: „Bestanden hab ich trotzdem. Knapp.“
+…
+Ich: „Okay. Und ich bin auf eine Party gegangen.“
+Ich: „Bisschen was anderes, oder?“
+Lynn: „Bisschen.“
+…
+Ich: „Ich hatte nur so ein Gefühl.“
+…
+Lynn: „Man verpasst immer irgendwas.“
+Ich: „Fragt sich nur, was.“
+Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“
+…
+Lynn: „… Naja.“
+…
+Tim!: „Lynn! Wir gehen!“
+…
+Lynn: „Geht schon mal.“
+…
+[♪ Musik aus (langsam)]
+[♪ Lofi „melancholy“, leise]
+Irgendwann sitzen wir auf dem Boden.
+[Uhr Sa 00:20]
+…
+[Ton bzzz]
+? „Draufschauen.“ -> GM_DRAUF
+? „Stecken lassen.“ -> GM_STECKEN
+
+--- Szene GM_DRAUF ---
+[Uhr Sa 00:25]
+[Handy-Meldung] WhatsApp | WhatsApp | 23 Benachrichtigungen
+Lynn sagt nichts mehr. Sie schaut in die Stadt.
+Irgendwann steht sie auf.
+Lynn: „Ich geh mal rein.“
+…
+[Uhr Sa 00:40]
+→ ABSCHIED_A
+
+--- Szene GM_STECKEN ---
+Lynn: „Und … nach der Prüfung?“
+…
+Ich: „Hm?“
+…
+Lynn: „Schon was vor?“
+…
+Ich: „Kommt drauf an, wer fragt.“
+Lynn: „Ich frag.“
+…
+Lynn: „Montagabend?“
+Ich: „Montagabend.“
+…
+? „Gute Nacht sagen.“ -> !wackeln
+? „Lynn, willst du mich heiraten?“ -> GM_HEIRAT
+
+--- Szene GM_HEIRAT ---
+Lynn: „Entspann dich.“
+Lynn: „Höchstens beim zweiten Date.“
+[♪ Musik aus (langsam)]
+…
+…
+Lynn: „Oh.“
+Lynn: „Alle weg.“
+~ Zwei?
+[Uhr Sa 01:58]
+Drinnen fegt Lena schon Konfetti zusammen.
+[Ton Wind an]
+Zum Abschied umarmt sie mich.
+[Ton umarmung]
+[Ton Wind aus]
+[Abzeichen: Gar nicht gemerkt]
+→ HEIMWEG
+
+--- Szene BAD ---
+[Uhr 23:20]
+[Ton Wind aus]
+[♪ Partymusik „Dance Until Dark“, dumpf (durch Wand)]
+[Ton schloss]
+Ich schließe ab. Hier ist es leiser.
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Tim | afterparty bei mir später?? 🔥 die vom konzert kommen auch
+[Handy-Chat] Tim: afterparty bei mir später?? 🔥 die vom konzert kommen auch
+[Handy-Chat] Tim: meine schwester hat die schon reingelassen 😅
+Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
+[Uhr 23:35]
+[Ton feuerloescher]
+[Ton johlen]
+[Ton gelaechter]
+Was war das?
+? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
+? „Story posten: Beste Party 🎉“ -> BAD_POSTEN
+? „Schauen, wer gerade wo ist.“ -> BAD_SCHAUEN
+
+--- Szene BAD_POSTEN ---
+3 Aufrufe.
+…
+7.
+…
+12.
+→ BAD_RAUS
+
+--- Szene BAD_SCHAUEN ---
+…
+Kann ich nicht einfach an beiden Orten sein?
+→ BAD_RAUS
+
+--- Szene BAD_WEG ---
+[♪ Partymusik „Dance Until Dark“, laut]
+[Ton gelaechter]
+Ich seh nur noch das Ende.
+Jonas wischt sich die Augen. Keiner erklärt’s mir.
+[Abzeichen: MORITZ!]
+→ BAD_ENDE
+
+--- Szene BAD_RAUS ---
+[Abzeichen: Musst du dabei gewesen sein]
+[♪ Partymusik „Dance Until Dark“, laut]
+Als ich rauskomme, lachen noch alle. Es ist schon vorbei.
+Jonas wischt sich die Augen. Keiner erklärt’s mir.
+
+--- Szene BAD_ENDE ---
+[Uhr 23:45]
+[wenn lynn=="geschaut"]
+→ ABSCHIED_A
+[ende wenn]
+→ ABSCHIED_O
+
+--- Szene ABSCHIED_A ---
+[♪ Partymusik „Dance Until Dark“, laut]
+Ich muss echt nach Hause. Morgen ist Lerntag.
+Ich verabschiede mich.
+Jonas: „Langweiler.“
+Umarmung trotzdem.
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+~ … Langweiler.
+…
+[♪ zweiter Party-Song (Club), laut]
+[wenn lynn=="gm_geschaut"]
+Tim: „Ey, warte. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
+[sonst]
+Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
+[ende wenn]
+Tim: „Alle Wege führen nach –“
+Ich: „Ich will aber nicht nach scheiß Rom. Ich will einfach nach Hause.“
+[Ton gelaechter]
+…
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+Fast draußen.
+[Ton badtuer]
+[wenn lynn=="gm_geschaut"]
+Lynn: „Gehst du schon?“
+[sonst]
+…
+[ende wenn]
+Ich: „Ich wollt mich nur … also, ich wollt mich …“
+[wenn lynn=="gm_geschaut"]
+[sonst]
+[ende wenn]
+Lynn: „Du kommst doch noch mit zu Tim, oder?“
+…
+Lynn: „Also, wenn du willst.“
+Ich: „Ich … eigentlich wollt ich grad …“
+[wenn tanz]
+Lynn: „Jonas kommt. Lena und Ben. Mia ist wohl schon da.“
+[sonst]
+Lynn: „Jonas kommt. Lena, Mia. Und Ben.“
+[Ton herzschlag]
+[ende wenn]
+…
+? „Okay. Ich komm mit.“ -> ZU_TIM
+? „Ich muss echt nach Hause.“ -> A_HEIM
+? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
+
+--- Szene ZU_TIM ---
+→ AFTERPARTY
+
+--- Szene A_HEIM ---
+Lynn: „Schade.“
+…
+Lynn: „Viel Glück am Montag.“
+…
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+→ HEIMWEG
+
+--- Szene A_SCHAUMAL ---
+Lynn: „Dann schau halt.“
+Sie geht. Ich stehe im Gang mit der Jacke in der Hand.
+[Ton schritte_holz]
+…
+…
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+…
+? „Eine Stunde. EINE.“ -> A_NAGUT
+? „Lynn kennt sich bestimmt mit Recht aus.“ -> A_NAGUT
+? „Nein. Jetzt geh ich wirklich …“ -> A13
+
+--- Szene A_NAGUT ---
+Na gut …
+→ AFTERPARTY
+
+--- Szene A13 ---
+…
+…
+… auf die Afterparty. Scheiß drauf.
+→ AFTERPARTY
+
+--- Szene ABSCHIED_O ---
+[♪ Partymusik „Dance Until Dark“, laut]
+Morgen ist Lerntag.
+Jonas: „Langweiler.“
+Umarmung trotzdem.
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+~ … Langweiler.
+…
+[♪ zweiter Party-Song (Club), laut]
+Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
+Tim: „Alle Wege führen nach –“
+Ich: „Ich will aber nicht nach scheiß Rom. Ich will einfach nach Hause.“
+[Ton gelaechter]
+…
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+Fast draußen. Ich dreh mich nochmal um.
+…
+? „Gehen.“ -> HEIMWEG
+? „Nur kurz auf den Balkon.“ -> AO_BALKON
+
+--- Szene AO_BALKON ---
+[Ton tuer_auf]
+[Ton Wind an]
+[♪ Partymusik „Dance Until Dark“, durch die Tür]
+…
+… halb voll.
+[Ton haustuer]
+[Ton Wind aus]
+[♪ zweiter Party-Song (Club), laut]
+[Ton johlen]
+~ Ein Lied noch.
+…
+[Ton schloss]
+[♪ zweiter Party-Song (Club), dumpf (durch Wand)]
+[Ton treppe]
+…
+…
+→ HEIMWEG
+
+--- Szene SP1 ---
+[Ton tuer_auf]
+[♪ Partymusik „Dance Until Dark“, durch die Tür]
+Ich leg meine dazu.
+[Abzeichen: Zwischen den Jacken]
+[wenn !mama]
+[ende wenn]
+[♪ Partymusik „Dance Until Dark“, leise]
+Die Musik ist leiser, als ich sie mir vorgestellt hab.
+Jonas: „DU BIST DA!“
+Jonas: „Du hast ALLES verpasst.“
+Alle reden gleichzeitig: „Der Feuerlöscher!!“
+„Vor zehn Minuten, du hättest ihn sehen sollen!“
+Gelächter. Ich lache mit.
+…
+Zehn Minuten.
+Lena: „Schön, dass du doch noch gekommen bist.“
+Ich: „Ist eigentlich …“
+Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
+…
+Jonas: „Schuldet mir übrigens ’nen Zehner.“
+? „Mit zu Tim.“ -> AFTERPARTY
+? „Nach Hause.“ -> SP_HEIM
+? „Noch bleiben.“ -> SP_BLEIBEN
+
+--- Szene SP_BLEIBEN ---
+[♪ Partymusik „Dance Until Dark“, leise]
+Lena fegt Konfetti zusammen. Ich halt die Schaufel.
+[Ton aufraeumen]
+Lena: „Du musst nicht helfen.“
+Ich: „Ich weiß.“
+…
+[Ton aufraeumen]
+Lena: „Du hast echt nicht viel verpasst.“
+Ich: „Und der Feuerlöscher?“
+…
+Lena: „… Okay. Den schon.“
+[Abzeichen: Konfetti]
+[Uhr Sa 01:20]
+→ SP_HEIM
+
+--- Szene SP_HEIM ---
+[♪ Musik aus]
+→ HEIMWEG
+
+--- Szene NACHT_STRASSE ---
+[Ton strasse]
+~ Von Lena?
+[wenn heimgedreht && wo>=3]
+~ Genauso schief wie vorhin.
+[ende wenn]
+…
+? „Nachschauen.“ -> NS_FENSTER
+? „Liegen bleiben.“ -> NS_LIEGEN
+
+--- Szene NS_FENSTER ---
+[Ton decke2]
+[Ton schritte_holz]
+Hm.
+…
+[Ton schritte_holz]
+[Ton decke1]
+…
+
+--- Szene NS_LIEGEN ---
+…
+
+--- Szene HEIMWEG ---
+[♪ Musik aus (langsam)]
+[wenn !treppe]
+[Ton treppe]
+…
+…
+[ende wenn]
+[Ton Wind an]
+[Ton schritte]
+[wenn vielglueck && lynn=="geschaut"]
+~ Woher weiß sie das mit Montag?
+…
+[ende wenn]
+[Ton Wind aus]
+[Uhr +12]
+[Ton tuer_auf]
+[Ton Raumton nacht]
+[Ton decke1]
+→ NACHT_PARTY
+
+--- Szene AFTERPARTY ---
+[Abzeichen: Eine Stunde]
+[♪ Tims Afterparty-Musik (Club Trance), leise]
+[wenn tanz]
+~ Die vierte war’s dann wohl.
+…
+[ende wenn]
+Die vom Konzert erzählen vom Konzert.
+Alle lachen über einen Moment, den ich nicht kenne.
+Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
+…
+~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+[♪ Tims Afterparty-Musik (Club Trance), dumpf (durch Wand)]
+[Uhr +5]
+[wenn lynn=="gm_geschaut"]
+[sonst]
+[ende wenn]
+Eine Stunde ist keine Stunde.
+Also sind zwei … eine.
+Und eine ist ja keine.
+[♪ Musik aus]
+[Ton STILLE – alles aus]
+[Uhr Sa 03:26]
+[Ton Raumton nacht]
+[Ton decke1]
+[Ton STILLE – alles aus]
+→ SAMSTAG_1420
+
+--- Szene NACHT_ZUHAUSE ---
+[Ton Bass von irgendwo, kaum hörbar aus]
+[Ton Bass noch leiser aus]
+[Ton Bass von oben (Nachbarn) aus]
+
+======== Kapitel 4 ========
+[Ton STILLE – alles aus]
+[Einblendung] auto Sa 00:12
+[Ton Raumton nacht]
+[wenn handyweg]
+Licht aus. Das Handy liegt auf dem Schreibtisch.
+…
+[Ton bzzz]
+Bzzz.
+…
+[Ton bzzz]
+[Ton bzzz]
+…
+[Ton bzzz]
+[wenn zugesagt]
+[ende wenn]
+[Ton decke2]
+[Ton schritte_holz]
+[Abzeichen: Außer Reichweite]
+[sonst]
+[wenn weg=="B" && typ=="zuhause"]
+Das Handy liegt neben dem Kopfkissen.
+[sonst]
+Licht aus. Das Handy liegt neben dem Kopfkissen.
+[ende wenn]
+…
+[Ton bzzz]
+Bzzz.
+…
+[Ton bzzz]
+[Ton bzzz]
+…
+[wenn zugesagt]
+[Handy-Meldung] WhatsApp | Jonas | alles gut bei dir?
+[ende wenn]
+[Handy-Meldung] aus
+[Ton decke2]
+[ende wenn]
+[wenn weg=="B" && typ=="zuhause"]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty läuft 🔥
+[sonst]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: WO BIST DU 😭
+[ende wenn]
+[Handy-Meldung] Instagram | lena.xo | lena.xo hat eine Story gepostet
+[wenn !(weg=="B" && typ=="zuhause")]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Foto
+[Handy-Meldung] Instagram | x.mia.x | x.mia.x ist jetzt live 🔴
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: 🎥 Video
+[ende wenn]
+Stumm.
+[Abzeichen: Stumm]
+…
+[Ton bzzz_dumpf]
+Ich hab doch …
+…
+? „Nachschauen.“ -> N_NACHSCHAUEN
+? „Liegen bleiben.“ -> N_LIEGEN
+
+--- Szene N_NACHSCHAUEN ---
+[Ton decke1]
+Keine neue Nachricht.
+…
+Lynn ganz außen.
+→ NACHT_ZUHAUSE_ENDE
+
+--- Szene N_LIEGEN ---
+Ich schlafe nicht. Ich warte.
+→ NACHT_ZUHAUSE_ENDE
+
+--- Szene NACHT_ZUHAUSE_ENDE ---
+→ SAMSTAG
+
+--- Szene NACHT_PARTY ---
+[wenn typ!="gluecklich"]
+[ende wenn]
+
+======== Kapitel 4 ========
+[Ton STILLE – alles aus]
+[Einblendung] auto Sa 01:14
+[Ton Raumton nacht]
+[Ton decke1]
+[wenn !tanz]
+[ende wenn]
+…
+Ich bin auf keinem Foto.
+[wenn typ=="gluecklich"]
+…
+Egal.
+…
+[ende wenn]
+[wenn mittanzen && typ!="gluecklich"]
+Doch. In Mias Video.
+Ganz am Rand. Ein Arm.
+…
+Dieser Laucharm.
+Eindeutig meiner.
+…
+[Abzeichen: Laucharm]
+[ende wenn]
+[wenn afterpartyStory]
+[ende wenn]
+? „Weiterscrollen.“ -> NP_SCROLL
+? „Handy weglegen.“ -> NP_WEG
+
+--- Szene NP_SCROLL ---
+[Uhr Sa 01:52]
+…
+→ MONOLOG
+
+--- Szene NP_WEG ---
+→ MONOLOG
+
+--- Szene MONOLOG ---
+[wenn kueche]
+Hm.
+…
+Jonas.
+Gut, dass ich ihn hab.
+Er ist oft der größte Vollidiot.
+Aber ein verdammt guter.
+[ende wenn]
+[wenn tanz]
+[wenn kueche]
+Und Mia.
+[sonst]
+Mia.
+[ende wenn]
+… Ach du Scheiße.
+Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt.
+Unterhaltsam ist sie auf jeden Fall.
+Und bestimmt nicht nur wild.
+[ende wenn]
+[wenn lynn=="" && ankunft<=23:30]
+…
+Ach, Lynn …
+…
+Sie stand da sogar alleine.
+Hätte nur hingehen müssen.
+…
+Musste ihr ja nicht gleich einen Antrag machen.
+…
+Einfach den Stift zurückgeben.
+…
+[ende wenn]
+[wenn lynn=="" && ankunft>23:30]
+…
+Zehn Minuten.
+…
+Beide Male.
+…
+[ende wenn]
+[wenn lynn=="gm_geschaut"]
+…
+Ach, Lynn …
+…
+Dreiundzwanzig Benachrichtigungen.
+…
+Ich weiß nicht mal mehr, was drinstand.
+…
+[ende wenn]
+[wenn lynn=="geschaut"]
+…
+Ach, Lynn …
+…
+Wegen dem Wetter.
+Ich hab wegen dem Wetter aufs Handy geschaut.
+…
+[ende wenn]
+[wenn lynn=="gm"]
+Keine Ahnung, ob das heute schlau war.
+Aber es fühlt sich verdammt gut an.
+Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab.
+Ich hör immer noch, wie sie über Tims Krypto-Ding lacht.
+Ob sie auch noch lacht, wenn er morgen wirklich Millionär ist?
+Naja.
+Manchmal fühlt sich ein Moment einfach unendlich an. Obwohl man weiß, dass er irgendwann aufhören muss.
+Aber vielleicht vergisst man eben genau das.
+…
+Oder will es vergessen.
+Und lässt es einfach zu.
+Auf einmal war es zwei Uhr. Gar nicht gemerkt.
+…
+Aber schön.
+Ich glaub, heute hab ich mal nichts verpasst.
+Egal, was draus wird. Daran werd ich mich erinnern.
+Verdammte Scheiße, aber wenn’s nichts wird …
+…
+dann bleibt das unter uns.
+Ich freu mich so drauf.
+Ich hab jetzt sogar ein bisschen mehr Bock zu lernen.
+Und falls das alles schiefgeht …
+kommt Jonas wieder mit Pizza.
+[ende wenn]
+…
+→ SAMSTAG
+
+--- Szene SAMSTAG ---
+[wenn typ=="afterparty"]
+→ SAMSTAG_1420
+[ende wenn]
+
+======== Kapitel 5 ========
+[Ton STILLE – alles aus]
+[Einblendung] Samstag. 10:32. Noch 46 Stunden.
+[Uhr Sa 10:32]
+[Ton voegel]
+[Ton Raumton tag]
+[Ton display_klick]
+…
+[wenn tanz]
+[ende wenn]
+[Handy-Story] story lena.xo LENA_FEGT 9 Std. | | aufräumen 🥲
+214 neue Nachrichten.
+[Handy-Chat] Jonas: leute gestern 😭😭
+[wenn typ=="gluecklich"]
+[Handy-Chat] Lena: feuerlöscher-mann 🧯😂
+[Handy-Chat] Ben: wer war das eigentlich mit dem feuerlöscher?
+[wenn tanz]
+[Handy-Chat] Lena: DER FORSTER MORITZ 😭🧯
+[sonst]
+[Handy-Chat] Mia: DER FORSTER MORITZ 😭🧯
+[ende wenn]
+[Handy-Chat] Jonas: musst du dabei gewesen sein 😂
+[Handy: ich tippe] war ich nicht. war woanders
+[wenn tanz]
+[Handy-Chat] Mia: ich auch nicht 😭
+[ende wenn]
+[Abzeichen: Musst du dabei gewesen sein]
+→ M4
+[ende wenn]
+[Handy-Chat] Lena: feuerlöscher-mann 🧯😂
+[Handy-Chat] Tim: legendär. einfach legendär
+[wenn tanz]
+[Handy-Chat] Mia: WAS FÜR EIN FEUERLÖSCHER
+[Handy-Chat] Jonas: musst du dabei gewesen sein 😂
+[Handy-Chat] Mia: hau mal raus jetzt 😭
+[Handy-Chat] Ben: wer war das eigentlich mit dem feuerlöscher?
+[Handy-Chat] Jonas: DER FORSTER MORITZ 😭🧯
+[sonst]
+[Handy-Chat] Mia: ich hab immer noch bauchschmerzen vom lachen
+[Handy-Chat] Mia: ich weiß nicht mehr was gestern passiert ist
+[Handy-Chat] Jonas: du warst dabei 😭
+[Handy-Chat] Mia: ja genau das ist ja das problem
+[Handy-Chat] Ben: wer war das eigentlich mit dem feuerlöscher?
+[Handy-Chat] Mia: DER FORSTER MORITZ 😭🧯
+[ende wenn]
+[wenn typ=="zuhause"]
+[wenn weg=="B" && notiz]
+…
+[ende wenn]
+→ M3
+[ende wenn]
+[wenn typ=="party" && ankunft<=23:30 && imBad]
+…
+Ich war da.
+…
+Im Bad.
+…
+[ende wenn]
+→ M4
+
+--- Szene M3 ---
+…
+? „was war mit dem feuerlöscher?? 😂“ -> M3_FRAGEN
+? „Nichts schreiben.“ -> M4
+
+--- Szene M3_FRAGEN ---
+[Handy: ich tippe] was war mit dem feuerlöscher?? 😂
+[Handy-Chat] Jonas: musst du dabei gewesen sein 😂
+[Handy-Chat] Mia: hau mal raus jetzt 😭
+[Abzeichen: Musst du dabei gewesen sein]
+→ M4
+
+--- Szene M4 ---
+…
+? „Anschauen.“ -> M4_ANSCHAUEN wenn typ!="gluecklich"
+? „Anschauen.“ -> M4_ANSCHAUEN wenn typ=="gluecklich"
+? „Nicht.“ -> M4_DANACH
+
+--- Szene M4_ANSCHAUEN ---
+[wenn typ=="gluecklich"]
+~ Der linke ist meiner.
+…
+[ende wenn]
+→ M4_DANACH
+
+--- Szene M4_DANACH ---
+[wenn typ=="zuhause" || typ=="party"]
+→ M4B
+[ende wenn]
+[wenn typ=="gluecklich"]
+[ende wenn]
+→ M5
+
+--- Szene M4B ---
+[wenn lynnGeschrieben]
+[Handy: ich tippe] sorry, war ne blöde frage
+[Handy: ich tippe] hey
+[sonst]
+[wenn typ=="party" && lynn=="" && ankunft>23:30]
+[Handy: ich tippe] du warst schon weg, als ich kam
+[Handy: ich tippe] wie war’s noch bei tim?
+[sonst]
+[Handy: ich tippe] hey, wie war die party noch?
+[wenn typ=="party"]
+[wenn lynn!="gm_geschaut"]
+[Handy: ich tippe] du warst auf einmal weg
+[ende wenn]
+[sonst]
+[Handy: ich tippe] sorry, dass ich nicht da war
+[ende wenn]
+[ende wenn]
+[Handy: ich tippe] hey
+[ende wenn]
+→ M5
+
+--- Szene SAMSTAG_1420 ---
+
+======== Kapitel 5 ========
+[Ton STILLE – alles aus]
+[Einblendung] Samstag. 14:20. Noch 42 Stunden.
+[Uhr Sa 14:20]
+[Ton tinnitus]
+[Ton voegel]
+[Ton Raumton tag]
+~ … mein Kopf …
+…
+~ Perfekter Zustand zum Lernen.
+…
+~ Irgendwas ist halt immer.
+…
+[Handy-Story] story lena.xo LENA_FEGT 13 Std. | | aufräumen 🥲
+[Handy-Chat] Tim: tja. alle wege führen wohl zu tim 😎
+[wenn lynn!=""]
+[Handy-Chat] Tim: oder soll ich eher sagen
+[Handy-Chat] Tim: zu lynn? 😏
+~ … Der Wichser.
+[sonst]
+[ende wenn]
+[Handy-Chat] Mia: ich weiß nicht mehr was gestern passiert ist
+[Handy-Chat] Jonas: du warst dabei 😭
+[Handy-Chat] Mia: ja genau das ist ja das problem
+[Handy-Chat] Lena: wer war eigentlich der feuerlöscher-typ 🧯
+[Handy-Chat] Jonas: MORITZ 😭
+Da hinten. Das bin ich.
+…
+Glaub ich.
+…
+→ M5
+
+--- Szene M5 ---
+[wenn zugesagt && typ=="zuhause"]
+[Handy-Chat] Jonas: du lebst ja noch 😂
+[ende wenn]
+[Handy-Chat] Jonas: na, wie gehts dir? 😄
+?? „Scheiße.“ -> M5_MIES
+?? „Beschissen.“ -> M5_MIES
+?? „Phänomenal.“ -> M5_GUT
+
+--- Szene M5_MIES ---
+[wenn typ=="zuhause"]
+[Handy-Chat] Jonas: hab ich doch gesagt 😂
+[Handy-Chat] Jonas: sag mir nicht, dass du gestern nichts gelernt hast
+…
+[sonst]
+[Handy-Chat] Jonas: haha kenn ich 😂 aber hat sich gelohnt
+[ende wenn]
+→ M5_LENA
+
+--- Szene M5_GUT ---
+[wenn typ=="zuhause"]
+[Handy-Chat] Jonas: ja klar 😂
+[sonst]
+[Handy-Chat] Jonas: gut zu wissen 😏 heute abend gehts weiter
+[ende wenn]
+→ M5_LENA
+
+--- Szene M5_LENA ---
+[wenn typ=="zuhause" && lenaGesendet]
+[Handy-Chat] Lena: danke nochmal für deine nachricht gestern 🥹 hat mich voll gefreut
+[ende wenn]
+[wenn typ=="zuhause" && !lenaGesendet]
+[Handy-Chat] Lena: schade, dass du nicht da warst 🥲 nächstes mal!!
+[ende wenn]
+[wenn typ!="zuhause"]
+[Handy-Chat] Lena: ich hab mich echt gefreut, dass du da warst. wirklich ❤️
+[ende wenn]
+Ich leg das Handy weg. Zwei Tage noch.
+→ SAMSTAGABEND
+
+--- Szene SAMSTAGABEND ---
+[wenn typ=="afterparty"]
+→ UEBER_SONNTAG
+[ende wenn]
+[Ton STILLE – alles aus]
+[Einblendung] Samstag. 23:10. Noch 33 Stunden.
+[Uhr Sa 23:10]
+[Ton Raumton nacht]
+[wenn typ=="zuhause" && weg=="B"]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: 🎥 Video
+[Handy-Chat] Jonas: heute abend gehts weiter 🔥
+[♪ Partymusik „Dance Until Dark“, durchs Telefon]
+[♪ Musik aus]
+[Handy-Story] story x.mia.x SA2 12 Min. | | party nummer 5
+[Uhr So 00:40]
+…
+[sonst]
+[Ton Lampe summt an]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Jonas: 🎥 Video
+[Ton bzzz]
+[Handy-Meldung] Instagram | x.mia.x | x.mia.x hat eine Story gepostet
+? „Story anschauen.“ -> SA_STORY
+? „Weiterlernen.“ -> SA_LERNEN
+[ende wenn]
+→ UEBER_SONNTAG
+
+--- Szene SA_STORY ---
+[Handy-Story] story x.mia.x SA2 12 Min. | | party nummer 5
+→ SA_REST
+
+--- Szene SA_LERNEN ---
+
+--- Szene SA_REST ---
+[Ton handy_ablegen]
+…
+~ Montag.
+[wenn typ=="gluecklich"]
+~ Letzter.
+[sonst]
+~ Meine Entscheidung.
+[ende wenn]
+[Ton Lampe summt aus]
+→ UEBER_SONNTAG
+
+--- Szene UEBER_SONNTAG ---
+[Ton STILLE – alles aus]
+[Ton Regen an]
+[Ton handy_ablegen]
+~ Ein Tag.
+…
+~ Ein Tag reicht.
+…
+~ Muss reichen.
+[Uhr So 09:00]
+→ SONNTAG
+
+--- Szene SONNTAG ---
+[Ton STILLE – alles aus]
+[Einblendung] Sonntag. 09:00. Noch 24 Stunden.
+[Uhr So 09:00]
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+→ SB
+[ende wenn]
+→ SO
+
+--- Szene SO ---
+[Ton Raumton tag]
+[Ton Regen an]
+[wenn typ!="party" || lernstand>=LERN_HOCH]
+[ende wenn]
+[Uhr So 12:40]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | pizza heute? 🍕
+[Handy-Chat] Jonas: pizza heute? 🍕
+[Handy: ich tippe] lern grad
+[Handy-Chat] Jonas: ok 😔 dann montag
+~ Sonntag.
+~ Keiner postet was.
+~ Alle liegen im Bett und bereuen.
+[Ton ausatmen]
+…
+~ Ruhe.
+…
+[wenn typ!="party" || lernstand>=LERN_HOCH]
+[sonst]
+[ende wenn]
+[wenn typ=="zuhause" && weg=="A"]
+…
+~ Kausalität.
+[Ton haken]
+[ende wenn]
+…
+„Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+[Ton PR3_stift]
+Check. Check. Check.
+Es liegt da seit Mittag.
+? „Handy umdrehen.“ -> SO3_UM
+? „Liegen lassen.“ -> SO4
+
+--- Szene SO3_UM ---
+Keine Benachrichtigung.
+Ich leg es wieder hin.
+→ SO4_FOTOS
+
+--- Szene SO4 ---
+
+--- Szene SO4_FOTOS ---
+[Ton bzzz]
+[Handy-Meldung] Instagram | lena.xo | lena.xo hat 12 Fotos gepostet
+[wenn typ=="zuhause"]
+…
+~ Nen Award kriegt sie dafür wahrscheinlich nicht.
+[Abzeichen: Fotograf des Jahres]
+…
+~ Naja.
+…
+[sonst]
+…
+[ende wenn]
+Ich krieg das hin.
+[Ton Uhr tickt an]
+…
+[Ton Uhr tickt aus]
+…
+→ SONNTAGNACHT
+
+--- Szene SB ---
+[Ton Raumton tag]
+[Ton Regen an]
+…
+[wenn notiz]
+…
+[ende wenn]
+„K überweist aus Versehen 500 Euro an B …“
+…
+„K überweist aus Versehen …“
+„K überweist …“
+~ Was war nochmal eine Leistung?
+…
+~ Das wusste ich mal.
+…
+~ Kommt eh nicht dran.
+~ Sonntag.
+~ Keiner postet was.
+~ Alle liegen im Bett und bereuen.
+[Ton ausatmen]
+…
+~ Ruhe.
+…
+[Uhr So 12:40]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | pizza heute? 🍕
+? „Nachschauen.“ -> SB_JONAS
+? „Liegen lassen.“ -> SB_JONAS_LIEGEN
+
+--- Szene SB_JONAS ---
+[Handy-Chat] Jonas: pizza heute? 🍕
+[Handy: ich tippe] lern grad
+[Handy-Chat] Jonas: ok 😔 dann montag
+→ SB_ABEND
+
+--- Szene SB_JONAS_LIEGEN ---
+
+--- Szene SB_ABEND ---
+[Uhr So 22:31]
+[wenn jonasliegen]
+[Handy: ich tippe] lern grad
+[Handy-Chat] Jonas: ok 😔 dann montag
+[ende wenn]
+… Ich krieg das hin.
+→ SONNTAGNACHT
+
+--- Szene SONNTAGNACHT ---
+[Ton STILLE – alles aus]
+[Einblendung] Sonntag. 22:40. Noch 10 Stunden.
+[Uhr So 22:40]
+[Ton Raumton nacht]
+[Ton Lampe summt an]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lena | und diesmal nicht bis 4 uhr lernen 🙄
+[Handy-Chat] Lena: und diesmal nicht bis 4 uhr lernen 🙄
+[Handy-Chat] Lena: du kannst das eh ❤️
+~ Wie die letzten zwei Male.
+[Handy: ich tippe und lösche] Danke, bedeutet mir v
+…
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lerngruppe Schuldrecht | Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
+[Handy-Chat] Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
+[Handy-Chat] Mara: senner fragt angeblich IMMER bereicherungsrecht
+[Handy-Chat] Paul: woher weißt du das
+[Handy-Chat] Mara: hat einer aus dem letzten durchgang gesagt
+…
+~ … aus dem letzten Durchgang.
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+[Ton Herzschlag an]
+[Ton Herzschlag aus]
+[ende wenn]
+…
+[Handy-Chat] Mara: ich schick euch gleich meine
+[Handy-Chat] Mara: 📄 Bereicherungsrecht_komplett.pdf (34 Seiten)
+…
+? „Aufmachen.“ -> SN_AUF
+? „Gruppe stummschalten.“ -> SN_STUMM
+
+--- Szene SN_AUF ---
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+[ende wenn]
+[Uhr So 23:50]
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+~ … kenn ich nicht.
+[sonst]
+~ … Kenn ich. Das hab ich heute durch.
+[ende wenn]
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+~ … nie gehört.
+[sonst]
+~ … Saldotheorie. Hatte ich auch.
+[ende wenn]
+~ … die trollt doch.
+→ SN_BETT
+
+--- Szene SN_STUMM ---
+~ Ich weiß, was ich weiß.
+…
+→ SN_BETT
+
+--- Szene SN_BETT ---
+[Ton Lampe summt aus]
+[Ton lichtschalter]
+[wenn typ=="zuhause" && weg=="A"]
+[Uhr Mo 00:04]
+[Ton display_klick]
+Wecker auf 6:30.
+…
+[Ton STILLE – alles aus]
+[Uhr Mo 06:30]
+[Ton wecker]
+→ EN2
+[ende wenn]
+[Ton Herzschlag an]
+[Uhr Mo 01:12]
+[Ton display_klick]
+Wecker auf 6:30.
+…
+Noch einer auf 6:35.
+…
+Noch einer auf 6:40.
+[wenn typ=="gluecklich"]
+[Ton Herzschlag aus]
+[ende wenn]
+…
+[Uhr Mo 01:47]
+[Ton decke1]
+Ich schau nur, wie spät es ist.
+? „Lesen.“ -> SN_LESEN
+? „Augen zu.“ -> SN_UMDREHEN
+
+--- Szene SN_LESEN ---
+[Handy-Chat] Paul: danke mara 🙏
+[Handy-Chat] Paul: seite 12 check ich nicht
+[Handy-Chat] Mara: saldotheorie?
+[Handy-Chat] Paul: ja
+[Handy-Chat] Mara: auswendig lernen
+[Handy-Chat] Paul: es ist halb 2
+[Handy-Chat] Paul: ich bin so am arsch
+→ SN_SCHLAF
+
+--- Szene SN_UMDREHEN ---
+[Ton decke2]
+→ SN_SCHLAF
+
+--- Szene SN_SCHLAF ---
+…
+~ Noch fünf Stunden.
+~ Wenn ich jetzt einschlafe.
+[wenn typ=="gluecklich"]
+~ Letzter.
+[ende wenn]
+…
+[Ton Herzschlag aus]
+[Ton STILLE – alles aus]
+[Uhr Mo 06:30]
+[Ton wecker]
+[Uhr Mo 06:35]
+[Ton wecker]
+[Uhr Mo 06:40]
+[Ton wecker]
+→ EN2
+
+--- Szene MO_MORGEN ---
+[Ton Raumton tag]
+~ Kaffee. Jacke. Los.
+…
+→ MONTAG
+
+--- Szene EN2 ---
+[wenn typ!="gluecklich" && punkte<=LEISER_BIS]
+[ende wenn]
+[wenn typ!="gluecklich" && punkte>LEISER_BIS]
+[ende wenn]
+[wenn typ=="gluecklich"]
+[ende wenn]
+[wenn !(typ=="zuhause" && weg=="A")]
+→ MO_MORGEN
+[ende wenn]
+→ MONTAG
+
+--- Szene MONTAG ---
+[Ton STILLE – alles aus]
+[Einblendung] Montag. 08:40. Noch 20 Minuten.
+[Uhr Mo 08:40]
+[Ton Halle, viele Leute an]
+…
+Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+…
+[sonst]
+~ Hab ich.
+[ende wenn]
+[wenn paulGeholfen]
+Paul: „Hey! Danke nochmal für Freitag. Fall 12 hab ich nur wegen dir gecheckt.“
+Ich: „Kausalität.“
+Paul: „Ehrenmann.“
+[ende wenn]
+[wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"]
+Die Buchstaben auf den Karteikarten der anderen verschwimmen kurz.
+[ende wenn]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Mama | Viel Erfolg heute, mein Schatz ❤️
+[wenn typ=="gluecklich"]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lynn | viel glück 🍀
+[sonst]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | scheiß nicht zu sehr rein 😂
+[Handy-Meldung] WhatsApp | Jonas | 4,0 🐐
+[ende wenn]
+…
+Senner: „Bitte reinkommen.“
+[Ton schritte_holz]
+[Ton Halle, viele Leute aus]
+[Uhr Mo 08:58]
+[Ton Raumton tag]
+…
+Der Prüfungsraum ist still. Nur Papier und Stifte.
+Aufgabe 1.
+[Ton Raumton aus]
+[Ton Prüfungsraum, Stifte an]
+[Ton stift]
+Blau.
+[wenn typ=="gluecklich"]
+„LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫Lynn
+[sonst]
+„A könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+[ende wenn]
+[wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"]
+[sonst]
+…
+~ Das liegt da vorne. Aus.
+…
+~ … Wo war ich?
+[ende wenn]
+[wenn typ=="party" || typ=="afterparty"]
+Ich denk an den Feuerlöscher.
+[ende wenn]
+[Uhr Mo 11:50]
+Senner: „Noch zehn Minuten.“
+[wenn lynn=="" && ankunft>23:30]
+~ Wie immer.
+[ende wenn]
+[wenn punkte>=2]
+[ende wenn]
+[wenn punkte>=4]
+[ende wenn]
+[wenn punkte>=6]
+[ende wenn]
+[wenn lernstand>=LERN_HOCH]
+Fall drei. Fertig.
+[Ton PR3_stift]
+~ Ich les noch mal drüber.
+…
+~ … Passt.
+[wenn typ=="gluecklich"]
+~ Ich denk an zwei Uhr.
+[ende wenn]
+[Ton stift]
+…
+[ende wenn]
+[wenn lernstand>=LERN_MITTEL && lernstand<LERN_HOCH]
+Fall drei. Halb.
+[Ton PR3_stift]
+…
+~ Eins und zwei sollten passen.
+~ Wird schon.
+[wenn typ=="gluecklich"]
+~ Ich denk an zwei Uhr.
+[ende wenn]
+…
+[ende wenn]
+[wenn lernstand<LERN_MITTEL]
+~ Fall drei fehlt.
+…
+~ Bei eins und zwei steht wenigstens was.
+[Ton PR3_stift]
+…
+~ Zehn Minuten.
+[Ton PR3_stift]
+~ Schreib einfach irgendwas.
+…
+~ Alle guten Dinge sind drei.
+[wenn typ=="gluecklich"]
+~ Ich denk an zwei Uhr.
+[ende wenn]
+[ende wenn]
+[Ton Prüfungsraum, Stifte aus]
+[Ton Halle, viele Leute an]
+[wenn lernstand>=LERN_HOCH]
+~ Ich glaub … das war’s.
+…
+~ Im guten Sinn.
+[ende wenn]
+[wenn typ=="gluecklich" && OPTION_LYNN_UND==1]
+→ ENDE_TWIST
+[ende wenn]
+[wenn punkte<=LEISER_BIS]
+→ ENDE_PIZZA
+[ende wenn]
+→ ENDE_TWIST
+
+--- Szene ENDE_TWIST ---
+[Ton Halle, viele Leute an]
+…
+…
+[Ton Halle, viele Leute aus]
+[Ton Raumton tag]
+Zu Hause …
+…
+Endlich.
+…
+Oh Mann.
+Ich …
+[wenn lernstand>=LERN_HOCH]
+… fass es kaum.
+…
+Ich glaub, es lief gut.
+Und nein, …
+…
+Die letzten zwei Male hab ich mich nicht getraut, das zu sagen.
+[sonst]
+… weiß nicht mal, wie’s gelaufen ist.
+[ende wenn]
+…
+Und jetzt wieder warten, bis –
+[wenn typ!="gluecklich" && punkte>HIER_ODER_DA_BIS]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | bereit für heute abend? 😏
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lenas Geburtstag 🎂 | Tim: 🎥 Video
+[Ton bzzz]
+[Handy-Meldung] Instagram | x.mia.x | x.mia.x hat eine Story gepostet
+[Handy-Chat] Jonas: bereit für heute abend? 😏
+→ TWIST_SCHLUSS
+[ende wenn]
+[Ton bzzz_doppel]
+[wenn typ=="gluecklich" && OPTION_LYNN_UND==1]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Lynn | und? 🙂
+[Handy-Chat] Lynn: und? 🙂
+→ ENDE_LYNN
+[sonst]
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | bereit für heute abend? 😏
+[ende wenn]
+[Handy-Chat] Jonas: bereit für heute abend? 😏
+
+--- Szene TWIST_SCHLUSS ---
+[Handy-Chat] Jonas: du verpasst was.
+[Endtitel: blase]
+→ ENDE
+
+--- Szene ENDE_PIZZA ---
+[Ton Halle, viele Leute an]
+…
+…
+[Ton Halle, viele Leute aus]
+[Ton Raumton tag]
+Zu Hause …
+…
+Endlich.
+…
+Oh Mann.
+Ich …
+[wenn lernstand>=LERN_HOCH]
+… fass es kaum.
+…
+Ich glaub, es lief gut.
+Und nein, …
+…
+Die letzten zwei Male hab ich mich nicht getraut, das zu sagen.
+[sonst]
+… weiß nicht mal, wie’s gelaufen ist.
+[ende wenn]
+…
+Und jetzt wieder warten, bis –
+[Ton tuerklingel]
+Hm?
+[Ton schritte_holz]
+[Ton Raumton aus]
+Jonas: „Für alle Fälle.“
+…
+Jonas: „Bereit für heute Abend?“
+…
+Jonas: „Du verpasst was.“
+[Endtitel: text]
+→ ENDE
+
+--- Szene ENDE_LYNN ---
+[Ton STILLE – alles aus]
+[Einblendung] Montag. 19:30.
+[Uhr Mo 19:30]
+[Ton Restaurant (Lofi + Stimmen) an]
+Lynn: „Und?“
+Ich: „Weiß ich in sechs Wochen.“
+Lynn: „Und gefühlt?“
+Ich: „Gefühlt hab ich an zwei Uhr gedacht.“
+Lynn: „Das kam bestimmt nicht dran.“
+[Ton lynn_lacht1]
+…
+[Ton tasse]
+…
+Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
+Lynn: „Dass du kommst.“
+Ich: „Und gegen wen?“
+Lynn: „Jonas.“
+…
+Lynn: „Ich glaub, der wollte verlieren.“
+…
+Lynn: „Ich wollt dir übrigens schreiben. Zweimal.“
+Ich: „Und?“
+Lynn: „Hab’s wieder gelöscht.“
+Ich: „… Kenn ich.“
+Lynn: „Und Freitag.“
+[Ton Restaurant (Lofi + Stimmen) aus]
+Lynn: „Auf dem Balkon.“
+…
+Lynn: „Denkst du, ich hab’s nicht gemerkt?“
+…
+Lynn: „Ich sag doch.“
+…
+…
+Lynn: „Feigling.“
+…
+[Ton STILLE – alles aus]
+Lynn: „Und …“
+…
+Lynn: „Traust du dich nächstes Mal?“
+…
+Ich: „Ja.“
+[Ton Restaurant (Lofi + Stimmen) an]
+…
+[Ton bzzz]
+[Handy-Meldung] WhatsApp | Jonas | bereit für heute abend? 😏
+Lynn: „Unwichtig?“
+…
+[Handy-Meldung] aus
+Ich: „…“
+[Ton handy_ablegen]
+…
+[Abzeichen: Montagabend]
+[Endtitel: durch]
+→ ENDE
+
+--- Szene ENDE ---

@@ -1,0 +1,68 @@
+# MUSIK-LISTE – „Du verpasst was.“
+
+ÜBER DAS SPIEL
+„Du verpasst was.“ ist eine Visual Novel (Browser, Handy quer oder Laptop, ca. 20 Minuten, mit Kopfhörern gedacht). Sie ist der Kern eines Lernbausteins zum Thema FoMO (Fear of Missing Out) im Fach „Psychologie der Digitalisierung“ an einer Hochschule (KSH München). Spieler sollen FoMO spüren, nicht nur darüber lesen.
+Ich-Erzähler: Jura-Student, Freitagabend, Montag 9 Uhr ist sein dritter und letzter Prüfungsversuch (zweimal 5,0). Sein bester Freund Jonas lädt ihn zu Lenas Geburtstagsparty ein. Dort ist auch Lynn, in die er verliebt ist.
+Bildstil: gemalte, eher dunkle Nachtbilder, Handy-Chats im Bild, Figuren blinzeln.
+
+ABLAUF UND WEGE
+Prolog/Kapitel 1 (Fr 20–21 Uhr): Lernen am Schreibtisch, nachts, ruhig. Jonas schreibt. Rückblende ins Seminar (wie er Lynn kennengelernt hat). Wahl: absagen / „mal schauen“ / zusagen.
+Kapitel 2 (zu Hause, Fr 21–1 Uhr), nur wenn er nicht sofort geht: Handy-Nachrichten, Storys der anderen, irgendwo leiser Bass. Varianten: er bleibt (Weg A), er verliert sich im Handy bis zum „Shutdown“ (Weg B, Überforderung, harter Schnitt in die Stille), oder er bricht spät doch noch auf (Weg zur Party durch die Stadt, Musik wird näher).
+Kapitel 3 (Lenas Party, Fr 21:40–ca. 1 Uhr): Ankunft, Wohnzimmer, Küche (Happy Birthday, Wunderkerzen), Tanzfläche (Mias Lied, Crashout), Balkon mit Lynn (die ruhigste, wichtigste Szene: sitzen auf dem Boden, Zeitraffer, beinahe Arm um sie), Bad (draußen eskaliert ein Feuerlöscher), Abschied (Tim lädt zur Afterparty), Aufräumen mit Lena. Spät-Weg: Tims Afterparty bis 3 Uhr.
+Kapitel 4 (Nacht): zu Hause im Bett, Handy, Storys, Bett-Monolog.
+Kapitel 5 (Samstag, Sonntag): Kater/Ruhe, Lernen oder nicht, Sonntag Regen, Sonntagnacht im Bett, Wecker.
+Montag: Halle, Prüfung, danach eines von drei Enden: Pizza-Ende (Jonas mit Pizza an der Tür), Twist-Ende, Lynn-Ende (Date im Restaurant, warm). Endbildschirm zeigt, was man verpasst hat.
+
+HÖRPROBE (Anhang 2: P1_Anhang2_Musik_Hoerprobe.mp3) (8 Minuten)
+Alle Musikstücke in der Reihenfolge, in der sie im Spiel zum ersten Mal kommen, je 20–40 Sekunden, zwischen den Stücken 1,5 s Stille.
+WICHTIG: Die Ausschnitte sind so abgemischt, wie sie im Spiel klingen (gleiche Lautstärke-Stufe, gleicher Filter, z. B. „dumpf“ = Tiefpass, als käme die Musik durch eine Wand). Die Lautstärken untereinander entsprechen also dem Spiel.
+„Pegel“ = gemessene Lautheit dieses Ausschnitts im Spiel (LUFS, integriert; höher = lauter; -14 ist sehr laut, -40 kaum hörbar). Gemessen, nicht geschätzt.
+
+Nr | Zeit in der Hörprobe | Stück | Wo im Spiel / Stimmung | Datei & Einstellung | Pegel (LUFS) | Spitze (dBFS)
+1 | 0:00–0:25 | Startbildschirm: Party hinter dem Fenster | Startbildschirm und Menü, bevor man tippt | muffled_party.mp3 („Muffled Party“, mccrunchy), Schleife | -15.4 | -8.1
+2 | 0:26–1:06 | Titelmusik „Lost in FOMO“ (Anfang) | Hauptmenü / Vorspann mit Titel | Outro.mp3 ab 0:00 (Royect) | -21.2 | -7.4
+3 | 1:08–1:28 | Bass von irgendwo (Freitag zu Hause) | Kapitel 2 zu Hause, Freitag 21–23 Uhr: irgendwo wird gefeiert, kaum hörbar; ab 23:30 noch leiser | „Dance Until Dark“, stark gedämpft (Tiefpass 110 Hz), Schleife | -38.5 | -26.4
+4 | 1:30–1:50 | Partymusik von draußen (Fenster auf) | Zu Hause: er öffnet das Fenster / Lynns Story mit Party im Hintergrund | party_fern.mp3 („muffled party music“) | -27.0 | -18.4
+5 | 1:51–2:11 | Party auf der Straße, näherkommend | Weg zur Party: Musik wird lauter, je näher er kommt (3 Stufen) | „Dance Until Dark“, Tiefpass 650 Hz, Stufe „strasse3“ | -28.3 | -18.3
+6 | 2:12–2:52 | Partymusik „Dance Until Dark“ + Stimmen | Lenas Party: Ankunft, Wohnzimmer (Hub), Küche, Tanzfläche, Feuerlöscher – Hauptmusik der Party, läuft lange in Schleife | M1_party.mp3 (DJDoblina) + 3 Stimmen-Aufnahmen, Stufe „laut“ | -20.4 | -9.6
+7 | 2:54–3:23 | Happy Birthday (alle singen) | Party Küche (laut) bzw. vom Balkon/Wohnzimmer aus (dumpf); Lena heult dabei | lied.mp3 (Bar-Aufnahme), hier die laute Fassung | -19.0 | -7.8
+8 | 3:24–4:04 | Mias Lied (KI-Song) | Tanzfläche: Mia ruft „DAS IST MEIN LIED!“, Crashout, Lichtshow im Takt; danach Lynn: „Du bist ja doch gekommen.“ | mia_lied.mp3 ab 0:03, Stufe „laut“ | -16.7 | -5.6
+9 | 4:06–4:26 | Balkon: Party durch die Tür | Balkon mit Lynn, Anfang: drinnen läuft die Party weiter, gedämpft; dazu Wind | „Dance Until Dark“, Tiefpass 650 Hz + Wind | -26.0 | -13.2
+10 | 4:28–5:08 | Balkon: „Melancholy Lofi“ (leise) | Balkon: er und Lynn sitzen auf dem Boden, Zeitraffer, Gespräch („Hast du schon was vor?“) – die ruhige, intime Stelle | lofi_melancholy.mp3 (zephiramusic), Stufe „leise“ (Tiefpass 2600 Hz), 2,5 s eingeblendet | -24.0 | -11.7
+11 | 5:09–5:39 | Zweiter Party-Song (Club) + Stimmen | Abschied von der Party: Tim lädt zur Afterparty ein; auch dumpf hinter der Tür im Flur/Treppenhaus | party_club2.mp3 („Club Party Dance“, mondamusic), Stufe „laut“ | -17.7 | -6.8
+12 | 5:40–6:10 | Tims Afterparty „Club Trance“ (leise) | Spät-Weg: Tims Afterparty bis 3 Uhr, erst leise, dann dumpf | tim_party.mp3 (HumanStudioed), Stufe „leise“ | -27.1 | -18.6
+13 | 6:12–6:42 | Restaurant „Lofi Restaurant“ + Stimmen | Lynn-Ende: Date im Restaurant am Montagabend | restaurant_lofi.mp3 (Alex Morgan) + Gemurmel | -19.2 | -7.8
+14 | 6:44–7:24 | Abspann Lynn-Ende „Warm“ | Endbildschirm nach dem Lynn-Ende (gutes Ende) | ende_warm.mp3 (Andrii G.), 2,5 s eingeblendet | -17.1 | -1.9
+15 | 7:25–8:05 | Abspann andere Enden „Lost in FOMO“ ab 1:05 | Endbildschirm aller anderen Enden („Du hast verpasst: …“) | Outro.mp3 ab 1:05 | -21.1 | -8.2
+
+VARIANTEN, DIE NICHT EXTRA IN DER HÖRPROBE SIND
+- Partymusik „durchs Telefon“ (dünn, leise): wenn Jonas um 23:40 anruft und er zu Hause ist; dabei auch Happy Birthday durchs Telefon. Und Samstagabend, wenn jemand anruft.
+- Partymusik „dumpf“ (durch die Wand): im Bad. Happy Birthday „dumpf“: vom Wohnzimmer/Balkon aus, wenn er nicht in der Küche ist.
+- Club-Song „dumpf“: Flur/Treppenhaus beim Gehen.
+- Partymusik „leise“: beim Aufräumen mit Lena am Ende der Party (Musik ist leiser, „als ich sie mir vorgestellt hab“).
+- Mias Lied „dumpf“ und „leise“, dann ausgeblendet, als Lynn plötzlich vor ihm steht.
+- Übergänge: meistens weiches Ausblenden (ca. 1,2 s), bei „langsam“ ca. 4 s.
+- Musikfreie Strecken: Prolog, Kapitel 1, große Teile von Kapitel 2 (nur Raumton/Bass), ganze Nacht, Samstag, Sonntag (Regen), Montag (Halle, Prüfung). Musik gibt es also fast nur auf der Party und an Anfang/Ende.
+
+MUSIK-ABLAUF IM SPIEL (chronologisch, mit Uhrzeit im Spiel)
+Startbildschirm: gedämpfte Party hinter dem Fenster (1) → Menü/Vorspann: „Lost in FOMO“ (2)
+Fr 20:04 Prolog: keine Musik, Lampe summt, Uhr tickt
+Fr 21:07 Seminar-Rückblende: keine Musik, Seminar-Raumton
+Fr ab 21:30 zu Hause: Bass von irgendwo (3), Bass von oben, als die Mitbewohnerin geht; Fenster auf: Party von draußen (4); Lynns Story: Party fern
+Fr 23:40 Anruf von Jonas: Party + Happy Birthday durchs Telefon
+Weg B: Rauschen/Piepen steigt bis zum Shutdown, dann Stille
+Aufbruch, Weg durch die Stadt: Party fern → Straße 2/3/4 (5), immer näher; Umdrehen: langsam aus
+Party Ankunft, Hub, Küche, Tanzfläche: „Dance Until Dark“ laut (6); Küche: Musik leise + Happy Birthday (7) laut, danach Party wieder laut
+Tanzfläche: Musik mittel → laut → aus → Mias Lied (8) laut → dumpf → leise → stumm (Lynn erscheint) → Party laut + Happy Birthday dumpf
+Balkon: Party durch die Tür (9) + Wind → langsam aus → „Melancholy Lofi“ leise (10), als sie sich hinsetzen → langsam aus vor dem Abschied
+Bad: Party dumpf; Feuerlöscher: Party laut
+Abschied: Party laut → Club-Song dumpf/laut (11) bei Tim → dumpf im Flur
+Aufräumen mit Lena: Party leise → aus
+Spät-Weg Tims Afterparty: „Club Trance“ leise (12), dann dumpf → aus, Stille
+Nacht, Samstag, Sonntag, Montag: keine Musik
+Lynn-Ende: Restaurant-Lofi (13) → Abspann „Warm“ (14)
+Andere Enden: Abspann „Lost in FOMO“ ab 1:05 (15)
+
+NICHT IM SPIEL, ABER VORHANDEN
+- „Late Night Breeze“ (M3_spaet.mp3) war früher die Afterparty-Musik, ersetzt durch „Club Trance“.
+- Patricks eigener Vorschlag: „Fortis – U-Turn (Instrumental)“. Ihm gefällt eine Stelle mit 3 mittellangen und 1 längeren, absteigenden Tönen; der Platz im Spiel ist noch offen. (Datei lädt Patrick selbst hoch.)
