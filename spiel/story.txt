@@ -1920,6 +1920,8 @@ Mia: „Party Nummer vieeer.“
 @bild N14
 @loop wind an
 @setze knopfB = knopf
+# Gemini-Prüfung 28.11. (Punkt 14): kurz auf dem Balkon ankommen, bevor sie redet
+@warte .7
 Lynn: „Du bist ja doch gekommen.“
 …
 Lynn: „Jetzt bin ich ’nen Zehner reicher.“
@@ -2187,8 +2189,9 @@ Lynn: „Warte.“
 Lynn: „Dritter Versuch.“
 Lynn: „Wie viele hast du denn noch?“
 Ich: „Letzter.“
-… !3
+# Gemini-Prüfung 28.11. (Punkt 8): sie wird sofort ernst, nicht erst nach der Pause
 @bild LNSe gesicht
+… !3
 Lynn: „Oh.“
 … !2
 Lynn: „Und dann stehst du hier. Auf einem Balkon.“
@@ -2199,7 +2202,8 @@ Lynn: „Bereust du’s?“
 @bild LNSe gesicht
 Ich: „Frag mich Montag.“
 … !3
-@bild LNSl2 gesicht
+# Gemini-Prüfung 28.11. (Punkt 3): kein Grinsen beim Becherdrehen, bei den zwei bitteren Witzen nur kleines Lächeln (LNSl1)
+@bild LNSn gesicht
 Sie dreht ihren Becher in der Hand.
 Lynn: „Hm.“
 … !3
@@ -2208,14 +2212,14 @@ Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“
 Lynn: „Erste Beziehung. Drei Jahre.“
 Ich: „Shit.“
 … !2
-@bild LNSl2 gesicht
+@bild LNSl1 gesicht
 Lynn: „Und ich hatte noch drei Kapitel.“
 … !2
 @bild LNSt gesicht
 Lynn: „Sie hat die ganze Nacht geheult.“
 Lynn: „Was hätte ich machen sollen.“
 … !2
-@bild LNSl2 gesicht
+@bild LNSl1 gesicht
 Lynn: „Hättest sie hören müssen.“
 @bild LNSn gesicht
 … !3
@@ -2248,6 +2252,9 @@ Tim!: „Lynn! Wir gehen!“
 # V9.1 (Patrick 25.11.): sie winkt drinnen ab
 @bild N14w gesicht
 Lynn: „Geht schon mal.“
+# Gemini-Prüfung 28.11. (Punkt 9): Hand nicht 7 s oben eingefroren
+@warte .8
+@bild N14d gesicht
 … !3
 # V8.8 (7c): Balkonboden mit großem Fenster, drinnen bewegt sich die Party (Video-Schleife)
 @effekt waermer
@@ -2263,7 +2270,7 @@ Irgendwann sitzen wir auf dem Boden.
 @leer
 @warte 4.5
 @bild N34Z3 langsam
-@warte 5
+@warte 4
 # Patrick 28.11.: beim Warten verblasst die Farbe leise (ca. ein Drittel weniger), kommt mit dem Handy-Moment zurück
 @effekt farbe .86 8
 # V9.0 (Patrick 25.11.): er will den Arm um sie legen, traut sich nicht – kurz, dann zurück und länger bleiben, bis sich die Party leert
@@ -2276,9 +2283,8 @@ Irgendwann sitzen wir auf dem Boden.
 @warte 3.5
 @effekt farbe .66 5
 @warte 3
-@bild N34v sehrlangsam
-@warte 3
-@effekt farbe 1 1.2
+# Gemini-Prüfung 28.11. (Punkt 1): kein Überblenden mehr auf N34v (anderer Blickwinkel, die beiden standen vertauscht → vier Geisterfiguren)
+@effekt farbe 1 2.5
 @uhr Sa 00:20
 …
 @ton bzzz
@@ -2301,6 +2307,9 @@ Lynn sagt nichts mehr. Sie schaut in die Stadt.
 # V8.7 (D17)
 Irgendwann steht sie auf.
 Lynn: „Ich geh mal rein.“
+# Gemini-Prüfung 28.11. (Punkt 10): sie geht weg, Bild bleibt nicht stehen
+@warte .6
+@schwarz langsam
 … !2
 @uhr springe Sa 00:40
 -> ABSCHIED_A
@@ -2477,7 +2486,12 @@ Jonas wischt sich die Augen. Keiner erklärt’s mir. !2
 @warte 2.2
 @party an
 @musik party laut
-@bild A1
+# Gemini-Prüfung 28.11. (Punkt 2): auf A1 steht Lynn noch draußen am Geländer – wenn sie schon reingegangen ist, gleich A1W
+@wenn lynn=="gm_geschaut"
+  @bild A1W
+@sonst
+  @bild A1
+@ende
 # Patrick 26.11. (A20, okay): er sagt es laut, Jonas antwortet darauf
 Ich: „So, Leute …“
 … !1.2
@@ -2509,8 +2523,11 @@ Ich: „Ich will aber nicht nach scheiß Rom. Ich will einfach nach Hause.“
 @bild N17
 @musik club dumpf
 Fast draußen.
-@ton! badtuer
+# Gemini-Prüfung 28.11. (Punkt 5): @ton! wartete die ganze Tondatei ab (11 s Stillstand) – jetzt 2 s, N18 bleibt sichtbar
+@ton badtuer
+@warte 2
 @bild N18
+@warte 1.5
 @wenn lynn=="gm_geschaut"
   # V8.7 (D17): nach dem Schweigen auf dem Balkon – gedämpft
   @bild N19n

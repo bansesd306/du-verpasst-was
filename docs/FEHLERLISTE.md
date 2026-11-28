@@ -290,3 +290,6 @@ Aus den Entscheidungslisten: „Ich freu mich so drauf“ streichen · „war ic
 - Mund: kein Auf-zu-Klappen mehr, wie bei Mia offen beim Reden, in Pausen weich zu (0,2 s). Beweis `audit/fehler/LYNN_HINTERGRUND/mund_im_video.jpg`.
 - Standard `lynnStil` = B (Zuhör-Mimik, kein Ranzoomen, keine automatischen Nahaufnahmen).
 - Rückfall-Prüfung `audit/rueckfall/nachher_lynn_v97/`: 19/19 grün. Test-Link Version 6.
+
+### Gemini-Prüfung Lynn-Szene (28.11. ~24 Uhr)
+Geminis 14 Punkte am Video geprüft: umgesetzt 1 (N34v-Überblendung raus), 2 (A1W statt A1, wenn Lynn schon drin), 3 (kein Grinsen beim Becher, LNSl1 statt LNSl2), 4 (Totale↔Nahaufnahme bei Lynn immer Schnitt, engine.js), 5 (Badtür 2 s statt 11 s, N18 1,5 s), 8 (LNSe direkt nach „Letzter.“), 9 (Winkehand runter), 10 (Schwarz nach „Ich geh mal rein.“), 14 (0,7 s Ankommen). Teilweise: 6 (Nahaufnahmen ohne Mund), 7 (1 s kürzer), 11 (Philips kurze Lacher bleiben). Nicht: 12, 13. Beweis `audit/fehler/LYNN_HINTERGRUND/gemini_punkte_nachher.jpg`, Rückfall `audit/rueckfall/nachher_gemini_lynn/` 19/19 grün. Prüfpakete: `tools/gemini_pruefszene.py`, Dateien in `/mnt/project-files/gemini/pruefung/`.
