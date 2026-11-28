@@ -284,3 +284,9 @@ Aus den Entscheidungslisten: „Ich freu mich so drauf“ streichen · „war ic
 - **24.11.-Testbericht** (Thread „Fehler aus Testbericht“) liegt nur als Zusammenfassung im Projektgedächtnis vor (Sperrbildschirm, Wecker, 214-Flut, Shutdown, Stift, Stempel, Fenster K12, Karussell, LIVE3z = „umgesetzt“). Falls Patrick den Originaltext hat: nachtragen.
 - **Protokoll-Flaggen aus der Claude-App** (nur Start-Eintrag gespeichert) fehlen komplett; nur Samsung-Browser-Sitzungen sind vollständig.
 - Mehrere „B?“ sind nie vom Fehler-Entdecker erneut geprüft worden. Genau dafür die Rückfall-Prüfung.
+
+### Nachtrag 28.11. ~23:30 (Philip): Lynn-Hintergrund, Mund, Stil
+- Hintergrund: alle Lynn-Totalen bekommen exakt denselben Hintergrund (leerer Balkon N15), nur Lynn selbst wird eingesetzt (`proc/v97_lynnhintergrund.py`). Im Spiel gemessen: Himmel/Geländer zwischen 10 Posen ≤ 1,5 Tonwerte. Beweis `audit/fehler/LYNN_HINTERGRUND/im_spiel_v97.jpg`.
+- Mund: kein Auf-zu-Klappen mehr, wie bei Mia offen beim Reden, in Pausen weich zu (0,2 s). Beweis `audit/fehler/LYNN_HINTERGRUND/mund_im_video.jpg`.
+- Standard `lynnStil` = B (Zuhör-Mimik, kein Ranzoomen, keine automatischen Nahaufnahmen).
+- Rückfall-Prüfung `audit/rueckfall/nachher_lynn_v97/`: 19/19 grün. Test-Link Version 6.
