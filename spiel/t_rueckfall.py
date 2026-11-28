@@ -1,0 +1,194 @@
+# Rückfall-Prüfung: prüft bei JEDER Version alle Fehler aus docs/FEHLERLISTE.md, die sich automatisch prüfen lassen.
+#   python3 t_rueckfall.py [--port 8765] [--k 3] [--aus ORDNER] [WEG …]
+# Voraussetzung: Server läuft (cd spiel/dist && python3 -m http.server 8765), dist ist gebaut (python3 build.py).
+# Ablauf: 1) feste Regeln am Skript (story.txt, bilder.js)  2) alle Wege aus t8.py im Schnelldurchlauf, Handy-Übergänge
+# trotzdem animiert, Bildschirm wie Patricks Samsung quer (833×385); der Mitschreiber t_rueckfall_rec.js meldet Verstöße.
+# Ergebnis: Tabelle Fehler-Nr → GRÜN/ROT (Konsole + ORDNER/ergebnis.md + ergebnis.json).
+# Neue Meldung von Patrick = neue Regel (hier: REGELN + Prüfung; im Spiel: t_rueckfall_rec.js).
+import asyncio, sys, json, re, os, random, time, pathlib
+from playwright.async_api import async_playwright
+H = pathlib.Path(__file__).parent
+args = sys.argv[1:]
+def opt(n, d):
+    if n in args: i = args.index(n); v = args[i + 1]; del args[i:i + 2]; return v
+    return d
+PORT = int(opt('--port', '8765')); K = int(opt('--k', '3')); AUS = opt('--aus', str(H.parent / 'audit' / 'rueckfall' / time.strftime('%Y%m%d_%H%M')))
+SRC = pathlib.Path(opt('--src', str(H)))
+ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']
+# H30: Stellen, die t8 nie spielt (dort verboten): Live-Kommentar löschen, nachts „Augen zu.“ (SN_UMDREHEN)
+IMMER = {'X1_live_loeschen': [('Löschen.', 870, 900)],   # nur beim Live-Kommentar (sonst löscht er jeden Chat-Entwurf → Endlosschleife)
+         'X2_augen_zu': ['Augen zu.'], 'X3_umdrehen_hin': ['Umdrehen', 'Doch hin.']}
+SZ['X1_live_loeschen'] = SZ['B1_bleiben_senden']; SZ['X3_umdrehen_hin'] = SZ['B4_frueh_hin']; SZ['X2_augen_zu'] = SZ['B3_bleiben_spaeter']
+WEGE = args or list(SZ)
+H32_ERLAUBT = set()   # Zeilen, die absichtlich mehrfach kommen (Unterprogramme, Schleifen) – nach Prüfung eintragen
+W, Hh = 833, 385
+
+REGELN = {
+ 'W01': 'Stumm-Menü/-Dialog der Gruppe blitzt bei keinem Chat-Öffnen auf; keine versteckte Handy-Ebene wird durch eine Animation sichtbar',
+ 'W02': 'Stift-Rückblende: kein Lynn-Nahbild (N38c, N38n, LP6, LP10) – im Skript und beim Spielen',
+ 'W03': 'Tag↔Nacht-Wechsel und Zeitsprünge (≥ 1,5 h) nie als harter Schnitt: Schwarz/Karte dazwischen oder langsame Blende',
+ 'W04': 'Nie dreimal Blinzeln innerhalb 1,5 s',
+ 'W05': 'Lenas Live-Mund wechselt höchstens alle 0,56 s (vorher 0,28 s)',
+ 'W06': 'Handy in der Hand → im Bild liegt es nicht noch sichtbar (Bett/Tisch)',
+ 'W07': 'Uhr ab 20:00 oder vor 06:00 → kein Tag-Bild',
+ 'W08': 'Nie dieselbe Musik doppelt, nie zwei Musikstücke länger als 3 s übereinander',
+ 'W09': 'Handy stumm → kein Melde-/Vibrationston; Handy schon in der Hand → kein Vibrieren/Meldeton bei jeder neuen Nachricht',
+ 'W10': 'Akku Montag 06:40 ≥ 95 % (lädt über Nacht)',
+ 'W11': 'Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett',
+ 'W12': 'Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle',
+ 'DATEIEN': 'Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)',
+ 'H26': 'Die Uhr läuft nie rückwärts (23:51 → 23:50)',
+ 'H30': 'Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler',
+ 'H05': 'In Gruppen-Chats bleiben die Haken grau',
+ 'H32': 'Kein Erzähltext zweimal auf demselben Weg (C5: nach „Umdrehen“ → „Doch hin“ kam der Laufweg doppelt)',
+ 'H25': 'Story-Herz ist bei jeder neuen Story wieder leer',
+ 'JS':  'Keine JavaScript-Fehler, kein Hänger, jeder Weg kommt bis zum Abzeichen-Bildschirm',
+}
+
+def statisch():
+    st = (SRC / 'story.txt').read_text(encoding='utf-8'); bj = (SRC / 'bilder.js').read_text(encoding='utf-8')
+    r = {}
+    # W02: Bildfolge der Stift-Rückblende
+    m = re.search(r'^== SEMINAR_FLASHBACK\n(.*?)^== ', st, re.S | re.M); blk = m.group(1) if m else ''
+    codes = re.findall(r'^\s*@bild\s+(\S+)', blk, re.M)
+    schlecht = [c for c in codes if c in ('N38c', 'N38n', 'LP6', 'LP10')]
+    r['W02'] = (not schlecht, f'Bildfolge: {" → ".join(codes)}' + (f'  VERBOTEN: {schlecht}' if schlecht else ''))
+    # W12: Abzeichen
+    liste = [x.strip() for x in re.search(r'^@abzeichenliste (.*)$', st, re.M).group(1).split('|')]
+    vergeben = set(re.findall(r'^\s*@abzeichen!?\s+([^|\n]+?)\s*(?:\|.*)?$', st, re.M)) | {'Leiser', 'Blaues Licht', 'Montagabend'}
+    stil = set(re.findall(r"^\s*'([^']+)':\s*\[", bj[bj.index('const ABZ_STIL'):], re.M))
+    fehlt_liste = sorted(vergeben - set(liste)); nie = sorted(set(liste) - vergeben); fehlt_stil = sorted(set(liste) - stil); extra_stil = sorted(stil - set(liste))
+    ok = not fehlt_liste and not nie and not fehlt_stil
+    r['W12'] = (ok, f'{len(liste)} in der Liste, {len(vergeben)} vergeben, {len(stil)} mit Symbol' + (f'; vergeben, aber nicht gelistet: {fehlt_liste}' if fehlt_liste else '') + (f'; gelistet, nie vergeben: {nie}' if nie else '') + (f'; ohne Symbol: {fehlt_stil}' if fehlt_stil else '') + (f'; Symbol ohne Listeneintrag: {extra_stil}' if extra_stil else ''))
+    # W11: Sonntag Weg B – erstes Bild in == SB muss ein Schreibtisch-Bild sein
+    m = re.search(r'^== SB\n(.*?)^== ', st, re.S | re.M); sb = m.group(1) if m else ''
+    b1 = (re.findall(r'^\s*@bild\s+(\S+)', sb, re.M) or ['?'])[0]
+    tisch = bool(re.search(r'^\s*' + re.escape(b1) + r':\s*\{[^\n]*tisch:\s*true', bj, re.M))
+    r['W11'] = (tisch, f'So 09:00 Weg B/Afterparty: erstes Bild {b1} ({"Schreibtisch" if tisch else "KEIN Schreibtisch"})')
+    # DATEIEN (T08, T23, B-Platzhalter): jedes Bild, jeder Ton, jede Schleife im Skript gibt es wirklich
+    bilder = dict(re.findall(r'^\s*"?([A-Za-z0-9_]+)"?\s*:\s*\{\s*datei:\s*"([^"]*)"', bj, re.M))
+    alle_b = set(re.findall(r'^\s*"?([A-Za-z0-9_]+)"?\s*:\s*\{', bj[:bj.index('const TOENE')], re.M))
+    toene_blk = bj[bj.index('const TOENE'):]; toene_blk = toene_blk[:toene_blk.index('\n};')]
+    toene = {}
+    for k, v in re.findall(r'(?:^\s*|[,{]\s*)"?([A-Za-z0-9_]+)"?\s*:\s*(\{[^}]*\}|"[^"]*")', toene_blk, re.M):
+        d = re.search(r'datei:\s*"([^"]*)"', v) if v.startswith('{') else re.match(r'"([^"]*)"', v)
+        toene[k] = d.group(1) if d else ''
+    au = (SRC / 'audio.js').read_text(encoding='utf-8'); loops = set(re.findall(r'^\s*([a-z_]+):\s*(?:\[\[|\'[a-z]+\')', au[au.index('const LOOPS'):au.index('const AUSKLANG')], re.M))
+    m_b = re.search(r'const BASS_VOL = \{([^}]*)\}', au); loops |= set(re.findall(r'([a-z_]+):', m_b.group(1))) if m_b else set()   # Partybass: eigener Kanal (W08)
+    dist = SRC / 'dist'; probleme = []
+    for z, l in enumerate(st.split('\n'), 1):
+        l = l.strip()
+        m = re.match(r'@(bild|zeitraffer)\s+(.*)', l)
+        if m:
+            for c in (m.group(2).split()[:1] if m.group(1) == 'bild' else m.group(2).split()):
+                if c not in alle_b: probleme.append(f'z{z} Bild {c} fehlt in bilder.js')
+                elif c in bilder and bilder[c] and not (dist / bilder[c]).exists(): probleme.append(f'z{z} Bilddatei {bilder[c]} fehlt')
+        m = re.match(r'@ton!?\s+(\S+)', l)
+        if m and m.group(1) not in ('aus',):
+            k = m.group(1)
+            if k not in toene: probleme.append(f'z{z} Ton {k} fehlt in TOENE')
+            elif not toene[k]: probleme.append(f'z{z} Ton {k} hat keine Datei (stumm)')
+            elif not (dist / toene[k]).exists(): probleme.append(f'z{z} Tondatei {toene[k]} fehlt')
+        m = re.match(r'@loop\s+(\S+)', l)
+        if m and m.group(1) not in loops: probleme.append(f'z{z} Schleife {m.group(1)} fehlt in audio.js')
+    r['DATEIEN'] = (not probleme, f'{len(probleme)} Probleme' + (': ' + '; '.join(probleme[:12]) if probleme else ''))
+    return r
+
+async def browser_statisch(pg):
+    r = {}
+    a = await pg.evaluate("Spiel.akku(3*1440+400)")
+    r['W10'] = (a >= 95, f'Akku Mo 06:40 = {a} %')
+    ms = await pg.evaluate("Handy.LIVE_MUND_MS || 280")
+    r['W05'] = (ms >= 560, f'Lenas Live-Mund: {ms} ms pro Phase')
+    return r
+
+async def spiel(pg, prefs, immer=()):
+    prefs = list(prefs); rnd = random.Random(7); log = []
+    await pg.evaluate("Spiel._debug.setSchnell(true)")
+    await pg.evaluate("Spiel._debug.neustart()"); await pg.evaluate("Spiel._debug.nullTexte()")
+    stand, alt = 0, None
+    for t in range(6000):
+        st = await pg.evaluate("""()=>({s:[...document.querySelectorAll('.schirm.an, #zimmer.an .schirm2.an')].map(x=>x.id), b:[...document.querySelectorAll('#wahl button')].map(x=>x.textContent), nr:Spiel._debug.aktuell?Spiel._debug.aktuell.nr:-1})""")
+        if 'z-s-abz' in st['s']:
+            return {'ok': True, 'pfad': await pg.evaluate("Spiel.pfad.join(' → ')"), 'wahlen': log}
+        if st['s']:
+            await pg.evaluate("()=>{const s=document.querySelector('.schirm.an button, #zimmer.an .schirm2.an button'); if(s) s.click();}"); await pg.wait_for_timeout(300)
+        elif st['b']:
+            o = st['b']; zl = st['nr'] + 1; i = next((o.index(x if isinstance(x, str) else x[0]) for x in immer if (x if isinstance(x, str) else x[0]) in o and (isinstance(x, str) or x[1] <= zl <= x[2])), None)
+            if i is None: i = o.index(prefs.pop(0)) if prefs and prefs[0] in o else None
+            if i is None: ok = [k for k, x in enumerate(o) if x not in VERBOTEN]; i = rnd.choice(ok) if ok else 0
+            log.append(o[i]); await pg.evaluate(f"document.querySelectorAll('#wahl button')[{i}].click()"); await pg.wait_for_timeout(60)
+        else:
+            await pg.evaluate("Spiel._debug.tippen()")
+        await pg.wait_for_timeout(20)
+        stand = stand + 1 if st['nr'] == alt else 0; alt = st['nr']
+        if stand > 400: return {'ok': False, 'pfad': f'HAENGT bei Zeile {st["nr"]+1}', 'wahlen': log}
+    return {'ok': False, 'pfad': 'TIMEOUT', 'wahlen': log}
+
+async def lauf(b, namen, out, rec):
+    for n in namen:
+        ctx = await b.new_context(viewport={'width': W, 'height': Hh}, device_scale_factor=1)
+        await ctx.add_init_script(rec)
+        pg = await ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(f'PAGEERROR: {e}'))
+        await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(500)
+        await pg.mouse.click(W // 2, Hh // 2); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1500)
+        if 'statisch' not in out: out['statisch'] = await browser_statisch(pg)
+        t0 = time.time(); r = await spiel(pg, SZ[n], IMMER.get(n, ()))
+        rf = await pg.evaluate("({v:__RF.verstoesse, z:__RF.zaehler, frames:__RF.frames, toene:__RF.toene.length, fehler:__RF.fehler||'', ev:__RF.ereignisse.filter(e=>e.typ==='bild').length, flog:Spiel._debug.fehlerLog.slice(0,5), besucht:[...Spiel._debug.besuchtL], tz:__RF.ereignisse.filter(e=>e.typ==='text').map(e=>[e.z,e.x])})")
+        r.update(rf); r['errs'] = errs[:5]; r['sek'] = round(time.time() - t0)
+        out[n] = r
+        print(f"{n}: {'ok' if r['ok'] else r['pfad']} · {r['sek']} s · {len(rf['v'])} Verstöße · {rf['frames']} Frames · {rf['ev']} Bilder", flush=True)
+        await ctx.close()
+
+async def main():
+    os.makedirs(AUS, exist_ok=True)
+    rec = (H / 't_rueckfall_rec.js').read_text(encoding='utf-8')
+    ergebnis = {'statisch_skript': statisch()}
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
+        out = {}; grp = [WEGE[i::K] for i in range(K)]
+        await asyncio.gather(*[lauf(b, g, out, rec) for g in grp if g])
+        await b.close()
+    ergebnis['statisch_browser'] = out.pop('statisch', {}); ergebnis['wege'] = out
+    # ---- auswerten ----
+    funde = {k: [] for k in REGELN}
+    for n, r in out.items():
+        for v in r['v']: funde.setdefault(v['regel'], []).append(dict(v, weg=n))
+        if not r['ok']: funde['JS'].append({'weg': n, 'text': r['pfad']})
+        for e in r['errs'] + [str(x)[:200] for x in r['flog']]: funde['JS'].append({'weg': n, 'text': e})
+        if r.get('fehler'): funde['JS'].append({'weg': n, 'text': 'Mitschreiber: ' + r['fehler']})
+    # H32: derselbe Erzähltext (gleiche Skriptzeile) zweimal auf einem Weg = Szene doppelt durchlaufen (C5 „Kalt…“/„Ich hör schon die Musik.“)
+    for n, r in out.items():
+        gesehen = {}
+        for z, x in r.get('tz', []):
+            if re.fullmatch(r'[~\s]*…[\s!0-9.]*', x or ''): continue   # reine Pause „…“ ist kein Text
+            if z in gesehen and z not in H32_ERLAUBT: funde.setdefault('H32', []).append({'weg': n, 'text': f'z{z} zweimal: {x[:50]}'})
+            gesehen[z] = 1
+    besucht = set(x for r in out.values() for x in r.get('besucht', []))
+    fehlt = [l for l in ('S4_LIVE_LOESCHEN', 'SN_UMDREHEN') if l not in besucht]
+    if fehlt: funde['H30'] = [{'weg': '-', 'text': 'nie besucht: ' + ', '.join(fehlt)}]
+    ergebnis['nicht_besucht'] = sorted(set(ns.get('ALLE_LABELS', [])) - besucht)
+    tab = []
+    for k, beschr in REGELN.items():
+        st = ergebnis['statisch_skript'].get(k) or ergebnis['statisch_browser'].get(k)
+        f = funde.get(k, [])
+        gruen = not f and (st is None or st[0])
+        dyn = ''
+        if f:
+            # gleiche Meldung über Wege zusammenfassen
+            grp = {}
+            for v in f: grp.setdefault(v['text'], []).append(v)
+            dyn = '; '.join(f"{t} [{', '.join(sorted({x['weg'] for x in vs}))}{' · ' + (vs[0].get('s') or '') + ' z' + str(vs[0].get('z')) if vs[0].get('z') else ''}]" for t, vs in list(grp.items())[:8]) + (f' … (+{len(grp)-8})' if len(grp) > 8 else '')
+        tab.append((k, 'GRÜN' if gruen else 'ROT', beschr, (st[1] + ' ' if st else '') + dyn, len(f)))
+    zeilen = ['| Fehler | Ergebnis | Regel | Befund |', '|---|---|---|---|'] + [f'| {k} | {"🟢 GRÜN" if g == "GRÜN" else "🔴 ROT"} | {b} | {d.strip() or "–"} |' for k, g, b, d, _ in tab]
+    wege = [f"- {n}: {'bis zum Ende' if r['ok'] else r['pfad']} ({r['sek']} s, {len(r['v'])} Verstöße, {r['frames']} Bildschirm-Frames geprüft, {r['ev']} Bildwechsel, {r['toene']} Töne)" for n, r in sorted(out.items())]
+    zus = {}
+    for r in out.values():
+        for k, v in r['z'].items(): zus[k] = zus.get(k, 0) + v
+    md = f"# Rückfall-Prüfung {time.strftime('%d.%m.%Y %H:%M')}\n\n" + '\n'.join(zeilen) + f"\n\n## Wege ({len(out)})\n" + '\n'.join(wege) + f"\n\n## Zähler (Hinweise, kein Fehler)\n{json.dumps(zus, ensure_ascii=False)}\n"
+    open(f'{AUS}/ergebnis.md', 'w').write(md); json.dump({'tabelle': tab, 'funde': funde, 'ergebnis': ergebnis}, open(f'{AUS}/ergebnis.json', 'w'), ensure_ascii=False, indent=1, default=str)
+    print('\n'.join(zeilen)); print(f'\n{sum(1 for t in tab if t[1]=="GRÜN")} von {len(tab)} grün → {AUS}/ergebnis.md')
+
+asyncio.run(main())

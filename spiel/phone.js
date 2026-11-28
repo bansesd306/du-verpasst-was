@@ -91,6 +91,9 @@ const Handy = (() => {
   let gruppe = { name: 'Gruppe', mitglieder: 'Jonas, Lena, Tim' };
   let offen = false, app = null, aktChat = null, notifs = [], callTimer = null, klingelt = false, hGen = 0, tippKnoten = null;
   const warteZ = (f, r) => { if (!Spiel.schnell) return warte(r); Spiel._debug && Spiel._debug.vzPlus((r - f) / 1000); return warte(f); };
+  // W09 (28.11., Patrick: „Nachrichtenton bei jeder Nachricht“): hat er das Handy schon in der Hand, vibriert/klingelt es nicht bei jeder neuen Meldung.
+  //   Nur wenn das Handy weg ist (zu oder runtergenommen), meldet es sich. Vom Skript gewollte Töne (@ton bzzz) bleiben. Prüfung: t_rueckfall.py Regel W09.
+  const meldeBzzz = o => { if (offen && !el.classList.contains('weg')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, o)); };
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
@@ -227,7 +230,7 @@ const Handy = (() => {
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
-    const mitAnim = APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && !Spiel.schnell && !el.classList.contains('weg');
+    const mitAnim = APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
@@ -463,7 +466,7 @@ const Handy = (() => {
       while (true) {
         const n = $('.sp-notifs .nk'); if (!n) break;
         this._wegKarte(n); n.classList.add('wisch'); Ton.spiele('whoosh_kurz', { vol: .18, rate: 1.6 }); await warteZ(60, tempo); n.remove();
-        if (neu.length && Math.random() < .75) { const [a, t, x] = neu.shift(); this.benachrichtigung(a, t, x); Spiel.bzzz({ leise: true }); await warteZ(60, 220); }
+        if (neu.length && Math.random() < .75) { const [a, t, x] = neu.shift(); this.benachrichtigung(a, t, x); meldeBzzz({ leise: true }); await warteZ(60, 220); }
         tempo = Math.max(170, tempo * .78);
       }
       await warteZ(60, 300);
@@ -563,7 +566,15 @@ const Handy = (() => {
     },
     async liveDrehen(code) { const b = $('[data-app=live] .lv-bild'); b.classList.add('dreht'); Ton.spiele('whoosh_kurz', { vol: .25 }); await warteZ(60, 260); b.innerHTML = Spiel.bildHTML(code, true); await warteZ(60, 40); b.classList.remove('dreht'); await warteZ(60, 500); },
     // V8.8 (7b B): Lena spricht ins Live – zwei Bilder wechseln wie beim Reden
-    async liveSprich(a, b, sek) { const el2 = $('[data-app=live] .lv-bild'); const n = Math.round((sek || 2) / .28); for (let i = 0; i < n; i++) { el2.innerHTML = Spiel.bildHTML(i % 2 ? b : a, true); await warteZ(20, 280); } el2.innerHTML = Spiel.bildHTML(b, true); },
+    // W05 (Patrick 28.11., „Zu schnelle Mundbewegungen bei Lena, ganz langsam“): Mund wechselt alle 0,64 s (vorher 0,28 s) und blendet weich über
+    LIVE_MUND_MS: 640,
+    async liveSprich(a, b, sek) {
+      const el2 = $('[data-app=live] .lv-bild'); el2.innerHTML = Spiel.bildHTML(a, true) + Spiel.bildHTML(b, true);
+      const ob = el2.lastElementChild; if (ob) { ob.style.transition = 'opacity .24s ease'; ob.style.opacity = '0'; }
+      const n = Math.max(2, Math.round((sek || 2) * 1000 / this.LIVE_MUND_MS));
+      for (let i = 0; i < n; i++) { if (ob) ob.style.opacity = i % 2 ? '1' : '0'; await warteZ(20, this.LIVE_MUND_MS); }
+      if (ob) ob.style.opacity = '1';
+    },
     async liveKommentar(name, text) {
       const k = $('[data-app=live] .lv-k'); const d = document.createElement('div'); d.className = 'lvk'; d.innerHTML = `<b>${esc(name)}</b> ${esc(text)}`;
       k.appendChild(d); while (k.children.length > 6) k.firstChild.remove();
@@ -580,7 +591,7 @@ const Handy = (() => {
       if (Math.random() < .2) await warteZ(20, lang * 700);
       else if (lang > 2.5 && Math.random() < .35) { await schreibt(von, lang * .45); await warteZ(20, 1100 + Math.random() * 900); await schreibt(von, lang * .6); }
       else await schreibt(von, lang);
-      merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + vorschau, uhrText(), 1); renderListe(); if (!(meta[n] && meta[n].stumm)) Spiel.bzzz({ entprellen: true });
+      merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + vorschau, uhrText(), 1); renderListe(); if (!(meta[n] && meta[n].stumm)) meldeBzzz();
       const z = $(`.l-zeile[data-n="${n}"]`); if (z) { z.classList.remove('neuda'); void z.offsetWidth; z.classList.add('neuda'); }
       await warteZ(20, 1300 + Math.random() * 1100); await this.chat(n, true);
     },
@@ -603,7 +614,7 @@ const Handy = (() => {
           if (app === 'liste' && warteAuf) await this.chat(warteAuf, true); else if (app !== 'chat') await this.chat(von); else renderChat();
           if (meta[aktChat]) meta[aktChat].ungelesen = 0; await warte(450); return; } }
       if (app === 'liste' && warteAuf && !sofort) { await this.geier(von, text, Math.min(4.5, 1.1 + text.length * .05)); schonGewartet = true; }
-      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !(meta[n] && meta[n].stumm)) Spiel.bzzz({ entprellen: true }); await warteZ(20, 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
+      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !(meta[n] && meta[n].stumm)) meldeBzzz(); await warteZ(20, 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
       if (app !== 'chat') await this.chat(von);
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');
@@ -705,7 +716,7 @@ const Handy = (() => {
     hinweis(appName, titel, text) {
       const h = $('.hhinweis'); h.querySelector('b').textContent = titel; h.querySelector('.h-x').textContent = text;
       { const ic = APPICON[appName] || APPICON.WhatsApp; const hi = h.querySelector('.h-ic'); hi.style.background = ic[0]; hi.className = 'h-ic' + (ic[2] ? ' ' + ic[2] : ''); hi.innerHTML = ic[1]; }
-      h.classList.remove('an'); void h.offsetWidth; h.classList.add('an'); Spiel.bzzz({ entprellen: true }); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('an'), 3500);
+      h.classList.remove('an'); void h.offsetWidth; h.classList.add('an'); meldeBzzz(); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('an'), 3500);
     },
     notizen() { oeffne(); zeige('notizen'); },
     // Weg B: neue Notiz, Zeile für Zeile getippt (mit echtem Tipp-Ton), dann 8 → 9

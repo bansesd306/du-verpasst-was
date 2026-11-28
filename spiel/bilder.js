@@ -404,7 +404,8 @@ const TOENE = {
   tim_party:       { datei: "ton/tim_party.mp3" },         // Tims Afterparty: Club Trance (HumanStudioed, Patrick 24.11.)
   Outro:           { datei: "ton/Outro.mp3", endeAb: 65 }, // Lost in FOMO – Anfang ab 0:00, Ende ab 1:05
   // fehlt noch (bleibt still):
-  jonas_lacht: "", buegel: "", husten: "", stuhl: "",
+  buegel:          { datei: "ton/decke2.mp3", vol: .45 },   // T23/DATEIEN (28.11.): war leer (stumm) – Stoffrascheln beim Shirt-Ausziehen (z1239), Patrick kann es ablehnen
+  jonas_lacht: "", husten: "", stuhl: "",
 };
 
 // Testhilfe: Stoppuhr am Ende anzeigen (für die Abgabe auf false stellen)

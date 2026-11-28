@@ -300,9 +300,9 @@ Lynn.
 @gesicht N38bl
 @ton lynn_lacht1 leise
 … !1.2
-@bild N38n weich
+# W02 (Patrick 28.11., 4. Meldung): N38n (Lynn ganz nah) raus – sie bleibt auf Abstand (N38b) bis LP2. Prüfung: t_rueckfall.py Regel W02.
 … !1.2
-# Patrick 26.11.: Gesichter weich abfallend: kichern (N38b, N38n) → lachend (LP2) → Stift (N38, leichtes Lächeln) → LP11 → neutral (LP3)
+# Patrick 26.11.: Gesichter weich abfallend: kichern (N38b) → lachend (LP2) → Stift (N38, leichtes Lächeln) → LP11 → neutral (LP3)
 @bild LP2 gesicht
 @warte 1.2
 @bild N38 pose
@@ -1285,7 +1285,11 @@ Okay. Diesmal wirklich.
 @setze abmarsch = uhr
 @bild B10
 @loop wind an
-Kalt. Die Luft riecht nach nassem Laub.
+# H32 (28.11.): beim zweiten Aufbruch (nach „Umdrehen“ → nach Hause → doch los) nicht wörtlich nochmal
+@wenn !kaltGesagt
+  Kalt. Die Luft riecht nach nassem Laub.
+@ende
+@setze kaltGesagt
 @film weg
 -> W0
 
@@ -1304,7 +1308,10 @@ Kalt. Die Luft riecht nach nassem Laub.
 @uhr +2
 @bild B15
 @musik party fern
-~ Ich hör schon die Musik.
+@wenn !musikGehoert
+  ~ Ich hör schon die Musik.
+@ende
+@setze musikGehoert
 ? „Nach vorne gehen“ -> W2
 ? „Umdrehen“ -> UMDREHEN wenn !umgedreht
 
@@ -3548,7 +3555,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 # V8.9: Samstag → Sonntag nicht abrupt: Bett, Handy leuchtet, er dreht es um, schwarz, Uhr läuft, Regen
 == UEBER_SONNTAG
 @stille
-@bild N1 schnitt
+# W03 (28.11.): kein harter Schnitt Sa 23:10 → 00:40 (Weg B), sondern langsam überblenden
+@bild N1 langsam
 @loop regen an
 @handy sperr
 @warte 1.8
@@ -3763,7 +3771,8 @@ Ich krieg das hin.
 == SB
 @raum tag
 @loop regen an
-@bild SO
+# W11 (Patrick 28.11., „Hier müsste er doch am Schreibtisch sitzen“): Sonntag lernt er am Schreibtisch (wie Weg A), nicht Blick aufs Bett
+@bild SO1a langsam
 …
 # V8.7 (D13): nur, wer am Freitag den Lernplan getippt hat
 @wenn notiz
@@ -3803,6 +3812,8 @@ Ich krieg das hin.
 ~ Ruhe.
 … !2
 # V8.8 (M): Jonas mittags
+# W07/W11: Mittag am Schreibtisch (wie Weg A)
+@zeitraffer SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
 @setze jonasliegen = 0
@@ -3829,8 +3840,12 @@ Ich krieg das hin.
 @handy zu
 
 == SB_ABEND
-# V8.5: 23:12 → 22:31, weil danach die Sonntagnacht um 22:40 beginnt
+# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel; Zeitsprung mit Schwarz dazwischen
+@schwarz langsam
+@raum nacht
 @uhr springe So 22:31
+@bild SO1d langsam
+# V8.5: 23:12 → 22:31, weil danach die Sonntagnacht um 22:40 beginnt
 # V8.9: wer mittags liegen gelassen hat, liest Jonas erst jetzt
 @wenn jonasliegen
   @handy chat Jonas

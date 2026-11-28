@@ -504,10 +504,14 @@
 @keyframes hmWeiter{to{transform:scale(1.08);filter:brightness(.7)}}
 .app.waechst{animation:appWaechst .4s cubic-bezier(.22,.85,.25,1) both;will-change:transform}
 /* Inhalt erscheint erst, wenn das Fenster schon groß ist; vorher sieht man nur die Farbe der App und das Symbol obendrauf */
-.app.waechst>*{animation:appInhaltRein .4s linear both}
-@keyframes appInhaltRein{0%,35%{opacity:0}75%,100%{opacity:1}}
-.app.schrumpft>*{animation:appInhaltRaus .32s linear both}
-@keyframes appInhaltRaus{0%{opacity:1}45%,100%{opacity:0}}
+/* W01 (28.11.): NICHT die Kinder animieren – eine Opacity-Animation überschreibt deren eigenes opacity:0, dann blitzten
+   versteckte Ebenen (Stumm-Menü .c-menue, Stumm-Dialog .c-dialog …) bei jedem App-Öffnen auf. Stattdessen deckt eine Schicht
+   in der App-Farbe den Inhalt ab und blendet aus (beim Schrumpfen ein). Prüfung: t_rueckfall.py Regel W01. */
+.app.waechst::after,.app.schrumpft::after{content:'';position:absolute;inset:0;background:inherit;z-index:60;pointer-events:none}
+.app.waechst::after{animation:appDeckeWeg .4s linear both}
+@keyframes appDeckeWeg{0%,35%{opacity:1}75%,100%{opacity:0}}
+.app.schrumpft::after{animation:appDeckeHer .32s linear both}
+@keyframes appDeckeHer{0%{opacity:0}45%,100%{opacity:1}}
 .flug-ic{position:absolute;z-index:5;pointer-events:none;animation:flugIc .4s cubic-bezier(.22,.85,.25,1) both}
 .flug-ic.zurueck{animation:flugIcZurueck .32s cubic-bezier(.4,0,.6,1) both}
 @keyframes flugIc{0%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(1.5)}50%,100%{opacity:0;transform:scale(2.3)}}

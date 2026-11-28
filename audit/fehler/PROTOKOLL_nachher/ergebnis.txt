@@ -1,0 +1,6 @@
+samsung  | DB-Meldungen 2 ✓ | Gerät [['Test eins: Stumm-Bildschirm', True], ['Test zwei: Musik doppelt', True]] ✓ | Kopieren ✓ | offen 0 | Diese Sitzung: 2 Meldungen – 2 in der Datenbank.
+android  | DB-Meldungen 0 ✗ | Gerät [['Test eins: Stumm-Bildschirm', False], ['Test zwei: Musik doppelt', False]] ✓ | Kopieren ✓ | offen 3 | Diese Sitzung: 2 Meldungen – 0 in der Datenbank, 2 nur auf dem Gerät (wird weiter versucht; sonst „Meldungen kopieren“).
+  → neu geladen (samsung): DB-Meldungen 2 ✓ | Gerät [['Test eins: Stumm-Bildschirm', True], ['Test zwei: Musik doppelt', True]]
+wackel   | DB-Meldungen 2 ✓ | Gerät [['Test eins: Stumm-Bildschirm', True], ['Test zwei: Musik doppelt', True]] ✓ | Kopieren ✓ | offen 0 | Diese Sitzung: 2 Meldungen – 2 in der Datenbank.
+ohne     | DB-Meldungen 0 ✗ | Gerät [['Test eins: Stumm-Bildschirm', False], ['Test zwei: Musik doppelt', False]] ✓ | Kopieren ✓ | offen 5 | Diese Sitzung: 2 Meldungen – 0 in der Datenbank, 2 nur auf dem Gerät (wird weiter versucht; sonst „Meldungen kopieren“).
+ERGEBNIS: GRÜN {"samsung": {"db": true, "lokal": true, "kopie": true}, "android": {"db": false, "lokal": true, "kopie": true, "nachgereicht": true}, "wackel": {"db": true, "lokal": true, "kopie": true}, "ohne": {"db": false, "lokal": true, "kopie": true}}

@@ -87,9 +87,9 @@ const Ton = (() => {
     herzschlag: [['herzschlag', { vol: .5 }]],   // Gemini-Prüfung 26.11.: −5 dB
     gemurmel: [['gemurmel', { vol: .45, lp: 900 }]],
     regen: [['regen_strasse', { vol: .75, lp: 2600 }]],   // Gemini-Prüfung 26.11.: +6 dB (war kaum hörbar; +10 wäre Rauschen)
-    oben: [['M1_party', { vol: .5, lp: 160 }]],
-    bass_fern: [['M1_party', { vol: .28, lp: 160 }]],    // V8.9 (Patrick 24.11.): Freitag zu Hause – irgendwo wird gefeiert, kaum hörbar
-    bass_leiser: [['M1_party', { vol: .16, lp: 140 }]],   // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
+    // oben / bass_fern / bass_leiser: eigener Bass-Kanal (bassNeu), siehe unten
+       // V8.9 (Patrick 24.11.): Freitag zu Hause – irgendwo wird gefeiert, kaum hörbar
+      // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
     halle: [['halle', { vol: .75 }]],
     schritte: [['schritte_lauf', { vol: .85 }]],   // Schritte während der Kamerafahrt (Weg)
     pruefung: 'pruefung',   // Raumton + Stifte in Schüben (schreiben, Pause, schreiben)
@@ -102,7 +102,36 @@ const Ton = (() => {
   };
   const AUSKLANG = { seminar: .6, restaurant: 1.2, party_fern: 1.2, uhr: 1.2, herzschlag: .5, bass_fern: 1.5, halle: .7, wind: .4, gemurmel: .5 };
   let ausklingNr = 0;
+  // W08 (Patrick 28.11., „Die Musik ist doppelt die ganze Zeit“): oben, bass_fern und bass_leiser sind alle dasselbe Lied (M1_party).
+  // Laufen zwei davon gleichzeitig, hört man es zweimal versetzt. Deshalb: von dieser Gruppe spielt immer nur die lauteste.
+  const BASS = ['oben', 'bass_fern', 'bass_leiser'], bassAn = new Set();
   function loop(name, an) {
+    if (BASS.includes(name)) {
+      if (an) bassAn.add(name); else bassAn.delete(name);
+      return bassNeu();
+    }
+    return loopEcht(name, an);
+  }
+  // Läuft die Party-Musik selbst (@musik party, auch „fern“), ist der Bass von nebenan dasselbe Lied → dann schweigt er (W08, z1146).
+  // W08 (28.11., zweite Ursache): Schleifen-Quellen, deren Datei erst nach dem Ausschalten fertig geladen war, liefen unabschaltbar
+  // weiter. Deshalb hat der Partybass jetzt EINEN festen Kanal mit höchstens EINER Quelle: Stufenwechsel = nur lauter/leiser drehen,
+  // aus = ausblenden (die Quelle läuft stumm weiter und wird beim nächsten „an“ wieder hochgedreht). Doppelt geht damit nicht mehr.
+  const BASS_VOL = { oben: .5, bass_fern: .28, bass_leiser: .16 };
+  const BASS_LP = { oben: 160, bass_fern: 160, bass_leiser: 140 };
+  let bassG = null, bassF = null, bassQ = null, bassLaedt = false;
+  function bassNeu(schnellAus) {
+    if (!ctx) return;
+    const ziel = musik && musik.art === 'party' ? null : BASS.find(b => bassAn.has(b));
+    if (!bassG) { bassG = ctx.createGain(); bassG.gain.value = 0; bassF = ctx.createBiquadFilter(); bassF.type = 'lowpass'; bassF.Q.value = .7; bassF.frequency.value = 160; bassF.connect(bassG); bassG.connect(loopsBus); }
+    const t = now(); bassG.gain.cancelScheduledValues(t); bassG.gain.setValueAtTime(bassG.gain.value, t);
+    if (!ziel || gesperrt) { bassG.gain.setTargetAtTime(0, t, schnellAus || !ziel && musik ? .15 : .35); return; }
+    bassF.frequency.setTargetAtTime(BASS_LP[ziel], t, .3);
+    bassG.gain.setTargetAtTime(BASS_VOL[ziel] * (eintrag('M1_party').vol || 1), t, bassQ ? .6 : .15);
+    if (bassQ || bassLaedt) return;
+    const starte = () => { bassLaedt = false; if (bassQ || !P.M1_party) return; const s = ctx.createBufferSource(); s.buffer = P.M1_party; s.loop = true; s.connect(bassF); s.start(0, Math.random() * 3); bassQ = s; };
+    if (P.M1_party) starte(); else { bassLaedt = true; lade('M1_party').then(starte); }
+  }
+  function loopEcht(name, an) {
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume().catch(() => { });
     if (an && loops[name]) return;
@@ -111,7 +140,7 @@ const Ton = (() => {
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
     loopGain[name] = g;
-    let stops = [];
+    let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
     if (def === 'pruefung') {
       const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop());
       let aktiv = true, q = null, t = null;
@@ -120,9 +149,9 @@ const Ton = (() => {
     }
     else if (def === 'lampe') stops.push(synthLampe(g));
     else if (def === 'rauschen') stops.push(synthRauschen(g));
-    else def.forEach(([k, o]) => { const q = quelle(k, g, Object.assign({ loop: true, ab: Math.random() * 3 }, o)); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (loops[name] && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) stops.push(() => q2.stop()); } }); });
+    else def.forEach(([k, o]) => { const q = quelle(k, g, Object.assign({ loop: true, ab: Math.random() * 3 }, o)); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (lebt && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) stops.push(() => q2.stop()); } }); });
     const tau = AUSKLANG[name] || .15;
-    loops[name] = () => { try { g.gain.setTargetAtTime(0, now(), tau); setTimeout(() => { stops.forEach(s => { try { s(); } catch (e) { } }); g.disconnect(); }, tau * 4500 + 200); } catch (e) { } };
+    loops[name] = () => { lebt = false; try { g.gain.setTargetAtTime(0, now(), tau); setTimeout(() => { stops.forEach(s => { try { s(); } catch (e) { } }); g.disconnect(); }, tau * 4500 + 200); } catch (e) { } };
   }
 
   // ---------- Musik ----------
@@ -146,6 +175,7 @@ const Ton = (() => {
     if (musik && musik.art === welche) return;
     musikStopp(true);
     const nr = ++musikNr; const m = { art: welche, qs: [], nr, gesprungen: false }; musik = m;
+    bassNeu();
     if (welche === 'party') { spurDazu(m, nr, 'M1_party', { loop: true }); [['gemurmel', .62], ['gemurmel2', .3], ['frauen', .34]].forEach(([k, v]) => spurDazu(m, nr, k, { loop: true, vol: v, ab: Math.random() * 8 })); }
     if (welche === 'spaet') { spurDazu(m, nr, 'tim_party', { loop: true, vol: .4 }); }
     if (welche === 'club') { spurDazu(m, nr, 'party_club2', { loop: true, vol: 1 }); [['gemurmel', .55], ['frauen', .3]].forEach(([k, v]) => spurDazu(m, nr, k, { loop: true, vol: v, ab: Math.random() * 8 })); }
@@ -160,6 +190,7 @@ const Ton = (() => {
   function musikStopp(sofort) {
     musikNr++;
     if (!musik) return; const m = musik; musik = null;
+    if (m.art === 'party') setTimeout(bassNeu, sofort ? 0 : 1300);   // Bass von nebenan erst nach dem Ausklingen wieder
     if (sofort) { m.qs.forEach(q => q.stop()); return; }
     m.qs.forEach(q => q.stop(m.art === 'flow' ? 3.5 : 1.2));
   }
@@ -228,14 +259,14 @@ const Ton = (() => {
       musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(musikGain.gain.value, t); musikGain.gain.linearRampToValueAtTime(p[0] * .7, t + dauer);
       musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(musikFilter.frequency.value, t); musikFilter.frequency.exponentialRampToValueAtTime(p[1], t + dauer);
     },
-    stille() { if (!ctx) return; const t = now(); Object.keys(loops).forEach(k => loop(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
+    stille() { if (!ctx) return; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
     klangZurueck() { gesperrt = false; if (!ctx) return; if (ctx.state === 'suspended') ctx.resume().catch(() => { }); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
     ausklingen(sek = 5) {
       if (!ctx) return; const t = now(); const nr = ++ausklingNr;
       [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0.0001, t + sek); });
-      setTimeout(() => { if (nr !== ausklingNr) return; Object.keys(loops).forEach(k => loop(k, false)); setTimeout(() => { if (nr !== ausklingNr) return; const t2 = now(); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t2); b.gain.setValueAtTime(1, t2); }); }, 2500); }, sek * 1000 + 100);
+      setTimeout(() => { if (nr !== ausklingNr) return; bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loop(k, false)); setTimeout(() => { if (nr !== ausklingNr) return; const t2 = now(); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t2); b.gain.setValueAtTime(1, t2); }); }, 2500); }, sek * 1000 + 100);
     },
     lautMaster(v, zeit = .3) { if (!ctx) return; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v, t, zeit); },
     vibriere,

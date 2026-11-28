@@ -357,6 +357,23 @@
 #bw.licht-aus #handy.h-hell .an,#bw.licht-aus #handyglow.g-hell{opacity:0;animation:none}
 #bw.licht-aus #handy.blip .an,#bw.licht-aus #handyglow.blip{animation:blip 2.2s ease-out}
 
+/* Abzeichen auf dem Handy quer (Samsung 833×385: alles wird auf ~36 % verkleinert → Text war ~8 px, kaum lesbar).
+   Offener Punkt aus Patricks Rückmeldung: Schrift größer, Feld breiter (über das Fensterbild, Karten sind fast deckend). */
+@media (max-height:520px){
+  #s-abz{left:96px;width:1600px;gap:10px}
+  #s-abz .gross{font-size:86px}
+  #s-abz .zaehler{font-size:44px}
+  #raster{grid-template-columns:repeat(2,730px);gap:16px;max-height:650px}
+  .ab{min-height:150px;padding:18px 26px;gap:20px;background:rgba(18,23,36,.94)}
+  .ab .medaille{width:88px;height:88px;font-size:88px}
+  .ab .n{font-size:44px}
+  .ab .w{font-size:37px;color:#c2cbe0}
+  .ab.zu{background:rgba(14,18,29,.95)}
+  .ab.zu .w.hinweis{color:#a5afc8}
+  .ab .neu{font-size:22px;padding:4px 14px}
+  #s-abz .bilanz p{font-size:42px}
+  #s-abz .knopfreihe button{font-size:44px}
+}
 @media (prefers-reduced-motion:reduce){
   #korn,.gl::before,.gl::after{animation:none}
   .raum::after,#draussen .bok,#draussen .bulb,#lampenlicht,#vorhang,#lichtfall,#menue .bl.spielen{animation:none}

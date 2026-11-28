@@ -37,7 +37,8 @@ const Spiel = (() => {
   function uhrText(m = V.uhr) { m = ((Math.round(m) % 1440) + 1440) % 1440; return zwei(Math.floor(m / 60)) + ':' + zwei(m % 60); }
   // V9.1 (Patrick 26.11., A16): Akku – Freitagabend 34 % beim Losgehen, nachts immer leerer, morgens (nach dem Laden) fast voll, über den Tag weniger
   function akku(m = V.uhr) { m = m || 0; const d = Math.floor(m / 1440), t = m % 1440; let p;
-    if (d === 0 || (d === 1 && t < 540)) p = 41 - (m - 1204) / 17; else if (t >= 540) p = 98 - (t - 540) / 14; else p = 98 - (t + 900) / 14;
+    if (d === 0 || (d === 1 && t < 540)) p = 41 - (m - 1204) / 17; else if (d >= 3 && t >= 360) p = 100 - Math.max(0, t - 400) / 14;   // W10 (Patrick 28.11.): Sonntagnacht am Ladekabel → Mo 06:40 voll, danach sinkt er
+    else if (t >= 540) p = 98 - (t - 540) / 14; else p = 98 - (t + 900) / 14;
     return Math.max(3, Math.min(100, Math.round(p))); }
   function datumText() { return DATUM[Math.max(0, Math.min(3, Math.floor((V.uhr || 0) / 1440)))]; }
   let uhrAnim = 0;
@@ -719,7 +720,7 @@ const Spiel = (() => {
     else if (/^\+\d+$/.test(arg)) ziel = (auZuletzt != null ? auZuletzt : V.uhr) + +arg.slice(1);
     else if (/^mind\s/.test(arg)) ziel = Math.max(V.uhr, zeit(arg.slice(5).trim()));
     else ziel = zeit(arg);
-    auZuletzt = ziel; V.uhr = ziel; zeigeUhr();
+    auZuletzt = ziel; V.uhr = Math.max(V.uhr || 0, ziel); zeigeUhr();   // H26 (28.11.): die große Uhr darf die alte Zeit zeigen („zuletzt“), die Spieluhr läuft aber nie zurück (C2: 00:20 → 23:25)
     const tagMin = ziel % 1440; let gesamt = auMin == null ? tagMin : auMin + ((tagMin - auMin % 1440) + 1440) % 1440;
     const setz = (m, dauer) => { el.querySelectorAll('.zg').forEach(z => z.style.transition = `transform ${dauer}s cubic-bezier(.45,0,.2,1)`); el.querySelector('.zm').style.transform = `rotate(${m * 6}deg)`; el.querySelector('.zh').style.transform = `rotate(${m * .5}deg)`; el.querySelector('.ad').textContent = uhrText(); };
     zeigeTextbox(false);
@@ -891,6 +892,20 @@ const Spiel = (() => {
 
   // ---------------- Kapitelkarte, Abzeichen ----------------
   let letzterCountdown = null, ersteKarte = true;
+  // W03 (Patrick 28.11.): welches Bild kommt nach der Karte als Nächstes, noch bevor Text oder eine Wahl kommt? (folgt @wenn/->)
+  function bildVorText() {
+    let i = pc + 1, n = 0;
+    while (i < prog.length && n++ < 120) {
+      const p = prog[i];
+      if (p.t === 'cmd') { if (p.name === 'bild' || p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.name === 'rufe' || p.name === 'zurueck' || p.name === 'montage' || p.name === 'film' || p.name === 'ende_spiel') return null; i++; continue; }
+      if (p.t === 'wenn') { let ja = false; try { ja = !!wert(p.cond); } catch (e) { return null; } i = ja ? i + 1 : (p.sonst !== undefined ? p.sonst : p.ende) + 1; continue; }
+      if (p.t === 'sonst') { i = p.ende + 1; continue; }
+      if (p.t === 'ende' || p.t === 'label') { i++; continue; }
+      if (p.t === 'sprung') { const z = labels[p.ziel]; if (z == null) return null; i = z; continue; }
+      return null;
+    }
+    return null;
+  }
   function naechstesBild() { for (let i = pc + 1; i < prog.length; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') return p.arg.split(/\s+/)[0]; if (p.t === 'cmd' && p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.t === 'wahl') return null; } return null; }
   async function karte(arg) {
     let t = arg;
@@ -919,7 +934,11 @@ const Spiel = (() => {
     }
     if (zahl !== null) letzterCountdown = { z: zahl, e: einheit };
     await abzeichenZeigen();
-    await warte(erste ? 2.2 : 1.2); await tipp(); Ton.introAus(erste ? 6 : 2.4); k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8);
+    await warte(erste ? 2.2 : 1.2); await tipp(); Ton.introAus(erste ? 6 : 2.4);
+    // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
+    // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
+    { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
+    k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8);
   }
   function abzeichen(name) { if (!S.abz.includes(name)) { S.abz.push(name); speichere(S); abzQueue.push(name); if (!abzNeu.includes(name)) abzNeu.push(name); } }
   function abzeichenSofort(n, unter) {

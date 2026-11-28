@@ -1,4 +1,4 @@
-# FEHLERLISTE – alle jemals gemeldeten Fehler (Stand 28.11.2026, Test-Link Version 7)
+# FEHLERLISTE – alle jemals gemeldeten Fehler (Stand 28.11.2026 abends; Meldungen aus Test-Link Version 7)
 
 Zweck: Ein einziger Thread arbeitet diese Liste ab. Jeder Fehler wird **vorher nachgespielt (Beweis, dass er da ist)**, behoben und **nachher nachgespielt (Beweis, dass er weg ist)**. Danach läuft bei jeder neuen Version eine automatische Rückfall-Prüfung über alle alten Fehler (siehe `UEBERGABE_NEUER_ACCOUNT.md`).
 
@@ -16,25 +16,51 @@ Spielwege: A = Lernweg, B = Prokrastinierweg, C = Party/Lynn-Weg (Bezeichnungen 
 
 ---
 
+# STAND 28.11.2026 ABENDS – nach der Behebung (neuer Account)
+
+Prüfprogramm: `spiel/t_rueckfall.py` (Regeln, alle 28 Wege inkl. selten gespielter Stellen, Samsung quer 833×385, Handy-Übergänge animiert) + `spiel/t_rueckfall_rec.js` (Mitschreiber). Ergebnis-Tabellen: `audit/rueckfall/vorher_version7/` (alte Version 7) und `audit/rueckfall/nachher_final/` (neue Version). Einzelbeweise: `audit/fehler/<Nr>_vorher|_nachher/`.
+
+| Nr | Ursache (gefunden) | Behebung | Beweis | Status |
+|---|---|---|---|---|
+| W01 | Seit dem Homescreen (26.11.) wurde beim App-Öffnen jedes Kind des App-Fensters per CSS-Animation eingeblendet. Eine Animation auf `opacity` überschreibt das eigene `opacity:0` → das versteckte Stumm-Menü/-Dialog blitzte bei **jedem** Chat-Öffnen auf. Die Schnelltests (t8) sahen es nie, weil dort Animationen aus sind. | Statt der Kinder wird jetzt eine Deckschicht über dem Fenster ausgeblendet (`phone.css`, W01-Kommentar). Prüfregel läuft mit echten Animationen in allen Wegen. | Bild für Bild: `audit/fehler/W01_vorher/` (Dialog sichtbar 19,08–19,17 s) · `W01_nachher/` (kein Dialog) | BEHOBEN, Regel grün |
+| W02 | `@bild N38n weich` stand nie gelöscht im Skript (gelöscht wurden nur N38c und LP6). | Zeile raus (N38b bleibt bis LP2). Regel prüft Skript und gespielte Bildfolge. | Tabelle vorher/nachher | BEHOBEN, Regel grün |
+| W03 | Kapitelkarte blendete erst zurück ins alte Bild, dann harter Schnitt ins neue (Sa 23:10, So 22:40, Mo 08:40); dazu Weg B Sa→So `N1 schnitt`. | Karte geht jetzt direkt in Schwarz, wenn danach ein anderes Bild kommt (`engine.js bildVorText`); Sa→So langsam überblenden. | Tabelle vorher (rot, viele Stellen) / nachher (grün) | BEHOBEN, Regel grün |
+| W04 | – | nur geprüft (nie 3× Blinzeln in 1,5 s, alle Wege) | Tabelle | GEPRÜFT, grün |
+| W05 | Lenas Live-Mund wechselte alle 0,28 s. | 0,64 s pro Phase, weich überblendet (`phone.js liveSprich`). | Tabelle | BEHOBEN, Regel grün |
+| W06/W07/W11 | Weg B/Afterparty benutzte am ganzen Sonntag das Bett-/Tagbild `SO` (auch um 22:31, Handy liegt sichtbar im Bild). | So 09:00 Schreibtisch `SO1a`, Zeitraffer `SO1b`, abends Schwarz + Nachtbild `SO1d` (`story.txt`, kein Text geändert). | Tabelle | BEHOBEN, Regeln grün |
+| W08 | (1) „oben“, „bass_fern“, „bass_leiser“ sind dasselbe Lied und liefen teils gleichzeitig; (2) `@musik party` lief über den Bass; (3) lud die Datei langsam (Handy!), startete eine schon ausgeschaltete Schleife trotzdem und lief unabschaltbar weiter. | Partybass hat einen eigenen Kanal mit höchstens einer Quelle (Stufen = nur lauter/leiser), schweigt bei Party-Musik; späte Schleifen starten nicht mehr nach dem Ausschalten (`audio.js`). | Tabelle; Nachspiel mit künstlich langsamem Laden | BEHOBEN, Regel grün |
+| W09 | Bei Handy in der Hand vibrierte/klingelte es bei jeder neuen Nachricht/Meldung (Banner, Liste, Wegwischen-Nachschub) – auch noch kurz nach dem Stummschalten. Der genaue Ton Fr 22:20 ließ sich am Rechner **nicht** nachspielen. | Handy in der Hand → kein Ton pro Nachricht (`phone.js meldeBzzz`). Skript-Vibration bleibt. | Tabelle (vorher rot: Ton trotz stumm) | BEHOBEN soweit nachspielbar – Patrick bitte Fr 22:20 hören |
+| W10 | Akku-Formel lief über die Nacht weiter runter (Mo 06:40 = 5 %). | Ab So-Nacht geladen: Mo 06:40 = 100 %, danach langsam runter. | Tabelle | BEHOBEN, Regel grün |
+| W12 | – | geprüft: 21 in Liste = 21 vergeben = 21 mit Symbol | Tabelle | KEIN FEHLER (Frage an Patrick) |
+| ⚑ | Claude-Android-App: zweites Schreiben in dieselbe Datenbank-Sitzung scheiterte. | Jede Meldung eigenes Dokument (`meldungen/<sitzung>_<nr>`), strikt nacheinander, bei Fehler neu verbinden und später nachreichen; immer auch auf dem Gerät; Knopf „Meldungen kopieren“. Dazu: Ton-/Handy-Ereignisse landen jetzt wirklich im Protokoll (lief vorher nie). | `spiel/t_protokoll.py` (Samsung/Android/Wackeln/ohne Datenbank) → `audit/fehler/PROTOKOLL_nachher/` | BEHOBEN, Test grün |
+| iPhone | Safari stürzte wegen zu viel vorgeladenem Ton/Bild ab. | Reparatur vom Web-Link (gh-pages) steckt vollständig im Stand. | `spiel/t_iphone.py`: vorher 322 MB Ton + 264 Bilder (1,7 GB) dekodiert, nachher 123 MB, 0 Bilder → `audit/fehler/IPHONE_*` | BEHOBEN (nur nachgebildet, kein echtes iPhone) |
+| Abzeichen quer | Am Handy quer war die Schrift ~8 px. | Ab Bildschirmhöhe ≤ 520 px größere Schrift, breiteres Feld (`rahmen_src.css`). | `audit/fehler/ABZ_vorher|_nachher` | BEHOBEN |
+
+Neu beim Prüfen gefunden und behoben: **H26** Uhr lief auf dem Balkon-Weg zurück (00:20 → 23:25, `@analoguhr zuletzt`) · **H30** „Löschen.“ beim Live-Kommentar und „Augen zu.“ laufen jetzt in eigenen Prüfwegen · **H32** Laufweg doppelt nach Umdrehen → beim zweiten Aufbruch ohne Wiederholung · **T23/DATEIEN** Bügel-Ton war leer → Stoffrascheln (Frage an Patrick) · Prüfweg X1 hing (Prüfprogramm, nicht Spiel).
+
+Teil 3 kurz: **T08, T21, T23, B09, H05, H11, H20, H25, H26, H30, H31, H32** per Regel/Code geprüft bzw. behoben. **T22/B30** gemessen: ~26 MB werden im Hintergrund in Spielreihenfolge nachgeladen, der Start wartet nicht darauf. **B22** gezählt: K10P/SO werden mit `langsam` erneut gesetzt; identische Bilder baut die Engine nicht neu auf (kein Flackern sichtbar) → kein Handlungsbedarf. **H27** Galerie-Symbol vorhanden. Offen mit Grund: **B25, B29** (bräuchten neue Gemini-Bilder), **B03** (Rückfrage), **B17** (nur auf Samsung, nicht nachstellbar), **T04/H08/B27** (Wunsch/Geschmack, nicht automatisch prüfbar). Fragen gesammelt in `docs/FRAGEN_AN_PATRICK.md`.
+
+---
+
 # TEIL 1 – WIEDERHOLT GEMELDET (zuerst abarbeiten)
 
 Zähler = wie oft Patrick es gemeldet hat (ähnliche Meldungen zusammengelegt). Sortiert nach Zähler.
 
-## W01 · Stummschalt-Bildschirm der Gruppe blitzt beim Chat-Öffnen · **Zähler: 4+** · WIEDER GEMELDET
+## W01 · Stummschalt-Bildschirm der Gruppe blitzt beim Chat-Öffnen · **Zähler: 4+** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** Fr 21:07 (Jonas, nach „… große Liebe aus.“); Sa 23:10 (Chat geöffnet nach „Ich leg das Handy weg“); So 12:40 („Nachschauen.“); heute zusätzlich „schon wieder“ → mindestens 4 Meldungen insgesamt.
 - **Patricks Sätze:** „Hier geht er in den chat und dann wird kurz der screen gezeigt wo man Benachrichtigungen stumm schalten kann das muss weg“ · „…man sieht schon wieder den stumsschalte Bildschirm von der gruppe“ · „Ok hier wieder der stumm schalte Bildschirm du musst dringend das beheben und **jede stelle finden wo das problem auftritt** mit dem zwischenbild“
 - **Nachspielen:** Weg B → Fr 21:07 Handy nehmen → Chat öffnen (Protokoll-Zeile z255). Dann Sa 23:10 und So 12:40 genauso. Auf Samsung/Handy quer (385×833).
 - **Hinweise zur Ursache (Verdacht, nicht geprüft):** In `spiel/phone.js` gibt es das Gruppen-Menü `.c-menue` und den Dialog `.c-dialog` („Benachr. stummschalten“, Z. ~71–72, Animation `gruppeStumm` Z. ~627–641). Die CSS-Zustände `menue`/`dialog` auf `[data-app=chat]` werden nur am Ende der Animation und im `reset` (Z. ~641) entfernt. Prüfen: Wird beim normalen Chat-Öffnen (Funktion `chat()`) der Zustand nicht zurückgesetzt, oder blitzt das Menü kurz durch den Übergang beim Öffnen (Überblenden)?
 - **Pflicht-Prüfung:** Automatischer Test, der bei **jedem** Chat-Öffnen (alle Chats, alle Wege, Sprungmenü-Szenen via `t_sprung.py`) prüft, ob `.c-menue`/`.c-dialog` je sichtbar werden (Opacity/Visibility per Frame-Aufnahme oder `MutationObserver`). Ergebnis als Liste aller Fundstellen, dann beheben, dann Test grün.
 
-## W02 · Lynn-Nahbild in der Stift-/Laserpointer-Rückblende (Seminar) · **Zähler: 4+** · WIEDER GEMELDET
+## W02 · Lynn-Nahbild in der Stift-/Laserpointer-Rückblende (Seminar) · **Zähler: 4+** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** Fr 21:07, Rückblende Seminar (`SEMINAR_FLASHBACK`). Im Protokoll: N38a traum → N38b gesicht → **N38n weich** → LP2 → N38 pose → LP11 → LP3 → LP5 → LP7 → …
 - **Patricks Sätze:** 25.11. „Bild zu nah, sie soll weiter weg sein und zu ihm schauen“ (N38c) · 26.11. Gesichter Schritt für Schritt, nie springen · 28.11. „LP6 (Nahbild) raus“ · heute: „…es gibt immer noch dieses Zwischenbild, wo sie **näher an ihm dran** ist bei der Stiftszene, wo ich gesagt habe, das soll behoben werden.“
 - **Befund:** `N38n` = „Lynn ganz nah, Grinsen hinter den Fingern“ (`bilder.js` Z. ~180) steht noch in `story.txt` (`@bild N38n weich`, direkt nach `@bild N38b gesicht` / `@gesicht N38bl`). LP6 wurde am 28.11. entfernt, N38c am 25.11. – **N38n wurde nie rausgenommen.** Auch prüfen: LP10, N38c, N14c/N14d (ebenfalls Nahbilder in anderen Szenen, siehe W06) und ob irgendein anderer Pfad (`@rufe`, Sprungmenü) ein Nahbild nachlädt.
 - **Fix-Vorschlag (kleinster Eingriff, kein Text):** `@bild N38n weich` streichen; dort bleibt N38b (kichern) bis LP2. Danach mit Patrick klären, ob der Gesichtswechsel N38b → LP2 ohne Zwischenbild natürlich genug wirkt (sonst Gemini-Zwischenbild „Lynn weit, Grinsen“).
 - **Nachspielen:** Weg B (oder jeder Weg, der die Rückblende hat) Fr 21:07 → Bildfolge mitschneiden (`t_film.py SEMINAR_FLASHBACK`). Nachher-Beweis: Bildliste der Szene enthält weder N38c, N38n noch LP6.
 
-## W03 · Schwarzbild fehlt / Bildwechsel zu abrupt / Schwarzblitze zwischen Bildern · **Zähler: 6+** · WIEDER GEMELDET
+## W03 · Schwarzbild fehlt / Bildwechsel zu abrupt / Schwarzblitze zwischen Bildern · **Zähler: 6+** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo (alle gemeldeten Stellen):**
   - Sa 23:10 → (Bett N02 schnitt) „Er spannt schon wieder im Bett“ – heute
   - So Anfang und vor „Check. Check. Check.“ kurzes Schwarz (26.11. A2-4)
@@ -47,41 +73,41 @@ Zähler = wie oft Patrick es gemeldet hat (ähnliche Meldungen zusammengelegt). 
 - **Status:** 26.11. „Überblenden ohne Abdunkeln“ gebaut; heute trotzdem wieder abrupter Wechsel Tag-Bild (SO langsam) → Nacht-Bett (N02 schnitt) bei Sa 19:30 → 23:10. Regel (Patrick): **Wechsel zwischen sehr verschiedenen Bildern (Tag ↔ Nacht, Ort ↔ Ort, Zeitsprung) = kurzes Schwarz dazwischen; Wechsel zwischen ähnlichen Bildern (Gesicht ↔ Gesicht) = weich ohne Schwarz.**
 - **Pflicht-Prüfung:** Automatisch alle `@karte`-/`@raum`-/`@uhr`-Zeitsprünge und alle Bildwechsel mit `schnitt` zwischen verschiedener Stimmung (`stimmung:` in `bilder.js`) finden, Liste ausgeben, entscheiden (Schwarz ja/nein), beheben.
 
-## W04 · Lynn blinzelt/Mundbewegung zu schnell, Animation ruckt · **Zähler: 5** · WIEDER GEMELDET
+## W04 · Lynn blinzelt/Mundbewegung zu schnell, Animation ruckt · **Zähler: 5** · WIEDER GEMELDET → **GEPRÜFT grün** (Regel W04)
 - **Wo:** Balkon (N14d/N14c „Schon alle vier Farben durch?“), Flur N19, Küchenfoto; 22.11.: Z. 1611, 1728, 1742, 1771 „Mund wird größer/verschiebt sich, Hintergrund/Stoff ruckartig hell, Augen ruckartig“.
 - **Patricks Sätze:** 22.11. „langsameres Blinzeln/Mund“ · 25.11. Lynn blinzelt 3× in unter 1 s · 26.11. „Lynn blinzelt zu schnell (Flur)“ · 26.11. „Gesichter springen (Lächeln → schlagartig neutral, Mia nah 1 → 2, Augen ruckartig)“.
 - **Status:** 25.11. ein Blinzel-Zeitgeber + 2,5 s Abstand gebaut; 26.11. Gesichtswechsel 0,45 s; 28.11. Lynn mit Stift blinzelt (Overlay N38z). Heute nicht explizit wieder bei Lynn gemeldet, aber bei Lena (W05) → Rückfall-Prüfung nötig.
 
-## W05 · Lena: Mundbewegung zu schnell / Blinzeln ruckt · **Zähler: 2** · WIEDER GEMELDET
+## W05 · Lena: Mundbewegung zu schnell / Blinzeln ruckt · **Zähler: 2** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** Weg B, Sa/Fr 22:20, Lena „Leute, gleich kommt die Torte!“ (z881). Früher: Lena N13L, Z. 1427 „beim Blinzeln ruckt der Kopf, Haarfarbe ändert sich“ (22.11.).
 - **Patricks Satz:** „Zu schnelle mundbewegungen bei Lena ganz langsam“
 - **Hinweis:** 23.11. „Lena-Blinzeln (N13L) ist jetzt nur die Augenpartie“ gebaut. Mund-Overlay: Geschwindigkeit/Takt der `@gesicht`-/`rede`-Wechsel in `engine.js` prüfen; Patrick will sehr langsam (mind. doppelt so lang pro Phase).
 
-## W06 · Sonntagabend: Handy „in der Hand“ obwohl es im Bett liegt, Figur sollte am Tisch sitzen · **Zähler: 4** · WIEDER GEMELDET
+## W06 · Sonntagabend: Handy „in der Hand“ obwohl es im Bett liegt, Figur sollte am Tisch sitzen · **Zähler: 4** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** So 22:31 („… Ich krieg das hin.“, z3844) und So 22:40; früher So 12:40 „Liegen lassen“.
 - **Patricks Sätze:** heute „Er hat das handy in der hand aber es liegt im bett. Er sollte am tisch sitzen hier“ · 25.11. „‚Liegen lassen‘ gedrückt und trotzdem Handy genommen“ · 26.11. „So 22:40: Handy ist schon in der Hand, bevor es vibriert“ · 26.11. „Sonntag ‚Liegen lassen‘: er nimmt es sofort in die Hand“.
 - **Status:** 26.11. „SO4 Liegen lassen ohne Handy in der Hand“ und „erst Bzzz, dann Handy“ gebaut, trotzdem heute wieder (auf Weg B). Betrifft den Bild-/Handy-Zustand pro Weg (B: Bett/Handy; A/C: Tisch). Prüfen: Bildcode und `@handy her`/`@handy weg` an allen So-Stellen, alle Wege.
 
-## W07 · Uhrzeit-Anzeige passt nicht zu Tageslicht / springt · **Zähler: 4** · WIEDER GEMELDET
+## W07 · Uhrzeit-Anzeige passt nicht zu Tageslicht / springt · **Zähler: 4** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** So 22:31/22:40 (heute), So 12:40/Abend (26.11.), So 09:00 → 22:40 (22.11.), Sa 14:20 bei dunklem Zimmer (26.11.).
 - **Patricks Satz heute:** „Außer dem war es davor schon wieder 22 30 obwohl es hell war was soll das“ (vor der Karte „Sonntag. 22:40“, z3854, Bild noch hell).
 - **Hinweis:** Bild-`stimmung` und Uhrzeit (`@uhr`/`@karte`) müssen zusammenpassen: automatische Prüfung „Uhr ≥ 20:00 oder < 06:00 ⇒ Bild nicht `tag`“ und umgekehrt.
 
-## W08 · Musik läuft doppelt / übereinander · **Zähler: 3** · WIEDER GEMELDET
+## W08 · Musik läuft doppelt / übereinander · **Zähler: 3** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** Weg B Fr 21:58 nach „Noch fünf Minuten.“ (schlummer 20, z683). Früher: Endmusik läuft nach „Zurück ins Menü“ weiter + zweite startet (22.11.); Lern-Lied über Partymusik (26.11.).
 - **Patricks Satz:** „Die Musik ist doppelt die ganze zeit“
 - **Nachspielen:** Weg B bis 21:58, Ton-Zustand mitschreiben (alle laufenden Tracks, `Ton`-Objekt in `audio.js`). Prüfung: nie zwei Musik-Spuren gleichzeitig (außer bewusst Überblendung ≤ 2 s).
 
-## W09 · Nachrichtenton / Display-Klick trotz stumm bzw. ohne Hand am Handy · **Zähler: 3** · WIEDER GEMELDET
+## W09 · Nachrichtenton / Display-Klick trotz stumm bzw. ohne Hand am Handy · **Zähler: 3** · WIEDER GEMELDET → **BEHOBEN soweit nachspielbar** (Fr 22:20 bitte nachhören)
 - **Wo:** Fr 22:20 Sperrbildschirm bei Weg B (z825); 22:38/23:38 Tippton vor Meldung (26.11.); Chat „kleiner Nachrichtenton manchmal“ (26.11.).
 - **Patricks Satz heute:** „Hier kann man den Nachrichten ton trotzdem hören bei jeder Nachricht im sperrbildschirm“
 - **Regel:** stumm = kein Ton, keine Benachrichtigung (`phone.js` Z. ~297, `meta[k].stumm`). Prüfen, ob der Ton an einer anderen Stelle als im Banner (z. B. `Spiel.bzzz` / `Ton.spiele('msg')` im Chat-Tippen) gespielt wird.
 
-## W10 · Handy-Akku-Anzeige unplausibel · **Zähler: 2** · WIEDER GEMELDET
+## W10 · Handy-Akku-Anzeige unplausibel · **Zähler: 2** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** Mo 06:40 (nach „einschlafen“ → Wecker). Früher: „Akku immer 34 %“ (26.11. A2-16).
 - **Patricks Satz heute:** „Um 6:40 sollte sein Handy wieder voll sein“ (Handy lädt über Nacht; z4118). Verlauf soll sein: morgens fast voll, über den Tag weniger, nachts nach Party niedrig, **nach der Nacht (Ladegerät) voll**.
 
-## W11 · Schreibtisch/Bett: falsche Perspektive bei Tag/Nacht · **Zähler: 3** · WIEDER GEMELDET
+## W11 · Schreibtisch/Bett: falsche Perspektive bei Tag/Nacht · **Zähler: 3** · WIEDER GEMELDET → **BEHOBEN 28.11. abends** (Beweis: siehe Stand oben)
 - **Wo:** So 09:00 (Bild `SO`, z3767) – Patrick heute: „Hier müsste er doch am Schreibtisch sitzen oder nicht? Wieso ist er hier und schaut aufs Bett?“. Früher: So 12:40 „sollte er tagsüber nicht in Ich-Sicht am Tisch sitzen“ (25.11., Gemini E → K10P_tag) und Samstagmorgen „Hintergrund komisch, er sollte im Bett liegen“ (26.11.).
 - **Hinweis:** `SO` ist die Ich-Sicht aus dem Bett bei Tag (Gemini 26.11.). Für So 09:00 beim Lernen braucht es Schreibtisch-Ich-Sicht bei Tag (K10P_tag / Zimmer-Tag) – Bildwahl pro Szene prüfen. Evtl. neues Gemini-Bild (Format siehe `UEBERGABE.md`).
 

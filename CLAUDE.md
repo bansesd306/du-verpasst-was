@@ -17,6 +17,8 @@
 ## Testen
 `cd spiel/dist && python3 -m http.server 8765`, dann `python3 spiel/t8.py` (alle Wege, Spielzeit `vz`; `K=1` wenn nebenbei hochskaliert wird, sonst stürzt Chrome wegen Speicher ab) bzw. `t_echt.py WEG` (Echtzeit). Szenen sichtbar prüfen: `t_film.py LABEL '{"typ":"zuhause"}' SCHRITTE /tmp/x` + `t_sheet.py /tmp/x 1,2,3 /tmp/bogen.jpg`; Endbildschirme `t_ende.py`.
 
+**Rückfall-Prüfung (seit 28.11., Pflicht vor jeder Veröffentlichung):** `cd spiel && python3 t_rueckfall.py --k 3 --aus ../audit/rueckfall/<name>` → Tabelle Fehler-Nr → grün/rot (`ergebnis.md`). Jede neue Meldung von Patrick = neue Regel (`REGELN` in `t_rueckfall.py`, Prüfung im Mitschreiber `t_rueckfall_rec.js`). Dazu `t_protokoll.py` (⚑-Speichern), `t_iphone.py PORT` (Speicher iPhone), `t_video.py`/`t_frames.py` (Bild-für-Bild-Beweis). Stand und Beweise: `docs/FEHLERLISTE.md` (oben), offene Fragen: `docs/FRAGEN_AN_PATRICK.md`.
+
 ## Veröffentlichen
 - Test-Link (privat): Artefakt-Slug `2nowNrHNp443dXNKWcG6QF (seit 26.11.; davor 8WcdYdUJ56NqUcna4CG6Xu)`. Alle Dateien aus `dist/` hochladen (Overlay-Bilder werden dynamisch geladen!). Öffentlicher Link V5 nur mit Philips Okay ersetzen.
 - Galerie: Artefakt-Slug `26fa13a7-d8e2-4e18-b7fb-15d961d90eaf`, Projekt-Doc `claude/bilder-liste.md`.

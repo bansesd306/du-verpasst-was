@@ -1,0 +1,86 @@
+# GERÄUSCHE-LISTE – „Du verpasst was.“
+
+ÜBER DAS SPIEL
+„Du verpasst was.“ ist eine Visual Novel (Browser, Handy quer oder Laptop, ca. 20 Minuten, mit Kopfhörern gedacht). Sie ist der Kern eines Lernbausteins zum Thema FoMO (Fear of Missing Out) im Fach „Psychologie der Digitalisierung“ an einer Hochschule (KSH München). Spieler sollen FoMO spüren, nicht nur darüber lesen.
+Ich-Erzähler: Jura-Student, Freitagabend, Montag 9 Uhr ist sein dritter und letzter Prüfungsversuch (zweimal 5,0). Sein bester Freund Jonas lädt ihn zu Lenas Geburtstagsparty ein. Dort ist auch Lynn, in die er verliebt ist.
+Bildstil: gemalte, eher dunkle Nachtbilder, Handy-Chats im Bild, Figuren blinzeln.
+
+ABLAUF UND WEGE
+Prolog/Kapitel 1 (Fr 20–21 Uhr): Lernen am Schreibtisch, nachts, ruhig. Jonas schreibt. Rückblende ins Seminar (wie er Lynn kennengelernt hat). Wahl: absagen / „mal schauen“ / zusagen.
+Kapitel 2 (zu Hause, Fr 21–1 Uhr), nur wenn er nicht sofort geht: Handy-Nachrichten, Storys der anderen, irgendwo leiser Bass. Varianten: er bleibt (Weg A), er verliert sich im Handy bis zum „Shutdown“ (Weg B, Überforderung, harter Schnitt in die Stille), oder er bricht spät doch noch auf (Weg zur Party durch die Stadt, Musik wird näher).
+Kapitel 3 (Lenas Party, Fr 21:40–ca. 1 Uhr): Ankunft, Wohnzimmer, Küche (Happy Birthday, Wunderkerzen), Tanzfläche (Mias Lied, Crashout), Balkon mit Lynn (die ruhigste, wichtigste Szene: sitzen auf dem Boden, Zeitraffer, beinahe Arm um sie), Bad (draußen eskaliert ein Feuerlöscher), Abschied (Tim lädt zur Afterparty), Aufräumen mit Lena. Spät-Weg: Tims Afterparty bis 3 Uhr.
+Kapitel 4 (Nacht): zu Hause im Bett, Handy, Storys, Bett-Monolog.
+Kapitel 5 (Samstag, Sonntag): Kater/Ruhe, Lernen oder nicht, Sonntag Regen, Sonntagnacht im Bett, Wecker.
+Montag: Halle, Prüfung, danach eines von drei Enden: Pizza-Ende (Jonas mit Pizza an der Tür), Twist-Ende, Lynn-Ende (Date im Restaurant, warm). Endbildschirm zeigt, was man verpasst hat.
+
+HÖRPROBE (Anhang 2: P3_Anhang2_Geraeusche_Hoerprobe.mp3) (5 Minuten)
+Alle Geräusche und Raumtöne des Spiels, je höchstens 6–8 Sekunden (Schleifen/Raumtöne 8 s), dazwischen 1,2 s Stille. Lautstärke und Filter wie im Spiel.
+Pegel: LUFS (Lautheit) für Töne ab ca. 2 s; bei ganz kurzen Tönen ist nur die Spitze (dBFS) aussagekräftig. Zum Vergleich: die Partymusik liegt im Spiel bei etwa -20 LUFS, die ruhige Balkon-Musik bei -24.
+
+Nr | Zeit in der Hörprobe | Geräusch | Wo im Spiel | Datei & Einstellung | Pegel (LUFS) | Spitze (dBFS)
+1 | 0:00 | Raumton Nacht (Wind leise, gedämpft) | Zimmer nachts, fast überall zu Hause | wind.mp3, leise, Tiefpass 600 Hz (Schleife) | -43.2 | -27.4
+2 | 0:09 | Raumton Tag | Zimmer tagsüber (Samstag, Sonntag, Montagmorgen), Seminar | raum_tag.mp3 (Schleife) | -35.9 | -23.3
+3 | 0:18 | Uhr tickt | Stille Momente: Prolog, Grübeln vor dem Handy, Sonntag beim Fotos-Anschauen | uhr.mp3 | -31.2 | -10.5
+4 | 0:28 | Seminar: Laptop-Tippen + Murmeln | Rückblende: wie er Lynn im Seminar kennengelernt hat | tippen_laptop.mp3 | -46.2 | -22.3
+5 | 0:37 | Bass von oben (Nachbarn) | Zu Hause, Mitbewohnerin geht zur Party; Weg B | „Dance Until Dark“, Tiefpass 160 Hz | -25.9 | -16.0
+6 | 0:46 | Herzschlag | Nervöse Momente: nachts allein, Ben redet mit Lynn, Sonntagnacht im Bett | herzschlag.mp3 | -20.5 | -3.4
+7 | 0:55 | Wind draußen | Fenster auf, Weg zur Party, Balkon | wind.mp3 | -32.4 | -16.7
+8 | 1:04 | Regen | Sonntag, ganzer Tag | regen_strasse.mp3 | -46.1 | -29.4
+9 | 1:14 | Halle, viele Leute | Montag vor und nach der Prüfung | halle.mp3 | -29.6 | -12.7
+10 | 1:23 | Prüfungsraum: Raumton + Stift in Schüben | Montag: die Prüfung selbst | raum_tag.mp3 | -37.4 | -17.6
+11 | 1:32 | Schritte (Kamerafahrt) | Weg durch die Stadt (Kamerafahrt) | schritte_lauf.mp3 | -24.1 | -6.3
+12 | 1:39 | Partystimmen (unter der Musik) | Party, immer unter der Musik | gemurmel.mp3 | -28.5 | -17.2
+13 | 1:46 | Handy vibriert (Nachricht) | Jede neue Nachricht (ca. 50-mal im Spiel), dazu ein künstliches Brummen | bzzz.mp3 | zu kurz | -9.3
+14 | 1:49 | Handy vibriert auf dem Tisch | Handy liegt auf dem Schreibtisch | bzzz_tisch.mp3 | zu kurz | -7.1
+15 | 1:51 | Anruf (Vibration) | Jonas ruft an (Party-Anruf um 23:40) | anruf.mp3 | -11.1 | -6.9
+16 | 1:58 | Tippen auf dem Handy | Immer wenn er eine Nachricht tippt | tipplauf.mp3 | -25.3 | -5.4
+17 | 2:03 | Display-Klick | Handy entsperren, Antippen | tipp.mp3 | zu kurz | -13.9
+18 | 2:05 | Nachricht gesendet | Nachricht abgeschickt | senden.mp3 | zu kurz | -23.5
+19 | 2:07 | Handy ablegen | Handy weglegen (7-mal) | handy_ablegen.mp3 | zu kurz | -33.9
+20 | 2:09 | Wecker | Montag früh 6:30 / Schlummern | wecker.mp3 | -30.4 | -23.9
+21 | 2:17 | Blättern | Skript umblättern (Prolog, Lernen) | blaettern.mp3 | zu kurz | -7.5
+22 | 2:19 | Stift schreibt | Lernen, Prüfung | PR3_stift.mp3 | -28.5 | -7.3
+23 | 2:24 | Haken setzen | „Check.“ beim Lernen (Prolog, Küche, Sonntag) | haken.mp3 | zu kurz | -5.4
+24 | 2:26 | Vierfarb-Stift klick | Lynn schenkt ihm den Stift (Seminar), Prüfung | stift.mp3 | zu kurz | -1.8
+25 | 2:28 | Bettdecke 1 | Ins Bett legen / umdrehen | decke1.mp3 | zu kurz | -9.7
+26 | 2:31 | Bettdecke 2 | Ins Bett legen / umdrehen | decke2.mp3 | zu kurz | -8.6
+27 | 2:33 | Lichtschalter | Licht aus/an | lichtschalter.mp3 | zu kurz | -16.0
+28 | 2:35 | Reißverschluss | Jacke an vor dem Aufbruch | reissverschluss.mp3 | -18.5 | -2.3
+29 | 2:39 | Tür auf | Zimmertür, Partytür, Balkontür (8-mal) | tuer_auf.mp3 | -27.9 | -6.8
+30 | 2:43 | Haustür | Wohnungstür zu | haustuer.mp3 | zu kurz | -11.1
+31 | 2:45 | Klopfen | Mitbewohnerin Sophie klopft (auch der 5,0-Stempel) | klopfen.mp3 | zu kurz | -4.7
+32 | 2:48 | Schritte Holzboden | In der Wohnung | schritte_holz.mp3 | -25.2 | -3.0
+33 | 2:54 | Schritte draußen | Weg zur Party, Heimweg | schritte.mp3 | -25.8 | -5.4
+34 | 2:58 | Treppenhaus runter | Jemand geht die Treppe runter (Mitbewohnerin, Heimweg) | treppenhaus_runter.mp3 | -35.2 | -11.2
+35 | 3:05 | Tasse abstellen | Kaffeetasse / Restaurant | teller_abstellen.mp3 | zu kurz | -43.5
+36 | 3:07 | Aufräumen (Geschirr) | Nach der Party beim Aufräumen helfen | teller_abstellen.mp3 | zu kurz | -37.7
+37 | 3:10 | Vögel | Samstagmorgen nach der Party | voegel.mp3 | -28.0 | -12.3
+38 | 3:17 | Tinnitus / Pfeifen | Kater Samstag 14:20 | tinnitus.mp3 | -24.9 | -23.3
+39 | 3:23 | Ausatmen | Sonntag vor „Ruhe.“ | ausatmen.mp3 | zu kurz | -10.6
+40 | 3:25 | Türklingel | Pizza-Ende: Jonas steht mit Pizza vor der Tür | tuerklingel.mp3 | -20.5 | -5.3
+41 | 3:31 | Gelächter | Party, Leute lachen (6-mal) | gelaechter.mp3 | -19.2 | -5.9
+42 | 3:38 | Johlen | Party, Feuerlöscher, Balkon | johlen.mp3 | -25.1 | -9.4
+43 | 3:45 | Jubel | Alle rufen zusammen | crowd_cheers.mp3 | -12.1 | -3.0
+44 | 3:52 | Glas | Küche | glas.mp3 | zu kurz | -8.0
+45 | 3:55 | Wunderkerzen auspusten | Küche, Geburtstagskuchen | kerze.mp3 | -23.0 | -6.6
+46 | 3:58 | Umarmung | Jonas umarmt ihn / Lynn umarmt ihn zum Abschied | umarmung.mp3 | zu kurz | -13.9
+47 | 4:00 | Lynn lacht 1 | Seminar, Balkon, Restaurant | lynn_lacht1.mp3 | zu kurz | -9.1
+48 | 4:03 | Lynn lacht 2 | Balkon | lynn_lacht2.mp3 | zu kurz | -2.4
+49 | 4:05 | Feuerlöscher (durch die Tür) | Er ist im Bad, draußen eskaliert der Feuerlöscher | feuerloescher.mp3 | -16.6 | -6.0
+50 | 4:11 | Badtür: Wasser aus, Schloss, Tür | Abschied, jemand kommt aus dem Bad | badtuer.mp3 | -26.8 | -12.3
+51 | 4:18 | Schloss | Bad abschließen | schloss.mp3 | zu kurz | -9.0
+52 | 4:20 | Mann schreit | Party-Eskalation | man_screaming.mp3 | -21.7 | -11.1
+53 | 4:25 | „Ich könnt kotzen“ | Tims Absturz | ich_koennt_kotzen.mp3 | -20.4 | -9.2
+54 | 4:31 | Leute auf der Straße (betrunken) | Nacht zu Hause: unten auf der Straße singt jemand schief | strasse_betrunken.mp3 | -18.2 | -5.6
+55 | 4:38 | Whoosh kurz | Zeitsprünge, Handy-Wechsel | whoosh_kurz.mp3 | zu kurz | -7.2
+56 | 4:40 | Flashback | Rückblenden (Seminar, Laserpointer) | flashback.mp3 | zu kurz | -6.5
+57 | 4:43 | Aufbau bis zum Shutdown | Weg B: Überforderung, Rauschen + Piepen steigt, harter Schnitt in die Stille | aufbau_shutdown.mp3 | -19.5 | -5.0
+58 | 4:56 | Abzeichen | Abzeichen freigeschaltet | abzeichen.mp3 | zu kurz | -18.2
+
+BEKANNTE LÜCKEN (im Spiel steht ein Geräusch, aber es gibt keine Datei, es bleibt still)
+- „Kleiderbügel“ beim Umziehen vor dem Aufbruch (Szene AUFBRUCH).
+- „schiefer Gesang aus den Fenstern“ auf dem Weg zur Party („Alter, singt der schief.“) – dort läuft nur die Musik.
+- Jonas lacht, Husten, Stuhl: vorgesehen, aber nicht vorhanden.
+
+AUTOMATISCHE TÖNE
+Handy-Vibration (bei jeder Nachricht, mit künstlichem tiefen Brummen darunter), Tippen bei jeder getippten Nachricht, Senden, Display-Klick, Whoosh bei Zeitsprüngen, Flashback bei Rückblenden, Abzeichen-Ton, Lampensummen (künstlich, 50/100 Hz, sehr leise, nicht in der Hörprobe).

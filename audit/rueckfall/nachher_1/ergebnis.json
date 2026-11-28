@@ -1,0 +1,7988 @@
+{
+ "tabelle": [
+  [
+   "W01",
+   "ROT",
+   "Stumm-Menü/-Dialog der Gruppe blitzt bei keinem Chat-Öffnen auf; keine versteckte Handy-Ebene wird durch eine Animation sichtbar",
+   "Versteckte Handy-Ebene durch Animation sichtbar: c-menue [A1_flow_zuhause, A2_flow_handyweg, A3_ohneflow_zuhause, A4_fenster_jacke, A6_spaet_heim, B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, B4_frueh_hin, B5_s4_hin, C1_kueche_balkon_mit, C2_gluecklich, C3_balkon_kueche_schaumal, C4_bad_handyweg, C5_umdrehen_bett, C6_doch_bleiben, C7_umdrehen_doch_hin, C8_warten_stecken, C9_warten_drauf, S1_spaet_heim, S2_spaet_bleiben, S3_spaet_tim, S4_spaet_umdrehen, S5_spaet_umdrehen_flow, X2_augen_zu · 23:50 z3966]; Stumm-Menü (.c-menue) sichtbar ohne Stummschalten [A1_flow_zuhause, A2_flow_handyweg, A3_ohneflow_zuhause, A4_fenster_jacke, A6_spaet_heim, B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, B4_frueh_hin, B5_s4_hin, C1_kueche_balkon_mit, C2_gluecklich, C3_balkon_kueche_schaumal, C4_bad_handyweg, C5_umdrehen_bett, C6_doch_bleiben, C7_umdrehen_doch_hin, C8_warten_stecken, C9_warten_drauf, S1_spaet_heim, S2_spaet_bleiben, S3_spaet_tim, S4_spaet_umdrehen, S5_spaet_umdrehen_flow, X2_augen_zu · 23:50 z3966]; Versteckte Handy-Ebene durch Animation sichtbar: c-dialog [A1_flow_zuhause, A2_flow_handyweg, A3_ohneflow_zuhause, A4_fenster_jacke, A5_anruf_hin, A6_spaet_heim, B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, B4_frueh_hin, B5_s4_hin, C1_kueche_balkon_mit, C2_gluecklich, C3_balkon_kueche_schaumal, C4_bad_handyweg, C5_umdrehen_bett, C6_doch_bleiben, C7_umdrehen_doch_hin, C8_warten_stecken, C9_warten_drauf, S1_spaet_heim, S2_spaet_bleiben, S3_spaet_tim, S4_spaet_umdrehen, S5_spaet_umdrehen_flow, X2_augen_zu · 23:50 z3966]; Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten [A1_flow_zuhause, A2_flow_handyweg, A3_ohneflow_zuhause, A4_fenster_jacke, A5_anruf_hin, A6_spaet_heim, B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, B4_frueh_hin, B5_s4_hin, C1_kueche_balkon_mit, C2_gluecklich, C3_balkon_kueche_schaumal, C4_bad_handyweg, C5_umdrehen_bett, C6_doch_bleiben, C7_umdrehen_doch_hin, C8_warten_stecken, C9_warten_drauf, S1_spaet_heim, S2_spaet_bleiben, S3_spaet_tim, S4_spaet_umdrehen, S5_spaet_umdrehen_flow, X2_augen_zu · 23:50 z3966]",
+   260
+  ],
+  [
+   "W02",
+   "GRÜN",
+   "Stift-Rückblende: kein Lynn-Nahbild (N38c, N38n, LP6, LP10) – im Skript und beim Spielen",
+   "Bildfolge: N38a → N38b → LP2 → N38 → LP11 → LP3 → LP5 → LP7 → LP8 → LP9 → LP4 → LP3 → LP11 → N02 ",
+   0
+  ],
+  [
+   "W03",
+   "ROT",
+   "Tag↔Nacht-Wechsel und Zeitsprünge (≥ 1,5 h) nie als harter Schnitt: Schwarz/Karte dazwischen oder langsame Blende",
+   "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h [B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, X2_augen_zu · 00:40 z3552]; N14zg (balkon, 21:54) → N14  (balkon) ohne Schwarz, Zeitsprung 1.5 h [C8_warten_stecken · 23:25 z2114]",
+   5
+  ],
+  [
+   "W04",
+   "GRÜN",
+   "Nie dreimal Blinzeln innerhalb 1,5 s",
+   "",
+   0
+  ],
+  [
+   "W05",
+   "GRÜN",
+   "Lenas Live-Mund wechselt höchstens alle 0,56 s (vorher 0,28 s)",
+   "Lenas Live-Mund: 640 ms pro Phase ",
+   0
+  ],
+  [
+   "W06",
+   "GRÜN",
+   "Handy in der Hand → im Bild liegt es nicht noch sichtbar (Bett/Tisch)",
+   "",
+   0
+  ],
+  [
+   "W07",
+   "GRÜN",
+   "Uhr ab 20:00 oder vor 06:00 → kein Tag-Bild",
+   "",
+   0
+  ],
+  [
+   "W08",
+   "ROT",
+   "Nie dieselbe Musik doppelt, nie zwei Musikstücke länger als 3 s übereinander",
+   "Musik doppelt (gleiche Datei 2×): M1_party.mp3 [A1_flow_zuhause, A4_fenster_jacke, A5_anruf_hin, A6_spaet_heim, B5_s4_hin, C5_umdrehen_bett, S1_spaet_heim, S2_spaet_bleiben, S3_spaet_tim · 23:40 z1158]",
+   64
+  ],
+  [
+   "W09",
+   "ROT",
+   "Handy stumm → kein Melde-/Vibrationston",
+   "Ton trotz stummem Handy: bzzz.mp3 [A1_flow_zuhause, A2_flow_handyweg, A3_ohneflow_zuhause, B1_bleiben_senden, B2_bleiben_loeschen, B3_bleiben_spaeter, B4_frueh_hin, C6_doch_bleiben, S4_spaet_umdrehen, S5_spaet_umdrehen_flow, X2_augen_zu · 00:12 z2909]",
+   11
+  ],
+  [
+   "W10",
+   "GRÜN",
+   "Akku Montag 06:40 ≥ 95 % (lädt über Nacht)",
+   "Akku Mo 06:40 = 100 % ",
+   0
+  ],
+  [
+   "W11",
+   "GRÜN",
+   "Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett",
+   "So 09:00 Weg B/Afterparty: erstes Bild SO1a (Schreibtisch) ",
+   0
+  ],
+  [
+   "W12",
+   "GRÜN",
+   "Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle",
+   "21 in der Liste, 21 vergeben, 21 mit Symbol ",
+   0
+  ],
+  [
+   "DATEIEN",
+   "ROT",
+   "Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)",
+   "1 Probleme: z1239 Ton buegel hat keine Datei (stumm) ",
+   0
+  ],
+  [
+   "H26",
+   "ROT",
+   "Die Uhr läuft nie rückwärts (23:51 → 23:50)",
+   "Uhr rückwärts: 00:20 → 23:25 [C2_gluecklich · 23:25 z2315]",
+   1
+  ],
+  [
+   "H30",
+   "ROT",
+   "Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler",
+   "nie besucht: S4_LIVE_LOESCHEN [-]",
+   1
+  ],
+  [
+   "H05",
+   "GRÜN",
+   "In Gruppen-Chats bleiben die Haken grau",
+   "",
+   0
+  ],
+  [
+   "H25",
+   "GRÜN",
+   "Story-Herz ist bei jeder neuen Story wieder leer",
+   "",
+   0
+  ],
+  [
+   "JS",
+   "ROT",
+   "Keine JavaScript-Fehler, kein Hänger, jeder Weg kommt bis zum Abzeichen-Bildschirm",
+   "HAENGT bei Zeile 358 [X1_live_loeschen]",
+   1
+  ]
+ ],
+ "funde": {
+  "W01": [
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3935,
+    "bild": "K10O",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3935,
+    "bild": "K10O",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:49",
+    "z": 4014,
+    "bild": "N02D",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:49",
+    "z": 4014,
+    "bild": "N02D",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3983,
+    "bild": "N02D",
+    "weg": "C2_gluecklich"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "C1_kueche_balkon_mit"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "C3_balkon_kueche_schaumal"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C4_bad_handyweg"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C9_warten_drauf"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3966,
+    "bild": "K10O",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3967,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3979,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "23:50",
+    "z": 3982,
+    "bild": "K10P",
+    "weg": "C7_umdrehen_doch_hin"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3971,
+    "bild": "K10O",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3972,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3973,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   },
+   {
+    "regel": "W01",
+    "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+    "s": "22:40",
+    "z": 3974,
+    "bild": "K10P",
+    "weg": "X2_augen_zu"
+   }
+  ],
+  "W02": [],
+  "W03": [
+   {
+    "regel": "W03",
+    "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+    "s": "00:40",
+    "z": 3552,
+    "bild": "N02",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W03",
+    "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+    "s": "00:40",
+    "z": 3552,
+    "bild": "N02",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W03",
+    "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+    "s": "00:40",
+    "z": 3552,
+    "bild": "N02",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W03",
+    "text": "N14zg (balkon, 21:54) → N14  (balkon) ohne Schwarz, Zeitsprung 1.5 h",
+    "s": "23:25",
+    "z": 2114,
+    "bild": "N14zg",
+    "weg": "C8_warten_stecken"
+   },
+   {
+    "regel": "W03",
+    "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+    "s": "00:40",
+    "z": 3552,
+    "bild": "N02",
+    "weg": "X2_augen_zu"
+   }
+  ],
+  "W04": [],
+  "W05": [],
+  "W06": [],
+  "W07": [],
+  "W08": [
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:40",
+    "z": 1158,
+    "bild": "L7",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:40",
+    "z": 1158,
+    "bild": "L7",
+    "weg": "A6_spaet_heim"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:07",
+    "z": 1479,
+    "bild": "B12A",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:07",
+    "z": 1481,
+    "bild": "B12B",
+    "weg": "A5_anruf_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1471,
+    "bild": "B09",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1478,
+    "bild": "B12T",
+    "weg": "A4_fenster_jacke"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:40",
+    "z": 1158,
+    "bild": "L7",
+    "weg": "S1_spaet_heim"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:40",
+    "z": 1483,
+    "bild": "B12B",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:40",
+    "z": 1486,
+    "bild": "N36",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:48",
+    "z": 1602,
+    "bild": "N13",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:48",
+    "z": 1611,
+    "bild": "B12",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:48",
+    "z": 1616,
+    "bild": "B12",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:48",
+    "z": 1621,
+    "bild": "B12",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:48",
+    "z": 1627,
+    "bild": "B12",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:53",
+    "z": 1635,
+    "bild": "N13",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:53",
+    "z": 1641,
+    "bild": "N13",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:53",
+    "z": 1646,
+    "bild": "N30",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:53",
+    "z": 1653,
+    "bild": "N30",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1684,
+    "bild": "N32dP",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1696,
+    "bild": "N13L",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1702,
+    "bild": "LENA_NAH",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1710,
+    "bild": "LENA_NAH",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1563,
+    "bild": "H36a",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1565,
+    "bild": "H36a",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:58",
+    "z": 1513,
+    "bild": "N36",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1906,
+    "bild": "N36Z",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1911,
+    "bild": "N14t",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1914,
+    "bild": "N14",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1916,
+    "bild": "N14s",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1919,
+    "bild": "N14k",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1923,
+    "bild": "N14",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1928,
+    "bild": "N14d",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1936,
+    "bild": "N14",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1943,
+    "bild": "N14c",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 2090,
+    "bild": "N14c",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1987,
+    "bild": "N14",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 1992,
+    "bild": "N14",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 2000,
+    "bild": "N15",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:03",
+    "z": 2006,
+    "bild": "BR",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:13",
+    "z": 1575,
+    "bild": "HB1",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2345,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2351,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2354,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2355,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2356,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:20",
+    "z": 2357,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:35",
+    "z": 2366,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:35",
+    "z": 2368,
+    "bild": "N16",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:35",
+    "z": 2412,
+    "bild": "N32b",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:35",
+    "z": 2417,
+    "bild": "FEUER",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:45",
+    "z": 2448,
+    "bild": "A1",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:45",
+    "z": 2454,
+    "bild": "A1W",
+    "weg": "B5_s4_hin"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:43",
+    "z": 1254,
+    "bild": "N09",
+    "weg": "S2_spaet_bleiben"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:51",
+    "z": 2648,
+    "bild": "FEUER",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "23:51",
+    "z": 2651,
+    "bild": "FEUER",
+    "weg": "S3_spaet_tim"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "21:58",
+    "z": 649,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "21:58",
+    "z": 655,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "21:58",
+    "z": 656,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "21:58",
+    "z": 657,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:20",
+    "z": 719,
+    "bild": "K10P",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:55",
+    "z": 1471,
+    "bild": "B09",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:55",
+    "z": 1479,
+    "bild": "B12A",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:55",
+    "z": 1480,
+    "bild": "B12A",
+    "weg": "C5_umdrehen_bett"
+   },
+   {
+    "regel": "W08",
+    "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+    "s": "22:55",
+    "z": 1483,
+    "bild": "B12B",
+    "weg": "C5_umdrehen_bett"
+   }
+  ],
+  "W09": [
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "A2_flow_handyweg"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:50",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "A1_flow_zuhause"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "A3_ohneflow_zuhause"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "01:30",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "B3_bleiben_spaeter"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "01:30",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "B2_bleiben_loeschen"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "01:30",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "B1_bleiben_senden"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "B4_frueh_hin"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "S4_spaet_umdrehen"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "S5_spaet_umdrehen_flow"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "00:12",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "C6_doch_bleiben"
+   },
+   {
+    "regel": "W09",
+    "text": "Ton trotz stummem Handy: bzzz.mp3",
+    "s": "01:30",
+    "z": 2909,
+    "bild": "N02D",
+    "weg": "X2_augen_zu"
+   }
+  ],
+  "W10": [],
+  "W11": [],
+  "W12": [],
+  "DATEIEN": [],
+  "H26": [
+   {
+    "regel": "H26",
+    "text": "Uhr rückwärts: 00:20 → 23:25",
+    "s": "23:25",
+    "z": 2315,
+    "bild": "N14e",
+    "weg": "C2_gluecklich"
+   }
+  ],
+  "H30": [
+   {
+    "weg": "-",
+    "text": "nie besucht: S4_LIVE_LOESCHEN"
+   }
+  ],
+  "H05": [],
+  "H25": [],
+  "JS": [
+   {
+    "weg": "X1_live_loeschen",
+    "text": "HAENGT bei Zeile 358"
+   }
+  ]
+ },
+ "ergebnis": {
+  "statisch_skript": {
+   "W02": [
+    true,
+    "Bildfolge: N38a → N38b → LP2 → N38 → LP11 → LP3 → LP5 → LP7 → LP8 → LP9 → LP4 → LP3 → LP11 → N02"
+   ],
+   "W12": [
+    true,
+    "21 in der Liste, 21 vergeben, 21 mit Symbol"
+   ],
+   "W11": [
+    true,
+    "So 09:00 Weg B/Afterparty: erstes Bild SO1a (Schreibtisch)"
+   ],
+   "DATEIEN": [
+    false,
+    "1 Probleme: z1239 Ton buegel hat keine Datei (stumm)"
+   ]
+  },
+  "statisch_browser": {
+   "W10": [
+    true,
+    "Akku Mo 06:40 = 100 %"
+   ],
+   "W05": [
+    true,
+    "Lenas Live-Mund: 640 ms pro Phase"
+   ]
+  },
+  "wege": {
+   "A2_flow_handyweg": {
+    "ok": true,
+    "pfad": "A → Leiser",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Handy weg.",
+     "Liegen bleiben.",
+     "Nachschauen.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Scheiße.",
+     "Senden.",
+     "Weiterlernen.",
+     "Liegen lassen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "blinzeln": 1,
+     "B22 K10P": 1
+    },
+    "frames": 2091,
+    "toene": 536,
+    "fehler": "",
+    "ev": 69,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "L8_HANDYWEG",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_NACHSCHAUEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_LERNEN",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_PIZZA",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 78
+   },
+   "A1_flow_zuhause": {
+    "ok": true,
+    "pfad": "A → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Lynn schreiben.",
+     "Löschen.",
+     "Lynn schreiben.",
+     "Senden.",
+     "Schlafen.",
+     "Nachschauen.",
+     "Nachschauen.",
+     "was war mit dem feuerlöscher?? 😂",
+     "Anschauen.",
+     "Phänomenal.",
+     "Senden.",
+     "Weiterlernen.",
+     "Liegen lassen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:40",
+      "z": 1158,
+      "bild": "L7"
+     },
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:50",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2170,
+    "toene": 570,
+    "fehler": "",
+    "ev": 69,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "L8_GESENDET",
+     "L10",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_FENSTER",
+     "N_NACHSCHAUEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M3_FRAGEN",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_LERNEN",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 80
+   },
+   "A3_ohneflow_zuhause": {
+    "ok": true,
+    "pfad": "A → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Kurz aufs Handy.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Weiter.",
+     "Ablehnen.",
+     "Nein. Bleiben.",
+     "Licht aus.",
+     "Nachschauen.",
+     "Liegen bleiben.",
+     "was war mit dem feuerlöscher?? 😂",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Handy umdrehen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2466,
+    "toene": 662,
+    "fehler": "",
+    "ev": 81,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_HANDY",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_NICHTFLOW",
+     "ANRUF_AB",
+     "DANACH_2245",
+     "A_OHNEFLOW",
+     "L9",
+     "L9_LICHTAUS",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_FENSTER",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M3_FRAGEN",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO3_UM",
+     "SO4_FOTOS",
+     "SO4_STORYS",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 90
+   },
+   "A6_spaet_heim": {
+    "ok": true,
+    "pfad": "A → Spät → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Lynn schreiben.",
+     "Senden.",
+     "Trotzdem hin.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Nach Hause.",
+     "Weiterscrollen.",
+     "Anschauen.",
+     "Phänomenal.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:40",
+      "z": 1158,
+      "bild": "L7"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2156,
+    "toene": 495,
+    "fehler": "",
+    "ev": 85,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "L8_GESENDET",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "SP1",
+     "SP_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_SCROLL",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 77
+   },
+   "A5_anruf_hin": {
+    "ok": true,
+    "pfad": "A → Balkon → Afterparty → Leiser",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Kurz Fenster auf.",
+     "Fenster zu.",
+     "Rangehen.",
+     "Hingehen.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Balkon.",
+     "Ignorieren.",
+     "Ignorieren.",
+     "Draufschauen.",
+     "Okay. Ich komm mit.",
+     "Phänomenal.",
+     "Senden.",
+     "Liegen lassen.",
+     "fickt euch einfach",
+     "Senden.",
+     "Augen zu."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:07",
+      "z": 1479,
+      "bild": "B12A"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:07",
+      "z": 1481,
+      "bild": "B12B"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3935,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3935,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:49",
+      "z": 4014,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:49",
+      "z": 4014,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "blinzeln": 3
+    },
+    "frames": 2460,
+    "toene": 510,
+    "fehler": "",
+    "ev": 164,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "L4B_FENSTER",
+     "L4B_ZU",
+     "ANRUF_A",
+     "ANRUF_NICHTFLOW",
+     "ANRUF_RAN",
+     "DANACH_2245",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "BALKON",
+     "BALKON_IGN1",
+     "GM_START",
+     "GM_UHR",
+     "GM_DRAUF",
+     "ABSCHIED_A",
+     "ZU_TIM",
+     "AFTERPARTY",
+     "SAMSTAG_1420",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_FICK",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_PIZZA",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 90
+   },
+   "A4_fenster_jacke": {
+    "ok": true,
+    "pfad": "A → Küche + Balkon → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Kurz Fenster auf.",
+     "Jacke holen.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Küche.",
+     "Handy checken.",
+     "Balkon.",
+     "Ignorieren.",
+     "Nur kurz schauen.",
+     "Reingehen.",
+     "Handy weg. Zurück zu den anderen.",
+     "Ich muss echt nach Hause.",
+     "Handy weglegen.",
+     "Nicht.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1471,
+      "bild": "B09"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1478,
+      "bild": "B12T"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 1,
+     "B22 K10P": 1
+    },
+    "frames": 2719,
+    "toene": 638,
+    "fehler": "",
+    "ev": 158,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "L4B_FENSTER",
+     "L4B_JACKE",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "KUECHE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_IGN1",
+     "BALKON_SCHAUEN",
+     "BALKON_REIN",
+     "BAD",
+     "BAD_WEG",
+     "BAD_ENDE",
+     "ABSCHIED_A",
+     "A_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 98
+   },
+   "B3_bleiben_spaeter": {
+    "ok": true,
+    "pfad": "B → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Abstimmen: Ich bin nicht da.",
+     "Noch fünf Minuten.",
+     "Später.",
+     "Noch fünf Minuten.",
+     "Senden.",
+     "Hierbleiben.",
+     "Hingehen.",
+     "Hingehen.",
+     "Hingehen.",
+     "Noch fünf Minuten.",
+     "Liegen bleiben.",
+     "Liegen bleiben.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Beschissen.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "01:30",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W03",
+      "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+      "s": "00:40",
+      "z": 3552,
+      "bild": "N02"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 SO": 1
+    },
+    "frames": 2282,
+    "toene": 576,
+    "fehler": "",
+    "ev": 55,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_SCHLUMMER",
+     "S2_PIZZA_JA",
+     "S3",
+     "S3_SCHLUMMER",
+     "S4",
+     "S4_SPAETER",
+     "S4_WAHL",
+     "S4_SCHLUMMER",
+     "S4_LIVE_SENDEN",
+     "S4_LIVE_ENDE",
+     "B_UEBER",
+     "B_SCHLUSS",
+     "B_SCHLUSS2",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 81
+   },
+   "B2_bleiben_loeschen": {
+    "ok": true,
+    "pfad": "B → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Abstimmen: Ich bin nicht da.",
+     "Noch fünf Minuten.",
+     "Antworten.",
+     "Löschen.",
+     "Noch fünf Minuten.",
+     "Senden.",
+     "Hierbleiben.",
+     "Hingehen.",
+     "Hingehen.",
+     "Hingehen.",
+     "Noch fünf Minuten.",
+     "Nachschauen.",
+     "Liegen bleiben.",
+     "Nichts schreiben.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "01:30",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W03",
+      "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+      "s": "00:40",
+      "z": 3552,
+      "bild": "N02"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 SO": 1
+    },
+    "frames": 2464,
+    "toene": 707,
+    "fehler": "",
+    "ev": 57,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_SCHLUMMER",
+     "S2_PIZZA_JA",
+     "S3",
+     "S3_SCHLUMMER",
+     "S4",
+     "S4_ANTWORT",
+     "S4_GELOESCHT",
+     "S4_WAHL",
+     "S4_SCHLUMMER",
+     "S4_LIVE_SENDEN",
+     "S4_LIVE_ENDE",
+     "B_UEBER",
+     "B_SCHLUSS",
+     "B_SCHLUSS2",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_FENSTER",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 86
+   },
+   "B1_bleiben_senden": {
+    "ok": true,
+    "pfad": "B → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Abstimmen: Ich bin nicht da.",
+     "Noch fünf Minuten.",
+     "Antworten.",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Senden.",
+     "Hierbleiben.",
+     "Hingehen.",
+     "Hingehen.",
+     "Hingehen.",
+     "Noch fünf Minuten.",
+     "Liegen bleiben.",
+     "Liegen bleiben.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Beschissen.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "01:30",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W03",
+      "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+      "s": "00:40",
+      "z": 3552,
+      "bild": "N02"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 SO": 1
+    },
+    "frames": 2456,
+    "toene": 686,
+    "fehler": "",
+    "ev": 55,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_SCHLUMMER",
+     "S2_PIZZA_JA",
+     "S3",
+     "S3_SCHLUMMER",
+     "S4",
+     "S4_ANTWORT",
+     "S4_GESENDET",
+     "S4_WAHL",
+     "S4_SCHLUMMER",
+     "S4_LIVE_SENDEN",
+     "S4_LIVE_ENDE",
+     "B_UEBER",
+     "B_SCHLUSS",
+     "B_SCHLUSS2",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 85
+   },
+   "S1_spaet_heim": {
+    "ok": true,
+    "pfad": "A → Spät → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Lynn schreiben.",
+     "Senden.",
+     "Trotzdem hin.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Nach Hause.",
+     "Weiterscrollen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:40",
+      "z": 1158,
+      "bild": "L7"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2214,
+    "toene": 492,
+    "fehler": "",
+    "ev": 85,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "L8_GESENDET",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "SP1",
+     "SP_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_SCROLL",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 77
+   },
+   "B4_frueh_hin": {
+    "ok": true,
+    "pfad": "B → A → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Aufstehen und lernen.",
+     "Kurz aufs Handy.",
+     "Weiter.",
+     "Weiter.",
+     "Handy weg.",
+     "Nachschauen.",
+     "Nachschauen.",
+     "was war mit dem feuerlöscher?? 😂",
+     "Nicht.",
+     "Phänomenal.",
+     "Senden.",
+     "Story anschauen.",
+     "Handy umdrehen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2148,
+    "toene": 548,
+    "fehler": "",
+    "ev": 74,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_AUF",
+     "L1",
+     "L1B_HANDY",
+     "L2",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "L8_HANDYWEG",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_FENSTER",
+     "N_NACHSCHAUEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M3_FRAGEN",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO3_UM",
+     "SO4_FOTOS",
+     "SO4_STORYS",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 74
+   },
+   "B5_s4_hin": {
+    "ok": true,
+    "pfad": "B → Küche + Balkon → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Abstimmen: Ich bin nicht da.",
+     "Noch fünf Minuten.",
+     "Antworten.",
+     "Senden.",
+     "Okay. Ich geh doch.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Küche.",
+     "Handy checken.",
+     "Balkon.",
+     "Ignorieren.",
+     "Nur kurz schauen.",
+     "Reingehen.",
+     "Handy weg. Zurück zu den anderen.",
+     "Ich muss echt nach Hause.",
+     "Handy weglegen.",
+     "Nicht.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:40",
+      "z": 1483,
+      "bild": "B12B"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:40",
+      "z": 1486,
+      "bild": "N36"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:48",
+      "z": 1602,
+      "bild": "N13"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:48",
+      "z": 1611,
+      "bild": "B12"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:48",
+      "z": 1616,
+      "bild": "B12"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:48",
+      "z": 1621,
+      "bild": "B12"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:48",
+      "z": 1627,
+      "bild": "B12"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:53",
+      "z": 1635,
+      "bild": "N13"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:53",
+      "z": 1641,
+      "bild": "N13"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:53",
+      "z": 1646,
+      "bild": "N30"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:53",
+      "z": 1653,
+      "bild": "N30"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1684,
+      "bild": "N32dP"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1696,
+      "bild": "N13L"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1702,
+      "bild": "LENA_NAH"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1710,
+      "bild": "LENA_NAH"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1563,
+      "bild": "H36a"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1565,
+      "bild": "H36a"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:58",
+      "z": 1513,
+      "bild": "N36"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1906,
+      "bild": "N36Z"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1911,
+      "bild": "N14t"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1914,
+      "bild": "N14"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1916,
+      "bild": "N14s"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1919,
+      "bild": "N14k"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1923,
+      "bild": "N14"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1928,
+      "bild": "N14d"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1936,
+      "bild": "N14"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1943,
+      "bild": "N14c"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 2090,
+      "bild": "N14c"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1987,
+      "bild": "N14"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 1992,
+      "bild": "N14"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 2000,
+      "bild": "N15"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:03",
+      "z": 2006,
+      "bild": "BR"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:13",
+      "z": 1575,
+      "bild": "HB1"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2345,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2351,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2354,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2355,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2356,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:20",
+      "z": 2357,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:35",
+      "z": 2366,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:35",
+      "z": 2368,
+      "bild": "N16"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:35",
+      "z": 2412,
+      "bild": "N32b"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:35",
+      "z": 2417,
+      "bild": "FEUER"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:45",
+      "z": 2448,
+      "bild": "A1"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:45",
+      "z": 2454,
+      "bild": "A1W"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2689,
+    "toene": 700,
+    "fehler": "",
+    "ev": 144,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_SCHLUMMER",
+     "S2_PIZZA_JA",
+     "S3",
+     "S3_SCHLUMMER",
+     "S4",
+     "S4_ANTWORT",
+     "S4_GESENDET",
+     "S4_WAHL",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "KUECHE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_IGN1",
+     "BALKON_SCHAUEN",
+     "BALKON_REIN",
+     "BAD",
+     "BAD_WEG",
+     "BAD_ENDE",
+     "ABSCHIED_A",
+     "A_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 96
+   },
+   "S4_spaet_umdrehen": {
+    "ok": true,
+    "pfad": "A → Umgedreht → Leiser",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Weiter.",
+     "Rangehen.",
+     "Hingehen.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Umdrehen",
+     "Nach Hause.",
+     "Liegen bleiben.",
+     "Liegen bleiben.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2262,
+    "toene": 651,
+    "fehler": "",
+    "ev": 86,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_NICHTFLOW",
+     "ANRUF_RAN",
+     "DANACH_2245",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "UMDREHEN",
+     "UMDREHEN_HEIM",
+     "UMDREHEN_SPAET",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_PIZZA",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 80
+   },
+   "S2_spaet_bleiben": {
+    "ok": true,
+    "pfad": "A → Spät → Noch bleiben → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Jetzt noch hin.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Noch bleiben.",
+     "Handy weglegen.",
+     "Anschauen.",
+     "Phänomenal.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:43",
+      "z": 1254,
+      "bild": "N09"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2244,
+    "toene": 534,
+    "fehler": "",
+    "ev": 86,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "SP1",
+     "SP_BLEIBEN",
+     "SP_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 78
+   },
+   "S3_spaet_tim": {
+    "ok": true,
+    "pfad": "A → Spät → Afterparty → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Kurz aufs Handy.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Weiter.",
+     "Ablehnen.",
+     "Nein. Bleiben.",
+     "Jetzt noch hin.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Mit zu Tim.",
+     "Scheiße.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:51",
+      "z": 2648,
+      "bild": "FEUER"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "23:51",
+      "z": 2651,
+      "bild": "FEUER"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 1
+    },
+    "frames": 2176,
+    "toene": 458,
+    "fehler": "",
+    "ev": 86,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_HANDY",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_NICHTFLOW",
+     "ANRUF_AB",
+     "DANACH_2245",
+     "A_OHNEFLOW",
+     "L9",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "SP1",
+     "AFTERPARTY",
+     "SAMSTAG_1420",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 76
+   },
+   "S5_spaet_umdrehen_flow": {
+    "ok": true,
+    "pfad": "A → Umgedreht → Leiser",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Senden.",
+     "Nein.",
+     "Weiter.",
+     "Weiter.",
+     "Jetzt noch hin.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Umdrehen",
+     "Nach Hause.",
+     "Liegen bleiben.",
+     "Nachschauen.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Scheiße.",
+     "Senden.",
+     "Weiterlernen.",
+     "Liegen lassen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1,
+     "blinzeln": 1
+    },
+    "frames": 2145,
+    "toene": 565,
+    "fehler": "",
+    "ev": 79,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_A",
+     "KAP2_A",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_WEITER",
+     "L3_SCHEMA",
+     "L4",
+     "L4_WEITER",
+     "ANRUF_A",
+     "ANRUF_FLOW",
+     "L5",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "UMDREHEN",
+     "UMDREHEN_HEIM",
+     "UMDREHEN_SPAET",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_NACHSCHAUEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_LERNEN",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_PIZZA",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 75
+   },
+   "C2_gluecklich": {
+    "ok": true,
+    "pfad": "C → Tanzfläche + Balkon → Gar nicht gemerkt → Montagabend",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Tanzfläche.",
+     "Mittanzen.",
+     "Handy checken.",
+     "Balkon.",
+     "Ignorieren.",
+     "Ignorieren.",
+     "Stecken lassen.",
+     "Gute Nacht sagen.",
+     "Gute Nacht sagen.",
+     "Lynn, willst du mich heiraten?",
+     "Handy weglegen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Augen zu."
+    ],
+    "v": [
+     {
+      "regel": "H26",
+      "text": "Uhr rückwärts: 00:20 → 23:25",
+      "s": "23:25",
+      "z": 2315,
+      "bild": "N14e"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3983,
+      "bild": "N02D"
+     }
+    ],
+    "z": {
+     "blinzeln": 3,
+     "B22 K10P": 1
+    },
+    "frames": 2547,
+    "toene": 376,
+    "fehler": "",
+    "ev": 237,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "TANZ",
+     "TANZ_MIT",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_IGN1",
+     "GM_START",
+     "GM_UHR",
+     "GM_STECKEN",
+     "GM_HEIRAT",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "ENDE_LYNN",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 91
+   },
+   "C1_kueche_balkon_mit": {
+    "ok": true,
+    "pfad": "C → Küche + Balkon → Afterparty → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Küche.",
+     "Handy checken.",
+     "Balkon.",
+     "Nur kurz schauen.",
+     "Reingehen.",
+     "Story posten: Beste Party 🎉",
+     "Okay. Ich komm mit.",
+     "Phänomenal.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 1
+    },
+    "frames": 2141,
+    "toene": 334,
+    "fehler": "",
+    "ev": 133,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "KUECHE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_SCHAUEN",
+     "BALKON_REIN",
+     "BAD",
+     "BAD_POSTEN",
+     "BAD_RAUS",
+     "BAD_ENDE",
+     "ABSCHIED_A",
+     "ZU_TIM",
+     "AFTERPARTY",
+     "SAMSTAG_1420",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 76
+   },
+   "C3_balkon_kueche_schaumal": {
+    "ok": true,
+    "pfad": "C → Balkon + Küche → Afterparty → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Balkon.",
+     "Ignorieren.",
+     "Nur kurz schauen.",
+     "Reingehen.",
+     "Handy checken.",
+     "Küche.",
+     "Schauen, wer gerade wo ist.",
+     "Vielleicht … ich schau mal.",
+     "Nein. Jetzt geh ich wirklich …",
+     "Beschissen.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     }
+    ],
+    "z": {},
+    "frames": 1918,
+    "toene": 330,
+    "fehler": "",
+    "ev": 138,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "BALKON",
+     "BALKON_IGN1",
+     "BALKON_SCHAUEN",
+     "BALKON_REIN",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "KUECHE",
+     "BAD",
+     "BAD_SCHAUEN",
+     "BAD_RAUS",
+     "BAD_ENDE",
+     "ABSCHIED_A",
+     "A_SCHAUMAL",
+     "A13",
+     "AFTERPARTY",
+     "SAMSTAG_1420",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 79
+   },
+   "C4_bad_handyweg": {
+    "ok": true,
+    "pfad": "C → Küche + Tanzfläche → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Küche.",
+     "Handy checken.",
+     "Tanzfläche.",
+     "Zurück an den Rand.",
+     "Handy weg. Zurück zu den anderen.",
+     "Nur kurz auf den Balkon.",
+     "Weiterscrollen.",
+     "Nicht.",
+     "Phänomenal.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Augen zu."
+    ],
+    "v": [
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2173,
+    "toene": 495,
+    "fehler": "",
+    "ev": 191,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "KUECHE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "TANZ",
+     "TANZ_RAND",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "BAD",
+     "BAD_WEG",
+     "BAD_ENDE",
+     "ABSCHIED_O",
+     "AO_BALKON",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_SCROLL",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 88
+   },
+   "C5_umdrehen_bett": {
+    "ok": true,
+    "pfad": "C → Umgedreht → B → A → Tanzfläche + Küche → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Umdrehen",
+     "Nach Hause.",
+     "Aufs Bett.",
+     "Aufstehen und lernen.",
+     "Nein.",
+     "Kurz schauen.",
+     "Antworten.",
+     "Kurz Fenster auf.",
+     "Jacke holen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Tanzfläche.",
+     "Mittanzen.",
+     "Handy checken.",
+     "Küche.",
+     "Schauen, wer gerade wo ist.",
+     "Nur kurz auf den Balkon.",
+     "Weiterscrollen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Weiterlernen.",
+     "Handy umdrehen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "21:58",
+      "z": 649,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "21:58",
+      "z": 655,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "21:58",
+      "z": 656,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "21:58",
+      "z": 657,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:20",
+      "z": 719,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:55",
+      "z": 1471,
+      "bild": "B09"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:55",
+      "z": 1479,
+      "bild": "B12A"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:55",
+      "z": 1480,
+      "bild": "B12A"
+     },
+     {
+      "regel": "W08",
+      "text": "Musik doppelt (gleiche Datei 2×): M1_party.mp3",
+      "s": "22:55",
+      "z": 1483,
+      "bild": "B12B"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 1,
+     "B22 K10P": 1
+    },
+    "frames": 2550,
+    "toene": 635,
+    "fehler": "",
+    "ev": 216,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "UMDREHEN",
+     "UMDREHEN_HEIM",
+     "ZURUECK_B",
+     "WEITER_ZUHAUSE",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_AUF",
+     "L1",
+     "L1B_NEIN",
+     "L2",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL",
+     "L4_WEITER",
+     "L4B_FENSTER",
+     "L4B_JACKE",
+     "AUFBRUCH_ZWEITES",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "TANZ",
+     "TANZ_MIT",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "KUECHE",
+     "BAD",
+     "BAD_SCHAUEN",
+     "BAD_RAUS",
+     "BAD_ENDE",
+     "ABSCHIED_O",
+     "AO_BALKON",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_SCROLL",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_LERNEN",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO3_UM",
+     "SO4_FOTOS",
+     "SO4_STORYS",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 104
+   },
+   "C6_doch_bleiben": {
+    "ok": true,
+    "pfad": "C → Doch bleiben → A → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Doch bleiben.",
+     "Hinsetzen.",
+     "Kurz aufs Handy.",
+     "Kurz schauen.",
+     "Wieder umdrehen.",
+     "Kurz Fenster auf.",
+     "Fenster zu.",
+     "Rangehen.",
+     "Nein. Bleiben.",
+     "Licht aus.",
+     "Nachschauen.",
+     "Nachschauen.",
+     "was war mit dem feuerlöscher?? 😂",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "00:12",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 K10P": 1
+    },
+    "frames": 2148,
+    "toene": 551,
+    "fehler": "",
+    "ev": 78,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_BLEIBEN",
+     "ZURUECK_A",
+     "WEITER_ZUHAUSE",
+     "L1",
+     "L1B_HANDY",
+     "L2",
+     "CHECK_WOBLEIBST",
+     "L3",
+     "L3_SCHAUEN",
+     "L3_SCHEMA",
+     "L4",
+     "L4_PAUL_NEIN",
+     "L4_WEITER",
+     "L4B_FENSTER",
+     "L4B_ZU",
+     "ANRUF_A",
+     "ANRUF_NICHTFLOW",
+     "ANRUF_RAN",
+     "DANACH_2245",
+     "A_OHNEFLOW",
+     "L9",
+     "L9_LICHTAUS",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_FENSTER",
+     "N_NACHSCHAUEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M3_FRAGEN",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 77
+   },
+   "C8_warten_stecken": {
+    "ok": true,
+    "pfad": "C → Balkon → Afterparty → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Balkon.",
+     "Nur kurz schauen.",
+     "Warten.",
+     "Stecken lassen.",
+     "Draufschauen.",
+     "Okay. Ich komm mit.",
+     "Phänomenal.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W03",
+      "text": "N14zg (balkon, 21:54) → N14  (balkon) ohne Schwarz, Zeitsprung 1.5 h",
+      "s": "23:25",
+      "z": 2114,
+      "bild": "N14zg"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3979,
+      "bild": "K10P"
+     }
+    ],
+    "z": {},
+    "frames": 2009,
+    "toene": 322,
+    "fehler": "",
+    "ev": 156,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "BALKON",
+     "BALKON_SCHAUEN",
+     "BALKON_WARTEN",
+     "BW_STECKEN",
+     "GM_UHR",
+     "GM_DRAUF",
+     "ABSCHIED_A",
+     "ZU_TIM",
+     "AFTERPARTY",
+     "SAMSTAG_1420",
+     "M5",
+     "M5_GUT",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 76
+   },
+   "C9_warten_drauf": {
+    "ok": true,
+    "pfad": "C → Balkon + Küche → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Balkon.",
+     "Nur kurz schauen.",
+     "Warten.",
+     "Draufschauen.",
+     "Handy checken.",
+     "Küche.",
+     "Handy weg. Zurück zu den anderen.",
+     "Ich muss echt nach Hause.",
+     "Handy weglegen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Weiterlernen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Lesen."
+    ],
+    "v": [
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 2,
+     "B22 K10P": 1
+    },
+    "frames": 2147,
+    "toene": 485,
+    "fehler": "",
+    "ev": 146,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "BALKON",
+     "BALKON_SCHAUEN",
+     "BALKON_WARTEN",
+     "BW_DRAUF",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "KUECHE",
+     "BAD",
+     "BAD_WEG",
+     "BAD_ENDE",
+     "ABSCHIED_A",
+     "A_HEIM",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_LERNEN",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_LESEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 84
+   },
+   "X1_live_loeschen": {
+    "ok": false,
+    "pfad": "HAENGT bei Zeile 358",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Löschen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Löschen.",
+     "weiß noch nicht… mal schauen",
+     "Löschen.",
+     "okay. ich komm!",
+     "Löschen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Löschen.",
+     "nee, ich glaub ich bin raus. muss echt noch lernen 😕",
+     "Löschen."
+    ],
+    "v": [],
+    "z": {},
+    "frames": 674,
+    "toene": 555,
+    "fehler": "",
+    "ev": 29,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK"
+    ],
+    "errs": [],
+    "sek": 28
+   },
+   "C7_umdrehen_doch_hin": {
+    "ok": true,
+    "pfad": "C → Küche + Tanzfläche → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Umdrehen",
+     "Doch hin.",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Küche.",
+     "Weiter.",
+     "Tanzfläche.",
+     "Mittanzen.",
+     "Schauen, wer gerade wo ist.",
+     "Gehen.",
+     "Weiterscrollen.",
+     "Anschauen.",
+     "Beschissen.",
+     "Senden.",
+     "Story anschauen.",
+     "Handy umdrehen.",
+     "Aufmachen.",
+     "Augen zu."
+    ],
+    "v": [
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3966,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3967,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3979,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "23:50",
+      "z": 3982,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "blinzeln": 1,
+     "B22 K10P": 1
+    },
+    "frames": 2859,
+    "toene": 483,
+    "fehler": "",
+    "ev": 193,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "UMDREHEN",
+     "UMDREHEN_HIN",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "KUECHE",
+     "HUB_ZURUECK",
+     "HUB_BEN",
+     "TANZ",
+     "TANZ_MIT",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "BAD",
+     "BAD_SCHAUEN",
+     "BAD_RAUS",
+     "BAD_ENDE",
+     "ABSCHIED_O",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_SCROLL",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO3_UM",
+     "SO4_FOTOS",
+     "SO4_STORYS",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 88
+   },
+   "X2_augen_zu": {
+    "ok": true,
+    "pfad": "B → Blaues Licht",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "weiß noch nicht… mal schauen",
+     "Senden.",
+     "Noch fünf Minuten.",
+     "Abstimmen: Ich bin nicht da.",
+     "Noch fünf Minuten.",
+     "Später.",
+     "Noch fünf Minuten.",
+     "Senden.",
+     "Hierbleiben.",
+     "Hingehen.",
+     "Hingehen.",
+     "Hingehen.",
+     "Noch fünf Minuten.",
+     "Liegen bleiben.",
+     "Liegen bleiben.",
+     "Nichts schreiben.",
+     "Nicht.",
+     "Beschissen.",
+     "Senden.",
+     "Liegen lassen.",
+     "Gruppe stummschalten.",
+     "Augen zu."
+    ],
+    "v": [
+     {
+      "regel": "W09",
+      "text": "Ton trotz stummem Handy: bzzz.mp3",
+      "s": "01:30",
+      "z": 2909,
+      "bild": "N02D"
+     },
+     {
+      "regel": "W03",
+      "text": "N02 (nacht, 23:10) → N1 schnitt (nacht) ohne Schwarz, Zeitsprung 1.5 h",
+      "s": "00:40",
+      "z": 3552,
+      "bild": "N02"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-menue",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Menü (.c-menue) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3971,
+      "bild": "K10O"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3972,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3973,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     },
+     {
+      "regel": "W01",
+      "text": "Versteckte Handy-Ebene durch Animation sichtbar: c-dialog",
+      "s": "22:40",
+      "z": 3974,
+      "bild": "K10P"
+     }
+    ],
+    "z": {
+     "B22 SO": 1
+    },
+    "frames": 3481,
+    "toene": 581,
+    "fehler": "",
+    "ev": 55,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_B",
+     "KAP2_B",
+     "S1",
+     "S2",
+     "CHECK_WOBLEIBST",
+     "S2_SCHLUMMER",
+     "S2_PIZZA_JA",
+     "S3",
+     "S3_SCHLUMMER",
+     "S4",
+     "S4_SPAETER",
+     "S4_WAHL",
+     "S4_SCHLUMMER",
+     "S4_LIVE_SENDEN",
+     "S4_LIVE_ENDE",
+     "B_UEBER",
+     "B_SCHLUSS",
+     "B_SCHLUSS2",
+     "NACHT_ZUHAUSE",
+     "NACHT_STRASSE",
+     "NS_LIEGEN",
+     "N_LIEGEN",
+     "NACHT_ZUHAUSE_ENDE",
+     "SAMSTAG",
+     "M3",
+     "M4",
+     "M4_DANACH",
+     "M4B",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SB",
+     "SB_JONAS_LIEGEN",
+     "SB_ABEND",
+     "SONNTAGNACHT",
+     "SN_STUMM",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "TWIST_SCHLUSS",
+     "ENDE"
+    ],
+    "errs": [],
+    "sek": 78
+   }
+  },
+  "nicht_besucht": []
+ }
+}
