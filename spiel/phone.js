@@ -531,7 +531,7 @@ const Handy = (() => {
     // Chat „vormerken“: in der Liste warten, bis jemand schreibt (bei neuen Chats direkt rein)
     async vorChat(name) {
       if (offen && app === 'chat' && aktChat === name && !el.classList.contains('weg')) return;
-      if (!chatListe(name).length) return this.chat(name);
+      // Philip 28.11. (⚑11): vom Homescreen immer erst die WhatsApp-Chatliste, dann der Chat – auch bei einem neuen Chat
       if (offen && app === 'sperr') { await warte(380); return this.chat(name, true); }   // Patrick 28.11.: Meldung am Sperrbildschirm antippen → direkt in den Chat, nicht erst Liste/Homescreen
       oeffne(); $('.hhinweis').classList.remove('an');
       if (app === 'chat') { const z = $('.c-kopf .zur'); z.classList.add('druck'); await warte(180); z.classList.remove('druck'); }
@@ -571,7 +571,14 @@ const Handy = (() => {
     // V8.8 (7b B): Lena spricht ins Live – zwei Bilder wechseln wie beim Reden
     // W05 (Patrick 28.11., „Zu schnelle Mundbewegungen bei Lena, ganz langsam“): Mund wechselt alle 0,64 s (vorher 0,28 s) und blendet weich über
     LIVE_MUND_MS: 640,
+    // B25 (Philip 28.11.): Live-Bild weich wechseln statt springen; danach SEK stehen lassen
+    async liveBild(code, sek) {
+      const el2 = $('[data-app=live] .lv-bild'); const alt = [...el2.children]; const t = document.createElement('div'); t.innerHTML = Spiel.bildHTML(code, true);
+      const n = t.firstElementChild; if (!n) return; n.style.opacity = '0'; n.style.transition = 'opacity .45s ease'; el2.appendChild(n); void n.offsetWidth; n.style.opacity = '1';
+      await warteZ(20, 480); alt.forEach(x => x.remove()); n.dataset.code = code; if (sek) await warteZ(20, sek * 1000);
+    },
     async liveSprich(a, b, sek) {
+      { const e0 = $('[data-app=live] .lv-bild').firstElementChild; if (e0 && e0.dataset.code !== a && $('[data-app=live] .lv-bild').children.length === 1) await this.liveBild(a); }
       const el2 = $('[data-app=live] .lv-bild'); el2.innerHTML = Spiel.bildHTML(a, true) + Spiel.bildHTML(b, true);
       const ob = el2.lastElementChild; if (ob) { ob.style.transition = 'opacity .24s ease'; ob.style.opacity = '0'; }
       const n = Math.max(2, Math.round((sek || 2) * 1000 / this.LIVE_MUND_MS));
@@ -611,13 +618,13 @@ const Handy = (() => {
     gruppeOeffnen() { return this.chat('gruppe'); },
     async nachricht(von, text, sofort, nachBzzz) {
       let schonGewartet = false;
-      if (nachBzzz && app === 'chat') sofort = true;   // V8.9: Handy hat gerade vibriert und der Chat ist offen → Nachricht muss da sein
+      if (nachBzzz) sofort = true;   // V8.9 / Philip 28.11. (⚑13): Handy hat gerade vibriert → die Nachricht ist schon da, wenn er reinschaut (kein Tippen, kein zweiter Ton)
       { const ziel = app === 'liste' && warteAuf ? warteAuf : app === 'chat' ? aktChat : von; const h = heute();
         const dup = chatListe(ziel).find(x => x.vorab && x.von === von && x.text === text && x.tagIdx === h); if (dup) { dup.vorab = false;   // V8.8 (G3): kam schon als Benachrichtigung – nicht doppelt
           if (app === 'liste' && warteAuf) await this.chat(warteAuf, true); else if (app !== 'chat') await this.chat(von); else renderChat();
           if (meta[aktChat]) meta[aktChat].ungelesen = 0; await warte(450); return; } }
       if (app === 'liste' && warteAuf && !sofort) { await this.geier(von, text, Math.min(4.5, 1.1 + text.length * .05)); schonGewartet = true; }
-      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !(meta[n] && meta[n].stumm)) meldeBzzz(); await warteZ(20, 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
+      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !nachBzzz && !(meta[n] && meta[n].stumm)) meldeBzzz(); await warteZ(20, nachBzzz ? 650 : 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
       if (app !== 'chat') await this.chat(von);
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');

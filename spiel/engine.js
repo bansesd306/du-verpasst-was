@@ -250,8 +250,10 @@ const Spiel = (() => {
     // V8.5: Zwischenposen aus Gemini: N14m (redet, ohne Hände), Hände wechseln zwischen N14r, N14h, N14rz
     // V8.8 (A3): mehr Gesichter (N14t, N14s, N14k) – Lynn wechselt flüssiger, Hände nur jede dritte Zeile
     let ziel = 'N14';
-    const FOLGE = ['N14m', 'N14t', 'H', 'N14s', 'N14gr', 'N14k', 'H'];   // V9.2: N14gr (leichtes Grinsen)
-    if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = ['N14r', 'N14h', 'N14rz'][lynnHaende]; } }
+    // ⚑5/⚑6/⚑7 (Philip 28.11.): nur noch Posen mit geschlossenem Mund + Mund-Overlay, der beim Reden auf- und zugeht
+    // (N14m/N14t/N14r hatten den Mund dauernd offen, N14rz sah anders aus)
+    const FOLGE = ['N14', 'N14s', 'H', 'N14k', 'N14', 'N14s', 'H'];
+    if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = 'N14h'; } }
     else if (aktBild.code === 'N14s' || aktBild.code === 'N14k' || aktBild.code === 'N14gr') ziel = aktBild.code;   // nach dem Zuhören bleibt der Blick kurz
     if (BILDER[ziel] && !BILDER[ziel].datei) ziel = 'N14';
     // V9.2 (Patrick 26.11.): Hände nicht plötzlich oben/unten – kurz das Zwischenbild „Hände halb oben“
@@ -277,6 +279,16 @@ const Spiel = (() => {
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
     if (spEl) spEl.classList.add('spricht');
+    // ⚑7 (Philip 28.11.): Mund geht beim Reden auf und zu statt nur offen zu bleiben; an Satzzeichen/Pausen zu
+    let mundT = 0, letzteSilbe = performance.now();
+    const klappe = spEl && KLAPPMUND.includes(ins.sprecher) && !schnell ? setInterval(() => {
+      if (!spEl.isConnected) { clearInterval(klappe); return; }
+      if (!tippt || ueberspringen) return;
+      const jetzt = performance.now();
+      if (jetzt - letzteSilbe > 140) { spEl.classList.remove('spricht'); mundT = 0; return; }
+      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 150 + Math.random() * 110 : 80 + Math.random() * 60); }
+    }, 30) : 0;
+    if (klappe) spEl.classList.add('klapp');
     for (let i = 0; i < teile.length; i++) {
       const t = teile[i];
       // V8.9 (Patrick 24.11.): {schreib} = Stift kratzt, bis der Haken kommt – Schreiben und „Check“ überlappen nicht
@@ -290,12 +302,14 @@ const Spiel = (() => {
         continue;
       }
       if (!ueberspringen) { textEl.textContent = s; const ch = t.ch; const nx = teile[i + 1] && teile[i + 1].ch;
+        if (klappe && /\p{L}/u.test(ch)) letzteSilbe = performance.now();
         let d = 40; if (ch === '…') d = 460; else if (/\p{L}/u.test(ch) && ch === s.slice(-2, -1)) d = 200; else if ('.?!'.includes(ch) && nx !== '“' && nx !== '.') d = 300; else if (ch === ',' || ch === '–') d = 160; else if (ch === '“' && '.?!'.includes(s.slice(-2, -1))) d = 250;
         vz += d / 1000; if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
     }
     const endText = vtIdx >= 0 ? voll.slice(0, vtIdx) + voll.slice(vtIdx + ins.vertipp.length) : voll;
     textEl.textContent = endText; tippt = false;
     if (vtIdx >= 0) { const r = rueck[rueck.length - 1]; if (r) r.voll = endText; verlauf[verlauf.length - 1].t = endText; }
+    if (klappe) { clearInterval(klappe); setTimeout(() => spEl.classList.remove('klapp'), 600); }
     if (spEl) setTimeout(() => { spEl.classList.add('kurz'); spEl.classList.remove('spricht'); setTimeout(() => spEl.classList.remove('kurz'), 300); }, 220);
     if (ins.sperre && schnell) vz += ins.sperre;
     if (ins.sperre && !schnell) { sperreEl.classList.add('an'); const i = sperreEl.querySelector('i'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth; i.style.transition = `width ${ins.sperre}s linear`; i.style.width = '100%'; await warte(ins.sperre); sperreEl.classList.remove('an'); }
@@ -304,6 +318,7 @@ const Spiel = (() => {
   }
   function gedankeKurz(t) { textEl.className = 'gedanke'; textEl.textContent = t; nameEl.classList.remove('an'); zeigeTextbox(true); }
   const SPRECHERFARBE = { Jonas: '#b5652a', Lena: '#b03f6e', Tim: '#1f857e', Mia: '#7a4fb8', Lynn: '#46557a', Ich: '#3a4250', Ben: '#3b6aa8', Mama: '#8f7745', Paul: '#5e8f2e', Sophie: '#2a8a96', Senner: '#5a5a66', Mara: '#b0567e' };
+  const KLAPPMUND = ['Lynn'];   // ⚑7: bei wem der Mund beim Reden auf- und zugeht (Mia bleibt wie sie ist)
 
   // ---------------- Wahl ----------------
   function knoepfe(liste) {
@@ -607,6 +622,13 @@ const Spiel = (() => {
         setTimeout(() => ws[3] && ws[3].classList.add('aus'), 2000); setTimeout(() => ws[1] && ws[1].classList.remove('aus'), 3400); break; }
       case 'wackeln': kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); break;
       case 'ruck': kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); Ton.spiele('schritte', { dauer: .6, vol: .7 }); await warte(.5); break;
+      // ⚑14 (Philip 28.11.): Augen fallen zu, er schreckt hoch (kein Schwarzbild danach)
+      case 'wegnicken': {
+        Ton.lautMaster(.4, 1.5); lider.classList.add('halb'); await warte(1.8); lider.classList.remove('halb'); await warte(.8);
+        lider.classList.add('halb'); await warte(.9); lider.classList.remove('halb'); lider.classList.add('zu'); await warte(2.4);
+        lider.classList.add('schnell'); lider.classList.remove('zu'); Ton.lautMaster(.9, .1); Ton.spiele('schritte', { dauer: .3, vol: .5 });
+        kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); await warte(.6); lider.classList.remove('schnell'); break;
+      }
       case 'schlummer': {
         const min = +arg || 10; lider.classList.add('halb'); await warte(.7); await augen(true, true); Ton.lautMaster(.2, 1);
         await uhrSpringe(V.uhr + min); await warte(.6); Ton.lautMaster(.9, .5); await augen(false, true); break;
@@ -906,6 +928,22 @@ const Spiel = (() => {
     }
     return null;
   }
+  // Philip 28.11. (⚑17): „nach dem Schwarzbild kommt kurz das Bild von davor“ – eigentlich: Handy geht weg, das alte Bild steht kurz da,
+  // DANN wird es schwarz. Der nächste sichtbare Befehl (Einstellungen, Töne, Sprünge übersprungen) wird hier vorab gesucht.
+  const UNSICHTBAR = ['setze', 'raum', 'loop', 'uhr', 'stille', 'musik', 'ton', 'ton!', 'effekt', 'abzeichen', 'lernstand', 'punkt'];
+  function naechsterSichtbarer() {
+    let i = pc + 1, n = 0;
+    while (i < prog.length && n++ < 60) {
+      const p = prog[i];
+      if (p.t === 'cmd') { if (UNSICHTBAR.includes(p.name)) { i++; continue; } return p; }
+      if (p.t === 'wenn') { let ja = false; try { ja = !!wert(p.cond); } catch (e) { return null; } i = ja ? i + 1 : (p.sonst !== undefined ? p.sonst : p.ende) + 1; continue; }
+      if (p.t === 'sonst') { i = p.ende + 1; continue; }
+      if (p.t === 'ende' || p.t === 'label') { i++; continue; }
+      if (p.t === 'sprung') { const z = labels[p.ziel]; if (z == null) return null; i = z; continue; }
+      return null;
+    }
+    return null;
+  }
   function naechstesBild() { for (let i = pc + 1; i < prog.length; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') return p.arg.split(/\s+/)[0]; if (p.t === 'cmd' && p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.t === 'wahl') return null; } return null; }
   async function karte(arg) {
     let t = arg;
@@ -986,7 +1024,10 @@ const Spiel = (() => {
       case 'karte': PR('karte', a); await karte(a); break;
       case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if (m === 'geste' && LYNN_POSEN.includes(teile[0])) gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
       case 'schwarz': zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
-      case 'zeitraffer': for (const c of teile) { Ton.spiele('whoosh_kurz', { vol: .7 }); await zeigeBild(c, 'schnitt'); Ton.spiele('uhr', { dauer: .5, vol: .5 }); await warte(.95); } break;
+      case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
+          const fertig = teile.map(c => lade(eintrag(c).datei));
+          await Promise.race([Promise.all(fertig), new Promise(r => setTimeout(r, 6000))]); }
+        for (const c of teile) { Ton.spiele('whoosh_kurz', { vol: .7 }); await zeigeBild(c, 'schnitt'); Ton.spiele('uhr', { dauer: .5, vol: .5 }); await warte(.95); } break;
       case 'gesicht': { const lang = teile.includes('langsam'); const w = teile.find(x => /^\d*\.?\d+$/.test(x)); if (teile[0] === 'aus') gesicht(null, false, lang); else gesicht(teile[0], true, lang); if (w) await warte(+w); break; }
       case 'montage': await montage(a); break;
       case 'stempel': { // V8.9: 5,0 groß, rot, hässlich draufstempeln
@@ -1117,7 +1158,8 @@ const Spiel = (() => {
       case 'liste': zeigeTextbox(false); Handy.liste(); await warte(.6); break;
       case 'flut': await Handy.flut(+t[1] || 100); break;
       case 'ungelesen': { const [n, z, v] = t.slice(1).join(' ').split('|').map(x => x.trim()); Handy.ungelesen(n, +z, v); break; }
-      case 'zu': Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
+      case 'zu': { const nx = naechsterSichtbarer(); if (nx && nx.name === 'schwarz' && nx.arg !== 'schnitt') { const sw = $('#schwarz'); sw.style.transition = ''; sw.classList.remove('langsam'); sw.classList.add('an'); zeigeTextbox(false); } }   // ⚑17: erst (zügig) schwarz, dann Handy weg – das alte Bild taucht nicht mehr auf
+        Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
       case 'weg': Handy.weg(); await warte(.5); break;
       case 'her': Handy.fotozoomWeg(); Handy.her(); await warte(.5); break;
       case 'story': { zeigeTextbox(false); storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
@@ -1140,6 +1182,7 @@ const Spiel = (() => {
       case 'karussell': zeigeTextbox(false); await Handy.karussell(t[1]); break;
       case 'allesweg': zeigeTextbox(false); await Handy.allesWegwischen(NACHSCHUB); break;
       case 'livedrehen': await Handy.liveDrehen(t[1]); break;
+      case 'livebild': await Handy.liveBild(t[1], +t[2] || 0); break;
       case 'livesprich': await Handy.liveSprich(t[1], t[2], +t[3] || 2); break;
       case 'storys': zeigeTextbox(false); await Handy.storys(t.slice(1)); break;
       case 'feed': Handy.feed(); break;

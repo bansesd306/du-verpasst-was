@@ -873,6 +873,8 @@ Weiter als letztes Mal bin ich schon.
 @handy kommentar jule.mxn | wer ist der typ hinten 😂
 @handy kommentar jonas.k | LENAAA
 @handy livedrehen LIVE2
+# B25 (Philip 28.11.): Becher nicht in einem Sprung hoch – Zwischenbild, weich überblendet
+@handy livebild LIVE2b 1.2
 # V8.9 (Patrick 24.11.): nur Lenas Mund bewegt sich, Tim hebt den Becher nicht mehr ständig
 @handy livesprich LIVE3 LIVE3z 2.4
 Lena: „Leute, gleich kommt die Torte!“
@@ -1872,7 +1874,8 @@ Alle Hände oben. Meine nicht.
 @montage 2
 ~ Hm.
 … !1.5
-@bild N35f weich
+# ⚑3 (Philip 28.11.): letztes Bild vor der Nahaufnahme langsamer überblenden
+@bild N35f langsam
 # v5: langsames, sauberes Überblenden ohne Augen-Sprung; Grinsen & Zwinkern länger halten
 @gesicht N35fl 1.25
 @gesicht N35fg 1.15 langsam
@@ -1924,7 +1927,8 @@ Lynn: „Geht mir auch so.“
 @bild N14 gesicht
 Lynn: „Und? … Wie geht’s meinem Heiligtum?“
 Ich: „Was?“
-@bild N14r geste
+# ⚑7 (Philip 28.11.): Hände mit Mund, der beim Reden auf- und zugeht (war N14r, Mund dauernd offen)
+@bild N14h geste
 Lynn: „Na, der Stift.“
 @bild N14 geste
 …
@@ -1936,6 +1940,9 @@ Ich: „Rot ist fast leer.“
 @warte .5
 @bild N14b gesicht
 @ton lynn_lacht1
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 … !2
 Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
 @abzeichen Rot ist fast leer
@@ -1951,6 +1958,9 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @warte .5
   @bild N14b gesicht
   @ton lynn_lacht2
+  # ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+  @warte 1.1
+  @bild N14la gesicht
   … !2
   @abzeichen Das tut weh
   @bild N14 gesicht
@@ -1970,6 +1980,9 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @warte .5
   @bild N14b gesicht
   @ton lynn_lacht2
+  # ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+  @warte 1.1
+  @bild N14la gesicht
   @tipp
   @bild N14 gesicht
   Ich: „Nee. Das sollte man nicht verpassen.“
@@ -2126,6 +2139,9 @@ Lynn: „Er sagt, über Nacht.“
 @warte .6
 @bild N14b gesicht
 @ton lynn_lacht1
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 @tipp
 @bild N14 gesicht
 @wenn knopf>knopfB
@@ -2154,6 +2170,9 @@ Lynn: „Kein Kommentar.“
 @warte .5
 @bild N14b gesicht
 @ton lynn_lacht2
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 Wir lachen beide.
 # V8.4: der dritte Versuch, Lynns Schwester (Philip 21.11.)
 @bild N14 gesicht
@@ -2809,10 +2828,22 @@ Ich scroll weiter.
 @handy zu
 @musik aus
 @stille
+# ⚑10 (Philip 28.11.): nicht abrupt ins Bett – erst schwarz, drei Sätze mit Pausen, dann langsam hell (er liegt schon)
+@schwarz langsam
+@warte 1.5
+Irgendwann ist die Luft raus … !2
+@leer
+@warte 1.4
+Wenn sie überhaupt je drin war … !2
+@leer
+@warte 1.4
+Ich geh. Keiner merkt’s. !2
+@leer
+@warte 1.8
 # V8.5: nach der Afterparty angezogen aufs Bett (N07)
 @uhr Sa 03:26
 @raum nacht
-@bild N07 langsam
+@bild N07 sehrlangsam
 @uhr zeigen sofort
 @ton decke1
 @warte 3
@@ -3437,12 +3468,25 @@ Ich leg das Handy weg. Zwei Tage noch.
   @raum tag
   @loop uhr an
   @karteikarten auto
+  @uhr springe Sa 16:30
+  @karteikarten aus
+  # ⚑14 (Philip 28.11.): draußen wird es dunkel (Ende November ab halb fünf) – gleiche Sicht am Abend, Lampe an
+  @bild K10P sehrlangsam
+  @raum nacht
   @uhr springe Sa 17:40
   @handy meldung Instagram | lynn | lynn hat eine Story gepostet
-  @karteikarten aus
   @warte 1.5
   @loop uhr aus
-  @effekt einschlafen
+  # ⚑14: am Schreibtisch einschlafen ergab keinen Sinn – er nickt weg, schreckt hoch und geht ins Bett
+  @effekt wegnicken
+  ~ Ich pack’s nicht mehr.
+  … !1.5
+  @bild N1L langsam
+  @warte 1.6
+  @ton lichtschalter
+  @bild N02D langsam
+  @ton decke1
+  @warte 2.5
   @schwarz langsam
   @warte 1.5
   @uhr Sa 23:40
@@ -3556,7 +3600,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 == UEBER_SONNTAG
 @stille
 # W03 (28.11.): kein harter Schnitt Sa 23:10 → 00:40 (Weg B), sondern langsam überblenden
-@bild N1 langsam
+# ⚑15 (Philip 28.11.): er liegt im Bett → Ich-Sicht aus dem Bett (N02D), nicht der Blick aufs Bett mit dem Handy darauf
+@bild N02D langsam
 @loop regen an
 @handy sperr
 @warte 1.8
@@ -4053,6 +4098,12 @@ Ich schau nur, wie spät es ist.
 @nachricht! Paul: es ist halb 2
 @nachricht! Paul: ich bin so am arsch
 @warte 1.5
+# ⚑18 (Philip 28.11.): wer liest, bleibt hängen – die Uhr ist danach gut eine Stunde weiter, er schläft weniger
+@setze nachtsGelesen
+@handy feed
+@warte 2.5
+@uhr springe Mo 03:04
+@warte 1
 @handy zu
 -> SN_SCHLAF
 
@@ -4064,7 +4115,11 @@ Ich schau nur, wie spät es ist.
 == SN_SCHLAF
 … !3
 # Storycheck 3 (Z10, Patrick 24.11.): 01:47 bis 6:30 = knapp fünf Stunden
-~ Noch fünf Stunden.
+@wenn nachtsGelesen
+  ~ Noch dreieinhalb Stunden.
+@sonst
+  ~ Noch fünf Stunden.
+@ende
 ~ Wenn ich jetzt einschlafe.
 @wenn typ=="gluecklich"
   ~ Letzter.
@@ -4224,7 +4279,8 @@ Blau.
   @schema 5
 @ende
 @schema aus
-@bild N25 weich
+# B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
+@bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
   Ich denk an den Feuerlöscher.
 @ende

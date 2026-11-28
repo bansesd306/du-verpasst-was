@@ -225,7 +225,7 @@ const Rahmen = (() => {
     sp.classList.remove('gelesen');
     bzzzZaehler = 0; besuch(); uhrzeitSetzen();
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
-    if (window.Ton) Ton.outroAus();   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
+    if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
     ton('party_fern');   // beim allerersten Laden: Autoplay-Versuch (Browser blockt evtl. bis zum ersten Tippen)
     bw.classList.remove('anlauf'); void bw.offsetWidth; bw.classList.add('anlauf');
     bw.classList.add('tippbar'); tippAb = Date.now() + 500;
@@ -389,7 +389,7 @@ const Rahmen = (() => {
     if (stufe === 3) {
       $('gl-text').textContent = T('beenden_3', 'Glaub mir.');
       zeige('s-glaub');
-      if (window.Ton) Ton.outroAus();
+      if (typeof Ton !== 'undefined') Ton.outroAus();
       plan(() => {
         bw.classList.add('licht-aus'); ton('lichtschalter'); handyStopp();
         plan(() => ton('party_fern'), 900);

@@ -16,6 +16,34 @@ Spielwege: A = Lernweg, B = Prokrastinierweg, C = Party/Lynn-Weg (Bezeichnungen 
 
 ---
 
+# NEU 28.11.2026 SPÄTABENDS – Philips 20 ⚑-Meldungen (Test-Link v4)
+
+| ⚑ | Meldung (kurz) | Ursache / Behebung | Beweis | Status |
+|---|---|---|---|---|
+| 1 | Zeitraffer-Ton zu früh/spät | Bilder waren beim Wechsel noch nicht geladen → Ton lief vorweg. Zeitraffer lädt jetzt erst alle Bilder (max. 6 s), dann Ton + Bild im Takt (`engine.js zeitraffer`). | Bildfolge SO1-Zeitraffer | BEHOBEN |
+| 2 | Mia mal mit, mal ohne Handy | geprüft: N35be, MIA_HAND, N35d, MIA_GEN ohne Handy, alle anderen mit | Kontaktbogen | Gemini-Paket F |
+| 3 | Mia: Übergang zur Nahaufnahme zu schnell | `@bild N35f langsam` | – | BEHOBEN (kurzer Doppelschatten beim Überblenden bleibt) |
+| 4 | Farben hinter Lynn springen | Pro Bild Hintergrund gemessen (mit `hell:`-Filter), N14t/N14s/N14k/N14zg/N14zs angeglichen an N14 (`proc/v95_lynnfarben.py`, Originale in `bilder_neu/v95_vorfarbe/`) | `audit/fehler/LYNN_FARBEN/` | BEHOBEN |
+| 5/7 | Lynns Mund bewegt sich nicht / nur offen | Totalen hatten keinen Mund, offene Posen (N14m/t/r) blieben ganze Zeile offen. Neue Mund-Ebenen N14ms/N14hs/N14ss/N14ks (`proc/v95_lynnmund.py`), Mund geht beim Tippen auf/zu (`KLAPPMUND`, nur Lynn), Redeposen nur noch mit geschlossenem Mund | `audit/fehler/LYNN_MUND/` + Mitschnitt Klassen | BEHOBEN |
+| 5 | Lynn lacht zu lange | nach dem Lacher 1,1 s, dann N14la (klingt aus) statt bis zum Klick | – | BEHOBEN |
+| 6 | N14rz sieht anders aus | aus dem Posenwechsel genommen | – | BEHOBEN |
+| 8 | Boden: Hand runter, dann drehen | fehlen Zwischenbilder | – | Gemini-Paket C |
+| 9 | Reingehen: zu wenig Zwischenbilder | fehlen Zwischenbilder | – | Gemini-Paket D |
+| 10 | Afterparty → Bett zu abrupt | Schwarz, drei Sätze mit Pausen (Philips Okay 28.11.), N07 sehr langsam | Bildfolge `/tmp/v10` | BEHOBEN |
+| 11/12 | Erst WhatsApp-Liste, dann Chat; Ton in der Liste | auch neue Chats über die Liste; in der Liste kurzer leiser Ton | – | BEHOBEN |
+| 13 | Lenas Nachricht kommt zu spät, ohne Ton | Nachricht nach dem Vibrieren sofort da (`nachBzzz`) | – | BEHOBEN |
+| 14 | Einschlafen am Schreibtisch unlogisch | Abend wird dunkel (TAG1 → K10P), er nickt weg (`@effekt wegnicken`), „Ich pack’s nicht mehr.“, Bett N1L → N02D, Schwarz (Philips Okay) | Bildfolge | BEHOBEN |
+| 15 | Bettbild mit Handy nur Übergang | UEBER_SONNTAG: N02D statt N1 | – | BEHOBEN |
+| 16 | 12:40 Lampe an | SO1b/SO1c Lampe aus | – | Gemini-Paket E |
+| 17 | Altes Bild blitzt nach Schwarz | `@handy zu` vor Schwarz geht erst schwarz (`naechsterSichtbarer`) | `/tmp/v17n` Bildfolge | BEHOBEN |
+| 18 | Nach „Lesen“ später | Feed + Uhr springt auf 03:04, „Noch dreieinhalb Stunden.“ (Philips Okay) | Bildfolge | BEHOBEN |
+| 19 | Mitwirkende raus | Knopf ausgeblendet | – | BEHOBEN |
+| 20 | Endmusik läuft im Menü weiter | `typeof Ton` statt `window.Ton` | `audit/fehler/ENDMUSIK/` | BEHOBEN |
+
+Rückfall-Prüfung: `audit/rueckfall/nachher_20meldungen/`.
+
+---
+
 # STAND 28.11.2026 ABENDS – nach der Behebung (neuer Account)
 
 Prüfprogramm: `spiel/t_rueckfall.py` (Regeln, alle 28 Wege inkl. selten gespielter Stellen, Samsung quer 833×385, Handy-Übergänge animiert) + `spiel/t_rueckfall_rec.js` (Mitschreiber). Ergebnis-Tabellen: `audit/rueckfall/vorher_version7/` (alte Version 7) und `audit/rueckfall/nachher_final/` (neue Version). Einzelbeweise: `audit/fehler/<Nr>_vorher|_nachher/`.

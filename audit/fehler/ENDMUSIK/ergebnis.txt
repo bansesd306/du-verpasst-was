@@ -1,0 +1,3 @@
+Prüfung t_endmusik.py (28.11.): Ende → Abzeichen → „Nochmal“ → Menü, danach Ton.outroLaeuft
+vorher (Stand fd07f99): Outro läuft weiter: True
+nachher: Outro läuft: False
