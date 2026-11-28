@@ -1,0 +1,42 @@
+Zuhause B 0 / 178
+Party 0 / 178
+Lynn glücklich 0 / 178
+Zuhause A 0 / 178
+Afterparty 0 / 178
+Zuhause A 30 / 178
+Zuhause B 30 / 178
+Party 30 / 178
+Lynn glücklich 30 / 178
+Afterparty 30 / 178
+Zuhause B 60 / 178
+Party 60 / 178
+Lynn glücklich 60 / 178
+Zuhause A 60 / 178
+Afterparty 60 / 178
+Party 90 / 178
+Lynn glücklich 90 / 178
+Zuhause B 90 / 178
+Afterparty 90 / 178
+Zuhause A 90 / 178
+Party 120 / 178
+Lynn glücklich 120 / 178
+Afterparty 120 / 178
+Zuhause B 120 / 178
+Zuhause A 120 / 178
+Lynn glücklich 150 / 178
+Party 150 / 178
+Afterparty 150 / 178
+Zuhause B 150 / 178
+Zuhause A 150 / 178
+FEHLER Lynn glücklich TWIST_SCHLUSS ['HAENGT bei Zeile 4571']
+FEHLER Party TWIST_SCHLUSS ['HAENGT bei Zeile 4571']
+FEHLER Afterparty TWIST_SCHLUSS ['HAENGT bei Zeile 4571']
+FEHLER Zuhause B TWIST_SCHLUSS ['HAENGT bei Zeile 4571']
+FEHLER Zuhause A TWIST_SCHLUSS ['HAENGT bei Zeile 4571']
+FEHLER Lynn glücklich ENDE ['HAENGT bei Zeile 4571']
+FEHLER Party ENDE ['HAENGT bei Zeile 4571']
+FEHLER Afterparty ENDE ['HAENGT bei Zeile 4571']
+FEHLER Zuhause B ENDE ['HAENGT bei Zeile 4571']
+FEHLER Zuhause A ENDE ['HAENGT bei Zeile 4571']
+fertig, Fehler: 10
+Nachprüfung ENDE/TWIST_SCHLUSS nach Korrektur des Prüfwerkzeugs (Endbildschirm wurde als Hänger gezählt): fertig, Fehler: 0

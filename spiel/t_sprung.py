@@ -8,10 +8,10 @@ async def teste(pg, weg, l):
     await pg.evaluate(f"Spiel._debug.setSchnell(true); Sprung.springen({json.dumps(l)}, {json.dumps(weg)})"); await pg.wait_for_timeout(300)
     rnd = random.Random(l); start = await pg.evaluate("Spiel._debug.aktuell ? Spiel._debug.aktuell.nr : -1"); stand = 0; alt = start
     for i in range(SCHRITTE):
-        st = await pg.evaluate("""()=>({s:[...document.querySelectorAll('.schirm.an')].map(x=>x.id), b:document.querySelectorAll('#wahl button').length, nr:Spiel._debug.aktuell?Spiel._debug.aktuell.nr:-1, t:[...document.querySelectorAll('.toast,#toast')].map(x=>x.textContent).join(' ')})""")
+        st = await pg.evaluate("""()=>({s:[...document.querySelectorAll('.schirm.an, #zimmer.an .schirm2.an')].map(x=>x.id), b:document.querySelectorAll('#wahl button').length, nr:Spiel._debug.aktuell?Spiel._debug.aktuell.nr:-1, t:[...document.querySelectorAll('.toast,#toast')].map(x=>x.textContent).join(' ')})""")
         if 'Sprungziel' in st['t']: logs.append('TOAST ' + st['t'][:80]); break
         if st['s']: break
-        if st['b']: await pg.evaluate(f"document.querySelectorAll('#wahl button')[{rnd.randrange(st['b'])}].click()")
+        if st['b']: await pg.evaluate(f"(()=>{{const b=document.querySelectorAll('#wahl button'); if (b.length) b[{rnd.randrange(st['b'])} % b.length].click();}})()")   # 28.11.: Knöpfe können zwischen zwei Abfragen verschwinden
         else: await pg.evaluate("Spiel._debug.tippen()")
         await pg.wait_for_timeout(120)
         stand = stand + 1 if st['nr'] == alt else 0; alt = st['nr']
@@ -24,6 +24,7 @@ async def lauf(b, w, ergebnis):
     await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(400)
     await pg.mouse.click(640, 360); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1500)
     szenen = await pg.evaluate("Sprung.kapitel.flatMap(k=>k.abs.flatMap(a=>a.szenen))")
+    if os.environ.get('NUR'): szenen = [x for x in szenen if x in os.environ['NUR'].split(',')]   # 28.11.: nur bestimmte Szenen
     for i, l in enumerate(szenen):
         f = await teste(pg, w, l)
         if f: ergebnis.append((w, l, f[:3])); print('FEHLER', w, l, f[:3], flush=True)
