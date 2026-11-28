@@ -247,7 +247,7 @@ const Spiel = (() => {
     if (gesteGeskriptet) { gesteGeskriptet = false; return; }
     // Philip 28.11.: Demo-Varianten, wie lebendig Lynn auf dem Balkon wirkt (V.lynnStil): A = wie V5, B = Mimik beim Zuhören,
     // C = B + Kamera fährt langsam an ihr Gesicht, wenn sie redet, D = C + jede dritte Zeile ein Schnitt in die Nahaufnahme
-    const stil = V.lynnStil || 'A';
+    const stil = V.lynnStil || 'B';   // Philip 28.11.: B = Bildfolge wie C, aber ohne Ranzoomen und ohne Nahaufnahme
     const posen = stil === 'A' ? LYNN_POSEN : LYNN_POSEN.concat(stil === 'D' ? ['N14ru', 'N14c'] : ['N14ru']);
     if (!aktBild || !posen.includes(aktBild.code) || Handy.offen) return;
     // V8.2: seltener und langsamer wechseln (nur jede dritte Lynn-Zeile mit Händen, weiche Überblendung)
@@ -293,8 +293,9 @@ const Spiel = (() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
       const jetzt = performance.now();
-      if (jetzt - letzteSilbe > 220) { spEl.classList.remove('spricht'); mundT = 0; return; }
-      if (jetzt >= mundT) { const auf = !spEl.classList.contains('spricht'); spEl.classList.toggle('spricht', auf); mundT = jetzt + (auf ? 260 + Math.random() * 160 : 110 + Math.random() * 60); }   // Philip 28.11.: ruhiger, sonst flattert es
+      // Philip 28.11. 23 Uhr: kein Auf-zu-Klappen mehr (wirkte „aufgerissen“) – wie bei Mia offen, solange sie redet,
+      // nur in Sprechpausen (Komma, Punkt, …) weich zu
+      spEl.classList.toggle('spricht', jetzt - letzteSilbe <= 240);
     }, 30) : 0;
     if (klappe) spEl.classList.add('klapp');
     for (let i = 0; i < teile.length; i++) {
