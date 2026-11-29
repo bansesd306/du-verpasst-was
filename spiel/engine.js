@@ -303,7 +303,7 @@ const Spiel = (() => {
     if (spEl) spEl.classList.add('spricht');
     // ⚑7 (Philip 28.11.): Mund geht beim Reden auf und zu statt nur offen zu bleiben; an Satzzeichen/Pausen zu
     let mundT = 0, letzteSilbe = performance.now();
-    const klappe = spEl && KLAPPMUND.includes(ins.sprecher) && !schnell ? setInterval(() => {
+    const klappe = spEl && (!KLAPPMUND || KLAPPMUND.includes(ins.sprecher)) && !schnell ? setInterval(() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
       const jetzt = performance.now();
@@ -341,7 +341,7 @@ const Spiel = (() => {
   }
   function gedankeKurz(t) { textEl.className = 'gedanke'; textEl.textContent = t; nameEl.classList.remove('an'); zeigeTextbox(true); }
   const SPRECHERFARBE = { Jonas: '#b5652a', Lena: '#b03f6e', Tim: '#1f857e', Mia: '#7a4fb8', Lynn: '#46557a', Ich: '#3a4250', Ben: '#3b6aa8', Mama: '#8f7745', Paul: '#5e8f2e', Sophie: '#2a8a96', Senner: '#5a5a66', Mara: '#b0567e' };
-  const KLAPPMUND = ['Lynn'];   // ⚑7: bei wem der Mund beim Reden auf- und zugeht (Mia bleibt wie sie ist)
+  const KLAPPMUND = null;   // ⚑7: bei wem der Mund in Sprechpausen zugeht; null = bei allen (Philip 29.11.: Jonas und allgemein)
 
   // ---------------- Wahl ----------------
   function knoepfe(liste) {
