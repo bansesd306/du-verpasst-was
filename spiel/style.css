@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #rahmen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-#buehne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+#buehne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;outline:2400px solid #000}   /* ⚑11 (Philip 29.11.): schwarzer Rand außen um die Bühne – am Handy blitzten neben dem Schwarzbild dünne Linien vom letzten Bild durch */
 
 /* ---------- Hintergrund ---------- */
 #kamera{position:absolute;inset:0;transition:transform 1.2s ease}
@@ -66,6 +66,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 @keyframes korn{0%{transform:translate(0,0)}25%{transform:translate(-40px,20px)}50%{transform:translate(30px,-30px)}75%{transform:translate(-20px,-40px)}}
 #schwarz{background:#000;opacity:0;transition:opacity .5s;inset:-6px}   /* V9.1 (A12): kein heller Streifen am Rand bei krummen Bildschirmbreiten */
 #schwarz.an{opacity:1}
+#buehne.randschwarz #schwarz{background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(255,232,200,.16) 66%,rgba(255,238,215,.36) 88%,rgba(255,244,228,.5) 100%),#000}   /* ⚑10 (Philip 29.11. abends): der Flashback-Rand bleibt auch im Schwarz stehen */
 #schwarz.langsam{transition:opacity 1.8s}
 #traumglow{opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at 50% 45%,rgba(255,230,190,.28) 0,rgba(255,210,150,.12) 45%,rgba(255,240,220,.55) 100%);mix-blend-mode:screen}
 #traumrand{opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(255,232,200,.22) 66%,rgba(255,238,215,.5) 88%,rgba(255,244,228,.66) 100%)}
@@ -517,6 +518,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #buehne.tanzflaeche #kamera{animation:wippen .66s ease-in-out infinite}
 @keyframes wippen{0%,100%{translate:0 0}50%{translate:0 4px}}
 #buehne.tanzflaeche #welt::before{content:'';position:absolute;z-index:3;left:-30%;bottom:-25%;width:30%;height:95%;border-radius:45% 45% 10% 10%;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,12,.92),rgba(5,5,12,.6) 55%,transparent 72%);filter:blur(18px);animation:gestalt 11s linear infinite;pointer-events:none}
+#buehne.tanzflaeche.tanznah #welt::before{display:none}
 @keyframes gestalt{0%{left:-35%}38%{left:115%}100%{left:115%}}
 #welt.spiegel .ebene.an{transform:scaleX(-1)}
 #weiss.kurz.an{animation:weissblitz .22s ease-out}

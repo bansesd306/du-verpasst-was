@@ -1001,7 +1001,11 @@ Aber auch nicht nichts.
 „L leiht sich von F ein Fahrrad und fährt es gegen eine Laterne …“
 …
 „L leiht sich von F ein Fahrrad …“
-„Lynn leiht sich …“ ⌫ynn
+# ⚑6 (Philip 29.11.): der Verschreiber L → Lynn kommt pro Durchlauf nur einmal (hier, am Sonntag oder in der Prüfung)
+@wenn !vertippt
+  „Lynn leiht sich …“ ⌫ynn
+  @setze vertippt = 1
+@ende
 @schema 1 still
 @schema aus
 @bild K10P
@@ -2342,9 +2346,9 @@ Lynn: „Ich geh mal rein.“
 @effekt tasche aus
 # Patrick 25.11.: erst nah von außen (er von hinten), dann Ich-Sicht – Lynn sitzend (drei deckungsgleiche Bilder)
 # Gemini Lynn (Philip 29.11.): kurz schwarz als Kameraschnitt – auf N34Z3 sitzt Lynn rechts, auf N34S5 links (sonst Geisterfiguren über Kreuz)
-@schwarz langsam
-@warte .3
-@bild N34S5 langsam
+# ⚑3 (Philip 29.11.): nur kurz abdunkeln (wie ein Kameraschnitt), kein langes Schwarzbild
+@schwarz
+@bild N34S5 sanft
 # Patrick 25.11. (OFFEN_LYNN_TEXT Nr. 4): Lynn fragt zögerlich, in Stücken; „Ich frag.“
 Lynn: „Und … nach der Prüfung?“
 … !1.5
@@ -3204,13 +3208,15 @@ Ich bin auf keinem Foto. !3
   … !3
   Aber schön.
   Ich glaub, heute hab ich mal nichts verpasst.
-  Egal, was draus wird. Daran werd ich mich erinnern.
+  # ⚑4 (Philip 29.11.): „Daran werd ich mich erinnern“ und „mehr Bock zu lernen“ raus; Gedankengang mit Pausen, Pointe „unter uns“, dann Jonas
+  … !1.5
+  Egal, was draus wird.
+  … !2
   Verdammte Scheiße, aber wenn’s nichts wird …
   … !4
   dann bleibt das unter uns.
-  Ich hab jetzt sogar ein bisschen mehr Bock zu lernen.
-  Und falls das alles schiefgeht …
-  kommt Jonas wieder mit Pizza.
+  … !4
+  Und Jonas tröstet mich wieder mit Pizza.
 @ende
 … !2
 # Gemini Lynn (Philip 29.11.): Textbox weg, bevor die Augen zugehen
@@ -3607,6 +3613,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 # alle anderen: Lern-Zeitraffer am Schreibtisch bei Tag, die Uhr läuft bis zum Abend
 @bild TAG1 langsam
 @raum tag
+@wenn lynn=="gm"
+  # ⚑4 (Philip 29.11.): man merkt, dass er nach dem Abend mit Lynn richtig Lust zu lernen hat
+  @warte 1
+  ~ Okay. Schuldrecht.
+  ~ Komisch. Heute hab ich da richtig Bock drauf.
+@ende
 @loop uhr an
 @ton blaettern
 @uhr springe Sa 13:30
@@ -3863,7 +3875,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 @lernplan aus
 …
 # V8.8 (K): Verschreiber, ganz kurz, kein Gedanke dazu
-„Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+@wenn !vertippt
+  „Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+  @setze vertippt = 1
+@sonst
+  „L kauft bei V einen gebrauchten Laptop …“
+@ende
 # Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
 @leer
 @schwarz langsam
@@ -4465,11 +4482,12 @@ Aufgabe 1.
 @bild N25B weich
 @ton! stift
 Blau.
-@wenn typ=="gluecklich"
-  # V8.8 (K): Verschreiber nur auf dem Lynn-Weg
-  „LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫Lynn
+# ⚑6 (Philip 29.11.): im Fall heißt die Person L – wer den Verschreiber noch nicht hatte, tippt hier „Lynn“ und löscht es wieder
+@wenn !vertippt
+  „Lynn könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫ynn
+  @setze vertippt = 1
 @sonst
-  „A könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+  „L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
 @ende
 @wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"
   @schema 5
@@ -4538,6 +4556,8 @@ Senner: „Noch zehn Minuten.“
 @wenn lernstand>=LERN_HOCH
   # V8.9 (Philip): gute Stufe – alles fertig
   Fall drei. Fertig.
+  # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
+  @bild N25S weich
   @ton PR3_stift 2.5s
   ~ Ich les noch mal drüber.
   … !2
@@ -4551,7 +4571,7 @@ Senner: „Noch zehn Minuten.“
 @wenn lernstand>=LERN_MITTEL && lernstand<LERN_HOCH
   # V8.9 (Philip): Zwischenstufe – eins und zwei gut, Fall drei halb
   Fall drei. Halb.
-  @ton PR3_stift 1.6s
+  # ⚑7 (Philip 29.11.): der Stift liegt auf dem Tisch (N25L) – kein Schreibton
   … !2
   ~ Eins und zwei sollten passen.
   ~ Wird schon.
@@ -4565,6 +4585,8 @@ Senner: „Noch zehn Minuten.“
   # V8.9 (Philip): wenigstens steht bei eins und zwei was
   … !1.5
   ~ Bei eins und zwei steht wenigstens was.
+  # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
+  @bild N25S weich
   @ton PR3_stift 1.1s
   … !1
   ~ Zehn Minuten.
@@ -4800,6 +4822,8 @@ Lynn: „Und Freitag.“
 @schwarz langsam
 @warte .8
 @effekt traum
+# ⚑8 (Philip 29.11.): ganz leise, gedämpft die Party von drinnen – distanziert, nur solange der Flashback läuft
+@musik party hauch langsam
 @bild N34Z3 langsam
 @warte 3
 Lynn: „Auf dem Balkon.“
@@ -4813,25 +4837,32 @@ Lynn: „Ich sag doch.“
 … !1.5
 Lynn: „Feigling.“
 … !2.5
+# ⚑9 (Philip 29.11.): die Party blendet mit dem Schwarz aus, „Und …“ ist still
+@musik aus
+# ⚑10 (Philip 29.11. abends): der gelbe Flashback-Rand bleibt im Schwarz stehen und geht direkt in die Vorstellung über
+@effekt randschwarz
 @schwarz langsam
-# Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
-@effekt traum aus
 @stille
 # Gemini Lynn (Philip 29.11.): „Und …“ steht mindestens 1 s
 Lynn: „Und …“ !1
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
-# Philip 29.11.: „Ja.“ noch im Schwarz, erst dann kommt die Vorstellung (Bild und Rand zusammen, mit dem Flashback-Ton)
+# Philip 29.11.: „Ja.“ noch im Schwarz
 Ich: „Ja.“
-… !1
-@bild N34ZA sehrlangsam
+# ⚑10: danach gleich das Bild mit dem halben Arm hinter ihrem Rücken, kurz warten, dann Arm ganz um sie, dann langsam rüberziehen
+@leer
+@effekt traum aus
 @effekt vorstellung
+@bild N34Z3a langsam
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
-@warte 5
-# Gemini Lynn Teil 2 (Philip 29.11.): weich statt sehrlangsam – die Party im Fenster morpht sonst geisterhaft
-@bild N34ZB weich
+@warte 2
+@effekt randschwarz aus
+@bild N34ZA langsam
+@warte 2.5
+# Gemini Lynn Teil 2 (Philip 29.11.): N34ZB nicht über 8 s – die Party im Fenster morpht sonst geisterhaft
+@bild N34ZB langsam
 @warte 4
 @effekt vorstellung aus weich
 @endsong aus

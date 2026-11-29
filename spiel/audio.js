@@ -156,7 +156,7 @@ const Ton = (() => {
 
   // ---------- Musik ----------
   const STUFEN = {
-    laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], telefon: [.3, 1300],
+    laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], hauch: [.09, 280], telefon: [.3, 1300],   /* hauch: ⚑8 (Philip 29.11.) Party im Flashback, ganz leise und weit weg */
     still: [0, 18000], strasse2: [.32, 420], strasse3: [.48, 650], strasse4: [.7, 1100], aufnahme: [.8, 18000]
   };
   function stelle(art, langsam) {
