@@ -3676,14 +3676,19 @@ Ich leg das Handy weg. Zwei Tage noch.
 == SO
 @raum tag
 @loop regen an
-@lernplan an
+# Gemini 29.11. (Philip ok): erst das Zimmer, dann der Lernplan
 @bild SO1a langsam
+@warte .8
+@lernplan an
 @warte 1
 @lernplan haken 1
 # Patrick 26.11. (Flagge): Zeitraffer wie am Freitag (Wusch und Ticken), Uhr läuft mit
+# Gemini 29.11. (Philip ok): Lernplan weg, sonst verdeckt er die Uhr
+@lernplan aus
 @uhr So 11:10
 # Philip 28.11.: Zeitraffer wie im Prolog mit mehreren Bildern (Mittag: Stuhl leer, dann wieder am Tisch, Lampe aus)
 @zeitraffer N31b SO1b
+@lernplan an
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
 @ton bzzz leise
@@ -3723,19 +3728,28 @@ Ich leg das Handy weg. Zwei Tage noch.
 ~ Ruhe.
 # V9.1 (E1): nur über den Handy-Knopf zu sehen
 @handy meldung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
-… !2
+@leer
+@warte 2
 @wenn lp3
   @lernplan stand ok1 ok2 ok3
 @sonst
   @lernplan stand ok1 ok2
 @ende
+# Gemini 29.11. (Philip ok): Lernplan während der Zeitraffer weg (Uhr sichtbar), Abend weich überblenden
+@lernplan aus
 @uhr So 15:50
 @zeitraffer SO1b SO1c
+@lernplan an
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
 @lernplan haken 4
+@warte .6
+@lernplan aus
 @uhr So 19:20
-@zeitraffer SO1c SO1d
+@loop uhr an
+@bild SO1d langsam
+@loop uhr aus
 @warte 1.6
+@lernplan an
 @wenn typ=="zuhause" && weg=="A"
   # Neben dem Lernplan liegt noch die alte Klausur. Er schiebt sie unter den Stapel.
   @klausur
@@ -3754,23 +3768,26 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ton PR3_stift
 @warte 1.4
 {haken}Check. {haken}Check. {haken}Check.
+# Gemini 29.11. (Philip ok): Textbox weg, Schreibtisch langsam einblenden
+@leer
 # V8.7 (D11): erst das stille Handy, dann der Foto-Dump
 # Patrick 26.11. (Flagge): draußen dunkel – Uhr passt zum Bild
 @uhr So 20:35
-@bild K10P
+@bild K10P langsam
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
 Es liegt da seit Mittag.
 @leer
 # Patrick 24.11.: Regen in der Pause nur minimal leiser, danach wieder normal
 @loop regen laut 0.8 1.5
-@warte 4
+@warte 3.5
 @loop regen laut 1 1.5
 ? „Handy umdrehen.“ -> SO3_UM +handy
 ? „Liegen lassen.“ -> SO4
 
 == SO3_UM
 @handy sperr
-Keine Benachrichtigung.
+# Gemini 29.11. (Philip ok): da steht, was noch ungelesen ist
+Nichts Wichtiges.
 @handy zu
 Ich leg es wieder hin.
 # V8.9 (Storycheck 2B, S1): Umdrehen zählt nicht als Lernen – Lernpunkt überspringen
@@ -3794,7 +3811,7 @@ Ich leg es wieder hin.
 @ton bzzz
 # Patrick 26.11. (Flagge): er nimmt es nicht in die Hand – es leuchtet nur auf dem Tisch
 @effekt handylicht kurz
-@banner Instagram | lena.xo | lena.xo hat 12 Fotos gepostet
+@banner Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
 @warte 1.2
 # V9.3 (Patrick 27.11., Frage 24): keine zweite Wahl mehr – es leuchtet, er lässt es liegen (SO4_STORYS ruht)
 @warte 1
@@ -3807,9 +3824,12 @@ Ich leg es wieder hin.
 == SO4_FOTOS
 # Lena postet den Foto-Dump
 @bild K10P
+# Gemini 29.11. (Philip ok): kaum weggelegt, schon vibriert es wieder
+@leer
+@warte 1
 @ton bzzz
 @handy sperr
-@benachrichtigung Instagram | lena.xo | lena.xo hat 12 Fotos gepostet
+@benachrichtigung Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
 @tipp
 
 == SO4_STORYS
@@ -3837,23 +3857,26 @@ Ich leg es wieder hin.
   @handy herz
   … !2
 @sonst
+  # Gemini 29.11. (Philip ok): erste zwei länger, Kuchenfoto kürzer, Pause ohne Textbox
   @handy story lena.xo B12A 2 Min.
-  @warte 1.1
+  @warte 1.6
   @handy story lena.xo N13L 2 Min.
-  @warte 1.1
+  @warte 1.6
   @handy story lena.xo N32dA 2 Min.
-  @warte 1.4
+  @warte 1
   # V8.7 (D15): kein „Da. Das bin ich.“ – nur Pause
-  … !2
+  @leer
+  @warte 2
 @ende
 @handy zu
 
 == SO4_ENDE
 Ich krieg das hin.
+# Gemini 29.11. (Philip ok): nur die Uhr tickt, ohne Textbox
+@leer
 @loop uhr an
-… !5
+@warte 3
 @loop uhr aus
-… !2
 -> SONNTAGNACHT
 
 # Aufholen (Weg B und Afterparty)
@@ -3899,7 +3922,8 @@ Ich krieg das hin.
 @ton ausatmen
 … !3
 ~ Ruhe.
-… !2
+@leer
+@warte 2
 # V8.8 (M): Jonas mittags
 # W07/W11: Mittag am Schreibtisch (wie Weg A); Philip 28.11.: Zeitraffer mit mehreren Bildern wie im Prolog
 @zeitraffer N31b SO1b
