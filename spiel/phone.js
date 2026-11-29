@@ -635,7 +635,7 @@ const Handy = (() => {
       const g = von !== 'Ich' && von !== name && name !== 'gruppe';
       const m = meta[name] || (meta[name] = { ungelesen: 0 }); if (g) m.gruppe = true; if (name === 'Jonas') m.pin = true;
       // V8.8 (G14): unbekannte Tage (z. B. „12. Juli“, „02.12.“) bleiben so stehen, wie sie im Skript stehen
-      const bek = TAG_AUS_TEXT[tag] != null; const ti = bek ? TAG_AUS_TEXT[tag] : -30;
+      const bek = TAG_AUS_TEXT[tag] != null; const ti = tag === 'Heute' ? heute() : bek ? TAG_AUS_TEXT[tag] : -30;   // Sonntagnacht 29.11.: „Heute“ = Tag der Spieluhr (freitags wie bisher 0)
       chatListe(name).push({ von, text, zeit, tag, tagIdx: ti, tagText: bek ? null : tag, haken: von === 'Ich' ? ((g || name === 'gruppe') ? 'grau2' : 'blau') : null });
       merke(name, (von === 'Ich' ? ((g || name === 'gruppe') ? '✓✓ Du: ' : '✓✓ ') : ((g || name === 'gruppe') ? von + ': ' : '')) + text, zeit, 0, ti); meta[name].tagText = bek ? null : tag;
     },

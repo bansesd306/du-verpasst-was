@@ -3982,14 +3982,14 @@ Ich krieg das hin.
 @uhr So 22:40
 @raum nacht
 @effekt farbe .94 0 kuehl
-@bild K10P schnitt
+@bild K10P langsam
 @loop lampe an
 # V9.1 (Patrick 26.11., B7): er schaut nach, scrollt, wartet – nichts. Dann legt er es weg.
 @warte .8
 @handy sperr
 @warte 1
 @handy feed
-@warte 3
+@warte 4
 @handy liste
 @warte 2.2
 @handy zu
@@ -4063,26 +4063,29 @@ Ich krieg das hin.
 @ende
 @handy pdf Bereicherungsrecht_komplett.pdf 34
 @handy pdfweiter 4
-@uhr springe So 23:50
+@uhr springe So 23:05
 # V8.8 (G23): auf den Wegen mit Sonntag SO war Bereicherungsrecht abgehakt
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … kenn ich nicht.
 @sonst
   ~ … Kenn ich. Das hab ich heute durch.
 @ende
-@handy pdfweiter 11
+@handy pdfweiter 13
+@uhr springe So 23:30
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … nie gehört.
 @sonst
   ~ … Saldotheorie. Hatte ich auch.
 @ende
-@handy pdfweiter 19
+@handy pdfweiter 22
+@uhr springe So 23:50
 # Patrick 26.11. (C21): „die trollt doch“ nur, wer es nicht kann
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … die trollt doch.
 @sonst
   ~ … easy.
 @ende
+@warte 1
 @handy gruppestumm Lerngruppe Schuldrecht
 @handy zu
 -> SN_BETT
@@ -4095,6 +4098,8 @@ Ich krieg das hin.
 -> SN_BETT
 
 == SN_BETT
+# Gemini 29.11.: Weglegen noch sehen, bevor es schwarz wird
+@warte .8
 # Patrick 28.11.: Tisch → Bett nicht schlagartig: Licht aus, kurz schwarz, dann langsam das Bett
 @schwarz
 @loop lampe aus
@@ -4114,6 +4119,7 @@ Ich krieg das hin.
   Wecker auf 6:30.
   @handy zu
   … !3
+  @leer
   @effekt einschlafen
   # V8.7 (D24): Wecker 6:30
   @stille
@@ -4131,7 +4137,10 @@ Ich krieg das hin.
 @loop herzschlag an
 # V8.7 (D24): Wachliegen sichtbar – die Uhr läuft im Dunkeln
 @uhr zeigen
+# Gemini 29.11.: erst kurz im Dunkeln ankommen, 01:12 bleibt kurz stehen
+@warte 1.2
 @uhr laufen Mo 01:12
+@warte 1
 @handy sperr
 @ton display_klick
 Wecker auf 6:30.
@@ -4151,6 +4160,13 @@ Noch einer auf 6:40.
 Ich schau nur, wie spät es ist.
 # V8.7 (B11): stumm = kein Ton, keine Benachrichtigung. Die 14 sieht er erst in WhatsApp selbst.
 @warte 1.2
+# Gemini 29.11.: die Nachrichten sind schon da (mit echten Uhrzeiten), wenn er den Chat öffnet; nur die letzte kommt beim Öffnen dazu
+@verlauf Lerngruppe Schuldrecht | Heute | 01:21 | Paul: danke mara 🙏
+@verlauf Lerngruppe Schuldrecht | Heute | 01:24 | Paul: seite 13 check ich nicht
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Mara: saldotheorie?
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Paul: ja
+@verlauf Lerngruppe Schuldrecht | Heute | 01:29 | Mara: auswendig lernen
+@verlauf Lerngruppe Schuldrecht | Heute | 01:31 | Paul: es ist halb 2
 @handy ungelesen Lerngruppe Schuldrecht | 14 | Paul: ich bin so am arsch
 @handy liste
 ? „Lesen.“ -> SN_LESEN +handy
@@ -4158,18 +4174,16 @@ Ich schau nur, wie spät es ist.
 
 == SN_LESEN
 @handy chat Lerngruppe Schuldrecht
-@nachricht! Paul: danke mara 🙏
-@nachricht! Paul: seite 12 check ich nicht
-@nachricht! Mara: saldotheorie?
-@nachricht! Paul: ja
-@nachricht! Mara: auswendig lernen
-@nachricht! Paul: es ist halb 2
+# die letzte (01:47) ist schon in der Vorschau; @nachricht öffnet den Chat
 @nachricht! Paul: ich bin so am arsch
-@warte 1.5
+@warte 3
 # ⚑18 (Philip 28.11.): wer liest, bleibt hängen – die Uhr ist danach gut eine Stunde weiter, er schläft weniger
 @setze nachtsGelesen
 @handy feed
+# Gemini 29.11.: länger scrollen, die Uhr läuft in zwei Stufen
 @warte 2.5
+@uhr springe Mo 02:20
+@warte 2
 @uhr springe Mo 03:04
 @warte 1
 @handy zu
@@ -4193,6 +4207,7 @@ Ich schau nur, wie spät es ist.
   ~ Letzter.
 @ende
 … !4
+@leer
 @loop herzschlag aus
 @effekt einschlafen
 # Morgen (wer schlecht geschlafen hat): drei Wecker
@@ -4243,7 +4258,10 @@ Ich schau nur, wie spät es ist.
 # V8.8 (G25): Richtung und Zahl nach Handy-Punkten (Lynn-Weg bleibt „weniger“, D12)
 @setze zeitWeniger = punkte<=0 ? 3 : punkte==1 ? 2 : 1
 @setze zeitMehr = punkte<=3 ? 2 : punkte==4 ? 3 : punkte==5 ? 4 : punkte==6 ? 6 : 8
-@wenn typ!="gluecklich" && punkte<=LEISER_BIS
+@wenn typ!="gluecklich" && punkte<=LEISER_BIS && zeitWeniger==1
+  @wohlbefinden Du hast dein Handy letzte Woche 1 Stunde weniger genutzt als zuvor.
+@ende
+@wenn typ!="gluecklich" && punkte<=LEISER_BIS && zeitWeniger>1
   @wohlbefinden Du hast dein Handy letzte Woche {zeitWeniger} Stunden weniger genutzt als zuvor.
 @ende
 @wenn typ!="gluecklich" && punkte>LEISER_BIS
@@ -4252,6 +4270,8 @@ Ich schau nur, wie spät es ist.
 @wenn typ=="gluecklich"
   @wohlbefinden Du hast dein Handy letzte Woche {ZEIT_LYNN} Stunden weniger genutzt als zuvor.
 @ende
+# Gemini 29.11.: Meldung erst lesbar, dann wegwischen
+@warte 1.2
 @tipp
 @handy wegwischen
 @warte 1.5
