@@ -2285,8 +2285,13 @@ Lynn: „Geht schon mal.“
 # Nur EIN Platzwechsel (zum Geländer, weil alle späteren Bilder sie dort zeigen).
 @bild N34S1 langsam
 Irgendwann sitzen wir auf dem Boden.
-@bild N34Z2 langsam
+# Philip 29.11. (⚑8, Gemini-Paket C): erst Becher runter, dann dreht sie sich halb zu ihm, dann der Zeitraffer
 @leer
+@bild N34S1b langsam
+@warte 2.5
+@bild N34S1c langsam
+@warte 3
+@bild N34Z2 langsam
 @warte 4.5
 @bild N34Z3 langsam
 @warte 4
