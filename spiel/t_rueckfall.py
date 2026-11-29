@@ -154,7 +154,9 @@ async def spiel(pg, prefs, immer=()):
             o = st['b']; zl = st['nr'] + 1; i = next((o.index(x if isinstance(x, str) else x[0]) for x in immer if (x if isinstance(x, str) else x[0]) in o and (isinstance(x, str) or x[1] <= zl <= x[2])), None)
             if i is None: i = o.index(prefs.pop(0)) if prefs and prefs[0] in o else None
             if i is None: ok = [k for k, x in enumerate(o) if x not in VERBOTEN]; i = rnd.choice(ok) if ok else 0
-            log.append(o[i]); await pg.evaluate(f"document.querySelectorAll('#wahl button')[{i}].click()"); await pg.wait_for_timeout(60)
+            weg = await pg.evaluate(f"(()=>{{const b=document.querySelectorAll('#wahl button')[{i}]; if(!b) return true; b.click(); return false}})()")   # 29.11.: Knopf kann zwischen Lesen und Klicken verschwinden (Zeitwahl)
+            if not weg: log.append(o[i])
+            await pg.wait_for_timeout(60)
         else:
             await pg.evaluate("Spiel._debug.tippen()")
         await pg.wait_for_timeout(20)
