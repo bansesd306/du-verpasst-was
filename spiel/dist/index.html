@@ -3142,7 +3142,16 @@ Lena drückt mir einen Becher in die Hand.
 @wenn lynn=="geschaut"
   @bild N36L
 @sonst
-  @bild N36
+  # Gemini-Prüfung Mia (Philip 29.11.): nach dem ersten Zurückkommen dasselbe Bild wie HUB_ZURUECK, kein Sprung auf N36
+  @wenn besucht==0
+    @bild N36
+  @sonst
+    @wenn besucht==1
+      @bild H36a
+    @sonst
+      @bild H36b
+    @ende
+  @ende
 @ende
 @party an
 @musik party laut
@@ -3193,7 +3202,7 @@ Lena drückt mir einen Becher in die Hand.
 @handy sperr
 @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet | vor 20 Min.
 @warte 1
-@handy story x.mia.x H36b
+@handy story x.mia.x H36b 20 Min.
 @warte 3
 ~ Ich bin doch hier.
 @handy zu
@@ -3361,6 +3370,8 @@ Mia: „Sag was für die Story.“
 Ich: „Was denn?“
 @bild N35cL gesicht
 Mia: „Egal. Ist eh schon gepostet.“
+# Gemini-Prüfung (Philip 29.11.): großes Lachen nur kurz, dann wieder frech
+@bild N35c gesicht
 Ich: „Wow. Wie nett.“
 … !1.5
 @bild N35t gesicht
@@ -3406,6 +3417,7 @@ Ich: „Wofür?“
 Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“
 # V9.2: die Hand geht erst hoch
 @bild MIA_HAND pose
+@warte .35
 @bild N35d gesicht
 Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“
 Ich: „Nicht ohne Standesamt.“
@@ -3451,19 +3463,22 @@ Mia: „Ich geh halt immer zuerst.“
 @effekt farbe .52 2.5
 @musik party dumpf langsam
 @bild MIA_HANDY_LEER sanft
-@warte 1.3
-@musik party mittel
-@bild MIA_HANDY schnitt
-@warte 1.1
+@warte 2
+# Gemini-Prüfung (Philip 29.11.): „Alles okay?“ noch im leeren Raum – erst die Frage holt sie zurück, dann sind die Leute weich wieder da
 Ich: „Alles okay?“
+@leer
+@musik party mittel
+@bild MIA_HANDY sanft
+@warte 1.2
 @bild MIA_GRINST_b gesicht
 Mia: „Klar.“
 @warte 1.8
-@effekt farbe 1 .12
 @musik party laut langsam
 # V9.1 (Patrick 26.11., A12): erst Mia, dann der Ruf
 @bild MIA_GRINST_c schnitt
 @warte .9
+# Gemini-Prüfung (Philip 29.11.): Farbe kommt erst mit dem Ruf zurück
+@effekt farbe 1 .12
 @bild N32b schnitt
 Mia!: „TIM! DAS IST MEIN LIED!“
 # Mias Lied: setzt mit dem Bass ein, dann dumpf und schwarz, dann zum Refrain die Lichtshow
@@ -3499,6 +3514,8 @@ Alle Hände oben. Meine nicht.
 @warte .8
 ~ Fehlen nur die blauen Haare.
 @montage 2
+# Gemini-Prüfung (Philip 29.11.): Farben der Montage erst auslaufen lassen, dann der Gedanke
+@warte .6
 ~ Hm.
 … !1.5
 # ⚑3 (Philip 28.11.): letztes Bild vor der Nahaufnahme langsamer überblenden
@@ -6633,7 +6650,7 @@ const BILDER = {
   TV2:  { datei: "img/TV2.webp", text: "Tim mit erhobenem Finger: „Alle Wege führen nach –“ (V8)", stimmung: "party", figur: true },
   TVn:  { datei: "img/TVn.webp", text: "Tim lacht, ganz nah (V8)", stimmung: "party", figur: true },
   H36a: { datei: "img/H36a.webp", imHandy: "img/H36a_h.webp", text: "Hub, andere Leute, Lynn hinten auf dem Balkon (V8)", stimmung: "party" },
-  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
+  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", posHandy: "80% 50%", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
   // ---------- V8.8 (Bauliste J/A) ----------
   FEUER: { datei: "img/FEUER.webp", imHandy: "img/FEUER_h.webp", text: "Party Sekunden nach dem Feuerlöscher: leichter Pulvernebel, alle lachen, Balkon leer (Gemini, V8.8)", stimmung: "party" },
   LENA_FEGT: { datei: "img/LENA_FEGT.webp", imHandy: "img/LENA_FEGT_h.webp", text: "Ich-Sicht ~01:20: er hält die Schaufel, Lena fegt Konfetti (Gemini, V8.8)", stimmung: "party" },
