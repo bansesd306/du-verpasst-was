@@ -533,7 +533,7 @@ const Spiel = (() => {
           e.classList.toggle('ov-langsam', langsam);
           e.classList.remove('fest');
           e.classList.add('ov-halt');
-          const verzoeg = langsam ? 1150 : 500;   // ⚑2 (Philip 29.11.): altes Gesicht bleibt voll stehen, bis das neue ganz da ist – sonst kurz dunkler Kasten (zwei halb durchsichtige Overlays)
+          const verzoeg = langsam ? 520 : 220;
           setTimeout(() => { e.classList.remove('ov-halt'); }, verzoeg);
         } else {
           e.classList.toggle('ov-langsam', langsam);
@@ -643,7 +643,6 @@ const Spiel = (() => {
         break;
       case 'traum': if (arg.startsWith('aus')) { B.classList.remove('traum'); if (arg.includes('weich')) Ton.spiele('flashback', { rueckwaerts: true, vol: .5 }); } else { B.classList.add('traum'); Ton.spiele('flashback'); } break;
       // V9.0 (Patrick 25.11.): Vorstellung – Bild bleibt dunkel (Abendstimmung), nur der Rand leuchtet sehr hell
-      case 'randschwarz': B.classList.toggle('randschwarz', !arg.startsWith('aus')); break;   // ⚑10 (Philip 29.11.): Flashback-Rand bleibt im Schwarz stehen
       case 'vorstellung': if (arg.startsWith('aus')) { B.classList.remove('vorstellung'); if (arg.includes('weich')) Ton.spiele('flashback', { rueckwaerts: true, vol: .8 }); } else { B.classList.add('vorstellung'); Ton.spiele('flashback', { vol: .5 }); } break;
       case 'waermer': B.classList.toggle('waermer', arg !== 'aus'); if (arg !== 'aus') Ton.musikStufe('leise'); break;
       // Patrick 27.11.: Farben langsam verlieren / zurückholen: @effekt farbe 0.7 4 (Sättigung, Sekunden); 1 = normal
@@ -696,7 +695,7 @@ const Spiel = (() => {
       }
       case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
-      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'randschwarz', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); Ton.lautMaster(.9); break;
+      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);
     }
   }

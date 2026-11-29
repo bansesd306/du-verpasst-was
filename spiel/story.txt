@@ -1903,8 +1903,8 @@ Alle Hände oben. Meine nicht.
 # ⚑3 (Philip 28.11.): letztes Bild vor der Nahaufnahme langsamer überblenden
 @bild N35f langsam
 # v5: langsames, sauberes Überblenden ohne Augen-Sprung; Grinsen & Zwinkern länger halten
+# Philip 29.11. abends: das Grinse-Gesicht N35fg raus („Katastrophe“)
 @gesicht N35fl 1.25
-@gesicht N35fg 1.15 langsam
 Mia: „So.“
 … !1
 Mia: „Party Nummer vieeer.“
@@ -4839,9 +4839,9 @@ Lynn: „Feigling.“
 … !2.5
 # ⚑9 (Philip 29.11.): die Party blendet mit dem Schwarz aus, „Und …“ ist still
 @musik aus
-# ⚑10 (Philip 29.11. abends): der gelbe Flashback-Rand bleibt im Schwarz stehen und geht direkt in die Vorstellung über
-@effekt randschwarz
+# Philip 29.11. abends: im Schwarz KEIN gelber Rand – der Rand gehört nur zum Flashback-Bild; langsam aus- und einblenden
 @schwarz langsam
+@effekt traum aus
 @stille
 # Gemini Lynn (Philip 29.11.): „Und …“ steht mindestens 1 s
 Lynn: „Und …“ !1
@@ -4852,13 +4852,11 @@ Lynn: „Traust du dich nächstes Mal?“
 Ich: „Ja.“
 # ⚑10: danach gleich das Bild mit dem halben Arm hinter ihrem Rücken, kurz warten, dann Arm ganz um sie, dann langsam rüberziehen
 @leer
-@effekt traum aus
 @effekt vorstellung
 @bild N34Z3a langsam
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
 @warte 2
-@effekt randschwarz aus
 @bild N34ZA langsam
 @warte 2.5
 # Gemini Lynn Teil 2 (Philip 29.11.): N34ZB nicht über 8 s – die Party im Fenster morpht sonst geisterhaft
