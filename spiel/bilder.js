@@ -197,6 +197,8 @@ const BILDER = {
   N34S3: { datei: "img/N34S3.webp", text: "Weit: beide sitzen sich am Geländer gegenüber, Fenster rechts (Gemini, Patrick 25.11.)", stimmung: "balkon", fahrtZiel: [0.4, 0.7] },
   N34S4: { datei: "img/N34S4.webp", text: "Von oben: beide am Geländer, sie lächelt ihn an (Gemini, Patrick 25.11.)", stimmung: "balkon", fahrtZiel: [0.38, 0.66] },
   N34S5: { datei: "img/N34S5.webp", text: "Nah: er von hinten, sie am Geländer lächelt ihn an (Gemini, Patrick 25.11.)", stimmung: "balkon", figur: true },
+  N34S1b: { datei: "img/N34S1b.webp", text: "Wie N34S1, Lynn senkt den Becher (Gemini-Paket C, Philip 29.11., ⚑8)", stimmung: "balkon" },
+  N34S1c: { datei: "img/N34S1c.webp", text: "Wie N34S1, Lynn dreht sich halb zu ihm und lächelt (Gemini-Paket C, Philip 29.11., ⚑8)", stimmung: "balkon" },
   N34Z2: { datei: "img/N34Z2.webp", text: "Zeitraffer wie N34S1, gleiche Plätze, sie lacht, Becher am Boden (Gemini, Hintergrund aus N34S1, Patrick 25.11.)", stimmung: "balkon" },
   N34Z3: { datei: "img/N34Z3.webp", text: "Zeitraffer wie N34S1, jetzt beide hinten am Geländer von hinten, Becher am Boden (Gemini, Hintergrund aus N34S1, Patrick 25.11.)", stimmung: "balkon" },
   N34Z4: { datei: "img/N34Z4.webp", text: "Wie N34Z3, Party drinnen fast leer, gedimmtes Licht (Gemini, nur Fenster getauscht, Patrick 25.11.)", stimmung: "balkon" },
