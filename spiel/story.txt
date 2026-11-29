@@ -3777,7 +3777,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 @uhr So 15:50
 @loop uhr an
 @warte 1.4
-@bild K10H sehrlangsam
+@bild K10P sehrlangsam
 @uhr laufen So 19:20
 @warte 2.5
 @loop uhr aus
@@ -3999,7 +3999,7 @@ Ich krieg das hin.
 @uhr So 17:00
 @loop uhr an
 @warte 1.2
-@bild K10H sehrlangsam
+@bild K10P sehrlangsam
 @uhr laufen So 22:31
 @warte 2.5
 @loop uhr aus
