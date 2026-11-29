@@ -2801,10 +2801,19 @@ Hm.
 @wenn !treppe
   @setze treppe
   # Patrick 28.11.: Übergang zur Treppe nicht mehr hart
-  @bild TREPPE langsam
+  # Gemini-Prüfung Lynn (Philip 29.11., Paket J): um 01:58 nach Lynn ist die Party vorbei – Treppe und Haus ohne Partylicht
+  @wenn lynn=="gm"
+    @bild TREPPE_ruhig langsam
+  @sonst
+    @bild TREPPE langsam
+  @ende
   @ton treppe 4s
   … !2
-  @bild HAUS langsam
+  @wenn lynn=="gm"
+    @bild HAUS_ruhig langsam
+  @sonst
+    @bild HAUS langsam
+  @ende
   … !1.5
 @ende
 @bild B14
