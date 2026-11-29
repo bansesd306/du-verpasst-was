@@ -2341,6 +2341,9 @@ Lynn: „Ich geh mal rein.“
 == GM_STECKEN
 @effekt tasche aus
 # Patrick 25.11.: erst nah von außen (er von hinten), dann Ich-Sicht – Lynn sitzend (drei deckungsgleiche Bilder)
+# Gemini Lynn (Philip 29.11.): kurz schwarz als Kameraschnitt – auf N34Z3 sitzt Lynn rechts, auf N34S5 links (sonst Geisterfiguren über Kreuz)
+@schwarz langsam
+@warte .3
 @bild N34S5 langsam
 # Patrick 25.11. (OFFEN_LYNN_TEXT Nr. 4): Lynn fragt zögerlich, in Stücken; „Ich frag.“
 Lynn: „Und … nach der Prüfung?“
@@ -2348,7 +2351,10 @@ Lynn: „Und … nach der Prüfung?“
 Ich: „Hm?“
 @bild N34Lt langsam
 … !1.5
+# Gemini Lynn (Philip 29.11.): sie nippt in der Pause, setzt ab und fragt mit freiem Mund; bei seiner Antwort wieder der Becher
+@bild N34Ll sanft
 Lynn: „Schon was vor?“
+@bild N34Lt sanft
 … !2
 Ich: „Kommt drauf an, wer fragt.“
 @bild N34Ll sanft
@@ -2357,7 +2363,9 @@ Lynn: „Ich frag.“
 Lynn: „Montagabend?“
 Ich: „Montagabend.“
 # V8.8 (A6): drinnen werden es ganz langsam weniger
-@bild N34a1 sehrlangsam
+# Gemini Lynn (Philip 29.11.): langsam statt sehrlangsam – sonst schwebt Lynns Gesicht 4 s über der Totale und die Wahl kommt mitten in die Blende
+@bild N34a1 langsam
+@warte 1.2
 … !2
 ? „Gute Nacht sagen.“ -> !wackeln
 ? „Lynn, willst du mich heiraten?“ -> GM_HEIRAT
@@ -2371,7 +2379,8 @@ Lynn: „Höchstens beim zweiten Date.“
 @bild N34b sehrlangsam
 @warte 5
 … !2
-@bild N14e
+# Gemini Lynn (Philip 29.11.): weich auf die Nahaufnahme statt Schnitt
+@bild N14e sanft
 @effekt heranzoomen 3.5
 Lynn: „Oh.“
 Lynn: „Alle weg.“
@@ -2381,6 +2390,8 @@ Lynn: „Alle weg.“
 @analoguhr Sa 01:58
 ~ Zwei?
 @analoguhr aus langsam
+# Gemini Lynn (Philip 29.11.): erst ist die große Uhr weg, dann kommt die kleine (nie beide zugleich)
+@warte 1.2
 @uhr Sa 01:58
 @uhr zeigen sofort
 Drinnen fegt Lena schon Konfetti zusammen.
@@ -2397,7 +2408,8 @@ Zum Abschied umarmt sie mich.
 @setze lynn = "gm"
 @setze typ = "gluecklich"
 @pfad Gar nicht gemerkt
-@abzeichen Gar nicht gemerkt
+# Gemini Lynn (Philip 29.11.): Abzeichen gleich zeigen, nicht erst bei der nächsten Kapitelkarte
+@abzeichen! Gar nicht gemerkt
 -> HEIMWEG
 
 # ---- Bad und Feuerlöscher (gegen 23:20, für alle) ----
@@ -2816,7 +2828,8 @@ Hm.
   @ende
   … !1.5
 @ende
-@bild B14
+# Gemini Lynn (Philip 29.11.): Straße wie Treppe und Haus weich einblenden
+@bild B14 langsam
 @loop wind an
 @ton schritte
 @warte 3
@@ -2827,6 +2840,9 @@ Hm.
 @loop wind aus
 # V8.5: zu Hause angekommen, angezogen aufs Bett (N07), Uhr zeigt, wie spät es ist
 @uhr +12
+# Gemini Lynn (Philip 29.11.): kurz schwarz – sonst liegen Schuhe und Beine mitten auf der Straße
+@schwarz langsam
+@warte .4
 @ton tuer_auf leise
 @raum nacht
 @bild N07 langsam
@@ -3052,11 +3068,12 @@ Ich schlafe nicht. Ich warte.
 @stille
 @karte auto Sa 01:14
 @raum nacht
-@bild N02D
 # Patrick 28.11.: erst Sachen ausziehen, ins Bett, Licht aus (nur Geräusche, kein neuer Text), dann erst das Handy
+# Gemini Lynn (Philip 29.11.): N07 (angezogen, Licht an) bleibt beim Ausziehen, erst beim Zudecken wird es dunkel (N02D)
 @warte 1.2
 @ton reissverschluss leise
 @warte 1.8
+@bild N02D langsam
 @ton decke1
 @warte 2.2
 @handy gruppe
@@ -3196,6 +3213,8 @@ Ich bin auf keinem Foto. !3
   kommt Jonas wieder mit Pizza.
 @ende
 … !2
+# Gemini Lynn (Philip 29.11.): Textbox weg, bevor die Augen zugehen
+@leer
 @effekt einschlafen
 -> SAMSTAG
 
@@ -3210,8 +3229,9 @@ Ich bin auf keinem Foto. !3
 @ende
 @kapitel Kapitel 5
 @stille
-@karte Samstag. 10:32. Noch 46 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 10:32
+@karte Samstag. 10:32. Noch 46 Stunden.
 @handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
 # V8.8 (G19): das Stumm-Symbol vom Freitag ist weg (Wecker/neuer Tag)
 @handy laut
@@ -3222,6 +3242,8 @@ Ich bin auf keinem Foto. !3
 @warte 3
 @bild SO langsam
 @raum tag
+# Gemini Lynn (Philip 29.11.): erst kurz das Zimmer im Morgenlicht, dann das Handy
+@warte 1.8
 @handy sperr
 @ton display_klick
 …
@@ -3259,7 +3281,9 @@ Ich bin auf keinem Foto. !3
   @wenn tanz
     @nachricht Mia: ich auch nicht 😭
   @ende
-  @abzeichen Musst du dabei gewesen sein
+  # Gemini Lynn (Philip 29.11.): Abzeichen gleich zeigen; kurze Pause vor Lynns Story-Hinweis
+  @abzeichen! Musst du dabei gewesen sein
+  @warte 1.5
   @tipp
   -> M4
 @ende
@@ -3336,7 +3360,8 @@ Ich bin auf keinem Foto. !3
 ? „Nicht.“ -> M4_DANACH
 
 == M4_ANSCHAUEN
-@handy story lynn N29
+# Gemini Lynn (Philip 29.11.): Lynn hat gerade gepostet (Hinweis kam eben) – nicht „9 Std.“
+@handy story lynn N29 1 Min.
 @warte 5
 @wenn typ=="gluecklich"
   # V8.7 (D30): der linke Becher hat Lippenstift
@@ -3597,11 +3622,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ton blaettern
 @warte .8
 @ton haken
-@uhr springe Sa 18:45
 # Gemini Samstag 1 (Philip 29.11.): gleiche Ich-Sicht am Abend wie im Afterparty-Zweig, länger stehen lassen
-@bild K10P langsam
+# Gemini Lynn (Philip 29.11.): es wird dunkel, während die Uhr bis 18:45 läuft (nicht erst danach)
+@bild K10P sehrlangsam
 @raum nacht
-@warte 2.5
+@uhr laufen Sa 18:45
+@warte 5
 @loop uhr aus
 -> SAMSTAGABEND
 
@@ -3611,8 +3637,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   -> UEBER_SONNTAG
 @ende
 @stille
-@karte Samstag. 23:10. Noch 33 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 23:10
+@karte Samstag. 23:10. Noch 33 Stunden.
 @raum nacht
 @wenn typ=="zuhause" && weg=="B"
   @bild N02 schnitt
@@ -3651,6 +3678,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   @ton bzzz
   @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet
   ? „Story anschauen.“ -> SA_STORY +handy
+  # Gemini Lynn (Philip 29.11.): Lynns Story vom Nachmittag (Meldung 16:00) ist auch anschaubar
+  ? „Lynns Story anschauen.“ -> SA_LYNN +handy wenn typ!="gluecklich"
+  ? „Lynns Story anschauen.“ -> SA_LYNN wenn typ=="gluecklich"
   ? „Weiterlernen.“ -> SA_LERNEN
 @ende
 -> UEBER_SONNTAG
@@ -3661,13 +3691,20 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 3.5
 -> SA_REST
 
+== SA_LYNN
+# Gemini Lynn (Philip 29.11.): Lynns Story von 16:00 (die Becher nah, Lippenstift an einem)
+@handy story lynn N29n 7 Std.
+@warte 3.5
+-> SA_REST
+
 == SA_LERNEN
 @setze lernstand + 1
 
 == SA_REST
+# Gemini Lynn (Philip 29.11.): Karteikarte zuerst weg, sonst blitzt sie beim Handy-Weglegen noch einmal auf
+@karteikarten aus
 @handy zu
 @ton handy_ablegen
-@karteikarten aus
 … !2
 ~ Montag.
 @wenn typ=="gluecklich"
@@ -3704,6 +3741,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 … !2
 ~ Muss reichen.
 # Patrick 26.11. (A4): überblenden statt kurzem Schwarz
+# Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
+@leer
 @schwarz langsam
 @uhr So 09:00
 @warte 1.2
@@ -3825,6 +3864,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 …
 # V8.8 (K): Verschreiber, ganz kurz, kein Gedanke dazu
 „Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+# Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
+@leer
 @schwarz langsam
 # V8.9: erst schreibt der Stift, der erste Haken beendet ihn
 @ton PR3_stift
@@ -3836,6 +3877,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Patrick 26.11. (Flagge): draußen dunkel – Uhr passt zum Bild
 @uhr So 20:35
 @bild K10P langsam
+# Gemini Lynn (Philip 29.11.): erst das Bild, dann der Text
+@warte 1.2
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
 Es liegt da seit Mittag.
 @leer
@@ -4048,10 +4091,11 @@ Ich krieg das hin.
 == SONNTAGNACHT
 @handy zu
 @stille
-@karte Sonntag. 22:40. Noch 10 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr und Farbe vor der Karte – sonst blitzt danach 20:35
 @uhr So 22:40
-@raum nacht
 @effekt farbe .94 0 kuehl
+@karte Sonntag. 22:40. Noch 10 Stunden.
+@raum nacht
 @bild K10P langsam
 @loop lampe an
 # V9.1 (Patrick 26.11., B7): er schaut nach, scrollt, wartet – nichts. Dann legt er es weg.
@@ -4173,7 +4217,8 @@ Ich krieg das hin.
 # Patrick 28.11.: Tisch → Bett nicht schlagartig: Licht aus, kurz schwarz, dann langsam das Bett
 @schwarz
 @loop lampe aus
-@ton! lichtschalter
+# Gemini Lynn (Philip 29.11.): Lichtschalter hält das Schwarz nicht mehr auf
+@ton lichtschalter
 @warte .7
 @bild N02D langsam
 @wenn typ=="zuhause" && weg=="A"
@@ -4351,8 +4396,9 @@ Ich schau nur, wie spät es ist.
 == MONTAG
 @effekt farbe 1 0.1
 @stille
-@karte Montag. 08:40. Noch 20 Minuten.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Mo 08:40
+@karte Montag. 08:40. Noch 20 Minuten.
 @bild N25V
 @loop halle an
 … !2
@@ -4447,6 +4493,8 @@ Blau.
 @ende
 @uhr laufen Mo 11:50
 @bild N25L langsam
+# Gemini Lynn (Philip 29.11.): erst das Bild (Senner steht sonst doppelt), dann der Text
+@warte 1.2
 Senner: „Noch zehn Minuten.“
 # Gemini-Prüfung Montag: kurzer Abstand vor dem Lernplan
 @warte .6
@@ -4725,7 +4773,6 @@ Lynn: „Das kam bestimmt nicht dran.“
 @ton lynn_lacht1 leise
 … !2
 @gesicht LD3 langsam
-@ton tasse leise
 @warte .8
 … !2
 @gesicht aus langsam
@@ -4770,7 +4817,8 @@ Lynn: „Feigling.“
 # Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
 @effekt traum aus
 @stille
-Lynn: „Und …“
+# Gemini Lynn (Philip 29.11.): „Und …“ steht mindestens 1 s
+Lynn: „Und …“ !1
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
@@ -4802,7 +4850,10 @@ Ich: „…“
 @gesicht LD4
 @ton handy_ablegen
 … !3
-@abzeichen Montagabend
+# Gemini Lynn (Philip 29.11.): Textbox weg, Abzeichen sichtbar vor dem Titel
+@leer
+@abzeichen! Montagabend
+@warte 2.2
 # Philip 29.11.: Titel über Lynns Lächeln statt auf Schwarz
 @titel durchbild
 -> ENDE
