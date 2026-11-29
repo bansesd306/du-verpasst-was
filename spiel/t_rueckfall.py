@@ -112,7 +112,8 @@ def statisch():
     for i, l in enumerate(zeilen):
         l = l.strip()
         m = re.match(r'@ton!\s+(\S+)(.*)', l)
-        if m and not re.search(r'\b\d+(\.\d+)?s\b', m.group(2)):
+        ausnahme = i > 0 and 'G01-Ausnahme' in zeilen[i - 1]   # Philip 29.11.: gewollt lange Stellen (Gelächter im Bad)
+        if m and not ausnahme and not re.search(r'\b\d+(\.\d+)?s\b', m.group(2)):
             d = tonlaenge(m.group(1))
             if d > 5: g01.append(f'z{i+1} @ton! {m.group(1)} hält {d + .8:.1f} s an')
         if re.match(r'@bild \S+ sehrlangsam', l):

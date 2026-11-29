@@ -4033,8 +4033,8 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 @warte 2.3
 @ton johlen dumpf vol1.6
 @warte 1
-# G01 (29.11.): Gelächter-Datei ist 10,5 s lang – nur so lange warten wie gedacht (4,8 s, siehe oben)
-@ton! gelaechter dumpf vol1.9 4.8s
+# G01-Ausnahme (Philip 29.11.: das lange Gelächter durch die Tür ist gewollt, ganz ausspielen)
+@ton! gelaechter dumpf vol1.9
 Was war das?
 ? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
 ? „Story posten: Beste Party 🎉“ -> BAD_POSTEN +handy
@@ -5130,15 +5130,19 @@ Ich leg das Handy weg. Zwei Tage noch.
   @bild TAG1 langsam
   @raum tag
   @loop uhr an
+  # Gemini-Prüfung 29.11. (Punkt 9, Philip okay): erst den Schreibtisch ganz zeigen, dann die Karteikarte
+  @warte 1.2
   @karteikarten auto
   @uhr springe Sa 16:30
   @karteikarten aus
   # ⚑14 (Philip 28.11.): draußen wird es dunkel (Ende November ab halb fünf) – gleiche Sicht am Abend, Lampe an
   @bild K10P sehrlangsam
   @raum nacht
-  @uhr springe Sa 17:40
+  # Gemini-Prüfung 29.11. (Punkt 8, Philip okay): Uhr läuft mit der Dämmerung mit statt vorher zu springen
+  @uhr laufen Sa 17:40
   @handy meldung Instagram | lynn | lynn hat eine Story gepostet
   @warte 1.5
+  @warte 1.8
   @loop uhr aus
   # ⚑14: am Schreibtisch einschlafen ergab keinen Sinn – er nickt weg, schreckt hoch und geht ins Bett
   @effekt wegnicken
