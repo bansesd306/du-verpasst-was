@@ -4289,7 +4289,8 @@ Senner: „Bitte reinkommen.“
 @bild N25 langsam
 # V8.8 (G7): erst Stille und leiser Raumton, Stifte erst ab „Aufgabe 1.“
 @raum tag
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): erst Tisch und Lynns Stift ohne Textbox
+@warte 2.5
 Der Prüfungsraum ist still. Nur Papier und Stifte. !3
 Aufgabe 1.
 @raum aus
@@ -4307,9 +4308,13 @@ Blau.
   @schema 5
 @sonst
   @schema 2 phantom
+  # Gemini-Prüfung Montag (Philip 29.11.): er schaut kurz nach vorne, wo das Handy liegt
+  @schema aus
+  @bild N25 weich
   … !2
   ~ Das liegt da vorne. Aus.
   … !2
+  @bild N25B weich
   ~ … Wo war ich?
   @schema 5
 @ende
@@ -4322,6 +4327,8 @@ Blau.
 @uhr laufen Mo 11:50
 @bild N25L langsam
 Senner: „Noch zehn Minuten.“
+# Gemini-Prüfung Montag: kurzer Abstand vor dem Lernplan
+@warte .6
 # V8.9 (Patrick): Spät-Weg – das Echo von „Zehn Minuten. Beide Male.“, egal wie die Prüfung läuft
 @wenn lynn=="" && ankunft>23:30
   ~ Wie immer.
@@ -4424,11 +4431,11 @@ Senner: „Noch zehn Minuten.“
 @schwarz
 @loop halle an
 # V8.9: beginnt wie das Pizza-Ende (Halle, zu Hause, Endlich …), dann statt Türklingel: Bzzz
-…
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): kürzeres Schwarz
+… !1.5
 # Patrick 26.11. (A19): Hallen-Geräusch blendet weich aus statt abzubrechen
-@loop halle laut 0.05 2.2
-@warte 2.2
+@loop halle laut 0.05 1.2
+@warte 1.2
 @loop halle aus
 @bild N09T langsam
 @raum tag
@@ -4503,13 +4510,15 @@ Und jetzt wieder warten, bis – >>
 # ---- Ende „Leiser“: Pizza ----
 == ENDE_PIZZA
 @uhr aus
+# Gemini-Prüfung Montag (Philip 29.11.): Pizza-Ende ist „leiser“ – kein Handy-Knopf mehr
+@setze handyweit = 1
 @schwarz
 @loop halle an
-…
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): kürzeres Schwarz
+… !1.5
 # Patrick 26.11. (A19): Hallen-Geräusch blendet weich aus statt abzubrechen
-@loop halle laut 0.05 2.2
-@warte 2.2
+@loop halle laut 0.05 1.2
+@warte 1.2
 @loop halle aus
 @bild N09T langsam
 @raum tag
@@ -4532,24 +4541,30 @@ Ich …
 @ende
 … !1.5
 Und jetzt wieder warten, bis – >>
-@ton! tuerklingel
-@warte .6
-Hm?
-@schwarz
-@ton! schritte_holz
+# Gemini-Prüfung Montag (Philip 29.11.): Klingel und Schritte laufen weiter, kein Leerlauf
+@ton tuerklingel
+@warte 1.2
+Hm? !1
+@schwarz langsam
+@ton schritte_holz 2.4s
+@warte 1.4
 # Gemini-Prüfung 26.11.: Tür geht auf, bevor Jonas spricht
 @ton tuer_auf leise
 @warte .8
 @raum aus
 @bild N37
+# Gemini-Prüfung Montag: erst die Pizza sehen
+@warte 1.2
 Jonas: „Für alle Fälle.“
 … !2
 Jonas: „Bereit für heute Abend?“
 …
-@gesicht N37b
+# Gemini-Prüfung Montag (Philip 29.11.): er sagt den Satz mit offenem Mund, erst danach das wissende Grinsen
 @wenn lernstand>=LERN_HOCH
   # Patrick 26.11. (D2): Weg A hat sein eigenes warmes Ende
   Jonas: „Du verpasst was.“
+  @gesicht N37b
+  @warte .9
   @gesicht aus
   Ich: „Glaub ich nicht.“
   @warte 1
@@ -4557,7 +4572,10 @@ Jonas: „Bereit für heute Abend?“
   -> ENDE
 @ende
 Jonas: „Du verpasst was.“ >>
+@gesicht N37b
 @warte 1
+@leer
+@warte .4
 @titel text
 -> ENDE
 
