@@ -95,6 +95,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #lider-u{bottom:0;border-radius:50% 50% 0 0/30% 30% 0 0;transform:translateY(102%)}
 #lider.halb #lider-o{transform:translateY(-62%)}#lider.halb #lider-u{transform:translateY(62%)}
 #lider.zu #lider-o{transform:translateY(0)}#lider.zu #lider-u{transform:translateY(0)}
+#lider.schnell #lider-o,#lider.schnell #lider-u{transition-duration:.22s}   /* ⚑14: hochschrecken */
 #licht{opacity:0;transition:opacity 1s}
 #licht.an{opacity:1}
 #licht .l{position:absolute;width:800px;height:800px;border-radius:50%;filter:blur(60px);opacity:.2}
@@ -508,6 +509,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 /* Gesichts-Varianten über dem Bild */
 .ebene .innen img.ov-v{position:absolute;inset:auto;object-fit:fill;opacity:0;transition:opacity .7s ease;pointer-events:none}   /* Patrick 26.11.: Lächeln geht weich zurück statt schlagartig */
 .ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.kurz{transition:opacity .18s ease}
+.ebene .innen img.ov-v.klapp{transition:opacity .2s ease-in-out}   /* ⚑7: Mund auf/zu beim Reden */
 .ebene .innen.laedt img.ov-v,.ebene .innen.laedt img.fw,.ebene .innen.laedt img.blink{visibility:hidden}   /* Patrick 26.11.: kein Mund auf Schwarz, solange das Bild lädt */
 .ebene .innen img.ov-v.blink{transition:opacity .08s linear}   /* 25.11.: hart umschalten, sonst kurz Geisteraugen */
 .ebene .innen img.ov-v.zu,.ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.fest{opacity:1}
@@ -929,6 +931,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .ig-av .fo{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.ig-av .fo img,.ig-av .fo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .ig-av.ring{box-shadow:0 0 0 3px #000,0 0 0 6px #d62976}
 .ig-av.ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);z-index:-1}
+.ig-av.ring.gesehen{box-shadow:0 0 0 3px #000,0 0 0 5px #5a5a5a}.ig-av.ring.gesehen::before{background:#5a5a5a}   /* Philip 29.11.: angesehene Story = grauer Ring */
+.ig-st[data-n]{cursor:pointer}
 .ig-av.gross{width:110px;height:110px;font-size:42px}
 .ig-storys{display:flex;gap:22px;padding:14px 18px 18px;overflow:hidden;border-bottom:1px solid #1c1c1c}
 .ig-st{display:flex;flex-direction:column;align-items:center;gap:10px;width:118px;flex:none;isolation:isolate}
@@ -1206,6 +1210,66 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @keyframes appSchrumpft{
   from{transform:none;clip-path:inset(0 0 0 0 round 52px);opacity:1}
   to{transform:translate(var(--dx),var(--dy)) scale(var(--s));clip-path:inset(var(--ci) 0 var(--ci) 0 round var(--cr))}}
+
+/* Philip 29.11.: fremde Insta-Beiträge im Feed (IG_ZUFALL in phone.js) – ca. 540×675 px */
+.ig-bild>.zp{display:flex;flex-direction:column;justify-content:center;padding:48px 44px;box-sizing:border-box;font-family:'Bricolage Grotesque',system-ui;overflow:hidden}
+.zp-fb,.zp-news,.zp-reise,.zp-pov,.zp-fit{color:#fff}
+.zp-ki{background:linear-gradient(160deg,#eef1ff,#dfe4ff);gap:18px;color:#1d2240}
+.zp-ki-t{font:800 38px/1.1 'Bricolage Grotesque';margin-bottom:10px}
+.zp-bl{max-width:78%;padding:16px 22px;border-radius:26px;font:500 28px/1.25 system-ui}
+.zp-bl.ich{align-self:flex-end;background:#4b6cff;color:#fff;border-bottom-right-radius:8px}
+.zp-bl.ki{align-self:flex-start;background:#fff;color:#1d2240;border-bottom-left-radius:8px;box-shadow:0 4px 14px rgba(40,50,120,.12)}
+.zp-tippt{display:flex;gap:8px;padding:20px 24px}.zp-tippt i{width:12px;height:12px;border-radius:50%;background:#9aa3c7;animation:zpPunkt 1.2s infinite}
+.zp-tippt i:nth-child(2){animation-delay:.2s}.zp-tippt i:nth-child(3){animation-delay:.4s}
+@keyframes zpPunkt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+.zp-fb{background:repeating-linear-gradient(90deg,#2e9a52 0 68px,#2a8c4b 68px 136px);align-items:center;text-align:center;gap:10px}
+.zp-fb-t{font:800 40px/1.15 'Bricolage Grotesque';text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.zp-fb-e{font-size:150px;line-height:1.1}
+.zp-fb-ball{position:absolute;right:40px;top:36px;font-size:60px;animation:zpBall 1.4s ease-in-out infinite}
+@keyframes zpBall{50%{transform:translateY(-40px) rotate(180deg)}}
+.zp-fb-s{font:700 20px system-ui;white-space:nowrap;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:10px}
+.zp-jura{background:#f6efe1 linear-gradient(#e7dcc6 1.5px,transparent 1.5px) 0 0/100% 44px;color:#2b2116;gap:16px}
+.zp-jura-a{font:700 38px/1.2 'Bricolage Grotesque'}.zp-jura-b{font:800 46px 'Bricolage Grotesque'}
+.zp-jura-e{font-size:120px;text-align:center}
+.zp-jura-p{position:absolute;right:-20px;top:-40px;font:800 260px/1 'Bricolage Grotesque';color:rgba(138,90,43,.13)}
+.zp-katze{background:radial-gradient(circle at 50% 35%,#ffe7c9,#f3c08f);color:#4a2c12;align-items:center;text-align:center;gap:6px}
+.zp-katze-e{font-size:210px;line-height:1;animation:zpWackel 3s ease-in-out infinite}
+@keyframes zpWackel{50%{transform:rotate(-6deg)}}
+.zp-katze-k{font:500 26px ui-monospace,monospace;background:#fff;padding:8px 16px;border-radius:8px;letter-spacing:1px}
+.zp-katze-t{font:800 36px/1.15 'Bricolage Grotesque';margin-top:16px}
+.zp-wort{background:#fffaf0;color:#2a2233;gap:10px}
+.zp-wort-k{font:700 22px system-ui;letter-spacing:4px;color:#9b6ad8}
+.zp-wort-w{font:800 110px/1 'Bricolage Grotesque';letter-spacing:-2px}
+.zp-wort-a{font:italic 400 26px Georgia,serif;color:#7a6f86}
+.zp-wort-d{font:500 34px/1.3 Georgia,serif;margin-top:14px;border-left:6px solid #9b6ad8;padding-left:20px}
+.zp-news{background:#121418;gap:20px;justify-content:flex-end}
+.zp-news-c{align-self:flex-start;font:800 22px system-ui;letter-spacing:3px;background:#d4282f;padding:8px 16px;border-radius:4px}
+.zp-news-t{font:800 46px/1.1 'Bricolage Grotesque'}
+.zp-news-q{font:400 28px/1.3 system-ui;color:#b9bec8}
+.zp-news-l{font:600 20px system-ui;color:#6c7380;margin-top:16px}
+.zp-essen{background:#f2fbf6;color:#174a37;align-items:center;text-align:center;gap:14px}
+.zp-essen-t{font:800 56px 'Bricolage Grotesque'}.zp-essen-e{font-size:76px;letter-spacing:8px}
+.zp-essen-l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zp-essen-l span{font:600 24px system-ui;background:#fff;border:2px solid #3aa17e;border-radius:30px;padding:8px 16px}
+.zp-essen-p{font:800 30px system-ui;color:#fff;background:#3aa17e;padding:10px 22px;border-radius:12px;transform:rotate(-3deg)}
+.zp-reise{background:linear-gradient(180deg,#ffb36b 0%,#ff7a45 45%,#7b3fa0 100%);align-items:flex-start;justify-content:flex-end;gap:8px}
+.zp-reise-s{position:absolute;left:50%;top:22%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 80px 30px rgba(255,214,140,.55)}
+.zp-reise-o{font:800 84px/1 'Bricolage Grotesque';letter-spacing:2px;position:relative}
+.zp-reise-p{font:800 52px 'Bricolage Grotesque';color:#ffe6a3;position:relative}
+.zp-reise-d{font:500 26px system-ui;position:relative}
+.zp-pov{background:#000;align-items:center;text-align:center;gap:24px}
+.zp-pov-t{font:800 42px/1.15 'Bricolage Grotesque'}
+.zp-pov-u{font:300 120px/1 system-ui;letter-spacing:2px;color:#ff5c5c;animation:zpBlink 1.6s steps(2) infinite}
+@keyframes zpBlink{50%{opacity:.35}}
+.zp-pov-e{font-size:90px}
+.zp-fit{background:linear-gradient(150deg,#2b0f2a,#c2489a);gap:16px}
+.zp-fit-d{font:800 64px 'Bricolage Grotesque';letter-spacing:1px}
+.zp-fit-e{position:absolute;right:40px;top:40px;font-size:110px}
+.zp-fit-l{display:flex;flex-direction:column;gap:12px}.zp-fit-l span{font:600 30px system-ui;background:rgba(255,255,255,.14);padding:12px 18px;border-radius:12px}
+
+/* Philip 29.11.: Insta selbst scrollen, Chat-Foto groß (ganzes Bild) */
+.ig-fenster{touch-action:none}
+.fotogross.selbst{display:flex;align-items:center;cursor:pointer}
+.fotogross.selbst>*{object-fit:contain}
 
 #zimmer{
   --nacht:#0b1121;
@@ -1603,6 +1667,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @setze knopf = 0
 # glücklicher Weg: Lynns „und? 🙂“ nach der Prüfung (Option im Dokument). 1 = an, 0 = aus
 @setze OPTION_LYNN_UND = 1
+# Philip 29.11.: Übergang Chat → Restaurant (1 = fließend über die Uhrzeit, 2 = Swoosh aus Weiß)
+@setze LYNN_UEBERGANG = 1
 # Bildschirmzeit-Bericht (EN2): Stunden mehr (+) bzw. weniger (−) je Weg – B und Party vorläufig
 @setze ZEIT_B = 9
 @setze ZEIT_PARTY = 4
@@ -2435,6 +2501,8 @@ Weiter als letztes Mal bin ich schon.
 @handy kommentar jule.mxn | wer ist der typ hinten 😂
 @handy kommentar jonas.k | LENAAA
 @handy livedrehen LIVE2
+# B25 (Philip 28.11.): Becher nicht in einem Sprung hoch – Zwischenbild, weich überblendet
+@handy livebild LIVE2b 1.2
 # V8.9 (Patrick 24.11.): nur Lenas Mund bewegt sich, Tim hebt den Becher nicht mehr ständig
 @handy livesprich LIVE3 LIVE3z 2.4
 Lena: „Leute, gleich kommt die Torte!“
@@ -3078,7 +3146,16 @@ Lena drückt mir einen Becher in die Hand.
 @wenn lynn=="geschaut"
   @bild N36L
 @sonst
-  @bild N36
+  # Gemini-Prüfung Mia (Philip 29.11.): nach dem ersten Zurückkommen dasselbe Bild wie HUB_ZURUECK, kein Sprung auf N36
+  @wenn besucht==0
+    @bild N36
+  @sonst
+    @wenn besucht==1
+      @bild H36a
+    @sonst
+      @bild H36b
+    @ende
+  @ende
 @ende
 @party an
 @musik party laut
@@ -3129,7 +3206,7 @@ Lena drückt mir einen Becher in die Hand.
 @handy sperr
 @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet | vor 20 Min.
 @warte 1
-@handy story x.mia.x H36b
+@handy story x.mia.x H36b 20 Min.
 @warte 3
 ~ Ich bin doch hier.
 @handy zu
@@ -3297,6 +3374,8 @@ Mia: „Sag was für die Story.“
 Ich: „Was denn?“
 @bild N35cL gesicht
 Mia: „Egal. Ist eh schon gepostet.“
+# Gemini-Prüfung (Philip 29.11.): großes Lachen nur kurz, dann wieder frech
+@bild N35c gesicht
 Ich: „Wow. Wie nett.“
 … !1.5
 @bild N35t gesicht
@@ -3342,6 +3421,7 @@ Ich: „Wofür?“
 Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“
 # V9.2: die Hand geht erst hoch
 @bild MIA_HAND pose
+@warte .35
 @bild N35d gesicht
 Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“
 Ich: „Nicht ohne Standesamt.“
@@ -3364,9 +3444,12 @@ Ich: „Und die drei ghostest du dann alle?“
 @bild N35n gesicht
 @warte .9
 # Patrick 27.11.: ehrlich genervt, leicht beleidigt – kurzer Ruck, dann kurzer Einschub Nahaufnahme und zurück
-@bild MIA_GEN ruck
+# ⚑2 (Philip 28.11.): erst mit Handy böse, dann nimmt sie es runter (MIA_GEN), dann noch mal richtig böse
+@bild MIA_GENh ruck
 Mia: „Denkst du, ich mach sowas?“
-@warte .5
+@warte .3
+@bild MIA_GEN sanft
+@warte .6
 @bild MIA_GENn schnitt
 @warte .55
 @bild MIA_GEN schnitt
@@ -3384,19 +3467,22 @@ Mia: „Ich geh halt immer zuerst.“
 @effekt farbe .52 2.5
 @musik party dumpf langsam
 @bild MIA_HANDY_LEER sanft
-@warte 1.3
-@musik party mittel
-@bild MIA_HANDY schnitt
-@warte 1.1
+@warte 2
+# Gemini-Prüfung (Philip 29.11.): „Alles okay?“ noch im leeren Raum – erst die Frage holt sie zurück, dann sind die Leute weich wieder da
 Ich: „Alles okay?“
+@leer
+@musik party mittel
+@bild MIA_HANDY sanft
+@warte 1.2
 @bild MIA_GRINST_b gesicht
 Mia: „Klar.“
 @warte 1.8
-@effekt farbe 1 .12
 @musik party laut langsam
 # V9.1 (Patrick 26.11., A12): erst Mia, dann der Ruf
 @bild MIA_GRINST_c schnitt
 @warte .9
+# Gemini-Prüfung (Philip 29.11.): Farbe kommt erst mit dem Ruf zurück
+@effekt farbe 1 .12
 @bild N32b schnitt
 Mia!: „TIM! DAS IST MEIN LIED!“
 # Mias Lied: setzt mit dem Bass ein, dann dumpf und schwarz, dann zum Refrain die Lichtshow
@@ -3432,9 +3518,12 @@ Alle Hände oben. Meine nicht.
 @warte .8
 ~ Fehlen nur die blauen Haare.
 @montage 2
+# Gemini-Prüfung (Philip 29.11.): Farben der Montage erst auslaufen lassen, dann der Gedanke
+@warte .6
 ~ Hm.
 … !1.5
-@bild N35f weich
+# ⚑3 (Philip 28.11.): letztes Bild vor der Nahaufnahme langsamer überblenden
+@bild N35f langsam
 # v5: langsames, sauberes Überblenden ohne Augen-Sprung; Grinsen & Zwinkern länger halten
 @gesicht N35fl 1.25
 @gesicht N35fg 1.15 langsam
@@ -3476,6 +3565,8 @@ Mia: „Party Nummer vieeer.“
 @bild N14
 @loop wind an
 @setze knopfB = knopf
+# Gemini-Prüfung 28.11. (Punkt 14): kurz auf dem Balkon ankommen, bevor sie redet
+@warte .7
 Lynn: „Du bist ja doch gekommen.“
 …
 Lynn: „Jetzt bin ich ’nen Zehner reicher.“
@@ -3486,7 +3577,8 @@ Lynn: „Geht mir auch so.“
 @bild N14 gesicht
 Lynn: „Und? … Wie geht’s meinem Heiligtum?“
 Ich: „Was?“
-@bild N14r geste
+# ⚑7 (Philip 28.11.): Hände mit Mund, der beim Reden auf- und zugeht (war N14r, Mund dauernd offen)
+@bild N14h geste
 Lynn: „Na, der Stift.“
 @bild N14 geste
 …
@@ -3498,6 +3590,9 @@ Ich: „Rot ist fast leer.“
 @warte .5
 @bild N14b gesicht
 @ton lynn_lacht1
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 … !2
 Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
 @abzeichen Rot ist fast leer
@@ -3513,6 +3608,9 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @warte .5
   @bild N14b gesicht
   @ton lynn_lacht2
+  # ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+  @warte 1.1
+  @bild N14la gesicht
   … !2
   @abzeichen Das tut weh
   @bild N14 gesicht
@@ -3532,6 +3630,9 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @warte .5
   @bild N14b gesicht
   @ton lynn_lacht2
+  # ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+  @warte 1.1
+  @bild N14la gesicht
   @tipp
   @bild N14 gesicht
   Ich: „Nee. Das sollte man nicht verpassen.“
@@ -3560,8 +3661,12 @@ Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
 @handy zu
 # V9.2: erst halb wegdrehen
 @bild N14dw geste
+# ⚑9 (Philip 28.11.): mehr Zwischenbilder beim Reingehen (Gemini)
+@bild N14g0 geste
 @bild N14g sanft
-@warte .5
+@bild N14g2 sanft
+@bild N14g3 sanft
+@warte .3
 @ton tuer_auf leise
 @bild N15 langsam
 …
@@ -3688,6 +3793,9 @@ Lynn: „Er sagt, über Nacht.“
 @warte .6
 @bild N14b gesicht
 @ton lynn_lacht1
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 @tipp
 @bild N14 gesicht
 @wenn knopf>knopfB
@@ -3716,6 +3824,9 @@ Lynn: „Kein Kommentar.“
 @warte .5
 @bild N14b gesicht
 @ton lynn_lacht2
+# ⚑5 (Philip 28.11.): Lachen kürzer – nach dem Lacher klingt es aus, statt bis zum Klick zu lachen
+@warte 1.1
+@bild N14la gesicht
 Wir lachen beide.
 # V8.4: der dritte Versuch, Lynns Schwester (Philip 21.11.)
 @bild N14 gesicht
@@ -3723,8 +3834,9 @@ Lynn: „Warte.“
 Lynn: „Dritter Versuch.“
 Lynn: „Wie viele hast du denn noch?“
 Ich: „Letzter.“
-… !3
+# Gemini-Prüfung 28.11. (Punkt 8): sie wird sofort ernst, nicht erst nach der Pause
 @bild LNSe gesicht
+… !3
 Lynn: „Oh.“
 … !2
 Lynn: „Und dann stehst du hier. Auf einem Balkon.“
@@ -3735,7 +3847,8 @@ Lynn: „Bereust du’s?“
 @bild LNSe gesicht
 Ich: „Frag mich Montag.“
 … !3
-@bild LNSl2 gesicht
+# Gemini-Prüfung 28.11. (Punkt 3): kein Grinsen beim Becherdrehen, bei den zwei bitteren Witzen nur kleines Lächeln (LNSl1)
+@bild LNSn gesicht
 Sie dreht ihren Becher in der Hand.
 Lynn: „Hm.“
 … !3
@@ -3744,14 +3857,14 @@ Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“
 Lynn: „Erste Beziehung. Drei Jahre.“
 Ich: „Shit.“
 … !2
-@bild LNSl2 gesicht
+@bild LNSl1 gesicht
 Lynn: „Und ich hatte noch drei Kapitel.“
 … !2
 @bild LNSt gesicht
 Lynn: „Sie hat die ganze Nacht geheult.“
 Lynn: „Was hätte ich machen sollen.“
 … !2
-@bild LNSl2 gesicht
+@bild LNSl1 gesicht
 Lynn: „Hättest sie hören müssen.“
 @bild LNSn gesicht
 … !3
@@ -3784,6 +3897,9 @@ Tim!: „Lynn! Wir gehen!“
 # V9.1 (Patrick 25.11.): sie winkt drinnen ab
 @bild N14w gesicht
 Lynn: „Geht schon mal.“
+# Gemini-Prüfung 28.11. (Punkt 9): Hand nicht 7 s oben eingefroren
+@warte .8
+@bild N14d gesicht
 … !3
 # V8.8 (7c): Balkonboden mit großem Fenster, drinnen bewegt sich die Party (Video-Schleife)
 @effekt waermer
@@ -3795,11 +3911,16 @@ Lynn: „Geht schon mal.“
 # Nur EIN Platzwechsel (zum Geländer, weil alle späteren Bilder sie dort zeigen).
 @bild N34S1 langsam
 Irgendwann sitzen wir auf dem Boden.
-@bild N34Z2 langsam
+# Philip 29.11. (⚑8, Gemini-Paket C): erst Becher runter, dann dreht sie sich halb zu ihm, dann der Zeitraffer
 @leer
+@bild N34S1b langsam
+@warte 2.5
+@bild N34S1c langsam
+@warte 3
+@bild N34Z2 langsam
 @warte 4.5
 @bild N34Z3 langsam
-@warte 5
+@warte 4
 # Patrick 28.11.: beim Warten verblasst die Farbe leise (ca. ein Drittel weniger), kommt mit dem Handy-Moment zurück
 @effekt farbe .86 8
 # V9.0 (Patrick 25.11.): er will den Arm um sie legen, traut sich nicht – kurz, dann zurück und länger bleiben, bis sich die Party leert
@@ -3812,9 +3933,8 @@ Irgendwann sitzen wir auf dem Boden.
 @warte 3.5
 @effekt farbe .66 5
 @warte 3
-@bild N34v sehrlangsam
-@warte 3
-@effekt farbe 1 1.2
+# Gemini-Prüfung 28.11. (Punkt 1): kein Überblenden mehr auf N34v (anderer Blickwinkel, die beiden standen vertauscht → vier Geisterfiguren)
+@effekt farbe 1 2.5
 @uhr Sa 00:20
 …
 @ton bzzz
@@ -3837,6 +3957,9 @@ Lynn sagt nichts mehr. Sie schaut in die Stadt.
 # V8.7 (D17)
 Irgendwann steht sie auf.
 Lynn: „Ich geh mal rein.“
+# Gemini-Prüfung 28.11. (Punkt 10): sie geht weg, Bild bleibt nicht stehen
+@warte .6
+@schwarz langsam
 … !2
 @uhr springe Sa 00:40
 -> ABSCHIED_A
@@ -3844,6 +3967,9 @@ Lynn: „Ich geh mal rein.“
 == GM_STECKEN
 @effekt tasche aus
 # Patrick 25.11.: erst nah von außen (er von hinten), dann Ich-Sicht – Lynn sitzend (drei deckungsgleiche Bilder)
+# Gemini Lynn (Philip 29.11.): kurz schwarz als Kameraschnitt – auf N34Z3 sitzt Lynn rechts, auf N34S5 links (sonst Geisterfiguren über Kreuz)
+@schwarz langsam
+@warte .3
 @bild N34S5 langsam
 # Patrick 25.11. (OFFEN_LYNN_TEXT Nr. 4): Lynn fragt zögerlich, in Stücken; „Ich frag.“
 Lynn: „Und … nach der Prüfung?“
@@ -3851,7 +3977,10 @@ Lynn: „Und … nach der Prüfung?“
 Ich: „Hm?“
 @bild N34Lt langsam
 … !1.5
+# Gemini Lynn (Philip 29.11.): sie nippt in der Pause, setzt ab und fragt mit freiem Mund; bei seiner Antwort wieder der Becher
+@bild N34Ll sanft
 Lynn: „Schon was vor?“
+@bild N34Lt sanft
 … !2
 Ich: „Kommt drauf an, wer fragt.“
 @bild N34Ll sanft
@@ -3860,7 +3989,9 @@ Lynn: „Ich frag.“
 Lynn: „Montagabend?“
 Ich: „Montagabend.“
 # V8.8 (A6): drinnen werden es ganz langsam weniger
-@bild N34a1 sehrlangsam
+# Gemini Lynn (Philip 29.11.): langsam statt sehrlangsam – sonst schwebt Lynns Gesicht 4 s über der Totale und die Wahl kommt mitten in die Blende
+@bild N34a1 langsam
+@warte 1.2
 … !2
 ? „Gute Nacht sagen.“ -> !wackeln
 ? „Lynn, willst du mich heiraten?“ -> GM_HEIRAT
@@ -3874,7 +4005,8 @@ Lynn: „Höchstens beim zweiten Date.“
 @bild N34b sehrlangsam
 @warte 5
 … !2
-@bild N14e
+# Gemini Lynn (Philip 29.11.): weich auf die Nahaufnahme statt Schnitt
+@bild N14e sanft
 @effekt heranzoomen 3.5
 Lynn: „Oh.“
 Lynn: „Alle weg.“
@@ -3884,6 +4016,8 @@ Lynn: „Alle weg.“
 @analoguhr Sa 01:58
 ~ Zwei?
 @analoguhr aus langsam
+# Gemini Lynn (Philip 29.11.): erst ist die große Uhr weg, dann kommt die kleine (nie beide zugleich)
+@warte 1.2
 @uhr Sa 01:58
 @uhr zeigen sofort
 Drinnen fegt Lena schon Konfetti zusammen.
@@ -3900,7 +4034,8 @@ Zum Abschied umarmt sie mich.
 @setze lynn = "gm"
 @setze typ = "gluecklich"
 @pfad Gar nicht gemerkt
-@abzeichen Gar nicht gemerkt
+# Gemini Lynn (Philip 29.11.): Abzeichen gleich zeigen, nicht erst bei der nächsten Kapitelkarte
+@abzeichen! Gar nicht gemerkt
 -> HEIMWEG
 
 # ---- Bad und Feuerlöscher (gegen 23:20, für alle) ----
@@ -3936,6 +4071,7 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 @warte 2.3
 @ton johlen dumpf vol1.6
 @warte 1
+# G01-Ausnahme (Philip 29.11.: das lange Gelächter durch die Tür ist gewollt, ganz ausspielen)
 @ton! gelaechter dumpf vol1.9
 Was war das?
 ? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
@@ -4013,7 +4149,12 @@ Jonas wischt sich die Augen. Keiner erklärt’s mir. !2
 @warte 2.2
 @party an
 @musik party laut
-@bild A1
+# Gemini-Prüfung 28.11. (Punkt 2): auf A1 steht Lynn noch draußen am Geländer – wenn sie schon reingegangen ist, gleich A1W
+@wenn lynn=="gm_geschaut"
+  @bild A1W
+@sonst
+  @bild A1
+@ende
 # Patrick 26.11. (A20, okay): er sagt es laut, Jonas antwortet darauf
 Ich: „So, Leute …“
 … !1.2
@@ -4045,8 +4186,11 @@ Ich: „Ich will aber nicht nach scheiß Rom. Ich will einfach nach Hause.“
 @bild N17
 @musik club dumpf
 Fast draußen.
-@ton! badtuer
+# Gemini-Prüfung 28.11. (Punkt 5): @ton! wartete die ganze Tondatei ab (11 s Stillstand) – jetzt 2 s, N18 bleibt sichtbar
+@ton badtuer
+@warte 2
 @bild N18
+@warte 1.5
 @wenn lynn=="gm_geschaut"
   # V8.7 (D17): nach dem Schweigen auf dem Balkon – gedämpft
   @bild N19n
@@ -4295,13 +4439,23 @@ Hm.
 @wenn !treppe
   @setze treppe
   # Patrick 28.11.: Übergang zur Treppe nicht mehr hart
-  @bild TREPPE langsam
+  # Gemini-Prüfung Lynn (Philip 29.11., Paket J): um 01:58 nach Lynn ist die Party vorbei – Treppe und Haus ohne Partylicht
+  @wenn lynn=="gm"
+    @bild TREPPE_ruhig langsam
+  @sonst
+    @bild TREPPE langsam
+  @ende
   @ton treppe 4s
   … !2
-  @bild HAUS langsam
+  @wenn lynn=="gm"
+    @bild HAUS_ruhig langsam
+  @sonst
+    @bild HAUS langsam
+  @ende
   … !1.5
 @ende
-@bild B14
+# Gemini Lynn (Philip 29.11.): Straße wie Treppe und Haus weich einblenden
+@bild B14 langsam
 @loop wind an
 @ton schritte
 @warte 3
@@ -4312,6 +4466,9 @@ Hm.
 @loop wind aus
 # V8.5: zu Hause angekommen, angezogen aufs Bett (N07), Uhr zeigt, wie spät es ist
 @uhr +12
+# Gemini Lynn (Philip 29.11.): kurz schwarz – sonst liegen Schuhe und Beine mitten auf der Straße
+@schwarz langsam
+@warte .4
 @ton tuer_auf leise
 @raum nacht
 @bild N07 langsam
@@ -4334,12 +4491,19 @@ Hm.
 @bild TIM_FEIER_1 langsam
 # Patrick 26.11. (A13): weniger gedämpft
 @musik spaet mittel
+# Gemini-Prüfung 29.11. (Punkt 12, Philip okay): 13 s auf einem Bild – langsam heranzoomen
+@effekt heranzoomen
 @wenn tanz
   # V8.7 (Philip 03:03): Mias „Party Nummer vier“
   ~ Die vierte war’s dann wohl.
   … !1.5
+@sonst
+  @warte 2.5
 @ende
+# Philip 29.11.: ungenutzte Bilder von Tims Feier dazu (Tim trägt Mia, Mias Gruppenselfie) – kommen auf diesem Weg sonst nirgends vor
+@bild TIM_FEIER_2 langsam
 Die vom Konzert erzählen vom Konzert.
+@bild TIM_FEIER_3 langsam
 Alle lachen über einen Moment, den ich nicht kenne.
 # V8.7 (D19)
 Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
@@ -4364,6 +4528,9 @@ Und eine ist ja keine. !3
 @analoguhr aus
 # V9.1 (Patrick 26.11., B5): das Beste der Afterparty passiert hinter ihm – er sieht es erst Samstag
 @handy sperr
+# Gemini-Prüfung 29.11. (Punkt 1, Philip okay): „Ich scroll weiter.“ – er entsperrt und scrollt wirklich durch Insta
+@warte .8
+@handy feed
 @ton gelaechter leise
 Hinter mir lachen alle über irgendwas.
 Ich scroll weiter.
@@ -4371,13 +4538,26 @@ Ich scroll weiter.
 @handy zu
 @musik aus
 @stille
+# ⚑10 (Philip 28.11.): nicht abrupt ins Bett – erst schwarz, drei Sätze mit Pausen, dann langsam hell (er liegt schon)
+@schwarz langsam
+@warte 1.5
+Irgendwann ist die Luft raus … !2
+@leer
+@warte 1.4
+Wenn sie überhaupt je drin war … !2
+@leer
+@warte 1.4
+Ich geh. Keiner merkt’s. !2
+@leer
+@warte 1.8
 # V8.5: nach der Afterparty angezogen aufs Bett (N07)
 @uhr Sa 03:26
 @raum nacht
+# Gemini-Prüfung 29.11. (Punkt 6, Philip okay): Bild war erst nach 3 s ganz da und sofort von der Karte überdeckt
 @bild N07 langsam
 @uhr zeigen sofort
 @ton decke1
-@warte 3
+@warte 3.5
 @stille
 -> SAMSTAG_1420
 
@@ -4514,11 +4694,12 @@ Ich schlafe nicht. Ich warte.
 @stille
 @karte auto Sa 01:14
 @raum nacht
-@bild N02D
 # Patrick 28.11.: erst Sachen ausziehen, ins Bett, Licht aus (nur Geräusche, kein neuer Text), dann erst das Handy
+# Gemini Lynn (Philip 29.11.): N07 (angezogen, Licht an) bleibt beim Ausziehen, erst beim Zudecken wird es dunkel (N02D)
 @warte 1.2
 @ton reissverschluss leise
 @warte 1.8
+@bild N02D langsam
 @ton decke1
 @warte 2.2
 @handy gruppe
@@ -4632,6 +4813,8 @@ Ich bin auf keinem Foto. !3
   …
 @ende
 @wenn lynn=="gm"
+  # ⚑1 (Philip 29.11.): Pause nach Jonas/Mia, bevor die Lynn-Gedanken kommen
+  … !2
   Keine Ahnung, ob das heute schlau war.
   Aber es fühlt sich verdammt gut an.
   Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab.
@@ -4656,6 +4839,8 @@ Ich bin auf keinem Foto. !3
   kommt Jonas wieder mit Pizza.
 @ende
 … !2
+# Gemini Lynn (Philip 29.11.): Textbox weg, bevor die Augen zugehen
+@leer
 @effekt einschlafen
 -> SAMSTAG
 
@@ -4670,8 +4855,9 @@ Ich bin auf keinem Foto. !3
 @ende
 @kapitel Kapitel 5
 @stille
-@karte Samstag. 10:32. Noch 46 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 10:32
+@karte Samstag. 10:32. Noch 46 Stunden.
 @handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
 # V8.8 (G19): das Stumm-Symbol vom Freitag ist weg (Wecker/neuer Tag)
 @handy laut
@@ -4682,6 +4868,8 @@ Ich bin auf keinem Foto. !3
 @warte 3
 @bild SO langsam
 @raum tag
+# Gemini Lynn (Philip 29.11.): erst kurz das Zimmer im Morgenlicht, dann das Handy
+@warte 1.8
 @handy sperr
 @ton display_klick
 …
@@ -4719,7 +4907,9 @@ Ich bin auf keinem Foto. !3
   @wenn tanz
     @nachricht Mia: ich auch nicht 😭
   @ende
-  @abzeichen Musst du dabei gewesen sein
+  # Gemini Lynn (Philip 29.11.): Abzeichen gleich zeigen; kurze Pause vor Lynns Story-Hinweis
+  @abzeichen! Musst du dabei gewesen sein
+  @warte 1.5
   @tipp
   -> M4
 @ende
@@ -4796,7 +4986,8 @@ Ich bin auf keinem Foto. !3
 ? „Nicht.“ -> M4_DANACH
 
 == M4_ANSCHAUEN
-@handy story lynn N29
+# Gemini Lynn (Philip 29.11.): Lynn hat gerade gepostet (Hinweis kam eben) – nicht „9 Std.“
+@handy story lynn N29 1 Min.
 @warte 5
 @wenn typ=="gluecklich"
   # V8.7 (D30): der linke Becher hat Lippenstift
@@ -4864,7 +5055,8 @@ Ich bin auf keinem Foto. !3
 @ton tinnitus
 # V8.9 (Fehlerprotokoll): Vögel leise parallel zum Pfeifen einblenden
 @ton voegel ein4 lp4500 vol.55
-@warte 5
+# Gemini-Prüfung 29.11. (Punkt 11, Philip: auf 4 kürzen)
+@warte 4
 @bild SO schnitt
 @raum tag
 ~ … mein Kopf …
@@ -4916,7 +5108,8 @@ Ich bin auf keinem Foto. !3
 … !1.5
 # V8.5: Balkonfoto auch auf dem Afterparty-Weg
 @foto BALKON_GRUPPE Lena
-@warte 1.5
+# Gemini-Prüfung 29.11. (Punkt 7, Philip okay): Foto in Ruhe anschauen
+@tipp
 @handy chat Tim
 # V8.8 (J1-12): Tims eigenes Selfie von der Feier, er klein hinten
 @foto TIM2 Tim
@@ -4988,8 +5181,9 @@ Glaub ich.
 # V9.1 (Patrick 26.11., B7): er bleibt am Handy, scrollt woanders – und es kommt nichts
 @handy feed
 @warte 3.5
-@handy gruppe
-@warte 2.5
+# Gemini-Prüfung 29.11. (Punkt 3, Philip okay): „gruppe“ wartete auf eine neue Nachricht – kurz auf die Liste schauen, es kommt nichts
+@handy liste
+@warte 1.8
 @handy zu
 Ich leg das Handy weg. Zwei Tage noch.
 # V9.1 (Patrick 26.11., B9): der Samstag vergeht sichtbar – ohne Text
@@ -4998,16 +5192,33 @@ Ich leg das Handy weg. Zwei Tage noch.
   @bild TAG1 langsam
   @raum tag
   @loop uhr an
+  # Gemini-Prüfung 29.11. (Punkt 9, Philip okay): erst den Schreibtisch ganz zeigen, dann die Karteikarte
+  @warte 1.2
   @karteikarten auto
-  @uhr springe Sa 17:40
-  @handy meldung Instagram | lynn | lynn hat eine Story gepostet
+  @uhr springe Sa 16:30
   @karteikarten aus
+  # ⚑14 (Philip 28.11.): draußen wird es dunkel (Ende November ab halb fünf) – gleiche Sicht am Abend, Lampe an
+  @bild K10P sehrlangsam
+  @raum nacht
+  # Gemini-Prüfung 29.11. (Punkt 8, Philip okay): Uhr läuft mit der Dämmerung mit statt vorher zu springen
+  @uhr laufen Sa 17:40
+  @handy meldung Instagram | lynn | lynn hat eine Story gepostet
   @warte 1.5
+  @warte 1.8
   @loop uhr aus
-  @effekt einschlafen
-  @schwarz langsam
-  @warte 1.5
-  @uhr Sa 23:40
+  # ⚑14: am Schreibtisch einschlafen ergab keinen Sinn – er nickt weg, schreckt hoch und geht ins Bett
+  @effekt wegnicken
+  ~ Ich pack’s nicht mehr.
+  … !1.5
+  @bild N1L langsam
+  @warte 1.6
+  @ton lichtschalter
+  @bild N02D langsam
+  @ton decke1
+  @warte 2.5
+  # Gemini-Prüfung 29.11. (Punkt 4, Philip okay): nicht schwarz und dann dasselbe Bett noch mal – die Uhr läuft sichtbar bis 23:40
+  @uhr springe Sa 23:40
+  @warte 1
   -> SAMSTAGABEND
 @ende
 @wenn typ=="zuhause" && weg=="B"
@@ -5037,10 +5248,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ton blaettern
 @warte .8
 @ton haken
-@uhr springe Sa 18:45
-@bild N31d langsam
+# Gemini Samstag 1 (Philip 29.11.): gleiche Ich-Sicht am Abend wie im Afterparty-Zweig, länger stehen lassen
+# Gemini Lynn (Philip 29.11.): es wird dunkel, während die Uhr bis 18:45 läuft (nicht erst danach)
+@bild K10P sehrlangsam
 @raum nacht
-@warte 1.2
+@uhr laufen Sa 18:45
+@warte 5
 @loop uhr aus
 -> SAMSTAGABEND
 
@@ -5050,8 +5263,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   -> UEBER_SONNTAG
 @ende
 @stille
-@karte Samstag. 23:10. Noch 33 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 23:10
+@karte Samstag. 23:10. Noch 33 Stunden.
 @raum nacht
 @wenn typ=="zuhause" && weg=="B"
   @bild N02 schnitt
@@ -5076,10 +5290,13 @@ Ich leg das Handy weg. Zwei Tage noch.
   @handy zu
   … !2
 @sonst
-  @bild K10P schnitt
+  @bild K10P langsam
   @loop lampe an
   @karteikarten auto
+  # Gemini Samstag 2 (Philip 29.11.): Karteikarten erst laufen lassen, dann vibriert es, dann das Handy
+  @warte 1.5
   @ton bzzz
+  @warte 1
   @handy sperr
   @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 🎥 Video
   @warte 1.6
@@ -5087,6 +5304,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   @ton bzzz
   @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet
   ? „Story anschauen.“ -> SA_STORY +handy
+  # Gemini Lynn (Philip 29.11.): Lynns Story vom Nachmittag (Meldung 16:00) ist auch anschaubar
+  ? „Lynns Story anschauen.“ -> SA_LYNN +handy wenn typ!="gluecklich"
+  ? „Lynns Story anschauen.“ -> SA_LYNN wenn typ=="gluecklich"
   ? „Weiterlernen.“ -> SA_LERNEN
 @ende
 -> UEBER_SONNTAG
@@ -5097,13 +5317,20 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 3.5
 -> SA_REST
 
+== SA_LYNN
+# Gemini Lynn (Philip 29.11.): Lynns Story von 16:00 (die Becher nah, Lippenstift an einem)
+@handy story lynn N29n 7 Std.
+@warte 3.5
+-> SA_REST
+
 == SA_LERNEN
 @setze lernstand + 1
 
 == SA_REST
+# Gemini Lynn (Philip 29.11.): Karteikarte zuerst weg, sonst blitzt sie beim Handy-Weglegen noch einmal auf
+@karteikarten aus
 @handy zu
 @ton handy_ablegen
-@karteikarten aus
 … !2
 ~ Montag.
 @wenn typ=="gluecklich"
@@ -5111,15 +5338,25 @@ Ich leg das Handy weg. Zwei Tage noch.
 @sonst
   ~ Meine Entscheidung.
 @ende
+# Gemini Samstag 3 (Philip 29.11.): vom Schreibtisch ins Bett mit Zwischenbildern im gleichen Lampenlicht, dann Licht aus
+@uhr springe Sa 23:50
+@bild K10O langsam
+@warte 1.4
+@bild N1L langsam
+@warte 2
 @loop lampe aus
+@ton lichtschalter
 -> UEBER_SONNTAG
 
 # V8.9: Samstag → Sonntag nicht abrupt: Bett, Handy leuchtet, er dreht es um, schwarz, Uhr läuft, Regen
 == UEBER_SONNTAG
 @stille
 # W03 (28.11.): kein harter Schnitt Sa 23:10 → 00:40 (Weg B), sondern langsam überblenden
-@bild N1 langsam
+# ⚑15 (Philip 28.11.): er liegt im Bett → Ich-Sicht aus dem Bett (N02D), nicht der Blick aufs Bett mit dem Handy darauf
+@bild N02D langsam
 @loop regen an
+# Gemini Samstag 3: Handy erst, wenn die Blende fertig ist
+@warte 2
 @handy sperr
 @warte 1.8
 @handy zu
@@ -5130,6 +5367,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 … !2
 ~ Muss reichen.
 # Patrick 26.11. (A4): überblenden statt kurzem Schwarz
+# Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
+@leer
 @schwarz langsam
 @uhr So 09:00
 @warte 1.2
@@ -5150,13 +5389,20 @@ Ich leg das Handy weg. Zwei Tage noch.
 == SO
 @raum tag
 @loop regen an
-@lernplan an
+# Gemini 29.11. (Philip ok): erst das Zimmer, dann der Lernplan
 @bild SO1a langsam
+@warte .8
+@lernplan an
 @warte 1
 @lernplan haken 1
 # Patrick 26.11. (Flagge): Zeitraffer wie am Freitag (Wusch und Ticken), Uhr läuft mit
+# Gemini 29.11. (Philip ok): Lernplan weg, sonst verdeckt er die Uhr
+@lernplan aus
 @uhr So 11:10
+# Philip 28.11.: Zeitraffer wie im Prolog; ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer (er verschwand und tauchte wieder auf)
 @zeitraffer SO1b
+# Philip 29.11. (Gemini Lynn Teil 2): Haken bleiben – „stand“ statt „an“ (an setzt alle Haken zurück)
+@lernplan stand ok1
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
 @ton bzzz leise
@@ -5196,19 +5442,41 @@ Ich leg das Handy weg. Zwei Tage noch.
 ~ Ruhe.
 # V9.1 (E1): nur über den Handy-Knopf zu sehen
 @handy meldung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
-… !2
+@leer
+@warte 2
 @wenn lp3
   @lernplan stand ok1 ok2 ok3
 @sonst
   @lernplan stand ok1 ok2
 @ende
+# Gemini 29.11. (Philip ok): Lernplan während der Zeitraffer weg (Uhr sichtbar), Abend weich überblenden
+@lernplan aus
+# ⚑3 (Philip 29.11.): Nachmittag in Ich-Sicht am Schreibtisch, die Uhr läuft und das Licht wird sichtbar dunkler (statt zweier gleich heller Bilder)
+@ton whoosh_kurz
+@bild TAG1 sanft
 @uhr So 15:50
-@zeitraffer SO1c
+@loop uhr an
+@warte 1.4
+@bild K10P sehrlangsam
+@uhr laufen So 19:20
+@warte 2.5
+@loop uhr aus
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
+@wenn lp3
+  @lernplan stand ok1 ok2 ok3
+@sonst
+  @lernplan stand ok1 ok2
+@ende
 @lernplan haken 4
-@uhr So 19:20
-@zeitraffer SO1d
+@warte .6
+@lernplan aus
+@bild SO1d langsam
 @warte 1.6
+@wenn lp3
+  @lernplan stand ok1 ok2 ok3 ok4
+@sonst
+  @lernplan stand ok1 ok2 ok4
+@ende
 @wenn typ=="zuhause" && weg=="A"
   # Neben dem Lernplan liegt noch die alte Klausur. Er schiebt sie unter den Stapel.
   @klausur
@@ -5222,28 +5490,35 @@ Ich leg das Handy weg. Zwei Tage noch.
 …
 # V8.8 (K): Verschreiber, ganz kurz, kein Gedanke dazu
 „Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+# Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
+@leer
 @schwarz langsam
 # V8.9: erst schreibt der Stift, der erste Haken beendet ihn
 @ton PR3_stift
 @warte 1.4
 {haken}Check. {haken}Check. {haken}Check.
+# Gemini 29.11. (Philip ok): Textbox weg, Schreibtisch langsam einblenden
+@leer
 # V8.7 (D11): erst das stille Handy, dann der Foto-Dump
 # Patrick 26.11. (Flagge): draußen dunkel – Uhr passt zum Bild
 @uhr So 20:35
-@bild K10P
+@bild K10P langsam
+# Gemini Lynn (Philip 29.11.): erst das Bild, dann der Text
+@warte 1.2
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
 Es liegt da seit Mittag.
 @leer
 # Patrick 24.11.: Regen in der Pause nur minimal leiser, danach wieder normal
 @loop regen laut 0.8 1.5
-@warte 4
+@warte 3.5
 @loop regen laut 1 1.5
 ? „Handy umdrehen.“ -> SO3_UM +handy
 ? „Liegen lassen.“ -> SO4
 
 == SO3_UM
 @handy sperr
-Keine Benachrichtigung.
+# Gemini 29.11. (Philip ok): da steht, was noch ungelesen ist
+Nichts Wichtiges.
 @handy zu
 Ich leg es wieder hin.
 # V8.9 (Storycheck 2B, S1): Umdrehen zählt nicht als Lernen – Lernpunkt überspringen
@@ -5267,7 +5542,7 @@ Ich leg es wieder hin.
 @ton bzzz
 # Patrick 26.11. (Flagge): er nimmt es nicht in die Hand – es leuchtet nur auf dem Tisch
 @effekt handylicht kurz
-@banner Instagram | lena.xo | lena.xo hat 12 Fotos gepostet
+@banner Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
 @warte 1.2
 # V9.3 (Patrick 27.11., Frage 24): keine zweite Wahl mehr – es leuchtet, er lässt es liegen (SO4_STORYS ruht)
 @warte 1
@@ -5280,9 +5555,12 @@ Ich leg es wieder hin.
 == SO4_FOTOS
 # Lena postet den Foto-Dump
 @bild K10P
+# Gemini 29.11. (Philip ok): kaum weggelegt, schon vibriert es wieder
+@leer
+@warte 1
 @ton bzzz
 @handy sperr
-@benachrichtigung Instagram | lena.xo | lena.xo hat 12 Fotos gepostet
+@benachrichtigung Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
 @tipp
 
 == SO4_STORYS
@@ -5310,23 +5588,26 @@ Ich leg es wieder hin.
   @handy herz
   … !2
 @sonst
+  # Gemini 29.11. (Philip ok): erste zwei länger, Kuchenfoto kürzer, Pause ohne Textbox
   @handy story lena.xo B12A 2 Min.
-  @warte 1.1
+  @warte 1.6
   @handy story lena.xo N13L 2 Min.
-  @warte 1.1
+  @warte 1.6
   @handy story lena.xo N32dA 2 Min.
-  @warte 1.4
+  @warte 1
   # V8.7 (D15): kein „Da. Das bin ich.“ – nur Pause
-  … !2
+  @leer
+  @warte 2
 @ende
 @handy zu
 
 == SO4_ENDE
 Ich krieg das hin.
+# Gemini 29.11. (Philip ok): nur die Uhr tickt, ohne Textbox
+@leer
 @loop uhr an
-… !5
+@warte 3
 @loop uhr aus
-… !2
 -> SONNTAGNACHT
 
 # Aufholen (Weg B und Afterparty)
@@ -5372,9 +5653,10 @@ Ich krieg das hin.
 @ton ausatmen
 … !3
 ~ Ruhe.
-… !2
+@leer
+@warte 2
 # V8.8 (M): Jonas mittags
-# W07/W11: Mittag am Schreibtisch (wie Weg A)
+# W07/W11: Mittag am Schreibtisch (wie Weg A); ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer
 @zeitraffer SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
@@ -5402,10 +5684,18 @@ Ich krieg das hin.
 @handy zu
 
 == SB_ABEND
-# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel; Zeitsprung mit Schwarz dazwischen
-@schwarz langsam
+# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel
+# ⚑3 (Philip 29.11.): kein Schwarz mehr – Ich-Sicht am Tisch, die Uhr läuft, das Licht wird dunkler, dann das Zimmer am Abend
+@ton whoosh_kurz
+@bild TAG1 sanft
+@uhr So 17:00
+@loop uhr an
+@warte 1.2
+@bild K10P sehrlangsam
+@uhr laufen So 22:31
+@warte 2.5
+@loop uhr aus
 @raum nacht
-@uhr springe So 22:31
 @bild SO1d langsam
 # V8.5: 23:12 → 22:31, weil danach die Sonntagnacht um 22:40 beginnt
 # V8.9: wer mittags liegen gelassen hat, liest Jonas erst jetzt
@@ -5427,18 +5717,19 @@ Ich krieg das hin.
 == SONNTAGNACHT
 @handy zu
 @stille
-@karte Sonntag. 22:40. Noch 10 Stunden.
+# Gemini Lynn (Philip 29.11.): Uhr und Farbe vor der Karte – sonst blitzt danach 20:35
 @uhr So 22:40
-@raum nacht
 @effekt farbe .94 0 kuehl
-@bild K10P schnitt
+@karte Sonntag. 22:40. Noch 10 Stunden.
+@raum nacht
+@bild K10P langsam
 @loop lampe an
 # V9.1 (Patrick 26.11., B7): er schaut nach, scrollt, wartet – nichts. Dann legt er es weg.
 @warte .8
 @handy sperr
 @warte 1
 @handy feed
-@warte 3
+@warte 4
 @handy liste
 @warte 2.2
 @handy zu
@@ -5512,26 +5803,29 @@ Ich krieg das hin.
 @ende
 @handy pdf Bereicherungsrecht_komplett.pdf 34
 @handy pdfweiter 4
-@uhr springe So 23:50
+@uhr springe So 23:05
 # V8.8 (G23): auf den Wegen mit Sonntag SO war Bereicherungsrecht abgehakt
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … kenn ich nicht.
 @sonst
   ~ … Kenn ich. Das hab ich heute durch.
 @ende
-@handy pdfweiter 11
+@handy pdfweiter 13
+@uhr springe So 23:30
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … nie gehört.
 @sonst
   ~ … Saldotheorie. Hatte ich auch.
 @ende
-@handy pdfweiter 19
+@handy pdfweiter 22
+@uhr springe So 23:50
 # Patrick 26.11. (C21): „die trollt doch“ nur, wer es nicht kann
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   ~ … die trollt doch.
 @sonst
   ~ … easy.
 @ende
+@warte 1
 @handy gruppestumm Lerngruppe Schuldrecht
 @handy zu
 -> SN_BETT
@@ -5544,10 +5838,13 @@ Ich krieg das hin.
 -> SN_BETT
 
 == SN_BETT
+# Gemini 29.11.: Weglegen noch sehen, bevor es schwarz wird
+@warte .8
 # Patrick 28.11.: Tisch → Bett nicht schlagartig: Licht aus, kurz schwarz, dann langsam das Bett
 @schwarz
 @loop lampe aus
-@ton! lichtschalter
+# Gemini Lynn (Philip 29.11.): Lichtschalter hält das Schwarz nicht mehr auf
+@ton lichtschalter
 @warte .7
 @bild N02D langsam
 @wenn typ=="zuhause" && weg=="A"
@@ -5563,6 +5860,7 @@ Ich krieg das hin.
   Wecker auf 6:30.
   @handy zu
   … !3
+  @leer
   @effekt einschlafen
   # V8.7 (D24): Wecker 6:30
   @stille
@@ -5580,14 +5878,15 @@ Ich krieg das hin.
 @loop herzschlag an
 # V8.7 (D24): Wachliegen sichtbar – die Uhr läuft im Dunkeln
 @uhr zeigen
+# Gemini 29.11.: erst kurz im Dunkeln ankommen, 01:12 bleibt kurz stehen
+@warte 1.2
 @uhr laufen Mo 01:12
+@warte 1
 @handy sperr
 @ton display_klick
+# Philip 29.11.: nur ein Wecker (6:30), den er morgens zweimal auf Schlummern stellt
 Wecker auf 6:30.
 …
-Noch einer auf 6:35.
-…
-Noch einer auf 6:40.
 @handy zu
 # Lynn-Weg: weniger Herzschlag
 @wenn typ=="gluecklich"
@@ -5600,6 +5899,13 @@ Noch einer auf 6:40.
 Ich schau nur, wie spät es ist.
 # V8.7 (B11): stumm = kein Ton, keine Benachrichtigung. Die 14 sieht er erst in WhatsApp selbst.
 @warte 1.2
+# Gemini 29.11.: die Nachrichten sind schon da (mit echten Uhrzeiten), wenn er den Chat öffnet; nur die letzte kommt beim Öffnen dazu
+@verlauf Lerngruppe Schuldrecht | Heute | 01:21 | Paul: danke mara 🙏
+@verlauf Lerngruppe Schuldrecht | Heute | 01:24 | Paul: seite 13 check ich nicht
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Mara: saldotheorie?
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Paul: ja
+@verlauf Lerngruppe Schuldrecht | Heute | 01:29 | Mara: auswendig lernen
+@verlauf Lerngruppe Schuldrecht | Heute | 01:31 | Paul: es ist halb 2
 @handy ungelesen Lerngruppe Schuldrecht | 14 | Paul: ich bin so am arsch
 @handy liste
 ? „Lesen.“ -> SN_LESEN +handy
@@ -5607,14 +5913,18 @@ Ich schau nur, wie spät es ist.
 
 == SN_LESEN
 @handy chat Lerngruppe Schuldrecht
-@nachricht! Paul: danke mara 🙏
-@nachricht! Paul: seite 12 check ich nicht
-@nachricht! Mara: saldotheorie?
-@nachricht! Paul: ja
-@nachricht! Mara: auswendig lernen
-@nachricht! Paul: es ist halb 2
+# die letzte (01:47) ist schon in der Vorschau; @nachricht öffnet den Chat
 @nachricht! Paul: ich bin so am arsch
-@warte 1.5
+@warte 3
+# ⚑18 (Philip 28.11.): wer liest, bleibt hängen – die Uhr ist danach gut eine Stunde weiter, er schläft weniger
+@setze nachtsGelesen
+@handy feed
+# Gemini 29.11.: länger scrollen, die Uhr läuft in zwei Stufen
+@warte 2.5
+@uhr springe Mo 02:20
+@warte 2
+@uhr springe Mo 03:04
+@warte 1
 @handy zu
 -> SN_SCHLAF
 
@@ -5626,15 +5936,20 @@ Ich schau nur, wie spät es ist.
 == SN_SCHLAF
 … !3
 # Storycheck 3 (Z10, Patrick 24.11.): 01:47 bis 6:30 = knapp fünf Stunden
-~ Noch fünf Stunden.
+@wenn nachtsGelesen
+  ~ Noch dreieinhalb Stunden.
+@sonst
+  ~ Noch fünf Stunden.
+@ende
 ~ Wenn ich jetzt einschlafe.
 @wenn typ=="gluecklich"
   ~ Letzter.
 @ende
 … !4
+@leer
 @loop herzschlag aus
 @effekt einschlafen
-# Morgen (wer schlecht geschlafen hat): drei Wecker
+# Morgen (wer schlecht geschlafen hat): ein Wecker 6:30, zweimal Schlummern (6:35, 6:40)
 @stille
 @schwarz schnitt
 # V8.9: längere Pause vor dem Wecker
@@ -5682,7 +5997,10 @@ Ich schau nur, wie spät es ist.
 # V8.8 (G25): Richtung und Zahl nach Handy-Punkten (Lynn-Weg bleibt „weniger“, D12)
 @setze zeitWeniger = punkte<=0 ? 3 : punkte==1 ? 2 : 1
 @setze zeitMehr = punkte<=3 ? 2 : punkte==4 ? 3 : punkte==5 ? 4 : punkte==6 ? 6 : 8
-@wenn typ!="gluecklich" && punkte<=LEISER_BIS
+@wenn typ!="gluecklich" && punkte<=LEISER_BIS && zeitWeniger==1
+  @wohlbefinden Du hast dein Handy letzte Woche 1 Stunde weniger genutzt als zuvor.
+@ende
+@wenn typ!="gluecklich" && punkte<=LEISER_BIS && zeitWeniger>1
   @wohlbefinden Du hast dein Handy letzte Woche {zeitWeniger} Stunden weniger genutzt als zuvor.
 @ende
 @wenn typ!="gluecklich" && punkte>LEISER_BIS
@@ -5691,6 +6009,8 @@ Ich schau nur, wie spät es ist.
 @wenn typ=="gluecklich"
   @wohlbefinden Du hast dein Handy letzte Woche {ZEIT_LYNN} Stunden weniger genutzt als zuvor.
 @ende
+# Gemini 29.11.: Meldung erst lesbar, dann wegwischen
+@warte 1.2
 @tipp
 @handy wegwischen
 @warte 1.5
@@ -5702,8 +6022,9 @@ Ich schau nur, wie spät es ist.
 == MONTAG
 @effekt farbe 1 0.1
 @stille
-@karte Montag. 08:40. Noch 20 Minuten.
+# Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Mo 08:40
+@karte Montag. 08:40. Noch 20 Minuten.
 @bild N25V
 @loop halle an
 … !2
@@ -5761,7 +6082,8 @@ Senner: „Bitte reinkommen.“
 @bild N25 langsam
 # V8.8 (G7): erst Stille und leiser Raumton, Stifte erst ab „Aufgabe 1.“
 @raum tag
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): erst Tisch und Lynns Stift ohne Textbox
+@warte 2.5
 Der Prüfungsraum ist still. Nur Papier und Stifte. !3
 Aufgabe 1.
 @raum aus
@@ -5779,20 +6101,29 @@ Blau.
   @schema 5
 @sonst
   @schema 2 phantom
+  # Gemini-Prüfung Montag (Philip 29.11.): er schaut kurz nach vorne, wo das Handy liegt
+  @schema aus
+  @bild N25 weich
   … !2
   ~ Das liegt da vorne. Aus.
   … !2
+  @bild N25B weich
   ~ … Wo war ich?
   @schema 5
 @ende
 @schema aus
-@bild N25 weich
+# B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
+@bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
   Ich denk an den Feuerlöscher.
 @ende
 @uhr laufen Mo 11:50
 @bild N25L langsam
+# Gemini Lynn (Philip 29.11.): erst das Bild (Senner steht sonst doppelt), dann der Text
+@warte 1.2
 Senner: „Noch zehn Minuten.“
+# Gemini-Prüfung Montag: kurzer Abstand vor dem Lernplan
+@warte .6
 # V8.9 (Patrick): Spät-Weg – das Echo von „Zehn Minuten. Beide Male.“, egal wie die Prüfung läuft
 @wenn lynn=="" && ankunft>23:30
   ~ Wie immer.
@@ -5891,15 +6222,17 @@ Senner: „Noch zehn Minuten.“
 
 # ---- Nach der Prüfung: der Twist ----
 == ENDE_TWIST
+# Gemini Lynn Teil 2 (Philip 29.11.): Prüfung ist vorbei – das Handy darf nicht mehr 11:50 zeigen
+@uhr Mo 12:35
 @uhr aus
 @schwarz
 @loop halle an
 # V8.9: beginnt wie das Pizza-Ende (Halle, zu Hause, Endlich …), dann statt Türklingel: Bzzz
-…
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): kürzeres Schwarz
+… !1.5
 # Patrick 26.11. (A19): Hallen-Geräusch blendet weich aus statt abzubrechen
-@loop halle laut 0.05 2.2
-@warte 2.2
+@loop halle laut 0.05 1.2
+@warte 1.2
 @loop halle aus
 @bild N09T langsam
 @raum tag
@@ -5973,14 +6306,18 @@ Und jetzt wieder warten, bis – >>
 
 # ---- Ende „Leiser“: Pizza ----
 == ENDE_PIZZA
+# Gemini Lynn Teil 2 (Philip 29.11.): Prüfung ist vorbei – das Handy darf nicht mehr 11:50 zeigen
+@uhr Mo 12:35
 @uhr aus
+# Gemini-Prüfung Montag (Philip 29.11.): Pizza-Ende ist „leiser“ – kein Handy-Knopf mehr
+@setze handyweit = 1
 @schwarz
 @loop halle an
-…
-… !3
+# Gemini-Prüfung Montag (Philip 29.11.): kürzeres Schwarz
+… !1.5
 # Patrick 26.11. (A19): Hallen-Geräusch blendet weich aus statt abzubrechen
-@loop halle laut 0.05 2.2
-@warte 2.2
+@loop halle laut 0.05 1.2
+@warte 1.2
 @loop halle aus
 @bild N09T langsam
 @raum tag
@@ -6003,24 +6340,30 @@ Ich …
 @ende
 … !1.5
 Und jetzt wieder warten, bis – >>
-@ton! tuerklingel
+# Gemini-Prüfung Montag (Philip 29.11.): Klingel und Schritte laufen weiter, kein Leerlauf
+@ton tuerklingel
+@warte 1.2
+Hm? !1
+@schwarz langsam
+@ton schritte_holz 2.4s
 @warte .6
-Hm?
-@schwarz
-@ton! schritte_holz
 # Gemini-Prüfung 26.11.: Tür geht auf, bevor Jonas spricht
 @ton tuer_auf leise
-@warte .8
+@warte .5
 @raum aus
 @bild N37
+# Gemini-Prüfung Montag: erst die Pizza sehen
+@warte 1.2
 Jonas: „Für alle Fälle.“
 … !2
 Jonas: „Bereit für heute Abend?“
 …
-@gesicht N37b
+# Gemini-Prüfung Montag (Philip 29.11.): er sagt den Satz mit offenem Mund, erst danach das wissende Grinsen
 @wenn lernstand>=LERN_HOCH
   # Patrick 26.11. (D2): Weg A hat sein eigenes warmes Ende
   Jonas: „Du verpasst was.“
+  @gesicht N37b
+  @warte .9
   @gesicht aus
   Ich: „Glaub ich nicht.“
   @warte 1
@@ -6028,19 +6371,25 @@ Jonas: „Bereit für heute Abend?“
   -> ENDE
 @ende
 Jonas: „Du verpasst was.“ >>
+@gesicht N37b
 @warte 1
+@leer
+@warte .4
 @titel text
 -> ENDE
 
 # ---- Lynn-Ende: Montagabend (V8, Weg „Gar nicht gemerkt“) ----
 == ENDE_LYNN
-@handy zu
-@schwarz langsam
-@stille
-@karte Montag. 19:30.
+# Philip 29.11.: vom Chat direkt weiter – Handy bleibt in der Hand, alles geht zusammen langsam ins Schwarz,
+# die Uhrzeit kommt mit dem Restaurant schon dahinter, das Bild lädt einfach weiter, und „Und?“ steht schon da
+@wenn LYNN_UEBERGANG==2
+  @uebergang_lynn weiss
+@sonst
+  @uebergang_lynn fliessend
+@ende
 @uhr Mo 19:30
-@loop restaurant an
-@bild LD1 langsam
+@warte .6
+@sofort
 Lynn: „Und?“
 Ich: „Weiß ich in sechs Wochen.“
 Lynn: „Und gefühlt?“
@@ -6050,7 +6399,6 @@ Lynn: „Das kam bestimmt nicht dran.“
 @ton lynn_lacht1 leise
 … !2
 @gesicht LD3 langsam
-@ton tasse leise
 @warte .8
 … !2
 @gesicht aus langsam
@@ -6092,20 +6440,24 @@ Lynn: „Ich sag doch.“
 Lynn: „Feigling.“
 … !2.5
 @schwarz langsam
+# Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
+@effekt traum aus
 @stille
-Lynn: „Und …“
+# Gemini Lynn (Philip 29.11.): „Und …“ steht mindestens 1 s
+Lynn: „Und …“ !1
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
-@effekt traum aus
-@effekt vorstellung
-@bild N34ZA sehrlangsam
-@warte 3.5
+# Philip 29.11.: „Ja.“ noch im Schwarz, erst dann kommt die Vorstellung (Bild und Rand zusammen, mit dem Flashback-Ton)
 Ich: „Ja.“
+… !1
+@bild N34ZA sehrlangsam
+@effekt vorstellung
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
-@warte 2
-@bild N34ZB sehrlangsam
+@warte 5
+# Gemini Lynn Teil 2 (Philip 29.11.): weich statt sehrlangsam – die Party im Fenster morpht sonst geisterhaft
+@bild N34ZB weich
 @warte 4
 @effekt vorstellung aus weich
 @endsong aus
@@ -6124,8 +6476,12 @@ Ich: „…“
 @gesicht LD4
 @ton handy_ablegen
 … !3
-@abzeichen Montagabend
-@titel durch
+# Gemini Lynn (Philip 29.11.): Textbox weg, Abzeichen sichtbar vor dem Titel
+@leer
+@abzeichen! Montagabend
+@warte 2.2
+# Philip 29.11.: Titel über Lynns Lächeln statt auf Schwarz
+@titel durchbild
 -> ENDE
 
 == ENDE
@@ -6209,7 +6565,7 @@ const BILDER = {
   B10:  { datei: "img/B10.webp", text: "Haustür von außen, Treppe, Laterne", stimmung: "strasse" },
   W0:   { datei: "img/W0g.webp", text: "Straße wie das Ende des Weg-Videos, Partyhaus klein im Nebel (Gemini, Patrick 26.11. abends)", stimmung: "strasse" },
   B15:  { datei: "img/HAUS_WEIT_a.webp", text: "Straße, Partyhaus weit weg", stimmung: "strasse" },
-  N11:  { datei: "img/HAUS_WEIT.webp", text: "Straße, Haus näher", stimmung: "strasse" },
+  N11:  { datei: "img/HAUS_NAEHER.webp", text: "Straße, Haus näher (Ausschnitt 1,14x aus HAUS_WEIT, B03: Vordergrund rückt mit)", stimmung: "strasse" },
   N12:  { datei: "img/HAUS_MITTE.webp", text: "Straße, Haus nah (Ausschnitt HAUS_WEIT, Zwischenschritt vor HAUS)", stimmung: "strasse" },
   B16:  { datei: "img/HAUS.webp", imHandy: "img/N12_h.webp", text: "Haus mit leuchtenden Fenstern, Treppe", stimmung: "strasse" },
   B14:  { datei: "img/B14.webp", text: "Leere Straße, Laternen (Heimweg)", stimmung: "strasse" },
@@ -6257,6 +6613,7 @@ const BILDER = {
   MIA_SM: { datei: "img/MIA_SM.webp", text: "Mia, verschmitztes Lächeln (Ausschnitt wie N35n)", stimmung: "party", figur: true },
   MIA_SM2: { datei: "img/MIA_SM2.webp", text: "Mia, verschmitzt, Kopf leicht geneigt", stimmung: "party", figur: true },
   MIA_GEN: { datei: "img/MIA_GEN.webp", text: "Mia genervt, leicht beleidigt (Gemini, Patrick 27.11.)", stimmung: "party", figur: true, blinzeln: "MIA_GENz" },
+  MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand, vor MIA_GEN (Gemini, Philip 28.11., ⚑2)", stimmung: "party", figur: true },
   MIA_GENz: { datei: "img/MIA_GENz.webp", text: "Mia genervt, Augen zu (Blinzeln)", stimmung: "party" },
   MIA_GENn: { datei: "img/MIA_GENn.webp", text: "Mia genervt, Nahaufnahme (kurzer Einschub)", stimmung: "party", figur: true },
   MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand (Reserve)", stimmung: "party", figur: true },
@@ -6276,22 +6633,27 @@ const BILDER = {
   N14m: { datei: "img/N14m.webp", text: "Lynn redet, Mund offen, ohne Hände (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14h: { datei: "img/N14h.webp", text: "Lynn mit Händen, Mund zu (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14rz: { datei: "img/N14rz.webp", text: "Lynn mit Händen, lächelt (Gemini, V8.5)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14g0: { datei: "img/N14g0.webp", text: "Lynn dreht sich weiter weg (zwischen N14dw und N14g; Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14g: { datei: "img/N14g.webp", text: "Lynn dreht sich weg und geht", stimmung: "balkon", lichterVon: "N14" },
+  N14g2: { datei: "img/N14g2.webp", text: "Lynn geht weiter nach links (Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", lichterVon: "N14" },
+  N14g3: { datei: "img/N14g3.webp", text: "Lynn halb aus dem Bild links (Gemini, Philip 28.11., ⚑9)", stimmung: "balkon", lichterVon: "N14" },
   N14z: { datei: "img/N14z.webp", text: "Lynn, Augen zu (zum Blinzeln)", stimmung: "balkon" },
   N14b: { datei: "img/N14b.webp", text: "Lynn lacht", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N14c: { datei: "img/LNN2.webp", text: "Lynn nah, hört zu, leises Lächeln (Patrick 25.11., ersetzt LNN)", stimmung: "balkon", figur: true, hell: 1.07 },
   N14d: { datei: "img/LNL2.webp", text: "Lynn nah, lächelt frech (Patrick 25.11., ersetzt LNL)", stimmung: "balkon", figur: true, hell: 1.07 },
   N14e: { datei: "img/LNU.webp", text: "Lynn nah, leise überrascht (LNU, Gemini, V8.8)", stimmung: "balkon", figur: true },
-  N14t: { datei: "img/N14t.webp", text: "Lynn redet, Kopf leicht geneigt (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
-  N14s: { datei: "img/N14s.webp", text: "Lynn lächelt still (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
-  N14k: { datei: "img/N14k.webp", text: "Lynn schaut, Mund leicht offen (Gemini, V8.8)", stimmung: "balkon", figur: true, hell: 1.12, lichterVon: "N14" },
+  N14t: { datei: "img/N14t.webp", text: "Lynn redet, Kopf leicht geneigt (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14s: { datei: "img/N14s.webp", text: "Lynn lächelt still (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
+  N14k: { datei: "img/N14k.webp", text: "Lynn schaut, Mund leicht offen (Gemini, V8.8)", stimmung: "balkon", figur: true, lichterVon: "N14" },
   N15:  { datei: "img/N15.webp", text: "Balkon leer", stimmung: "balkon", lichterVon: "N14" },
   N29b: { datei: "img/N29b.webp", text: "Balkon (Fenster-Fassung) leer, zwei rote Becher auf dem Geländer, drinnen Party (Gemini, V8.8)", stimmung: "balkon" },
   HAUS: { datei: "img/HAUS.webp", text: "Partyhaus von vorn, 5 Stockwerke, Party oben + Balkon mit Lichterkette (Gemini V8.9)", stimmung: "strasse" },
+  HAUS_ruhig: { datei: "img/HAUS_ruhig.webp", text: "Partyhaus nach der Party: ruhig, kein Discolicht, Balkon dunkel (Gemini-Paket J, Philip 29.11.)", stimmung: "strasse" },
   HAUS_WEIT: { datei: "img/HAUS_WEIT.webp", text: "Straße, Partyhaus näher, Balkon deutlich (Gemini V8.9)", stimmung: "strasse" },
   HAUS_WEIT_a: { datei: "img/HAUS_WEIT_a.webp", text: "Straße, Partyhaus weit weg (Gemini V8.9)", stimmung: "strasse" },
   TREPPE_HELL: { datei: "img/TREPPE_HELL.webp", text: "Treppenhaus von unten, Partylicht von oben (Hinweg)", stimmung: "flur" },
   TREPPE: { datei: "img/TREPPE.webp", text: "Treppenhaus dunkel (Rückweg, 2 Uhr)", stimmung: "flur" },
+  TREPPE_ruhig: { datei: "img/TREPPE_ruhig.webp", text: "Treppenhaus ohne violettes Partylicht (Gemini-Paket J, Philip 29.11.)", stimmung: "flur" },
   N29n: { datei: "img/N29n.webp", text: "Balkon: Becher nah, Lippenstift an einem (Gemini V8.9)", stimmung: "balkon" },
   HW_TUER: { datei: "img/HW_TUER.webp", text: "Hand an der Balkontür-Klinke (Gemini V8.9)", stimmung: "balkon" },
   TV0: { datei: "img/TV0.webp", text: "Tim zeigt auf sich: „Schon vergessen? Afterparty. Bei mir.“ (Gemini V8.9)", stimmung: "party", figur: true },
@@ -6311,12 +6673,12 @@ const BILDER = {
   BALKON_LEER: { datei: "img/BALKON_LEER.webp", text: "Balkon leer, Lichterkette, Stadt (Gemini, V8.5 – Reserve)", stimmung: "balkon" },
   N34:  { datei: "img/N34.webp", text: "Er und Lynn von hinten auf dem Balkonboden, großes Fenster, Party drinnen (V8.8)", stimmung: "balkon" },
   N34v: { datei: "img/N34.webp", video: "vid/N34v.mp4", text: "Wie N34, als bewegter Hintergrund (Veo-Video, 4-s-Schleife, V8.8)", stimmung: "balkon" },
-  LNS:  { datei: "img/LNS.webp",  text: "Lynn nah, lächelt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSt: { datei: "img/LNSt.webp", text: "Lynn nah, traurig, Blick gesenkt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSl1: { datei: "img/LNSl1.webp", text: "Lynn nah, lächelt (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.08 },
-  LNSl2: { datei: "img/LNSl2.webp", text: "Lynn nah, kleines Schmunzeln (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSn: { datei: "img/LNSn.webp", text: "Lynn nah, ruhig neutral (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true, hell: 1.09 },
-  LNSe: { datei: "img/LNSe.webp", text: "Lynn nah, ernst (Gemini, Patrick 27.11., zweite Fassung in richtiger Größe)", stimmung: "balkon", figur: true, hell: 1.09 },
+  LNS:  { datei: "img/LNS.webp",  text: "Lynn nah, lächelt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSt: { datei: "img/LNSt.webp", text: "Lynn nah, traurig, Blick gesenkt (Gemini, Patrick 27.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSl1: { datei: "img/LNSl1.webp", text: "Lynn nah, lächelt (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSl2: { datei: "img/LNSl2.webp", text: "Lynn nah, kleines Schmunzeln (Gemini, Patrick 28.11., für Jokes)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSn: { datei: "img/LNSn.webp", text: "Lynn nah, ruhig neutral (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
+  LNSe: { datei: "img/LNSe.webp", text: "Lynn nah, ernst (Gemini, Patrick 27.11., zweite Fassung in richtiger Größe)", stimmung: "balkon", figur: true, hell: 1.07 },
   N34Ll: { datei: "img/N34Ll2.webp", text: "Lynn lächelt, Becher unten, gleiche Position wie N34Lt (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true },
   N34Lm: { datei: "img/N34Lm.webp", text: "Zwischenbild: Becher halb unten (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true },
   N34Llz: { datei: "img/N34Llz.webp", text: "N34Ll mit geschlossenen Augen", stimmung: "balkon", figur: true },
@@ -6332,12 +6694,14 @@ const BILDER = {
   N34S3: { datei: "img/N34S3.webp", text: "Weit: beide sitzen sich am Geländer gegenüber, Fenster rechts (Gemini, Patrick 25.11.)", stimmung: "balkon", fahrtZiel: [0.4, 0.7] },
   N34S4: { datei: "img/N34S4.webp", text: "Von oben: beide am Geländer, sie lächelt ihn an (Gemini, Patrick 25.11.)", stimmung: "balkon", fahrtZiel: [0.38, 0.66] },
   N34S5: { datei: "img/N34S5.webp", text: "Nah: er von hinten, sie am Geländer lächelt ihn an (Gemini, Patrick 25.11.)", stimmung: "balkon", figur: true },
+  N34S1b: { datei: "img/N34S1b.webp", text: "Wie N34S1, Lynn senkt den Becher (Gemini-Paket C, Philip 29.11., ⚑8)", stimmung: "balkon" },
+  N34S1c: { datei: "img/N34S1c.webp", text: "Wie N34S1, Lynn dreht sich halb zu ihm und lächelt (Gemini-Paket C, Philip 29.11., ⚑8)", stimmung: "balkon" },
   N34Z2: { datei: "img/N34Z2.webp", text: "Zeitraffer wie N34S1, gleiche Plätze, sie lacht, Becher am Boden (Gemini, Hintergrund aus N34S1, Patrick 25.11.)", stimmung: "balkon" },
   N34Z3: { datei: "img/N34Z3.webp", text: "Zeitraffer wie N34S1, jetzt beide hinten am Geländer von hinten, Becher am Boden (Gemini, Hintergrund aus N34S1, Patrick 25.11.)", stimmung: "balkon" },
   N34Z4: { datei: "img/N34Z4.webp", text: "Wie N34Z3, Party drinnen fast leer, gedimmtes Licht (Gemini, nur Fenster getauscht, Patrick 25.11.)", stimmung: "balkon" },
   N34Z3a: { datei: "img/N34Z3a.webp", text: "Wie N34Z3, er zieht den Arm zurück, traut sich nicht (arm_um_versuch4, Patrick 25.11.)", stimmung: "balkon" },
   N34ZA: { datei: "img/N34ZA.webp", text: "Vorstellung beim Date: Arm um sie, Hand auf ihrer Schulter, sie lehnt noch nicht (Gemini arm_versuch3, Patrick 25.11.)", stimmung: "balkon" },
-  N34ZB: { datei: "img/N34ZB.webp", text: "Vorstellung: sie lehnt sich an ihn, Party geht (Gemini, Patrick 25.11.)", stimmung: "balkon" },
+  N34ZB: { datei: "img/N34ZB.webp", text: "Vorstellung: sie lehnt sich an ihn, Partyfenster wie N34ZA (Gemini-Paket K, Philip 29.11.)", stimmung: "balkon" },
   N34Z5: { datei: "img/N34Z5.webp", text: "Zeitraffer-Ende: fast leer, eine allein mit Handy im Fenster (Gemini, Patrick 25.11.)", stimmung: "balkon" },
   N34a1: { datei: "img/N34a1.webp", text: "Balkonboden: drinnen schon weniger Leute (V8.8)", stimmung: "balkon" },
   N34a2: { datei: "img/N34a2.webp", text: "Balkonboden: drinnen fast leer (V8.8)", stimmung: "balkon" },
@@ -6397,6 +6761,7 @@ const BILDER = {
   N38c: { datei: "img/N38c.webp", text: "Rückblende Seminar: Lynn grinst spöttisch rüber (nah) (V8)", stimmung: "traum", figur: true },
   N38n: { datei: "img/N38n.webp", text: "Rückblende Seminar: Lynn ganz nah, Grinsen hinter den Fingern (V8)", stimmung: "traum", figur: true },
   N25L: { datei: "img/N25L.webp", text: "Prüfungsraum fast leer, noch zehn Minuten (V8)", stimmung: "pruefung" },
+  N25S: { datei: "img/N25S.webp", text: "Prüfungsraum, er schreibt mit Lynns lila Stift (Gemini 28.11., B29)", stimmung: "pruefung" },
   N25B: { datei: "img/N25B.webp", text: "Nah: Blatt, Lynns Stift, blaue Mine (V8)", stimmung: "pruefung" },
   N25V: { datei: "img/N25V.webp", text: "Gang vor dem Prüfungsraum, Leute mit Karteikarten (V8)", stimmung: "pruefung" },
   LD1:  { datei: "img/LD1.webp", text: "Lynn-Ende: Lynn gegenüber im Restaurant, Kleid (V8)", stimmung: "restaurant", figur: true },
@@ -6404,7 +6769,7 @@ const BILDER = {
   TV2:  { datei: "img/TV2.webp", text: "Tim mit erhobenem Finger: „Alle Wege führen nach –“ (V8)", stimmung: "party", figur: true },
   TVn:  { datei: "img/TVn.webp", text: "Tim lacht, ganz nah (V8)", stimmung: "party", figur: true },
   H36a: { datei: "img/H36a.webp", imHandy: "img/H36a_h.webp", text: "Hub, andere Leute, Lynn hinten auf dem Balkon (V8)", stimmung: "party" },
-  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
+  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", posHandy: "80% 50%", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
   // ---------- V8.8 (Bauliste J/A) ----------
   FEUER: { datei: "img/FEUER.webp", imHandy: "img/FEUER_h.webp", text: "Party Sekunden nach dem Feuerlöscher: leichter Pulvernebel, alle lachen, Balkon leer (Gemini, V8.8)", stimmung: "party" },
   LENA_FEGT: { datei: "img/LENA_FEGT.webp", imHandy: "img/LENA_FEGT_h.webp", text: "Ich-Sicht ~01:20: er hält die Schaufel, Lena fegt Konfetti (Gemini, V8.8)", stimmung: "party" },
@@ -6420,6 +6785,7 @@ const BILDER = {
   LAUCH: { datei: "img/LAUCH.webp", text: "Mias Video, sein dünner Arm am Rand (9:16, V8.8)", stimmung: "foto" },
   LIVE1: { datei: "img/LIVE1.webp", imHandy: "img/LIVE1_h.webp", text: "Lenas Live: Partyraum (9:16, V8.8)", stimmung: "foto" },
   LIVE2: { datei: "img/LIVE2.webp", imHandy: "img/LIVE2_h.webp", text: "Lenas Live: Lena und Tim (9:16, V8.8)", stimmung: "foto" },
+  LIVE2b: { datei: "img/LIVE2b.webp", imHandy: "img/LIVE2b_h.webp", text: "Lenas Live: Tim hebt den Becher halb (Zwischenbild LIVE2 → LIVE3, Gemini 28.11., B25)", stimmung: "foto" },
   LIVE3: { datei: "img/LIVE3.webp", imHandy: "img/LIVE3_h.webp", text: "Lenas Live: Lena redet, Tim mit Becher (9:16, V8.8)", stimmung: "foto" },
   LIVE3z: { datei: "img/LIVE3z.webp", imHandy: "img/LIVE3z_h.webp", text: "Lenas Live: wie LIVE3, Lenas Mund zu (V8.9, Patrick 24.11.: beim Reden wechselt nur der Mund, Tims Becher bleibt oben)", stimmung: "foto" },
   BAD_POST: { datei: "img/BAD_POST.webp", text: "Seine Story aus dem Bad: Handyfoto vom Flur zur Party (Ausschnitt B09, V8.8)", stimmung: "foto" },
@@ -6429,7 +6795,7 @@ const BILDER = {
 //   TÖNE: Name → Datei (leer = still). vol = Lautstärke (1 = normal)
 //   Neue Datei: in den Ordner ton/ legen und hier eintragen.
 // =====================================================================
-const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4328, 0.0954, 0.1396, 0.313]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.3766, 0.263, 0.2823, 0.5546]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}};
+const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4318, 0.0944, 0.1411, 0.3139]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.4167, 0.1704, 0.1609, 0.2639]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6073, 0.3321, 0.0854, 0.1147]}, "N14ss": {"basis": "N14s", "box": [0.5854, 0.3349, 0.1057, 0.1119]}, "N14ks": {"basis": "N14k", "box": [0.6115, 0.3442, 0.0729, 0.1073]}, "N14hs": {"basis": "N14h", "box": [0.6062, 0.3302, 0.0844, 0.1175]}, "LNSnzz": {"basis": "LNSn", "box": [0.3979, 0.2843, 0.2016, 0.1491]}, "LNSl1zz": {"basis": "LNSl1", "box": [0.3974, 0.2833, 0.2057, 0.1519]}, "LNStzz": {"basis": "LNSt", "box": [0.3984, 0.2882, 0.1995, 0.1418]}, "LNSzz": {"basis": "LNS", "box": [0.3979, 0.2826, 0.2115, 0.1511]}, "LNSns": {"basis": "LNSn", "box": [0.4443, 0.475, 0.101, 0.1593]}, "LNSts": {"basis": "LNSt", "box": [0.4464, 0.4739, 0.1031, 0.1586]}};
 // Gesichts-Varianten pro Bild: blink (Augen zu), spricht {Sprecher: Variante}, mimik (gelegentlich, wenn niemand spricht)
 const VARIANTEN = {
   N35t: { spricht: { Mia: "N35ts" } },   // V8.9 Gemini-Mund
@@ -6437,7 +6803,8 @@ const VARIANTEN = {
   MIA_GRINST_c: { spricht: { Mia: "MIA_GRINST_cs" } },   // V8.9 Gemini-Mund
   N35s: { spricht: { Mia: "N35ss" } },   // V8.9 Gemini-Mund
   N35n: { spricht: { Mia: "N35ns" } },   // V8.9 Gemini-Mund
-  N14: { blink: ["N14zo"] },
+  N14: { blink: ["N14zo"], spricht: { Lynn: "N14ms" } },   // ⚑5 (Philip 28.11.): Mund bewegt sich auch in der Totale
+  N14s: { spricht: { Lynn: "N14ss" } }, N14k: { spricht: { Lynn: "N14ks" } }, N14h: { spricht: { Lynn: "N14hs" } },   // ⚑5
   B12: { blink: ["B12z"], spricht: { Jonas: "B12s" }, mimik: ["B12g"] },
   N13L: { blink: ["N13Lz1", "N13Lz2"], spricht: { Jonas: "N13Ls" } },
   B12A: { blink: ["B12Az"], mimik: ["B12Ag"] },
@@ -6448,6 +6815,7 @@ const VARIANTEN = {
   N19n: { blink: ["N19nz"] },
   N14c: { blink: ["LNN2z"], spricht: { Lynn: "LNN2s" } },   // V9.3b: redet (Patrick 27.11.)
   LNSe: { blink: ["LNSez"] },
+  LNSn: { blink: ["LNSnzz"], spricht: { Lynn: "LNSns" } }, LNSl1: { blink: ["LNSl1zz"] }, LNSt: { blink: ["LNStzz"], spricht: { Lynn: "LNSts" } }, LNS: { blink: ["LNSzz"] },   // Philip 29.11.: Schwester-Geschichte, langsam und selten (engine.js blinzle)
   N14d: { blink: ["LNL2z"] },  N14be: { blink: ["N14bez"] },
   LD1: { blink: ["LDz"], spricht: { Lynn: "LDs" } },
   N37: { blink: ["N37z"], spricht: { Jonas: "N37s" } },
@@ -6692,7 +7060,8 @@ const ZWISCHEN = {
    <div id="z-menue">
     <button class="bl erste spielen" type="button" data-t="Spielen"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <button class="bl" type="button" data-t="Abzeichen"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
-    <button class="bl" type="button" data-t="Mitwirkende"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
+    <!-- Philip 28.11. (⚑19): Mitwirkende erstmal ganz raus (Text muss neu) -->
+    <button class="bl" type="button" data-t="Mitwirkende" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <div id="z-enden"></div>
    </div>
    <div id="z-stapel">
@@ -7083,9 +7452,33 @@ const IG = {"herz": "<svg viewBox=\"0 0 24 24\" class=\"igi\"><path d=\"M12 20.3
 const IG_KOPF = `<div class="ig-kopf"><span class="ig-logo">Instagram</span><span class="ig-kic">${IG.plus}${IG.herz}<span class="ig-dm">${IG.senden}<i>2</i></span></span></div>`;
 const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}<span class="ig-ich"></span></div>`;
 // Feed nach Uhrzeit: nur, was es zu dem Zeitpunkt schon gibt (Minuten ab Freitag 0:00), neueste oben
-const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['jonas.k', 'BALKON_AUSSEN', 1210, 'frische luft vor dem sturm 🌙'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
+const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
   ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
+// Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
+// [Name, Farbe, gesponsert, Bild-HTML, Text, Likes, Seitenverhältnis (sonst 4/5)]
+// Philip 29.11. nachts: seine Bilder dazu (Fisch als Video), Fußball/Katze/FOMO-Wort raus; je 2 von seinen, 1 eigener
+const IG_ZUFALL = [
+  ['curiosidades_fantasticas', '#e0702a', 0, `<video src="vid/IG_FISCH.mp4" poster="img/IG_FISCH.webp" muted autoplay loop playsinline></video>`, 'er schaut direkt in deine seele 🐟👁️', 48213, '4/5'],
+  ['zirbelnews', '#c4361d', 0, `<img src="img/IG_ZIRBEL.webp" alt="">`, 'Gregoritsch, der Trashtalk-König 😭 #bundesliga', 21877],
+  ['ki.alltag', '#4b6cff', 1, `<div class="zp zp-ki"><div class="zp-ki-t">Ich hab die KI gefragt …</div><div class="zp-bl ich">soll ich heute lernen oder auf die party?</div><div class="zp-bl ki">Klingt, als wüsstest du die Antwort schon. 🙂</div><div class="zp-bl ich">das ist keine antwort</div><div class="zp-bl ki zp-tippt"><i></i><i></i><i></i></div></div>`, 'KI als Lebensberatung? 🤖 Teil 3 morgen', 4182],
+  ['bild811', '#5b5b66', 0, `<img src="img/IG_POVELTERN.webp" alt="">`, 'jedes. mal. 😭 #pov #eltern', 133402],
+  ['abgefaktenews', '#f2c400', 0, `<img src="img/IG_TRIKOT.webp" alt="">`, 'Wer hat das bitte freigegeben 💀 #dfb #trikot', 18645, '1/1'],
+  ['jura.memes', '#8a5a2b', 0, `<div class="zp zp-jura"><div class="zp-jura-a">Prof: „Das ist nicht examensrelevant.“</div><div class="zp-jura-b">Das Examen:</div><div class="zp-jura-e">👁️👄👁️</div><div class="zp-jura-p">§</div></div>`, '§ 119 sagt hallo 🙃 #jura #examen', 2207],
+  ['hazymeme', '#8b6cff', 0, `<img src="img/IG_BANANE.webp" alt="">`, 'er war so motiviert 💀', 254310],
+  ['nordwind.store', '#c9b9a3', 1, `<img src="img/IG_JACKE.webp" alt="">`, 'Bis zu 45 % auf Winterjacken ❄️ Nur noch dieses Wochenende.', 1094],
+  ['news.kompakt', '#d4282f', 0, `<div class="zp zp-news"><div class="zp-news-c">STUDIE</div><div class="zp-news-t">Junge Erwachsene entsperren ihr Handy über 80-mal am Tag</div><div class="zp-news-q">Im Schnitt alle 12 Minuten. Am häufigsten: ohne Grund.</div><div class="zp-news-l">news.kompakt</div></div>`, 'Wie oft schaust du drauf? 📱 Schreib’s in die Kommentare', 6034],
+  ['herrenmode.fails', '#2f8f3a', 0, `<img src="img/IG_ANZUG.webp" alt="">`, 'outfit für die nächste hochzeit: gefunden 💚', 7731],
+  ['beste.tweets', '#1d9bf0', 0, `<img src="img/IG_PIERS.webp" alt="">`, 'platz 40 ist trotzdem platz 40 😭', 39120],
+  ['mealprep.max', '#3aa17e', 0, `<div class="zp zp-essen"><div class="zp-essen-t">5-Minuten-Bowl</div><div class="zp-essen-e">🥑 🍳 🍚 🌶️</div><div class="zp-essen-l"><span>Reis von gestern</span><span>2 Eier</span><span>½ Avocado</span><span>Chili-Crunch</span></div><div class="zp-essen-p">32 g Protein</div></div>`, 'faulste bowl der welt, schmeckt trotzdem 🔥', 1288],
+  ['zdfinfo', '#fa7d19', 0, `<img src="img/IG_CRUSH.webp" alt="">`, 'Woran du erkennst, ob dein Crush auf dich steht 💛 Die Wissenschaft hat Antworten.', 5208],
+  ['promi.radar', '#d6336c', 0, `<img src="img/IG_RAAB.webp" alt="">`, 'Raab macht einfach, was er will 🐴', 26554],
+  ['reisefieber.de', '#ff7a45', 1, `<div class="zp zp-reise"><div class="zp-reise-s"></div><div class="zp-reise-o">LISSABON</div><div class="zp-reise-p">ab 39 €</div><div class="zp-reise-d">✈️ Fr – So · nur dieses Wochenende</div></div>`, 'wer kommt mit? 🇵🇹 #wochenendtrip', 742],
+  ['wallstreetoasis', '#0b2a4a', 0, `<img src="img/IG_FRISUR.webp" alt="">`, 'where do you land? 💇‍♂️', 61930],
+  ['echte.hausmannskost', '#9a6a3a', 0, `<img src="img/IG_LEBERKAESE.webp" alt="">`, 'Schneckenleberkäse 🐌 sowas Feines! Echte Hausmannskost.', 3317, '4/3'],
+  ['memes.ohne.kontext', '#111', 0, `<div class="zp zp-pov"><div class="zp-pov-t">POV: du sagst „nur noch eine Folge“</div><div class="zp-pov-u">03:12</div><div class="zp-pov-e">🫠</div></div>`, 'jeden. einzelnen. abend.', 28155],
+  ['lea.trainiert', '#c2489a', 0, `<div class="zp zp-fit"><div class="zp-fit-d">DAY 47 / 75</div><div class="zp-fit-e">💪</div><div class="zp-fit-l"><span>✅ kein Zucker</span><span>✅ 10.000 Schritte</span><span>❌ kein Handy vorm Schlafen</span></div></div>`, 'einer von drei ist doch gut oder 😅', 977],
+];
 const Handy = (() => {
   const el = document.getElementById('handy');
   const $ = s => el.querySelector(s);
@@ -7102,7 +7495,8 @@ const Handy = (() => {
     ['§ 822 BGB – Unentgeltliche Weitergabe', ['Herausgabe durch Dritten', 'Voraussetzung: Entreicherung des Erstempfängers']],
   ];
   const chats = {}; // name -> [{von,text,zeit,typ,haken,bild}]
-  const storyArchiv = {};   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
+  const storyArchiv = {};
+  const storyListe = {}, storyGesehen = new Set();   // Philip 29.11.: alle Storys pro Person (zum Durchklicken), gesehene Ringe werden grau   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
   const meta = {};  // name -> {vorschau, zeit, ungelesen, n}
   let sonst = [];   // V8.9: ungelesene Meldungen anderer Apps (Instagram, Wohlbefinden …) für Zahl am Handy-Knopf
   let zaehler = 0, warteAuf = null;
@@ -7158,7 +7552,10 @@ const Handy = (() => {
   const warteZ = (f, r) => { if (!Spiel.schnell) return warte(r); Spiel._debug && Spiel._debug.vzPlus((r - f) / 1000); return warte(f); };
   // W09 (28.11., Patrick: „Nachrichtenton bei jeder Nachricht“): hat er das Handy schon in der Hand, vibriert/klingelt es nicht bei jeder neuen Meldung.
   //   Nur wenn das Handy weg ist (zu oder runtergenommen), meldet es sich. Vom Skript gewollte Töne (@ton bzzz) bleiben. Prüfung: t_rueckfall.py Regel W09.
-  const meldeBzzz = o => { if (offen && !el.classList.contains('weg')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, o)); };
+  // W09 (Philip 28.11. abends): wie bei WhatsApp – Sperrbildschirm, Chatliste, andere Apps (Insta …) und Banner aus einer
+  // anderen Unterhaltung → Meldeton; im offenen Chat derselben Person → kein Ton (dort kommt auch kein Banner); Handy stumm → nie.
+  const meldeBzzz = o => { if (el.classList.contains('handy-stumm')) return 0; const inHand = offen && !el.classList.contains('weg');
+    if (inHand && app === 'chat' && !$('.hhinweis.an')) return 0; return Spiel.bzzz(Object.assign({ entprellen: true }, inHand ? { leise: true } : {}, o)); };
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
@@ -7291,11 +7688,13 @@ const Handy = (() => {
     T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 420);
     return t + 420;
   }
+  let direktVonSperr = false;
   function zeige(name) {
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
-    const mitAnim = APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
+    const direkt = direktVonSperr && (alt === 'sperr' || name === 'story'); direktVonSperr = false;   // Philip 29.11.: Meldung angetippt → App direkt, ohne Homescreen-Animation
+    const mitAnim = !direkt && APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
@@ -7539,6 +7938,8 @@ const Handy = (() => {
     async chat(name, fix) {
       warteAuf = null;
       const schonDa = offen && app === 'chat' && aktChat === name && !el.classList.contains('weg');
+      // ⚑11/Philip 29.11.: vom Sperrbildschirm (Meldung angetippt) direkt in den Chat – nicht über Homescreen und Liste
+      if (offen && app === 'sperr' && !schonDa) { fix = true; direktVonSperr = true; }
       oeffne(); $('.hhinweis').classList.remove('an');
       if (fix && !schonDa) { const z = $(`.l-zeile[data-n="${name}"]`); if (z) { z.classList.add('druck'); await warte(140); } }
       else if (!schonDa) {
@@ -7563,7 +7964,20 @@ const Handy = (() => {
     // Patrick 27.11.: beim Selbst-Nachschauen – Homescreen, von dort WhatsApp oder Instagram öffnen; Insta-Meldung antippen = Story dieser Person (sonst Feed)
     home() { oeffne(); homeZahlen(); zeige('home'); },
     instaVonKarte(karte) { const m = (karte.dataset.k || '').match(/^Instagram\|(.*)$/); return m ? m[1] : null; },
-    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(); },
+    // Philip 29.11.: beim Selbst-Nachschauen eine Story über den Ring öffnen; rechts tippen = weiter, links = zurück (über alle Storys der Leiste)
+    storySelbst(name) {
+      const liste = []; (this._storyLeiste || Object.keys(storyListe)).forEach(n => (storyListe[n] || []).forEach((st, i) => liste.push([n, i])));
+      const k = liste.findIndex(x => x[0] === name); if (k < 0) return; this._blaetterListe = liste; this._blaetterPos = k; this._zeigeBlaettern();
+    },
+    _zeigeBlaettern() { const [n, i] = this._blaetterListe[this._blaetterPos]; const st = storyListe[n][i]; this._selbstBlaettern = true; direktVonSperr = app === 'story'; this.story(n, st[0], 6, st[1], st[2], st[3]); this._selbstBlaettern = false; },
+    storyBlaettern(rechts) {
+      if (!this._blaetterListe) { if (rechts) this.feed(true); return; }
+      this._blaetterPos += rechts ? 1 : -1;
+      if (this._blaetterPos < 0) this._blaetterPos = 0;
+      if (this._blaetterPos >= this._blaetterListe.length) { this._blaetterListe = null; this.feed(true); return; }
+      this._zeigeBlaettern();
+    },
+    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(true); },
     // V8.7: ungelesene Nachrichten in einem (stummen) Chat, ohne Ton und ohne Benachrichtigung
     ungelesen(n, zahl, vorschau) { const m = meta[n] || (meta[n] = { ungelesen: 0 }); m.ungelesen = zahl; m.vorschau = vorschau; m.zeit = uhrText(); m.tagIdx = heute(); m.n = ++zaehler; },
     // V8.6: Handy-Knopf – einen Chat nur ansehen (nichts schreiben). Zeigt den Verlauf bis jetzt; ungelesene Nachricht,
@@ -7593,7 +8007,7 @@ const Handy = (() => {
     // Chat „vormerken“: in der Liste warten, bis jemand schreibt (bei neuen Chats direkt rein)
     async vorChat(name) {
       if (offen && app === 'chat' && aktChat === name && !el.classList.contains('weg')) return;
-      if (!chatListe(name).length) return this.chat(name);
+      // Philip 28.11. (⚑11): vom Homescreen immer erst die WhatsApp-Chatliste, dann der Chat – auch bei einem neuen Chat
       if (offen && app === 'sperr') { await warte(380); return this.chat(name, true); }   // Patrick 28.11.: Meldung am Sperrbildschirm antippen → direkt in den Chat, nicht erst Liste/Homescreen
       oeffne(); $('.hhinweis').classList.remove('an');
       if (app === 'chat') { const z = $('.c-kopf .zur'); z.classList.add('druck'); await warte(180); z.classList.remove('druck'); }
@@ -7633,7 +8047,14 @@ const Handy = (() => {
     // V8.8 (7b B): Lena spricht ins Live – zwei Bilder wechseln wie beim Reden
     // W05 (Patrick 28.11., „Zu schnelle Mundbewegungen bei Lena, ganz langsam“): Mund wechselt alle 0,64 s (vorher 0,28 s) und blendet weich über
     LIVE_MUND_MS: 640,
+    // B25 (Philip 28.11.): Live-Bild weich wechseln statt springen; danach SEK stehen lassen
+    async liveBild(code, sek) {
+      const el2 = $('[data-app=live] .lv-bild'); const alt = [...el2.children]; const t = document.createElement('div'); t.innerHTML = Spiel.bildHTML(code, true);
+      const n = t.firstElementChild; if (!n) return; n.style.opacity = '0'; n.style.transition = 'opacity .45s ease'; el2.appendChild(n); void n.offsetWidth; n.style.opacity = '1';
+      await warteZ(20, 480); alt.forEach(x => x.remove()); n.dataset.code = code; if (sek) await warteZ(20, sek * 1000);
+    },
     async liveSprich(a, b, sek) {
+      { const e0 = $('[data-app=live] .lv-bild').firstElementChild; if (e0 && e0.dataset.code !== a && $('[data-app=live] .lv-bild').children.length === 1) await this.liveBild(a); }
       const el2 = $('[data-app=live] .lv-bild'); el2.innerHTML = Spiel.bildHTML(a, true) + Spiel.bildHTML(b, true);
       const ob = el2.lastElementChild; if (ob) { ob.style.transition = 'opacity .24s ease'; ob.style.opacity = '0'; }
       const n = Math.max(2, Math.round((sek || 2) * 1000 / this.LIVE_MUND_MS));
@@ -7666,20 +8087,20 @@ const Handy = (() => {
       const g = von !== 'Ich' && von !== name && name !== 'gruppe';
       const m = meta[name] || (meta[name] = { ungelesen: 0 }); if (g) m.gruppe = true; if (name === 'Jonas') m.pin = true;
       // V8.8 (G14): unbekannte Tage (z. B. „12. Juli“, „02.12.“) bleiben so stehen, wie sie im Skript stehen
-      const bek = TAG_AUS_TEXT[tag] != null; const ti = bek ? TAG_AUS_TEXT[tag] : -30;
+      const bek = TAG_AUS_TEXT[tag] != null; const ti = tag === 'Heute' ? heute() : bek ? TAG_AUS_TEXT[tag] : -30;   // Sonntagnacht 29.11.: „Heute“ = Tag der Spieluhr (freitags wie bisher 0)
       chatListe(name).push({ von, text, zeit, tag, tagIdx: ti, tagText: bek ? null : tag, haken: von === 'Ich' ? ((g || name === 'gruppe') ? 'grau2' : 'blau') : null });
       merke(name, (von === 'Ich' ? ((g || name === 'gruppe') ? '✓✓ Du: ' : '✓✓ ') : ((g || name === 'gruppe') ? von + ': ' : '')) + text, zeit, 0, ti); meta[name].tagText = bek ? null : tag;
     },
     gruppeOeffnen() { return this.chat('gruppe'); },
     async nachricht(von, text, sofort, nachBzzz) {
       let schonGewartet = false;
-      if (nachBzzz && app === 'chat') sofort = true;   // V8.9: Handy hat gerade vibriert und der Chat ist offen → Nachricht muss da sein
+      if (nachBzzz) sofort = true;   // V8.9 / Philip 28.11. (⚑13): Handy hat gerade vibriert → die Nachricht ist schon da, wenn er reinschaut (kein Tippen, kein zweiter Ton)
       { const ziel = app === 'liste' && warteAuf ? warteAuf : app === 'chat' ? aktChat : von; const h = heute();
         const dup = chatListe(ziel).find(x => x.vorab && x.von === von && x.text === text && x.tagIdx === h); if (dup) { dup.vorab = false;   // V8.8 (G3): kam schon als Benachrichtigung – nicht doppelt
           if (app === 'liste' && warteAuf) await this.chat(warteAuf, true); else if (app !== 'chat') await this.chat(von); else renderChat();
           if (meta[aktChat]) meta[aktChat].ungelesen = 0; await warte(450); return; } }
       if (app === 'liste' && warteAuf && !sofort) { await this.geier(von, text, Math.min(4.5, 1.1 + text.length * .05)); schonGewartet = true; }
-      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !(meta[n] && meta[n].stumm)) meldeBzzz(); await warteZ(20, 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
+      if (app === 'liste' && warteAuf) { const n = warteAuf; merke(n, ((n === 'gruppe' || (meta[n] && meta[n].gruppe)) ? von + ': ' : '') + text, uhrText(), 1); renderListe(); if (!schonGewartet && !nachBzzz && !(meta[n] && meta[n].stumm)) meldeBzzz(); await warteZ(20, nachBzzz ? 650 : 1100 + Math.random() * 700); await this.chat(n, true); schonGewartet = true; }
       if (app !== 'chat') await this.chat(von);
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');
@@ -7730,6 +8151,18 @@ const Handy = (() => {
       await warte(300);
     },
     fotozoomWeg() { el.querySelectorAll('.fotogross').forEach(e => e.remove()); },
+    // Philip 29.11.: Foto im Chat antippen = groß (ganzes Bild), nochmal tippen = zurück
+    fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); requestAnimationFrame(() => r.classList.add('an')); },
+    get fotoOffen() { return !!el.querySelector('.fotogross.selbst'); },
+    fotoGrossZu() { el.querySelectorAll('.fotogross.selbst').forEach(e => { e.classList.remove('an'); setTimeout(() => e.remove(), 400); }); },
+    // Philip 29.11.: Insta-Feed selbst scrollen (Mausrad oder Wischen); das automatische Scrollen hält dann an
+    feedZiehen(dy) {
+      const r = $('.f-rolle'); const f = $('.ig-fenster'); if (!r || !f || app !== 'feed') return;
+      const sk = el.getBoundingClientRect().height / (el.offsetHeight || 1) || 1;
+      if (this._feedY == null) { const m = new DOMMatrix(getComputedStyle(r).transform); this._feedY = m.m42; r.classList.remove('rollt'); }
+      const max = Math.max(0, r.scrollHeight - f.clientHeight);
+      this._feedY = Math.min(0, Math.max(-max, this._feedY + dy / sk)); r.style.transform = `translateY(${this._feedY}px)`;
+    },
     async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); return sende(); },
     tippe, sende, loesche,
     async eintippen(text) { await tippe(text); },
@@ -7757,6 +8190,10 @@ const Handy = (() => {
     // ---- Story ----
     async story(name, code, dauer = 5, zeit = null, aufrufe = null, text = null) {
       storyArchiv[name] = [code, zeit, aufrufe, text];
+      if (!this._selbstBlaettern) { const l = storyListe[name] || (storyListe[name] = []); if (!l.some(x => x[0] === code)) l.push([code, zeit, aufrufe, text]); }
+      storyGesehen.add(name);
+      // Philip 29.11. (⚑2): Story-Meldung (Sperrbildschirm oder Banner oben) angetippt → direkt in die Story, nicht über Homescreen/Insta
+      { const lh = this._letzterHinweis; if ((offen && app === 'sperr') || (lh && lh.k === 'Instagram|' + name && performance.now() - lh.t < 20000)) direktVonSperr = true; this._letzterHinweis = null; }
       oeffne(); zeige('story'); const s = $('[data-app=story]'); this.appGeoeffnet('Instagram', name);
       { const h = s.querySelector('.st-fuss span'); if (h) { h.textContent = '♡'; h.classList.remove('rot'); } }   // V8.9: Herz bei jeder neuen Story wieder leer
       s.querySelector('.st-name').textContent = name; s.querySelector('.st-bild').innerHTML = Spiel.bildHTML(code, true) + (text ? `<div class="st-text st-text-story">${esc(text)}</div>` : '');   // V8.8: Text auf der Story
@@ -7779,6 +8216,7 @@ const Handy = (() => {
     },
     aufrufe(n) { const b = $('.st-views b'); b.textContent = n; b.parentNode.classList.remove('pop'); void b.offsetWidth; b.parentNode.classList.add('pop'); },
     hinweis(appName, titel, text) {
+      this._letzterHinweis = { k: appName + '|' + titel, t: performance.now() };
       const h = $('.hhinweis'); h.querySelector('b').textContent = titel; h.querySelector('.h-x').textContent = text;
       { const ic = APPICON[appName] || APPICON.WhatsApp; const hi = h.querySelector('.h-ic'); hi.style.background = ic[0]; hi.className = 'h-ic' + (ic[2] ? ' ' + ic[2] : ''); hi.innerHTML = ic[1]; }
       h.classList.remove('an'); void h.offsetWidth; h.classList.add('an'); meldeBzzz(); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('an'), 3500);
@@ -7833,18 +8271,33 @@ const Handy = (() => {
       while (s.length) { s = s.slice(0, -1); t.textContent = s; Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
       for (const z of ziel) { s += z; t.textContent = s; Ton.spiele('tipp'); await warte(110); }
     },
-    feed() {
+    feed(selbst) {
       oeffne(); zeige('feed'); const r = $('.f-rolle'); this.appGeoeffnet('Instagram'); const jetzt = Spiel.V.uhr || 0;
       const PROFIL = { 'lena.xo': 'LENA_SELFIE', 'x.mia.x': 'MIA_SELFIE', 'tim_k97': 'TIM2' }; const av = (n, cls, st) => `<span class="ig-av ${cls}" style="--c:${farbe(n)}">${PROFIL[n] ? '<i class="fo">' + Spiel.bildHTML(PROFIL[n], true) + '</i>' : '<b>' + n[0] + '</b>'}</span>`;
       const farbe = n => n.includes('lena') ? '#e0558e' : n.includes('mia') ? '#9b6ad8' : n.includes('tim') ? '#22a39a' : n.includes('jonas') ? '#e8833a' : '#5a6a8a';
       const posts = IG_FEED.filter(p => p[2] <= jetzt).reverse();
-      const storys = ['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'];
+      // Philip 29.11.: oben die Story-Leiste – wer eine Story hat, hat einen bunten Ring (grau, wenn schon angesehen), antippen = Story
+      const mitStory = Object.keys(storyListe).filter(n => storyListe[n].length).sort((a, b) => storyGesehen.has(a) - storyGesehen.has(b));
+      const storys = [...mitStory, ...['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'].filter(n => !mitStory.includes(n))];
+      this._storyLeiste = mitStory;
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
-      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
+      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => mitStory.includes(n) ? `<div class="ig-st" data-n="${n}">${av(n, 'gross ring' + (storyGesehen.has(n) ? ' gesehen' : ''))}<small>${n}</small></div>` : `<div class="ig-st">${av(n, 'gross')}<small>${n}</small></div>`).join('')}</div>`;
+      // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
+      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
+      let zn = 0; const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length; zn++;
+        return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild"${z[6] ? ` style="aspect-ratio:${z[6]}"` : ''}>${z[3]}</div>
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
+      if (posts.length < 2) h += zufall();
       posts.forEach((p, i) => { const likes = 37 + ((p[1].length * 97 + i * 53) % 260);
         h += `<div class="ig-post"><div class="ig-pk">${av(p[0], 'ring')}<div class="ig-pn"><b>${p[0]}</b></div>${IG.punkte}</div><div class="ig-bild">${Spiel.bildHTML(p[1], true)}</div>
-        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`; });
-      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`;
+        if (i % 2 === 1) h += zufall(); });
+      h += zufall() + zufall();
+      // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
+      while (zn < IG_ZUFALL.length) h += zufall();
+      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = '';
+      r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
     async stumm() {
@@ -7905,10 +8358,11 @@ const Handy = (() => {
     },
     _dbg() { return { meta: Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { u: m.ungelesen, v: m.vorschau, st: !!m.stumm }])), sonst: sonst.slice() }; },
     reset() {
+      Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
-      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this.zu();
+      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this._feedNr = 0; this.zu();
     },
   };
 })();
@@ -8143,7 +8597,7 @@ const Rahmen = (() => {
     sp.classList.remove('gelesen');
     bzzzZaehler = 0; besuch(); uhrzeitSetzen();
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
-    if (window.Ton) Ton.outroAus();   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
+    if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
     ton('party_fern');   // beim allerersten Laden: Autoplay-Versuch (Browser blockt evtl. bis zum ersten Tippen)
     bw.classList.remove('anlauf'); void bw.offsetWidth; bw.classList.add('anlauf');
     bw.classList.add('tippbar'); tippAb = Date.now() + 500;
@@ -8307,7 +8761,7 @@ const Rahmen = (() => {
     if (stufe === 3) {
       $('gl-text').textContent = T('beenden_3', 'Glaub mir.');
       zeige('s-glaub');
-      if (window.Ton) Ton.outroAus();
+      if (typeof Ton !== 'undefined') Ton.outroAus();
       plan(() => {
         bw.classList.add('licht-aus'); ton('lichtschalter'); handyStopp();
         plan(() => ton('party_fern'), 900);
@@ -8584,8 +9038,15 @@ const Spiel = (() => {
   }
   let uhrJetzt = null;
   function rueckZu() { if (uhrJetzt !== null) { $('#uhr').textContent = uhrJetzt; uhrJetzt = null; } rueckPos = -1; pausiert = false; rb.classList.remove('an'); const rbb = $('#rueckbild'); rbb.classList.remove('an', 'handy'); rbb.innerHTML = ''; textbox.style.visibility = ''; }
+  let feedDruck = null;   // Philip 29.11.: Insta-Feed selbst scrollen
   function aufTippen(e) {
     if (e.target.closest('button,#debug,.schirm,select,input')) return;
+    // Philip 29.11.: Foto im Chat antippen = groß, nochmal tippen = zurück; im Feed wischen = scrollen (nur Tippen ohne Wischen geht weiter)
+    if (Handy.offen && e.target.closest('#handy')) {
+      if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      if (Handy.app === 'feed' && e.type === 'pointerdown') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false, weiter: true }; return; }
+    }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
     if (tippt) { ueberspringen = true; return; }
@@ -8632,14 +9093,24 @@ const Spiel = (() => {
       if (Handy.app === 'sperr') { blickDruck = { y: e.clientY, y0: e.clientY, ziel: e.target, zug: false }; return; }
       // V8.6: in der Liste einen Chat antippen = nur lesen; im Chat „←“ = zurück zur Liste
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
+      if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      // Philip 29.11.: Story-Ring oben antippen = Story; in der Story rechts tippen = weiter, links = zurück
+      if (Handy.app === 'feed') { const rg = e.target.closest('.ig-st[data-n]'); if (rg) { Handy.storySelbst(rg.dataset.n); Ton.spiele('tipp', { vol: .5 }); return; } }
+      if (Handy.app === 'story') { const r = $('#handy').getBoundingClientRect(); Handy.storyBlaettern(e.clientX > r.left + r.width * .35); Ton.spiele('tipp', { vol: .4 }); return; }
+      if (Handy.app === 'feed') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false }; return; }
       if (Handy.app === 'chat') { if (e.target.closest('.c-kopf .zur')) { Handy.lesenZuListe(); Ton.spiele('tipp', { vol: .5 }); } return; }
-      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
+      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(true); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
       if (['feed', 'story', 'liste'].includes(Handy.app)) return;
     }
     blickZu();
   }, true);
   B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
   let blickDruck = null;
+  B.addEventListener('pointermove', e => { const d = feedDruck; if (!d) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 8) d.zug = true; if (d.zug) Handy.feedZiehen(dy); }, true);
+  B.addEventListener('pointerup', e => { const d = feedDruck; feedDruck = null; if (!d) return; e.stopPropagation(); if (!d.zug && d.weiter) aufTippen({ target: B, type: 'tipp' }); }, true);
+  B.addEventListener('pointercancel', () => { feedDruck = null; }, true);
+  B.addEventListener('wheel', e => { if (Handy.offen && Handy.app === 'feed' && e.target.closest('#handy')) { e.preventDefault(); Handy.feedZiehen(-e.deltaY); } }, { passive: false });
   B.addEventListener('pointermove', e => { const d = blickDruck; if (!d || !blick.offen) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 10) d.zug = true; if (d.zug) Handy.sperrScroll(-dy); }, true);
   B.addEventListener('pointerup', e => {
     const d = blickDruck; blickDruck = null; if (!d || !blick.offen) return; e.stopPropagation(); if (d.zug) return;
@@ -8662,26 +9133,37 @@ const Spiel = (() => {
 
   // ---------------- Text ----------------
   function zeigeTextbox(an) { textbox.classList.toggle('an', an); if (!an) { nameEl.classList.remove('an'); } }
-  let lynnHand = 0, lynnHaende = -1;
+  let lynnHand = 0, lynnHaende = -1, lynnZuh = -1;
   const LYNN_POSEN = ['N14', 'N14r', 'N14m', 'N14h', 'N14rz', 'N14t', 'N14s', 'N14k', 'N14gr', 'N14hh'];
   const LYNN_HAENDE = ['N14r', 'N14h', 'N14rz'];
   let gesteGeskriptet = false;
   async function lynnGeste(ins) {
     if (gesteGeskriptet) { gesteGeskriptet = false; return; }
-    if (!aktBild || !LYNN_POSEN.includes(aktBild.code) || Handy.offen) return;
+    // Philip 28.11.: Demo-Varianten, wie lebendig Lynn auf dem Balkon wirkt (V.lynnStil): A = wie V5, B = Mimik beim Zuhören,
+    // C = B + Kamera fährt langsam an ihr Gesicht, wenn sie redet, D = C + jede dritte Zeile ein Schnitt in die Nahaufnahme
+    const stil = V.lynnStil || 'B';   // Philip 28.11.: B = Bildfolge wie C, aber ohne Ranzoomen und ohne Nahaufnahme
+    const posen = stil === 'A' ? LYNN_POSEN : LYNN_POSEN.concat(stil === 'D' ? ['N14ru', 'N14c'] : ['N14ru']);
+    if (!aktBild || !posen.includes(aktBild.code) || Handy.offen) return;
     // V8.2: seltener und langsamer wechseln (nur jede dritte Lynn-Zeile mit Händen, weiche Überblendung)
     // V8.5: Zwischenposen aus Gemini: N14m (redet, ohne Hände), Hände wechseln zwischen N14r, N14h, N14rz
     // V8.8 (A3): mehr Gesichter (N14t, N14s, N14k) – Lynn wechselt flüssiger, Hände nur jede dritte Zeile
     let ziel = 'N14';
-    const FOLGE = ['N14m', 'N14t', 'H', 'N14s', 'N14gr', 'N14k', 'H'];   // V9.2: N14gr (leichtes Grinsen)
-    if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = ['N14r', 'N14h', 'N14rz'][lynnHaende]; } }
+    // ⚑5/⚑6/⚑7 (Philip 28.11.): nur noch Posen mit geschlossenem Mund + Mund-Overlay, der beim Reden auf- und zugeht
+    // (N14m/N14t/N14r hatten den Mund dauernd offen, N14rz sah anders aus)
+    const FOLGE = ['N14', 'N14s', 'H', 'N14k', 'N14', 'N14s', 'H'];
+    if (ins.sprecher === 'Lynn') { lynnHand = (lynnHand + 1) % FOLGE.length; ziel = FOLGE[lynnHand]; if (ziel === 'H') { lynnHaende = (lynnHaende + 1) % 3; ziel = 'N14h'; } }
     else if (aktBild.code === 'N14s' || aktBild.code === 'N14k' || aktBild.code === 'N14gr') ziel = aktBild.code;   // nach dem Zuhören bleibt der Blick kurz
+    if (stil !== 'A' && ins.sprecher !== 'Lynn') { const ZUH = ['N14s', 'N14gr', 'N14ru', 'N14k', 'N14']; lynnZuh = (lynnZuh + 1) % ZUH.length; ziel = ZUH[lynnZuh]; }
+    const nah = stil === 'D' && ins.sprecher === 'Lynn' && lynnHand % 3 === 1;
+    if (nah) ziel = 'N14c';
     if (BILDER[ziel] && !BILDER[ziel].datei) ziel = 'N14';
     // V9.2 (Patrick 26.11.): Hände nicht plötzlich oben/unten – kurz das Zwischenbild „Hände halb oben“
     if (ziel !== aktBild.code && !schnell && BILDER.N14hh && LYNN_HAENDE.includes(ziel) !== LYNN_HAENDE.includes(aktBild.code) && aktBild.code !== 'N14hh') await zeigeBild('N14hh', 'pose');
-    if (ziel !== aktBild.code) await zeigeBild(ziel, 'geste');
+    if (ziel !== aktBild.code) await zeigeBild(ziel, nah || aktBild.code === 'N14c' ? 'schnitt' : 'geste');
+    if ((stil === 'C' || stil === 'D') && !schnell) { kamera.style.transformOrigin = '63% 30%'; kamera.style.transition = 'transform 3.5s ease-in-out'; kamera.style.transform = ins.sprecher === 'Lynn' ? 'scale(1.07)' : 'scale(1)'; }
   }
   let textZahl = 0;
+  let textSofort = false;
   async function text(ins) {
     const g = gen; textZahl++;
     if (partyAn) partyWechsel();
@@ -8695,11 +9177,22 @@ const Spiel = (() => {
     zeigeTextbox(true); textEl.textContent = '';
     verlauf.push({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll); if (verlauf.length > 60) verlauf.shift();
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
-    tippt = true; ueberspringen = false; let s = '';
+    tippt = true; ueberspringen = false; if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';
     const vtIdx = ins.vertipp ? voll.indexOf(ins.vertipp) : -1; let vtFertig = false, zeichenNr = 0;
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
     if (spEl) spEl.classList.add('spricht');
+    // ⚑7 (Philip 28.11.): Mund geht beim Reden auf und zu statt nur offen zu bleiben; an Satzzeichen/Pausen zu
+    let mundT = 0, letzteSilbe = performance.now();
+    const klappe = spEl && (!KLAPPMUND || KLAPPMUND.includes(ins.sprecher)) && !schnell ? setInterval(() => {
+      if (!spEl.isConnected) { clearInterval(klappe); return; }
+      if (!tippt || ueberspringen) return;
+      const jetzt = performance.now();
+      // Philip 28.11. 23 Uhr: kein Auf-zu-Klappen mehr (wirkte „aufgerissen“) – wie bei Mia offen, solange sie redet,
+      // nur in Sprechpausen (Komma, Punkt, …) weich zu
+      spEl.classList.toggle('spricht', jetzt - letzteSilbe <= 240);
+    }, 30) : 0;
+    if (klappe) spEl.classList.add('klapp');
     for (let i = 0; i < teile.length; i++) {
       const t = teile[i];
       // V8.9 (Patrick 24.11.): {schreib} = Stift kratzt, bis der Haken kommt – Schreiben und „Check“ überlappen nicht
@@ -8713,12 +9206,14 @@ const Spiel = (() => {
         continue;
       }
       if (!ueberspringen) { textEl.textContent = s; const ch = t.ch; const nx = teile[i + 1] && teile[i + 1].ch;
+        if (klappe && /\p{L}/u.test(ch)) letzteSilbe = performance.now();
         let d = 40; if (ch === '…') d = 460; else if (/\p{L}/u.test(ch) && ch === s.slice(-2, -1)) d = 200; else if ('.?!'.includes(ch) && nx !== '“' && nx !== '.') d = 300; else if (ch === ',' || ch === '–') d = 160; else if (ch === '“' && '.?!'.includes(s.slice(-2, -1))) d = 250;
         vz += d / 1000; if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
     }
     const endText = vtIdx >= 0 ? voll.slice(0, vtIdx) + voll.slice(vtIdx + ins.vertipp.length) : voll;
     textEl.textContent = endText; tippt = false;
     if (vtIdx >= 0) { const r = rueck[rueck.length - 1]; if (r) r.voll = endText; verlauf[verlauf.length - 1].t = endText; }
+    if (klappe) { clearInterval(klappe); setTimeout(() => spEl.classList.remove('klapp'), 600); }
     if (spEl) setTimeout(() => { spEl.classList.add('kurz'); spEl.classList.remove('spricht'); setTimeout(() => spEl.classList.remove('kurz'), 300); }, 220);
     if (ins.sperre && schnell) vz += ins.sperre;
     if (ins.sperre && !schnell) { sperreEl.classList.add('an'); const i = sperreEl.querySelector('i'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth; i.style.transition = `width ${ins.sperre}s linear`; i.style.width = '100%'; await warte(ins.sperre); sperreEl.classList.remove('an'); }
@@ -8727,6 +9222,7 @@ const Spiel = (() => {
   }
   function gedankeKurz(t) { textEl.className = 'gedanke'; textEl.textContent = t; nameEl.classList.remove('an'); zeigeTextbox(true); }
   const SPRECHERFARBE = { Jonas: '#b5652a', Lena: '#b03f6e', Tim: '#1f857e', Mia: '#7a4fb8', Lynn: '#46557a', Ich: '#3a4250', Ben: '#3b6aa8', Mama: '#8f7745', Paul: '#5e8f2e', Sophie: '#2a8a96', Senner: '#5a5a66', Mara: '#b0567e' };
+  const KLAPPMUND = null;   // ⚑7: bei wem der Mund in Sprechpausen zugeht; null = bei allen (Philip 29.11.: Jonas und allgemein)
 
   // ---------------- Wahl ----------------
   function knoepfe(liste) {
@@ -8838,7 +9334,7 @@ const Spiel = (() => {
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
     $('#schwarz').classList.remove('an', 'langsam');
-    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; poolAktiv = null; }
+    if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
@@ -8867,6 +9363,7 @@ const Spiel = (() => {
     if (/^fahrt-(rein|raus|links|rechts)$/.test(modus)) { huelle.classList.add(modus); if (e.fahrtZiel) huelle.style.transformOrigin = e.fahrtZiel[0] * 100 + '% ' + e.fahrtZiel[1] * 100 + '%'; }   // V8.8 (G49): kein Schwenk auf Nahaufnahmen
     if (modus === 'dunkel') innen.querySelectorAll('img,.ph').forEach(x => x.classList.add(e.fensterLichter ? 'f-nachtaus' : 'f-dunkel'));   // V8.9: Fensterblick nachts heller, Lichter gegenüber aus
     huelle.appendChild(innen); neu.appendChild(huelle);
+    // (Gemini-Prüfung 28.11. Punkt 4 – Schnitt statt Überblenden Totale↔Nahaufnahme – auf Philips Wunsch wieder zurück: Überblenden ist ihm lieber)
     const dauer = modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .85 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .95 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
     neu.style.transition = `opacity ${dauer}s ease`;
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
@@ -8897,7 +9394,9 @@ const Spiel = (() => {
     const v = (typeof VARIANTEN !== 'undefined' && VARIANTEN[code]) || null; if (typeof OVERLAYS === 'undefined') return '';
     const alle = Object.keys(OVERLAYS).filter(k => OVERLAYS[k].basis === code); if (!alle.length) return '';
     const blink = (v && v.blink) || [];
-    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">`; }).join('');
+    // Philip 28.11. (graue Kästen um den Mund): Overlays bekommen denselben Helligkeitsfilter wie ihr Grundbild
+    const be = BILDER[code]; const fl = be && be.hell ? `;filter:saturate(.94) contrast(1.03) brightness(${be.hell})` : '';
+    return alle.map(k => { const [x, y, w, h] = OVERLAYS[k].box; return `<img src="img/${k}.webp" alt="" draggable="false" class="ov-v${blink.includes(k) ? ' blink' : ''}" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%${fl}">`; }).join('');
   }
   function ovEl(k) { return welt.querySelector(`.ebene.an .ov-v[data-k="${k}"]`); }
   let gesichtFest = null, ovZ = 2;
@@ -8943,15 +9442,16 @@ const Spiel = (() => {
   let letztesBlinzeln = 0;
   function blinzle() {
     const lynn = aktBild && aktBild.stimmung === 'balkon' && aktBild.figur;   // Patrick 27.11.: Lynn auf dem Balkon blinzelt wie in der alten Demo öfter (2–6 s, manchmal doppelt)
-    const naechst = () => setTimeout(blinzle, lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
+    const ruhig = aktBild && /^LNS/.test(aktBild.code);   // Philip 29.11.: Schwester-Geschichte – seltener und langsamer
+    const naechst = () => setTimeout(blinzle, ruhig ? 4500 + Math.random() * 5000 : lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
     if (B.classList.contains('einfrieren')) return naechst();
     const bls = [...welt.querySelectorAll('.ebene.an .ov-v.blink, .ebene.an img.blink')].filter(b => !b.classList.contains('fest'));
     const jetzt = performance.now();
     if (bls.length && jetzt - letztesBlinzeln > (lynn ? 1800 : 3000)) {
       letztesBlinzeln = jetzt;
       const bl = bls[Math.random() * bls.length | 0];
-      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 200);
-      if (lynn && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
+      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), ruhig ? 300 : 200);
+      if (lynn && !ruhig && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
     }
     naechst();
   }
@@ -9030,6 +9530,13 @@ const Spiel = (() => {
         setTimeout(() => ws[3] && ws[3].classList.add('aus'), 2000); setTimeout(() => ws[1] && ws[1].classList.remove('aus'), 3400); break; }
       case 'wackeln': kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); break;
       case 'ruck': kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); Ton.spiele('schritte', { dauer: .6, vol: .7 }); await warte(.5); break;
+      // ⚑14 (Philip 28.11.): Augen fallen zu, er schreckt hoch (kein Schwarzbild danach)
+      case 'wegnicken': {
+        Ton.lautMaster(.4, 1.5); lider.classList.add('halb'); await warte(1.8); lider.classList.remove('halb'); await warte(.8);
+        lider.classList.add('halb'); await warte(.9); lider.classList.remove('halb'); lider.classList.add('zu'); await warte(2.4);
+        lider.classList.add('schnell'); lider.classList.remove('zu'); Ton.lautMaster(.9, .1); Ton.spiele('schritte', { dauer: .3, vol: .5 });
+        kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); await warte(.6); lider.classList.remove('schnell'); break;
+      }
       case 'schlummer': {
         const min = +arg || 10; lider.classList.add('halb'); await warte(.7); await augen(true, true); Ton.lautMaster(.2, 1);
         await uhrSpringe(V.uhr + min); await warte(.6); Ton.lautMaster(.9, .5); await augen(false, true); break;
@@ -9329,9 +9836,25 @@ const Spiel = (() => {
     }
     return null;
   }
+  // Philip 28.11. (⚑17): „nach dem Schwarzbild kommt kurz das Bild von davor“ – eigentlich: Handy geht weg, das alte Bild steht kurz da,
+  // DANN wird es schwarz. Der nächste sichtbare Befehl (Einstellungen, Töne, Sprünge übersprungen) wird hier vorab gesucht.
+  const UNSICHTBAR = ['setze', 'raum', 'loop', 'uhr', 'stille', 'musik', 'ton', 'ton!', 'effekt', 'abzeichen', 'lernstand', 'punkt'];
+  function naechsterSichtbarer() {
+    let i = pc + 1, n = 0;
+    while (i < prog.length && n++ < 60) {
+      const p = prog[i];
+      if (p.t === 'cmd') { if (UNSICHTBAR.includes(p.name)) { i++; continue; } return p; }
+      if (p.t === 'wenn') { let ja = false; try { ja = !!wert(p.cond); } catch (e) { return null; } i = ja ? i + 1 : (p.sonst !== undefined ? p.sonst : p.ende) + 1; continue; }
+      if (p.t === 'sonst') { i = p.ende + 1; continue; }
+      if (p.t === 'ende' || p.t === 'label') { i++; continue; }
+      if (p.t === 'sprung') { const z = labels[p.ziel]; if (z == null) return null; i = z; continue; }
+      return null;
+    }
+    return null;
+  }
   function naechstesBild() { for (let i = pc + 1; i < prog.length; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') return p.arg.split(/\s+/)[0]; if (p.t === 'cmd' && p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.t === 'wahl') return null; } return null; }
   async function karte(arg) {
-    let t = arg;
+    let t = arg; const kurz = arg.startsWith('kurz '); if (kurz) t = arg = arg.slice(5);   // Philip 29.11.: Uhrzeit nur kurz, ohne Tippen
     if (arg.startsWith('auto')) { const z = zeit(arg.slice(4).trim()); V.uhr = Math.max(V.uhr, z); const d = Math.floor(V.uhr / 1440); t = `${TAGE[d]}. ${uhrText()}. Noch ${Math.floor((PRUEFUNG - V.uhr) / 60)} Stunden.`; zeigeUhr(); }
     zeigeTextbox(false); Handy.zu();
     verlauf.push({ n: '', t, g: false });
@@ -9341,7 +9864,10 @@ const Spiel = (() => {
     const nb = naechstesBild(), ne = nb && eintrag(nb); hg.style.backgroundImage = ne && ne.datei ? `url(${ne.datei})` : 'none';
     tag.textContent = m ? m[1] : t; uhr.innerHTML = m ? [...m[2]].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('') : '';
     const zahl = m && m[4] ? +m[4] : null, einheit = m && m[5] ? m[5] : '';
-    noch.textContent = zahl !== null ? `Noch ${zahl} ${einheit}` : '';
+    // Gemini Samstag 5 (Philip 29.11.): zählt die Karte herunter, steht anfangs schon der alte Wert da (nicht erst der Zielwert, der dann hochspringt)
+    const zaehlt = zahl !== null && !schnell && letzterCountdown;
+    const vonWert = zaehlt ? (letzterCountdown.e === einheit ? letzterCountdown.z : zahl + (einheit.startsWith('Minute') ? 7 : 3)) : zahl;
+    noch.textContent = zahl !== null ? `Noch ${vonWert} ${einheit}` : '';
     const erste = ersteKarte && pc < labels['K1']; ersteKarte = false;   // V8.8 (G5): Vorspann nur am echten Anfang, nicht nach einem Sprung
     k.classList.remove('an', 'langsam'); void k.offsetWidth;
     if (erste && schnell) vz += 5.5;
@@ -9350,14 +9876,14 @@ const Spiel = (() => {
       Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
     }
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
-    if (zahl !== null && !schnell && letzterCountdown) {
-      const von = letzterCountdown && letzterCountdown.e === einheit ? letzterCountdown.z : zahl + (einheit.startsWith('Minute') ? 7 : 3);
+    if (zaehlt) {
+      const von = vonWert;
       const schritte = Math.max(1, Math.min(12, von - zahl));
       for (let i = 1; i <= schritte; i++) { noch.textContent = `Noch ${Math.round(von - (von - zahl) * i / schritte)} ${einheit}`; noch.classList.remove('tick'); void noch.offsetWidth; noch.classList.add('tick'); Ton.spiele('uhr', { dauer: .12, vol: .25 }); await warte(.09 + i * .012); }
     }
     if (zahl !== null) letzterCountdown = { z: zahl, e: einheit };
     await abzeichenZeigen();
-    await warte(erste ? 2.2 : 1.2); await tipp(); Ton.introAus(erste ? 6 : 2.4);
+    if (kurz) await warte(1.3); else { await warte(erste ? 2.2 : 1.2); await tipp(); } Ton.introAus(erste ? 6 : 2.4);
     // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
     // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
     { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
@@ -9408,8 +9934,12 @@ const Spiel = (() => {
       }
       case 'karte': PR('karte', a); await karte(a); break;
       case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if (m === 'geste' && LYNN_POSEN.includes(teile[0])) gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
-      case 'schwarz': zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
-      case 'zeitraffer': for (const c of teile) { Ton.spiele('whoosh_kurz', { vol: .7 }); await zeigeBild(c, 'schnitt'); Ton.spiele('uhr', { dauer: .5, vol: .5 }); await warte(.95); } break;
+      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
+      zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
+      case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
+          const fertig = teile.map(c => lade(eintrag(c).datei));
+          await Promise.race([Promise.all(fertig), new Promise(r => setTimeout(r, 6000))]); }
+        for (const c of teile) { Ton.spiele('whoosh_kurz', { vol: .7 }); await zeigeBild(c, 'schnitt'); Ton.spiele('uhr', { dauer: .5, vol: .5 }); await warte(.95); } break;
       case 'gesicht': { const lang = teile.includes('langsam'); const w = teile.find(x => /^\d*\.?\d+$/.test(x)); if (teile[0] === 'aus') gesicht(null, false, lang); else gesicht(teile[0], true, lang); if (w) await warte(+w); break; }
       case 'montage': await montage(a); break;
       case 'stempel': { // V8.9: 5,0 groß, rot, hässlich draufstempeln
@@ -9458,6 +9988,9 @@ const Spiel = (() => {
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
       case 'stille': Ton.stille(); break;
+      case 'ausklingen': Ton.ausklingen(+a || 3); break;   // Philip 29.11.: Raumton/Schleifen weich aus (Lynn-Ende)
+      case 'sofort': textSofort = true; break;
+      case 'uebergang_lynn': await uebergangLynn(a || 'fliessend'); break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
       case 'musik': {
         if (teile[0] === 'aus') { Ton.musik('aus', teile[1]); break; }
         if (teile[0] === 'lied') { Ton.musik('lied', teile[1]); break; }
@@ -9540,7 +10073,8 @@ const Spiel = (() => {
       case 'liste': zeigeTextbox(false); Handy.liste(); await warte(.6); break;
       case 'flut': await Handy.flut(+t[1] || 100); break;
       case 'ungelesen': { const [n, z, v] = t.slice(1).join(' ').split('|').map(x => x.trim()); Handy.ungelesen(n, +z, v); break; }
-      case 'zu': Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
+      case 'zu': { const nx = naechsterSichtbarer(); if (nx && nx.name === 'schwarz' && nx.arg !== 'schnitt') { const sw = $('#schwarz'); sw.style.transition = ''; sw.classList.remove('langsam'); sw.classList.add('an'); zeigeTextbox(false); } }   // ⚑17: erst (zügig) schwarz, dann Handy weg – das alte Bild taucht nicht mehr auf
+        Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
       case 'weg': Handy.weg(); await warte(.5); break;
       case 'her': Handy.fotozoomWeg(); Handy.her(); await warte(.5); break;
       case 'story': { zeigeTextbox(false); storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
@@ -9563,6 +10097,7 @@ const Spiel = (() => {
       case 'karussell': zeigeTextbox(false); await Handy.karussell(t[1]); break;
       case 'allesweg': zeigeTextbox(false); await Handy.allesWegwischen(NACHSCHUB); break;
       case 'livedrehen': await Handy.liveDrehen(t[1]); break;
+      case 'livebild': await Handy.liveBild(t[1], +t[2] || 0); break;
       case 'livesprich': await Handy.liveSprich(t[1], t[2], +t[3] || 2); break;
       case 'storys': zeigeTextbox(false); await Handy.storys(t.slice(1)); break;
       case 'feed': Handy.feed(); break;
@@ -9594,11 +10129,63 @@ const Spiel = (() => {
     });
     pruef(g); await warte(3); wahlEl.innerHTML = ''; welt.style.filter = ''; welt.style.transition = '';
   }
+  // Philip 29.11.: Übergang von Lynns „und?“ im Chat ins Restaurant. fliessend = Handy und Zimmer gehen zusammen langsam ins Schwarz,
+  // die Uhrzeit kommt, dahinter lädt das Restaurant schon und wird ohne Zwischenschwarz ganz hell; weiss = Swoosh, Weißblende, Szene aus dem Weiß
+  async function uebergangLynn(art) {
+    const sw = $('#schwarz'), hd = $('#handy'), k = $('#karte'), g = gen;
+    zeigeTextbox(false);
+    if (art === 'weiss') {
+      const w = $('#weiss'); Ton.spiele('whoosh_kurz', { vol: 1 }); Ton.ausklingen(.5);
+      w.style.animation = 'none'; w.style.zIndex = 50; w.style.transition = 'opacity .45s ease-in'; void w.offsetWidth; w.style.opacity = '1';
+      await warte(.5); pruef(g); Handy.zu(); hd.style.visibility = 'hidden'; Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();
+      await zeigeBild('LD1', 'schnitt'); Ton.loop('restaurant', true); zeigeUhr();
+      await warte(.35); w.style.transition = 'opacity 1.8s ease-out'; w.style.opacity = '0';
+      await warte(1.9); w.style.transition = ''; w.style.zIndex = ''; w.style.animation = ''; w.style.opacity = ''; hd.style.visibility = '';
+      return;
+    }
+    // fliessend
+    Ton.ausklingen(3.2);
+    hd.style.transition = 'opacity 3s ease-in-out'; hd.style.opacity = '0';
+    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an');
+    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.transition = '';
+    Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
+    await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
+    // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
+    const hg = k.querySelector('.k-hg'), e = eintrag('LD1'); hg.style.backgroundImage = e && e.datei ? `url(${e.datei})` : 'none'; hg.style.filter = 'blur(10px) brightness(.62) saturate(.9)';   // Philip: Restaurant hinter der Uhrzeit schon gut zu ahnen
+    k.querySelector('.k-tag').textContent = 'Montag'; k.querySelector('.k-noch').textContent = '';
+    k.querySelector('.k-uhr').innerHTML = [...'19:30'].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('');
+    k.classList.remove('an', 'langsam', 'vorspann'); void k.offsetWidth; k.classList.add('langsam', 'an');
+    Ton.loop('restaurant', true);   // (kein langes loopLaut: eine laufende Rampe überdauert sonst ein schnelles „@loop restaurant aus“ → W08)
+    await warte(2.8); pruef(g);
+    // Das Bild lädt einfach weiter: Restaurant blendet unter der Karte ein, die Karte geht weg – kein Schwarz dazwischen
+    await zeigeBild('LD1', 'langsam');
+    k.style.transition = 'opacity 2.2s ease'; k.classList.remove('an', 'langsam');
+    await warte(2.3); k.style.transition = ''; hg.style.filter = '';
+  }
   async function titel(art) {
     const ti = $('#titel'), sp = ti.querySelector('span');
     let von = { x: 960, y: 900, s: .3 };
     if (art === 'blase') { const bl = [...document.querySelectorAll('#handy .msg .blase')].pop(); if (bl) { const r = bl.getBoundingClientRect(), rb = B.getBoundingClientRect(), sk = rb.width / 1920; von = { x: (r.left + r.width / 2 - rb.left) / sk, y: (r.top + r.height / 2 - rb.top) / sk, s: .22 }; } }
     sp.innerHTML = 'Du <i>verpasst</i> was'; sp.classList.remove('durch', 'zieh'); sp.style.transition = 'none'; sp.style.transform = `translate(${von.x - 960}px,${von.y - 540}px) scale(${von.s})`; sp.style.opacity = .9;
+    if (art === 'durchbild') {
+      // Philip 29.11.: Lynn-Ende – Titel groß über Lynns Lächeln (kein Schwarz vorher), wird durchgestrichen, die Endmusik setzt ein,
+      // dann wird das Bild ganz langsam dunkel; die Musik läuft in den Endbildschirm weiter
+      sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
+      zeigeTextbox(false); Ton.ausklingen && Ton.ausklingen(3);
+      const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 2s ease'; sw.style.opacity = '.28'; sw.classList.add('an');   // nur leicht abdunkeln, damit der Titel lesbar ist
+      welt.style.transition = 'visibility 0s 999s';
+      await warte(1.2);
+      sp.style.transition = 'opacity 1.8s ease'; sp.style.opacity = 1;
+      await warte(2.6);
+      Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();   // Raumton ist aus, Haken-Ton wieder hörbar
+      sp.classList.add('zieh'); Ton.spiele('haken', { vol: 1.1 }); await warte(.9);
+      await warte(1.2); if (!Ton.outroLauter(.57, 4)) Ton.outro('warm');
+      await warte(3.5);
+      sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
+      { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
+      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.transition = '';
+      await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
+    }
     if (art === 'durch') {
       // Lynn-Ende: Titel blendet ein, ein Rotstift streicht ihn durch, 2 s Stille, dann erst die Musik
       sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
@@ -9844,7 +10431,7 @@ const Spiel = (() => {
   return {
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { zeit, zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
+    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };
 })();
 
