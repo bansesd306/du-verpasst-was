@@ -270,7 +270,7 @@ const BILDER = {
   TV2:  { datei: "img/TV2.webp", text: "Tim mit erhobenem Finger: „Alle Wege führen nach –“ (V8)", stimmung: "party", figur: true },
   TVn:  { datei: "img/TVn.webp", text: "Tim lacht, ganz nah (V8)", stimmung: "party", figur: true },
   H36a: { datei: "img/H36a.webp", imHandy: "img/H36a_h.webp", text: "Hub, andere Leute, Lynn hinten auf dem Balkon (V8)", stimmung: "party" },
-  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
+  H36b: { datei: "img/H36b.webp", imHandy: "img/H36b_h.webp", posHandy: "80% 50%", text: "Hub, Paar auf der Tanzfläche, Lynn hinten (V8)", stimmung: "party" },
   // ---------- V8.8 (Bauliste J/A) ----------
   FEUER: { datei: "img/FEUER.webp", imHandy: "img/FEUER_h.webp", text: "Party Sekunden nach dem Feuerlöscher: leichter Pulvernebel, alle lachen, Balkon leer (Gemini, V8.8)", stimmung: "party" },
   LENA_FEGT: { datei: "img/LENA_FEGT.webp", imHandy: "img/LENA_FEGT_h.webp", text: "Ich-Sicht ~01:20: er hält die Schaufel, Lena fegt Konfetti (Gemini, V8.8)", stimmung: "party" },
