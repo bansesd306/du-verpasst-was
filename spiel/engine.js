@@ -982,7 +982,10 @@ const Spiel = (() => {
     const nb = naechstesBild(), ne = nb && eintrag(nb); hg.style.backgroundImage = ne && ne.datei ? `url(${ne.datei})` : 'none';
     tag.textContent = m ? m[1] : t; uhr.innerHTML = m ? [...m[2]].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('') : '';
     const zahl = m && m[4] ? +m[4] : null, einheit = m && m[5] ? m[5] : '';
-    noch.textContent = zahl !== null ? `Noch ${zahl} ${einheit}` : '';
+    // Gemini Samstag 5 (Philip 29.11.): zählt die Karte herunter, steht anfangs schon der alte Wert da (nicht erst der Zielwert, der dann hochspringt)
+    const zaehlt = zahl !== null && !schnell && letzterCountdown;
+    const vonWert = zaehlt ? (letzterCountdown.e === einheit ? letzterCountdown.z : zahl + (einheit.startsWith('Minute') ? 7 : 3)) : zahl;
+    noch.textContent = zahl !== null ? `Noch ${vonWert} ${einheit}` : '';
     const erste = ersteKarte && pc < labels['K1']; ersteKarte = false;   // V8.8 (G5): Vorspann nur am echten Anfang, nicht nach einem Sprung
     k.classList.remove('an', 'langsam'); void k.offsetWidth;
     if (erste && schnell) vz += 5.5;
@@ -991,8 +994,8 @@ const Spiel = (() => {
       Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
     }
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
-    if (zahl !== null && !schnell && letzterCountdown) {
-      const von = letzterCountdown && letzterCountdown.e === einheit ? letzterCountdown.z : zahl + (einheit.startsWith('Minute') ? 7 : 3);
+    if (zaehlt) {
+      const von = vonWert;
       const schritte = Math.max(1, Math.min(12, von - zahl));
       for (let i = 1; i <= schritte; i++) { noch.textContent = `Noch ${Math.round(von - (von - zahl) * i / schritte)} ${einheit}`; noch.classList.remove('tick'); void noch.offsetWidth; noch.classList.add('tick'); Ton.spiele('uhr', { dauer: .12, vol: .25 }); await warte(.09 + i * .012); }
     }

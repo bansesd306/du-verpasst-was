@@ -3563,9 +3563,10 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte .8
 @ton haken
 @uhr springe Sa 18:45
-@bild N31d langsam
+# Gemini Samstag 1 (Philip 29.11.): gleiche Ich-Sicht am Abend wie im Afterparty-Zweig, länger stehen lassen
+@bild K10P langsam
 @raum nacht
-@warte 1.2
+@warte 2.5
 @loop uhr aus
 -> SAMSTAGABEND
 
@@ -3601,10 +3602,13 @@ Ich leg das Handy weg. Zwei Tage noch.
   @handy zu
   … !2
 @sonst
-  @bild K10P schnitt
+  @bild K10P langsam
   @loop lampe an
   @karteikarten auto
+  # Gemini Samstag 2 (Philip 29.11.): Karteikarten erst laufen lassen, dann vibriert es, dann das Handy
+  @warte 1.5
   @ton bzzz
+  @warte 1
   @handy sperr
   @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 🎥 Video
   @warte 1.6
@@ -3636,7 +3640,14 @@ Ich leg das Handy weg. Zwei Tage noch.
 @sonst
   ~ Meine Entscheidung.
 @ende
+# Gemini Samstag 3 (Philip 29.11.): vom Schreibtisch ins Bett mit Zwischenbildern im gleichen Lampenlicht, dann Licht aus
+@uhr springe Sa 23:50
+@bild K10O langsam
+@warte 1.4
+@bild N1L langsam
+@warte 2
 @loop lampe aus
+@ton lichtschalter
 -> UEBER_SONNTAG
 
 # V8.9: Samstag → Sonntag nicht abrupt: Bett, Handy leuchtet, er dreht es um, schwarz, Uhr läuft, Regen
@@ -3646,6 +3657,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 # ⚑15 (Philip 28.11.): er liegt im Bett → Ich-Sicht aus dem Bett (N02D), nicht der Blick aufs Bett mit dem Handy darauf
 @bild N02D langsam
 @loop regen an
+# Gemini Samstag 3: Handy erst, wenn die Blende fertig ist
+@warte 2
 @handy sperr
 @warte 1.8
 @handy zu
