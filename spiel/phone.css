@@ -523,3 +523,58 @@
 @keyframes appSchrumpft{
   from{transform:none;clip-path:inset(0 0 0 0 round 52px);opacity:1}
   to{transform:translate(var(--dx),var(--dy)) scale(var(--s));clip-path:inset(var(--ci) 0 var(--ci) 0 round var(--cr))}}
+
+/* Philip 29.11.: fremde Insta-Beiträge im Feed (IG_ZUFALL in phone.js) – ca. 540×675 px */
+.ig-bild>.zp{display:flex;flex-direction:column;justify-content:center;padding:48px 44px;box-sizing:border-box;font-family:'Bricolage Grotesque',system-ui;overflow:hidden}
+.zp-fb,.zp-news,.zp-reise,.zp-pov,.zp-fit{color:#fff}
+.zp-ki{background:linear-gradient(160deg,#eef1ff,#dfe4ff);gap:18px;color:#1d2240}
+.zp-ki-t{font:800 38px/1.1 'Bricolage Grotesque';margin-bottom:10px}
+.zp-bl{max-width:78%;padding:16px 22px;border-radius:26px;font:500 28px/1.25 system-ui}
+.zp-bl.ich{align-self:flex-end;background:#4b6cff;color:#fff;border-bottom-right-radius:8px}
+.zp-bl.ki{align-self:flex-start;background:#fff;color:#1d2240;border-bottom-left-radius:8px;box-shadow:0 4px 14px rgba(40,50,120,.12)}
+.zp-tippt{display:flex;gap:8px;padding:20px 24px}.zp-tippt i{width:12px;height:12px;border-radius:50%;background:#9aa3c7;animation:zpPunkt 1.2s infinite}
+.zp-tippt i:nth-child(2){animation-delay:.2s}.zp-tippt i:nth-child(3){animation-delay:.4s}
+@keyframes zpPunkt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+.zp-fb{background:repeating-linear-gradient(90deg,#2e9a52 0 68px,#2a8c4b 68px 136px);align-items:center;text-align:center;gap:10px}
+.zp-fb-t{font:800 40px/1.15 'Bricolage Grotesque';text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.zp-fb-e{font-size:150px;line-height:1.1}
+.zp-fb-ball{position:absolute;right:40px;top:36px;font-size:60px;animation:zpBall 1.4s ease-in-out infinite}
+@keyframes zpBall{50%{transform:translateY(-40px) rotate(180deg)}}
+.zp-fb-s{font:700 20px system-ui;white-space:nowrap;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:10px}
+.zp-jura{background:#f6efe1 linear-gradient(#e7dcc6 1.5px,transparent 1.5px) 0 0/100% 44px;color:#2b2116;gap:16px}
+.zp-jura-a{font:700 38px/1.2 'Bricolage Grotesque'}.zp-jura-b{font:800 46px 'Bricolage Grotesque'}
+.zp-jura-e{font-size:120px;text-align:center}
+.zp-jura-p{position:absolute;right:-20px;top:-40px;font:800 260px/1 'Bricolage Grotesque';color:rgba(138,90,43,.13)}
+.zp-katze{background:radial-gradient(circle at 50% 35%,#ffe7c9,#f3c08f);color:#4a2c12;align-items:center;text-align:center;gap:6px}
+.zp-katze-e{font-size:210px;line-height:1;animation:zpWackel 3s ease-in-out infinite}
+@keyframes zpWackel{50%{transform:rotate(-6deg)}}
+.zp-katze-k{font:500 26px ui-monospace,monospace;background:#fff;padding:8px 16px;border-radius:8px;letter-spacing:1px}
+.zp-katze-t{font:800 36px/1.15 'Bricolage Grotesque';margin-top:16px}
+.zp-wort{background:#fffaf0;color:#2a2233;gap:10px}
+.zp-wort-k{font:700 22px system-ui;letter-spacing:4px;color:#9b6ad8}
+.zp-wort-w{font:800 110px/1 'Bricolage Grotesque';letter-spacing:-2px}
+.zp-wort-a{font:italic 400 26px Georgia,serif;color:#7a6f86}
+.zp-wort-d{font:500 34px/1.3 Georgia,serif;margin-top:14px;border-left:6px solid #9b6ad8;padding-left:20px}
+.zp-news{background:#121418;gap:20px;justify-content:flex-end}
+.zp-news-c{align-self:flex-start;font:800 22px system-ui;letter-spacing:3px;background:#d4282f;padding:8px 16px;border-radius:4px}
+.zp-news-t{font:800 46px/1.1 'Bricolage Grotesque'}
+.zp-news-q{font:400 28px/1.3 system-ui;color:#b9bec8}
+.zp-news-l{font:600 20px system-ui;color:#6c7380;margin-top:16px}
+.zp-essen{background:#f2fbf6;color:#174a37;align-items:center;text-align:center;gap:14px}
+.zp-essen-t{font:800 56px 'Bricolage Grotesque'}.zp-essen-e{font-size:76px;letter-spacing:8px}
+.zp-essen-l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zp-essen-l span{font:600 24px system-ui;background:#fff;border:2px solid #3aa17e;border-radius:30px;padding:8px 16px}
+.zp-essen-p{font:800 30px system-ui;color:#fff;background:#3aa17e;padding:10px 22px;border-radius:12px;transform:rotate(-3deg)}
+.zp-reise{background:linear-gradient(180deg,#ffb36b 0%,#ff7a45 45%,#7b3fa0 100%);align-items:flex-start;justify-content:flex-end;gap:8px}
+.zp-reise-s{position:absolute;left:50%;top:22%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 80px 30px rgba(255,214,140,.55)}
+.zp-reise-o{font:800 84px/1 'Bricolage Grotesque';letter-spacing:2px;position:relative}
+.zp-reise-p{font:800 52px 'Bricolage Grotesque';color:#ffe6a3;position:relative}
+.zp-reise-d{font:500 26px system-ui;position:relative}
+.zp-pov{background:#000;align-items:center;text-align:center;gap:24px}
+.zp-pov-t{font:800 42px/1.15 'Bricolage Grotesque'}
+.zp-pov-u{font:300 120px/1 system-ui;letter-spacing:2px;color:#ff5c5c;animation:zpBlink 1.6s steps(2) infinite}
+@keyframes zpBlink{50%{opacity:.35}}
+.zp-pov-e{font-size:90px}
+.zp-fit{background:linear-gradient(150deg,#2b0f2a,#c2489a);gap:16px}
+.zp-fit-d{font:800 64px 'Bricolage Grotesque';letter-spacing:1px}
+.zp-fit-e{position:absolute;right:40px;top:40px;font-size:110px}
+.zp-fit-l{display:flex;flex-direction:column;gap:12px}.zp-fit-l span{font:600 30px system-ui;background:rgba(255,255,255,.14);padding:12px 18px;border-radius:12px}

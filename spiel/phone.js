@@ -21,6 +21,20 @@ const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}
 const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['jonas.k', 'BALKON_AUSSEN', 1210, 'frische luft vor dem sturm 🌙'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
   ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
+// Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
+// [Name, Farbe, gesponsert, Bild-HTML, Text, Likes]
+const IG_ZUFALL = [
+  ['ki.alltag', '#4b6cff', 1, `<div class="zp zp-ki"><div class="zp-ki-t">Ich hab die KI gefragt …</div><div class="zp-bl ich">soll ich heute lernen oder auf die party?</div><div class="zp-bl ki">Klingt, als wüsstest du die Antwort schon. 🙂</div><div class="zp-bl ich">das ist keine antwort</div><div class="zp-bl ki zp-tippt"><i></i><i></i><i></i></div></div>`, 'KI als Lebensberatung? 🤖 Teil 3 morgen', 4182],
+  ['bolzplatz.memes', '#1f8a4c', 0, `<div class="zp zp-fb"><div class="zp-fb-t">Ich nach dem Ausgleich in der 90.+7 im Kreisliga-Derby:</div><div class="zp-fb-e">🏃‍♂️💨</div><div class="zp-fb-ball">⚽</div><div class="zp-fb-s">SV Hinterdorf 2:2 FC Vorstadt</div></div>`, 'kreisliga ist die wahre champions league 😤', 9311],
+  ['jura.memes', '#8a5a2b', 0, `<div class="zp zp-jura"><div class="zp-jura-a">Prof: „Das ist nicht examensrelevant.“</div><div class="zp-jura-b">Das Examen:</div><div class="zp-jura-e">👁️👄👁️</div><div class="zp-jura-p">§</div></div>`, '§ 119 sagt hallo 🙃 #jura #examen', 2207],
+  ['katzenalltag', '#e08a3c', 0, `<div class="zp zp-katze"><div class="zp-katze-e">🐈</div><div class="zp-katze-k">asdfghjklööööööö</div><div class="zp-katze-t">Er hat wieder den Schreibtisch übernommen.</div></div>`, 'home office mit kollege 🐈 #catsofinstagram', 15420],
+  ['wortdestages', '#2a2233', 0, `<div class="zp zp-wort"><div class="zp-wort-k">WORT DES TAGES</div><div class="zp-wort-w">FOMO</div><div class="zp-wort-a">[ˈfoːmo] · Nomen, die</div><div class="zp-wort-d">Die Angst, etwas zu verpassen, während man gerade etwas verpasst.</div></div>`, 'kennt ihr? 👀', 3876],
+  ['news.kompakt', '#d4282f', 0, `<div class="zp zp-news"><div class="zp-news-c">STUDIE</div><div class="zp-news-t">Junge Erwachsene entsperren ihr Handy über 80-mal am Tag</div><div class="zp-news-q">Im Schnitt alle 12 Minuten. Am häufigsten: ohne Grund.</div><div class="zp-news-l">news.kompakt</div></div>`, 'Wie oft schaust du drauf? 📱 Schreib’s in die Kommentare', 6034],
+  ['mealprep.max', '#3aa17e', 0, `<div class="zp zp-essen"><div class="zp-essen-t">5-Minuten-Bowl</div><div class="zp-essen-e">🥑 🍳 🍚 🌶️</div><div class="zp-essen-l"><span>Reis von gestern</span><span>2 Eier</span><span>½ Avocado</span><span>Chili-Crunch</span></div><div class="zp-essen-p">32 g Protein</div></div>`, 'faulste bowl der welt, schmeckt trotzdem 🔥', 1288],
+  ['reisefieber.de', '#ff7a45', 1, `<div class="zp zp-reise"><div class="zp-reise-s"></div><div class="zp-reise-o">LISSABON</div><div class="zp-reise-p">ab 39 €</div><div class="zp-reise-d">✈️ Fr – So · nur dieses Wochenende</div></div>`, 'wer kommt mit? 🇵🇹 #wochenendtrip', 742],
+  ['memes.ohne.kontext', '#111', 0, `<div class="zp zp-pov"><div class="zp-pov-t">POV: du sagst „nur noch eine Folge“</div><div class="zp-pov-u">03:12</div><div class="zp-pov-e">🫠</div></div>`, 'jeden. einzelnen. abend.', 28155],
+  ['lea.trainiert', '#c2489a', 0, `<div class="zp zp-fit"><div class="zp-fit-d">DAY 47 / 75</div><div class="zp-fit-e">💪</div><div class="zp-fit-l"><span>✅ kein Zucker</span><span>✅ 10.000 Schritte</span><span>❌ kein Handy vorm Schlafen</span></div></div>`, 'einer von drei ist doch gut oder 😅', 977],
+];
 const Handy = (() => {
   const el = document.getElementById('handy');
   const $ = s => el.querySelector(s);
@@ -786,9 +800,17 @@ const Handy = (() => {
       const storys = ['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'];
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
       let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
+      // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
+      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length;
+        return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild">${z[3]}</div>
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
+      if (posts.length < 2) h += zufall();
       posts.forEach((p, i) => { const likes = 37 + ((p[1].length * 97 + i * 53) % 260);
         h += `<div class="ig-post"><div class="ig-pk">${av(p[0], 'ring')}<div class="ig-pn"><b>${p[0]}</b></div>${IG.punkte}</div><div class="ig-bild">${Spiel.bildHTML(p[1], true)}</div>
-        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`; });
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`;
+        if (i % 2 === 1) h += zufall(); });
+      h += zufall() + zufall();
       r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },

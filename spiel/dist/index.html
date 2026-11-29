@@ -1209,6 +1209,61 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
   from{transform:none;clip-path:inset(0 0 0 0 round 52px);opacity:1}
   to{transform:translate(var(--dx),var(--dy)) scale(var(--s));clip-path:inset(var(--ci) 0 var(--ci) 0 round var(--cr))}}
 
+/* Philip 29.11.: fremde Insta-Beiträge im Feed (IG_ZUFALL in phone.js) – ca. 540×675 px */
+.ig-bild>.zp{display:flex;flex-direction:column;justify-content:center;padding:48px 44px;box-sizing:border-box;font-family:'Bricolage Grotesque',system-ui;overflow:hidden}
+.zp-fb,.zp-news,.zp-reise,.zp-pov,.zp-fit{color:#fff}
+.zp-ki{background:linear-gradient(160deg,#eef1ff,#dfe4ff);gap:18px;color:#1d2240}
+.zp-ki-t{font:800 38px/1.1 'Bricolage Grotesque';margin-bottom:10px}
+.zp-bl{max-width:78%;padding:16px 22px;border-radius:26px;font:500 28px/1.25 system-ui}
+.zp-bl.ich{align-self:flex-end;background:#4b6cff;color:#fff;border-bottom-right-radius:8px}
+.zp-bl.ki{align-self:flex-start;background:#fff;color:#1d2240;border-bottom-left-radius:8px;box-shadow:0 4px 14px rgba(40,50,120,.12)}
+.zp-tippt{display:flex;gap:8px;padding:20px 24px}.zp-tippt i{width:12px;height:12px;border-radius:50%;background:#9aa3c7;animation:zpPunkt 1.2s infinite}
+.zp-tippt i:nth-child(2){animation-delay:.2s}.zp-tippt i:nth-child(3){animation-delay:.4s}
+@keyframes zpPunkt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+.zp-fb{background:repeating-linear-gradient(90deg,#2e9a52 0 68px,#2a8c4b 68px 136px);align-items:center;text-align:center;gap:10px}
+.zp-fb-t{font:800 40px/1.15 'Bricolage Grotesque';text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.zp-fb-e{font-size:150px;line-height:1.1}
+.zp-fb-ball{position:absolute;right:40px;top:36px;font-size:60px;animation:zpBall 1.4s ease-in-out infinite}
+@keyframes zpBall{50%{transform:translateY(-40px) rotate(180deg)}}
+.zp-fb-s{font:700 20px system-ui;white-space:nowrap;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:10px}
+.zp-jura{background:#f6efe1 linear-gradient(#e7dcc6 1.5px,transparent 1.5px) 0 0/100% 44px;color:#2b2116;gap:16px}
+.zp-jura-a{font:700 38px/1.2 'Bricolage Grotesque'}.zp-jura-b{font:800 46px 'Bricolage Grotesque'}
+.zp-jura-e{font-size:120px;text-align:center}
+.zp-jura-p{position:absolute;right:-20px;top:-40px;font:800 260px/1 'Bricolage Grotesque';color:rgba(138,90,43,.13)}
+.zp-katze{background:radial-gradient(circle at 50% 35%,#ffe7c9,#f3c08f);color:#4a2c12;align-items:center;text-align:center;gap:6px}
+.zp-katze-e{font-size:210px;line-height:1;animation:zpWackel 3s ease-in-out infinite}
+@keyframes zpWackel{50%{transform:rotate(-6deg)}}
+.zp-katze-k{font:500 26px ui-monospace,monospace;background:#fff;padding:8px 16px;border-radius:8px;letter-spacing:1px}
+.zp-katze-t{font:800 36px/1.15 'Bricolage Grotesque';margin-top:16px}
+.zp-wort{background:#fffaf0;color:#2a2233;gap:10px}
+.zp-wort-k{font:700 22px system-ui;letter-spacing:4px;color:#9b6ad8}
+.zp-wort-w{font:800 110px/1 'Bricolage Grotesque';letter-spacing:-2px}
+.zp-wort-a{font:italic 400 26px Georgia,serif;color:#7a6f86}
+.zp-wort-d{font:500 34px/1.3 Georgia,serif;margin-top:14px;border-left:6px solid #9b6ad8;padding-left:20px}
+.zp-news{background:#121418;gap:20px;justify-content:flex-end}
+.zp-news-c{align-self:flex-start;font:800 22px system-ui;letter-spacing:3px;background:#d4282f;padding:8px 16px;border-radius:4px}
+.zp-news-t{font:800 46px/1.1 'Bricolage Grotesque'}
+.zp-news-q{font:400 28px/1.3 system-ui;color:#b9bec8}
+.zp-news-l{font:600 20px system-ui;color:#6c7380;margin-top:16px}
+.zp-essen{background:#f2fbf6;color:#174a37;align-items:center;text-align:center;gap:14px}
+.zp-essen-t{font:800 56px 'Bricolage Grotesque'}.zp-essen-e{font-size:76px;letter-spacing:8px}
+.zp-essen-l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zp-essen-l span{font:600 24px system-ui;background:#fff;border:2px solid #3aa17e;border-radius:30px;padding:8px 16px}
+.zp-essen-p{font:800 30px system-ui;color:#fff;background:#3aa17e;padding:10px 22px;border-radius:12px;transform:rotate(-3deg)}
+.zp-reise{background:linear-gradient(180deg,#ffb36b 0%,#ff7a45 45%,#7b3fa0 100%);align-items:flex-start;justify-content:flex-end;gap:8px}
+.zp-reise-s{position:absolute;left:50%;top:22%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:#ffe6a3;box-shadow:0 0 80px 30px rgba(255,214,140,.55)}
+.zp-reise-o{font:800 84px/1 'Bricolage Grotesque';letter-spacing:2px;position:relative}
+.zp-reise-p{font:800 52px 'Bricolage Grotesque';color:#ffe6a3;position:relative}
+.zp-reise-d{font:500 26px system-ui;position:relative}
+.zp-pov{background:#000;align-items:center;text-align:center;gap:24px}
+.zp-pov-t{font:800 42px/1.15 'Bricolage Grotesque'}
+.zp-pov-u{font:300 120px/1 system-ui;letter-spacing:2px;color:#ff5c5c;animation:zpBlink 1.6s steps(2) infinite}
+@keyframes zpBlink{50%{opacity:.35}}
+.zp-pov-e{font-size:90px}
+.zp-fit{background:linear-gradient(150deg,#2b0f2a,#c2489a);gap:16px}
+.zp-fit-d{font:800 64px 'Bricolage Grotesque';letter-spacing:1px}
+.zp-fit-e{position:absolute;right:40px;top:40px;font-size:110px}
+.zp-fit-l{display:flex;flex-direction:column;gap:12px}.zp-fit-l span{font:600 30px system-ui;background:rgba(255,255,255,.14);padding:12px 18px;border-radius:12px}
+
 #zimmer{
   --nacht:#0b1121;
   --kalt:#7fb0ff;
@@ -7177,6 +7232,20 @@ const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}
 const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['jonas.k', 'BALKON_AUSSEN', 1210, 'frische luft vor dem sturm 🌙'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
   ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
+// Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
+// [Name, Farbe, gesponsert, Bild-HTML, Text, Likes]
+const IG_ZUFALL = [
+  ['ki.alltag', '#4b6cff', 1, `<div class="zp zp-ki"><div class="zp-ki-t">Ich hab die KI gefragt …</div><div class="zp-bl ich">soll ich heute lernen oder auf die party?</div><div class="zp-bl ki">Klingt, als wüsstest du die Antwort schon. 🙂</div><div class="zp-bl ich">das ist keine antwort</div><div class="zp-bl ki zp-tippt"><i></i><i></i><i></i></div></div>`, 'KI als Lebensberatung? 🤖 Teil 3 morgen', 4182],
+  ['bolzplatz.memes', '#1f8a4c', 0, `<div class="zp zp-fb"><div class="zp-fb-t">Ich nach dem Ausgleich in der 90.+7 im Kreisliga-Derby:</div><div class="zp-fb-e">🏃‍♂️💨</div><div class="zp-fb-ball">⚽</div><div class="zp-fb-s">SV Hinterdorf 2:2 FC Vorstadt</div></div>`, 'kreisliga ist die wahre champions league 😤', 9311],
+  ['jura.memes', '#8a5a2b', 0, `<div class="zp zp-jura"><div class="zp-jura-a">Prof: „Das ist nicht examensrelevant.“</div><div class="zp-jura-b">Das Examen:</div><div class="zp-jura-e">👁️👄👁️</div><div class="zp-jura-p">§</div></div>`, '§ 119 sagt hallo 🙃 #jura #examen', 2207],
+  ['katzenalltag', '#e08a3c', 0, `<div class="zp zp-katze"><div class="zp-katze-e">🐈</div><div class="zp-katze-k">asdfghjklööööööö</div><div class="zp-katze-t">Er hat wieder den Schreibtisch übernommen.</div></div>`, 'home office mit kollege 🐈 #catsofinstagram', 15420],
+  ['wortdestages', '#2a2233', 0, `<div class="zp zp-wort"><div class="zp-wort-k">WORT DES TAGES</div><div class="zp-wort-w">FOMO</div><div class="zp-wort-a">[ˈfoːmo] · Nomen, die</div><div class="zp-wort-d">Die Angst, etwas zu verpassen, während man gerade etwas verpasst.</div></div>`, 'kennt ihr? 👀', 3876],
+  ['news.kompakt', '#d4282f', 0, `<div class="zp zp-news"><div class="zp-news-c">STUDIE</div><div class="zp-news-t">Junge Erwachsene entsperren ihr Handy über 80-mal am Tag</div><div class="zp-news-q">Im Schnitt alle 12 Minuten. Am häufigsten: ohne Grund.</div><div class="zp-news-l">news.kompakt</div></div>`, 'Wie oft schaust du drauf? 📱 Schreib’s in die Kommentare', 6034],
+  ['mealprep.max', '#3aa17e', 0, `<div class="zp zp-essen"><div class="zp-essen-t">5-Minuten-Bowl</div><div class="zp-essen-e">🥑 🍳 🍚 🌶️</div><div class="zp-essen-l"><span>Reis von gestern</span><span>2 Eier</span><span>½ Avocado</span><span>Chili-Crunch</span></div><div class="zp-essen-p">32 g Protein</div></div>`, 'faulste bowl der welt, schmeckt trotzdem 🔥', 1288],
+  ['reisefieber.de', '#ff7a45', 1, `<div class="zp zp-reise"><div class="zp-reise-s"></div><div class="zp-reise-o">LISSABON</div><div class="zp-reise-p">ab 39 €</div><div class="zp-reise-d">✈️ Fr – So · nur dieses Wochenende</div></div>`, 'wer kommt mit? 🇵🇹 #wochenendtrip', 742],
+  ['memes.ohne.kontext', '#111', 0, `<div class="zp zp-pov"><div class="zp-pov-t">POV: du sagst „nur noch eine Folge“</div><div class="zp-pov-u">03:12</div><div class="zp-pov-e">🫠</div></div>`, 'jeden. einzelnen. abend.', 28155],
+  ['lea.trainiert', '#c2489a', 0, `<div class="zp zp-fit"><div class="zp-fit-d">DAY 47 / 75</div><div class="zp-fit-e">💪</div><div class="zp-fit-l"><span>✅ kein Zucker</span><span>✅ 10.000 Schritte</span><span>❌ kein Handy vorm Schlafen</span></div></div>`, 'einer von drei ist doch gut oder 😅', 977],
+];
 const Handy = (() => {
   const el = document.getElementById('handy');
   const $ = s => el.querySelector(s);
@@ -7942,9 +8011,17 @@ const Handy = (() => {
       const storys = ['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'];
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
       let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
+      // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
+      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length;
+        return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild">${z[3]}</div>
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
+      if (posts.length < 2) h += zufall();
       posts.forEach((p, i) => { const likes = 37 + ((p[1].length * 97 + i * 53) % 260);
         h += `<div class="ig-post"><div class="ig-pk">${av(p[0], 'ring')}<div class="ig-pn"><b>${p[0]}</b></div>${IG.punkte}</div><div class="ig-bild">${Spiel.bildHTML(p[1], true)}</div>
-        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`; });
+        <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`;
+        if (i % 2 === 1) h += zufall(); });
+      h += zufall() + zufall();
       r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
@@ -8992,10 +9069,8 @@ const Spiel = (() => {
     if (/^fahrt-(rein|raus|links|rechts)$/.test(modus)) { huelle.classList.add(modus); if (e.fahrtZiel) huelle.style.transformOrigin = e.fahrtZiel[0] * 100 + '% ' + e.fahrtZiel[1] * 100 + '%'; }   // V8.8 (G49): kein Schwenk auf Nahaufnahmen
     if (modus === 'dunkel') innen.querySelectorAll('img,.ph').forEach(x => x.classList.add(e.fensterLichter ? 'f-nachtaus' : 'f-dunkel'));   // V8.9: Fensterblick nachts heller, Lichter gegenüber aus
     huelle.appendChild(innen); neu.appendChild(huelle);
-    // Gemini-Prüfung 28.11. (Punkt 4): Lynn Totale ↔ Nahaufnahme nie überblenden (sonst zwei Köpfe), sondern schneiden – Textbox bleibt
-    const LYNN_NAH = ['N14c', 'N14d', 'N14w', 'N14wz', 'LNS', 'LNSt', 'LNSl1', 'LNSl2', 'LNSn', 'LNSe'], lynnBild = c => /^(N14|LNS)/.test(c) && BILDER[c] && BILDER[c].stimmung === 'balkon';
-    const einstellungsSchnitt = aktBild && lynnBild(aktBild.code) && lynnBild(code) && LYNN_NAH.includes(aktBild.code) !== LYNN_NAH.includes(code);
-    const dauer = einstellungsSchnitt ? 0 : modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .85 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .95 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
+    // (Gemini-Prüfung 28.11. Punkt 4 – Schnitt statt Überblenden Totale↔Nahaufnahme – auf Philips Wunsch wieder zurück: Überblenden ist ihm lieber)
+    const dauer = modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .85 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .95 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
     neu.style.transition = `opacity ${dauer}s ease`;
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
