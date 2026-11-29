@@ -60,9 +60,10 @@ def blatt():
     im = original('N25B'); a = np.asarray(im).astype(np.float32) / 255
     raum = np.asarray(original('N25')).astype(np.float32) / 255
     # Helligkeit und Farbstich Richtung Raum: Mittelwerte je Kanal halb angleichen, Lichter etwas runter
-    ziel = a.mean((0, 1)) * .5 + raum.mean((0, 1)) * .5
+    # Philip 29.11.: neues leeres Blatt von Gemini, eher hell – Farbton ganz auf den Raum (blauer), etwas heller als der Raum
+    rm = raum.mean((0, 1)); ziel = rm / rm.mean() * a.mean() * .72
     a = a * (ziel / a.mean((0, 1)))
-    a = np.clip(a, 0, 1) ** 1.08 * .93
+    a = np.clip(a, 0, 1) ** 1.08 * .97
     speichern(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)), 'N25B')
     print('N25B', 'vorher', np.asarray(original('N25B')).mean((0, 1)).round(1), 'Raum', (raum.mean((0, 1)) * 255).round(1), 'nachher', (np.clip(a, 0, 1).mean((0, 1)) * 255).round(1))
 
