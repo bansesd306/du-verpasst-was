@@ -16,6 +16,22 @@ Spielwege: A = Lernweg, B = Prokrastinierweg, C = Party/Lynn-Weg (Bezeichnungen 
 
 ---
 
+# NEU 29.11.2026 NACHTS – Philips 4 neue ⚑ + gesprochene Wünsche (Zweig claude/project-thread-2z33yw)
+
+| Nr | Meldung | Behebung | Beweis | Status |
+|---|---|---|---|---|
+| ⚑1 | Pause nach „Und bestimmt nicht nur wild.“ | `… !2` vor den Lynn-Gedanken (lynn=="gm") | – | BEHOBEN |
+| ⚑2/6 | Insta-Story vom Sperrbildschirm/Banner direkt | `phone.js story()`: Meldung/Banner angetippt → Story ohne Homescreen-Animation (`direktVonSperr`) | – | BEHOBEN |
+| ⚑3 | Sonntag-Zeitraffer: gleiches Licht, er verschwindet | Kein leeres Freitagszimmer N31b mehr; Nachmittag/Abend Ich-Sicht TAG1 → K10P (sehrlangsam), Uhr läuft, dann SO1d; Weg B ohne Schwarz | Bildfolge `/tmp/claude-0/so` | BEHOBEN |
+| ⚑4/7 | Story-Ringe in Insta | Leiste zeigt Ringe nur bei Storys, grau wenn gesehen; Antippen = Story, rechts weiter/links zurück (`Handy.storySelbst/storyBlaettern`); selbst geöffneter Feed rollt nicht | Playwright-Test | BEHOBEN |
+| 11 | Chat vom Sperrbildschirm über Homescreen | `chat()` vom Sperrbildschirm direkt, ohne Animation | Bildfolge | BEHOBEN |
+| F | Flashback-Rand bleibt auf Schwarz / Bild „nochmal“ | traum aus mit dem Schwarz; „Ja.“ im Schwarz, dann N34ZA + Vorstellungsrand zusammen | Bildfolge `/tmp/claude-0/fl` | BEHOBEN |
+| R | Übergang ins Restaurant | `@uebergang_lynn fliessend|weiss` (Schalter `LYNN_UEBERGANG`), „Und?“ steht schon da (`@sofort`) | Demos in Projektordner `demos/` | GEBAUT, Philip wählt |
+| T | Titel über Lynns Lächeln | `@titel durchbild` | Bildfolge | BEHOBEN |
+| M | Lynn-Mund zu breit / Schwester-Geschichte ohne Blinzeln/Mund | Gemini-Bilder *_mund (`proc/v99_lynnmund_neu.py`, alte Overlays in `quellen/vorher_v99/`), Blinzeln LNS*zz (`proc/v98_lns_blinzeln.py`, seltener/langsamer) | Kontaktbogen | BEHOBEN |
+
+---
+
 # NEU 28.11.2026 SPÄTABENDS – Philips 20 ⚑-Meldungen (Test-Link v4)
 
 | ⚑ | Meldung (kurz) | Ursache / Behebung | Beweis | Status |

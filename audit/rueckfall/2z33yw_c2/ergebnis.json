@@ -1,0 +1,3765 @@
+{
+ "tabelle": [
+  [
+   "W01",
+   "GRÜN",
+   "Stumm-Menü/-Dialog der Gruppe blitzt bei keinem Chat-Öffnen auf; keine versteckte Handy-Ebene wird durch eine Animation sichtbar",
+   "",
+   0
+  ],
+  [
+   "W02",
+   "GRÜN",
+   "Stift-Rückblende: kein Lynn-Nahbild (N38c, N38n, LP6, LP10) – im Skript und beim Spielen",
+   "Bildfolge: N38a → N38b → LP2 → N38 → LP11 → LP3 → LP5 → LP7 → LP8 → LP9 → LP4 → LP3 → LP11 → N02 ",
+   0
+  ],
+  [
+   "W03",
+   "GRÜN",
+   "Tag↔Nacht-Wechsel und Zeitsprünge (≥ 1,5 h) nie als harter Schnitt: Schwarz/Karte dazwischen oder langsame Blende",
+   "",
+   0
+  ],
+  [
+   "W04",
+   "GRÜN",
+   "Nie dreimal Blinzeln innerhalb 1,5 s",
+   "",
+   0
+  ],
+  [
+   "W05",
+   "GRÜN",
+   "Lenas Live-Mund wechselt höchstens alle 0,56 s (vorher 0,28 s)",
+   "Lenas Live-Mund: 640 ms pro Phase ",
+   0
+  ],
+  [
+   "W06",
+   "GRÜN",
+   "Handy in der Hand → im Bild liegt es nicht noch sichtbar (Bett/Tisch)",
+   "",
+   0
+  ],
+  [
+   "W07",
+   "GRÜN",
+   "Uhr ab 20:00 oder vor 06:00 → kein Tag-Bild",
+   "",
+   0
+  ],
+  [
+   "W08",
+   "GRÜN",
+   "Nie dieselbe Musik doppelt, nie zwei Musikstücke länger als 3 s übereinander",
+   "",
+   0
+  ],
+  [
+   "W09",
+   "ROT",
+   "Wie WhatsApp: Handy stumm → kein Meldeton; im offenen Chat kein Meldeton; am Sperrbildschirm, in der Chatliste und in anderen Apps kommt ein Meldeton",
+   "Meldetöne mit Handy in der Hand: Sperrbildschirm 0×, Chatliste/andere Apps 7× (alle Wege) am Sperrbildschirm kam nie ein Meldeton [-]",
+   1
+  ],
+  [
+   "W10",
+   "GRÜN",
+   "Akku Montag 06:40 ≥ 95 % (lädt über Nacht)",
+   "Akku Mo 06:40 = 100 % ",
+   0
+  ],
+  [
+   "W11",
+   "GRÜN",
+   "Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett",
+   "So 09:00 Weg B/Afterparty: erstes Bild SO1a (Schreibtisch) ",
+   0
+  ],
+  [
+   "W12",
+   "GRÜN",
+   "Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle",
+   "21 in der Liste, 21 vergeben, 21 mit Symbol ",
+   0
+  ],
+  [
+   "G01",
+   "GRÜN",
+   "Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm",
+   "0 Stellen ",
+   0
+  ],
+  [
+   "DATEIEN",
+   "GRÜN",
+   "Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)",
+   "0 Probleme ",
+   0
+  ],
+  [
+   "H26",
+   "GRÜN",
+   "Die Uhr läuft nie rückwärts (23:51 → 23:50)",
+   "",
+   0
+  ],
+  [
+   "H30",
+   "ROT",
+   "Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler",
+   "nie besucht: S4_LIVE_LOESCHEN [-]",
+   1
+  ],
+  [
+   "H05",
+   "GRÜN",
+   "In Gruppen-Chats bleiben die Haken grau",
+   "",
+   0
+  ],
+  [
+   "H32",
+   "GRÜN",
+   "Kein Erzähltext zweimal auf demselben Weg (C5: nach „Umdrehen“ → „Doch hin“ kam der Laufweg doppelt)",
+   "",
+   0
+  ],
+  [
+   "H25",
+   "GRÜN",
+   "Story-Herz ist bei jeder neuen Story wieder leer",
+   "",
+   0
+  ],
+  [
+   "JS",
+   "GRÜN",
+   "Keine JavaScript-Fehler, kein Hänger, jeder Weg kommt bis zum Abzeichen-Bildschirm",
+   "",
+   0
+  ]
+ ],
+ "funde": {
+  "W01": [],
+  "W02": [],
+  "W03": [],
+  "W04": [],
+  "W05": [],
+  "W06": [],
+  "W07": [],
+  "W08": [],
+  "W09": [
+   {
+    "weg": "-",
+    "text": "am Sperrbildschirm kam nie ein Meldeton"
+   }
+  ],
+  "W10": [],
+  "W11": [],
+  "W12": [],
+  "G01": [],
+  "DATEIEN": [],
+  "H26": [],
+  "H30": [
+   {
+    "weg": "-",
+    "text": "nie besucht: S4_LIVE_LOESCHEN"
+   }
+  ],
+  "H05": [],
+  "H32": [],
+  "H25": [],
+  "JS": []
+ },
+ "ergebnis": {
+  "statisch_skript": {
+   "W02": [
+    true,
+    "Bildfolge: N38a → N38b → LP2 → N38 → LP11 → LP3 → LP5 → LP7 → LP8 → LP9 → LP4 → LP3 → LP11 → N02"
+   ],
+   "W12": [
+    true,
+    "21 in der Liste, 21 vergeben, 21 mit Symbol"
+   ],
+   "W11": [
+    true,
+    "So 09:00 Weg B/Afterparty: erstes Bild SO1a (Schreibtisch)"
+   ],
+   "G01": [
+    true,
+    "0 Stellen"
+   ],
+   "DATEIEN": [
+    true,
+    "0 Probleme"
+   ]
+  },
+  "statisch_browser": {
+   "W10": [
+    true,
+    "Akku Mo 06:40 = 100 %"
+   ],
+   "W05": [
+    true,
+    "Lenas Live-Mund: 640 ms pro Phase"
+   ],
+   "W09": [
+    true,
+    "Meldetöne mit Handy in der Hand: Sperrbildschirm 0×, Chatliste/andere Apps 7× (alle Wege)"
+   ]
+  },
+  "wege": {
+   "C2_gluecklich": {
+    "ok": true,
+    "pfad": "C → Tanzfläche + Balkon → Gar nicht gemerkt → Montagabend",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Tanzfläche.",
+     "Mittanzen.",
+     "Handy checken.",
+     "Balkon.",
+     "Ignorieren.",
+     "Ignorieren.",
+     "Stecken lassen.",
+     "Gute Nacht sagen.",
+     "Gute Nacht sagen.",
+     "Lynn, willst du mich heiraten?",
+     "Handy weglegen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Augen zu."
+    ],
+    "v": [],
+    "z": {
+     "blinzeln": 4,
+     "B22 K10P": 2
+    },
+    "frames": 3768,
+    "toene": 374,
+    "sperrTon": 0,
+    "appTon": 4,
+    "fehler": "",
+    "ev": 252,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "TANZ",
+     "TANZ_MIT",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_IGN1",
+     "GM_START",
+     "GM_UHR",
+     "GM_STECKEN",
+     "GM_HEIRAT",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "ENDE_LYNN",
+     "ENDE"
+    ],
+    "tz": [
+     [
+      143,
+      "Seit zehn Uhr morgens sitze ich hier."
+     ],
+     [
+      146,
+      "… Okay. Seit zehn Uhr morgens bin ich wach."
+     ],
+     [
+      147,
+      "… Aber seit einer Stunde läuft’s."
+     ],
+     [
+      149,
+      "Und das Verrückte ist: Ich versteh’s langsam."
+     ],
+     [
+      150,
+      "Deliktsrecht. Ergibt plötzlich alles Sinn."
+     ],
+     [
+      154,
+      "„A schießt im Hinterhof einen Ball gegen das Küchenfenster von B. Die Scheibe ze"
+     ],
+     [
+      157,
+      "Fremdes Eigentum verletzt. Check."
+     ],
+     [
+      158,
+      "Durch sein Handeln. Kausal. Check."
+     ],
+     [
+      159,
+      "Rechtswidrig. Fahrlässig. Check, check."
+     ],
+     [
+      161,
+      "Schaden: eine Scheibe."
+     ],
+     [
+      162,
+      "§ 823 Absatz 1."
+     ],
+     [
+      163,
+      "…"
+     ],
+     [
+      164,
+      "Ha."
+     ],
+     [
+      165,
+      "Ich musste nicht mal nachschauen."
+     ],
+     [
+      166,
+      "Ich glaub wirklich, diesmal wird’s was."
+     ],
+     [
+      167,
+      "Es macht fast schon Spaß."
+     ],
+     [
+      168,
+      "Ja. Natürlich macht es Spaß. Ich könnte mir nichts Besseres vorstellen."
+     ],
+     [
+      169,
+      "…"
+     ],
+     [
+      172,
+      "Der erste Versuch war schon lustig."
+     ],
+     [
+      174,
+      "Beim zweiten konnte ich mich gar nicht mehr einkriegen vor Lachen."
+     ],
+     [
+      175,
+      "Besonders nach dem Ergebnis."
+     ],
+     [
+      177,
+      "…"
+     ],
+     [
+      179,
+      "…"
+     ],
+     [
+      180,
+      "~ Zeit."
+     ],
+     [
+      181,
+      "~ Kausalität."
+     ],
+     [
+      182,
+      "~ Partys."
+     ],
+     [
+      183,
+      "Irgendwas war halt immer."
+     ],
+     [
+      184,
+      "Aber klar."
+     ],
+     [
+      185,
+      "Alle guten Dinge sind drei."
+     ],
+     [
+      186,
+      "…"
+     ],
+     [
+      187,
+      "Wer’s glaubt."
+     ],
+     [
+      189,
+      "…"
+     ],
+     [
+      191,
+      "Fast drei Jahre Studium. Alles hängt an Montag."
+     ],
+     [
+      193,
+      "…"
+     ],
+     [
+      195,
+      "…"
+     ],
+     [
+      197,
+      "Zehn Minuten Pause. Hab ich mir verdient."
+     ],
+     [
+      216,
+      "Na gut. Zehn Minuten."
+     ],
+     [
+      242,
+      "Das war vor einer Stunde."
+     ],
+     [
+      248,
+      "Bzzz."
+     ],
+     [
+      250,
+      "Jonas."
+     ],
+     [
+      251,
+      "Mein bester Freund. Manchmal zumindest."
+     ],
+     [
+      252,
+      "Seit der Fünften. Nach beiden 5,0ern stand er mit Pizza vor meiner Tür. Ungefrag"
+     ],
+     [
+      253,
+      "Der hält es halt nicht lange ohne seine große Liebe aus."
+     ],
+     [
+      265,
+      "…"
+     ],
+     [
+      270,
+      "Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf."
+     ],
+     [
+      272,
+      "Hinter mir: das Fenster."
+     ],
+     [
+      276,
+      "Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus."
+     ],
+     [
+      281,
+      "Jonas ist natürlich schon da. Roter Becher."
+     ],
+     [
+      282,
+      "An der Küchentür …"
+     ],
+     [
+      284,
+      "…"
+     ],
+     [
+      285,
+      "Ist sie das wirklich?"
+     ],
+     [
+      286,
+      "Lynn."
+     ],
+     [
+      298,
+      "~ Wieder perfekt vorbereitet."
+     ],
+     [
+      299,
+      "~ Gesprächsführung. Ausgerechnet."
+     ],
+     [
+      300,
+      "…"
+     ],
+     [
+      305,
+      "…"
+     ],
+     [
+      307,
+      "…"
+     ],
+     [
+      313,
+      "Lynn: „Behalt ihn.“"
+     ],
+     [
+      314,
+      "…"
+     ],
+     [
+      315,
+      "Die Frau muss wirklich viel von mir halten."
+     ],
+     [
+      316,
+      "… Der hat sogar einen Laserpointer."
+     ],
+     [
+      326,
+      "…"
+     ],
+     [
+      328,
+      "Lynn: „Pass auf. Gleich isser wieder weg.“"
+     ],
+     [
+      329,
+      "Ich: „Schenkung ist Schenkung.“"
+     ],
+     [
+      331,
+      "Lynn: „Spar dir deine Jura-Scheiße.“"
+     ],
+     [
+      334,
+      "…"
+     ],
+     [
+      336,
+      "…"
+     ],
+     [
+      337,
+      "Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“"
+     ],
+     [
+      345,
+      "…"
+     ],
+     [
+      1245,
+      "Ich zieh das Shirt aus, das ich seit heute Mittag anhab."
+     ],
+     [
+      1248,
+      "Das schwarze. Nein. Das andere."
+     ],
+     [
+      1250,
+      "Passt. Glaub ich."
+     ],
+     [
+      1252,
+      "Schlüssel. Handy. Akku 34 %."
+     ],
+     [
+      1253,
+      "Ich dreh mich nochmal um."
+     ],
+     [
+      1256,
+      "…"
+     ],
+     [
+      1257,
+      "Wenn ich diesmal nicht bestehe …"
+     ],
+     [
+      1258,
+      "…"
+     ],
+     [
+      1289,
+      "…"
+     ],
+     [
+      1295,
+      "Kalt. Die Luft riecht nach nassem Laub."
+     ],
+     [
+      1317,
+      "~ Ich hör schon die Musik."
+     ],
+     [
+      1332,
+      "Hm."
+     ],
+     [
+      1333,
+      "…"
+     ],
+     [
+      1334,
+      "~ Vielleicht stehen schon alle in ihren Gruppen."
+     ],
+     [
+      1345,
+      "Alter, singt der schief."
+     ],
+     [
+      1346,
+      "…"
+     ],
+     [
+      1347,
+      "~ Ich glaub, ich dreh doch wieder um."
+     ],
+     [
+      1373,
+      "~ …"
+     ],
+     [
+      1374,
+      "…"
+     ],
+     [
+      1382,
+      "Die Bässe gehen bis auf die Treppe."
+     ],
+     [
+      1482,
+      "Oh Mann …"
+     ],
+     [
+      1483,
+      "…"
+     ],
+     [
+      1484,
+      "Jonas hat nicht zu viel versprochen."
+     ],
+     [
+      1489,
+      "Jonas: „NA ALSO!“"
+     ],
+     [
+      1496,
+      "Laut. Warm."
+     ],
+     [
+      1497,
+      "Lena drückt mir einen Becher in die Hand."
+     ],
+     [
+      1500,
+      "…"
+     ],
+     [
+      1748,
+      "Mia: „Sag was für die Story.“"
+     ],
+     [
+      1749,
+      "Ich: „Was denn?“"
+     ],
+     [
+      1751,
+      "Mia: „Egal. Ist eh schon gepostet.“"
+     ],
+     [
+      1754,
+      "Ich: „Wow. Wie nett.“"
+     ],
+     [
+      1755,
+      "…"
+     ],
+     [
+      1757,
+      "Mia: „Ich war heute schon auf drei Partys.“"
+     ],
+     [
+      1758,
+      "Ich: „Gleichzeitig?“"
+     ],
+     [
+      1759,
+      "Mia: „Story-mäßig, ja.“"
+     ],
+     [
+      1761,
+      "Ich: „Warum drei?“"
+     ],
+     [
+      1763,
+      "Mia: „Falls eine scheiße ist.“"
+     ],
+     [
+      1764,
+      "…"
+     ],
+     [
+      1765,
+      "Mia: „Meistens sind’s dann alle.“"
+     ],
+     [
+      1767,
+      "Mia: „Bist du nicht der Jura-Typ …“"
+     ],
+     [
+      1768,
+      "Ich: „Kommt drauf an, wer fragt.“"
+     ],
+     [
+      1771,
+      "Mia: „Is doch so’n Juristensatz.“"
+     ],
+     [
+      1772,
+      "Ich: „Kommt drauf an.“"
+     ],
+     [
+      1776,
+      "Mia: „Wo warst du vorher?“"
+     ],
+     [
+      1777,
+      "Ich: „Zu Hause.“"
+     ],
+     [
+      1778,
+      "Mia: „Allein?“"
+     ],
+     [
+      1779,
+      "Ich: „Mit Schuldrecht.“"
+     ],
+     [
+      1782,
+      "Mia: „Klingt nach einem, der dich ghostet.“"
+     ],
+     [
+      1783,
+      "Ich: „Zweimal schon.“"
+     ],
+     [
+      1785,
+      "Mia: „Typisch.“"
+     ],
+     [
+      1787,
+      "Mia: „Und du rennst ihm trotzdem hinterher.“"
+     ],
+     [
+      1788,
+      "Ich: „Was bleibt mir übrig?“"
+     ],
+     [
+      1789,
+      "Ich: „Montag. Dritter Versuch.“"
+     ],
+     [
+      1790,
+      "…"
+     ],
+     [
+      1791,
+      "Mia: „Würd mir stinken.“"
+     ],
+     [
+      1793,
+      "Mia: „Kannst du mich verklagen? Bitte.“"
+     ],
+     [
+      1794,
+      "Ich: „Wofür?“"
+     ],
+     [
+      1796,
+      "Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“"
+     ],
+     [
+      1801,
+      "Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“"
+     ],
+     [
+      1802,
+      "Ich: „Nicht ohne Standesamt.“"
+     ],
+     [
+      1804,
+      "Mia: „Dann ist ja gut.“"
+     ],
+     [
+      1808,
+      "Ich: „Muss ich mir Sorgen machen?“"
+     ],
+     [
+      1810,
+      "Mia: „Wieso Sorgen? Dass ich dich auch noch heirate?“"
+     ],
+     [
+      1811,
+      "Mia: „Vielleicht.“"
+     ],
+     [
+      1815,
+      "Mia: „Aber ist ja nicht bindend.“"
+     ],
+     [
+      1816,
+      "…"
+     ],
+     [
+      1817,
+      "Mia: „Zumindest nicht für mich.“"
+     ],
+     [
+      1818,
+      "Ich: „Und die drei ghostest du dann alle?“"
+     ],
+     [
+      1824,
+      "Mia: „Denkst du, ich mach sowas?“"
+     ],
+     [
+      1831,
+      "…"
+     ],
+     [
+      1834,
+      "Mia: „Ich geh halt immer zuerst.“"
+     ],
+     [
+      1847,
+      "Ich: „Alles okay?“"
+     ],
+     [
+      1853,
+      "Mia: „Klar.“"
+     ],
+     [
+      1862,
+      "Mia: „TIM! DAS IST MEIN LIED!“"
+     ],
+     [
+      1879,
+      "Ich tanze. Schlecht. Egal."
+     ],
+     [
+      1894,
+      "~ Fehlen nur die blauen Haare."
+     ],
+     [
+      1898,
+      "~ Hm."
+     ],
+     [
+      1899,
+      "…"
+     ],
+     [
+      1905,
+      "Mia: „So.“"
+     ],
+     [
+      1906,
+      "…"
+     ],
+     [
+      1907,
+      "Mia: „Party Nummer vieeer.“"
+     ],
+     [
+      1586,
+      "~ Ich bin doch hier."
+     ],
+     [
+      1588,
+      "Ich steck es wieder ein."
+     ],
+     [
+      1945,
+      "Lynn: „Du bist ja doch gekommen.“"
+     ],
+     [
+      1946,
+      "…"
+     ],
+     [
+      1947,
+      "Lynn: „Jetzt bin ich ’nen Zehner reicher.“"
+     ],
+     [
+      1948,
+      "Ich: „Ziemlich laut da drin.“"
+     ],
+     [
+      1949,
+      "Lynn: „Zu laut?“"
+     ],
+     [
+      1950,
+      "Ich: „Bisschen.“"
+     ],
+     [
+      1951,
+      "Lynn: „Geht mir auch so.“"
+     ],
+     [
+      1953,
+      "Lynn: „Und? … Wie geht’s meinem Heiligtum?“"
+     ],
+     [
+      1954,
+      "Ich: „Was?“"
+     ],
+     [
+      1957,
+      "Lynn: „Na, der Stift.“"
+     ],
+     [
+      1959,
+      "…"
+     ],
+     [
+      1960,
+      "Ich: „Ach so. Klar hab ich den noch.“"
+     ],
+     [
+      1962,
+      "Lynn: „Und? Schon alle vier Farben durch?“"
+     ],
+     [
+      1963,
+      "Ich: „Rot ist fast leer.“"
+     ],
+     [
+      1971,
+      "…"
+     ],
+     [
+      1972,
+      "Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“"
+     ],
+     [
+      2001,
+      "Lynn: „Aber gleich geht’s weiter. Ich darf ja nicht den unangenehmsten Moment de"
+     ],
+     [
+      2002,
+      "Ich: „Welchen?“"
+     ],
+     [
+      2003,
+      "Lynn: „Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“"
+     ],
+     [
+      2013,
+      "Ich: „Nee. Das sollte man nicht verpassen.“"
+     ],
+     [
+      2132,
+      "Lynn: „Jetzt verpass ich’s doch.“"
+     ],
+     [
+      2133,
+      "…"
+     ],
+     [
+      2135,
+      "Lynn: „Egal.“"
+     ],
+     [
+      2145,
+      "Bzzz. Nochmal."
+     ],
+     [
+      2151,
+      "Ich lass es."
+     ],
+     [
+      2160,
+      "…"
+     ],
+     [
+      2163,
+      "Lynn: „Drinnen erklärt Tim übrigens gerade schon wieder sein Krypto-Ding.“"
+     ],
+     [
+      2164,
+      "Ich: „Ist er schon Millionär?“"
+     ],
+     [
+      2165,
+      "Lynn: „Er sagt, über Nacht.“"
+     ],
+     [
+      2185,
+      "Irgendwann fragt sie, warum ich fast nicht gekommen wär."
+     ],
+     [
+      2186,
+      "Ich erzähl ihr vom dritten Versuch."
+     ],
+     [
+      2188,
+      "Lynn: „Dritter Versuch? Dann hast du ja zweimal nicht aufgegeben.“"
+     ],
+     [
+      2190,
+      "Lynn: „… Oder du bist einfach stur.“"
+     ],
+     [
+      2191,
+      "Ich: „Hartnäckig.“"
+     ],
+     [
+      2192,
+      "Lynn: „Hartnäckig? Du hast dich ja nicht mal getraut, mit mir zu reden.“"
+     ],
+     [
+      2194,
+      "Lynn: „Feigling.“"
+     ],
+     [
+      2195,
+      "Ich: „Hast du darauf auch gewettet?“"
+     ],
+     [
+      2197,
+      "Lynn: „Kein Kommentar.“"
+     ],
+     [
+      2205,
+      "Wir lachen beide."
+     ],
+     [
+      2208,
+      "Lynn: „Warte.“"
+     ],
+     [
+      2209,
+      "Lynn: „Dritter Versuch.“"
+     ],
+     [
+      2210,
+      "Lynn: „Wie viele hast du denn noch?“"
+     ],
+     [
+      2211,
+      "Ich: „Letzter.“"
+     ],
+     [
+      2214,
+      "…"
+     ],
+     [
+      2215,
+      "Lynn: „Oh.“"
+     ],
+     [
+      2216,
+      "…"
+     ],
+     [
+      2217,
+      "Lynn: „Und dann stehst du hier. Auf einem Balkon.“"
+     ],
+     [
+      2218,
+      "Ich: „Sieht so aus.“"
+     ],
+     [
+      2220,
+      "Lynn: „Bereust du’s?“"
+     ],
+     [
+      2221,
+      "…"
+     ],
+     [
+      2223,
+      "Ich: „Frag mich Montag.“"
+     ],
+     [
+      2224,
+      "…"
+     ],
+     [
+      2227,
+      "Sie dreht ihren Becher in der Hand."
+     ],
+     [
+      2228,
+      "Lynn: „Hm.“"
+     ],
+     [
+      2229,
+      "…"
+     ],
+     [
+      2231,
+      "Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“"
+     ],
+     [
+      2232,
+      "Lynn: „Erste Beziehung. Drei Jahre.“"
+     ],
+     [
+      2233,
+      "Ich: „Shit.“"
+     ],
+     [
+      2234,
+      "…"
+     ],
+     [
+      2236,
+      "Lynn: „Und ich hatte noch drei Kapitel.“"
+     ],
+     [
+      2237,
+      "…"
+     ],
+     [
+      2239,
+      "Lynn: „Sie hat die ganze Nacht geheult.“"
+     ],
+     [
+      2240,
+      "Lynn: „Was hätte ich machen sollen.“"
+     ],
+     [
+      2241,
+      "…"
+     ],
+     [
+      2243,
+      "Lynn: „Hättest sie hören müssen.“"
+     ],
+     [
+      2245,
+      "…"
+     ],
+     [
+      2246,
+      "Ich: „Kann ich mir vorstellen.“"
+     ],
+     [
+      2247,
+      "Lynn: „Alle anderen waren an dem Abend am See.“"
+     ],
+     [
+      2248,
+      "Lynn: „Hab ich erst am nächsten Morgen gesehen. Auf Insta.“"
+     ],
+     [
+      2249,
+      "…"
+     ],
+     [
+      2251,
+      "Lynn: „War mir egal.“"
+     ],
+     [
+      2252,
+      "Lynn: „Bestanden hab ich trotzdem. Knapp.“"
+     ],
+     [
+      2253,
+      "…"
+     ],
+     [
+      2254,
+      "Ich: „Okay. Und ich bin auf eine Party gegangen.“"
+     ],
+     [
+      2255,
+      "Ich: „Bisschen was anderes, oder?“"
+     ],
+     [
+      2257,
+      "Lynn: „Bisschen.“"
+     ],
+     [
+      2258,
+      "…"
+     ],
+     [
+      2260,
+      "Ich: „Ich hatte nur so ein Gefühl.“"
+     ],
+     [
+      2261,
+      "…"
+     ],
+     [
+      2262,
+      "Lynn: „Man verpasst immer irgendwas.“"
+     ],
+     [
+      2263,
+      "Ich: „Fragt sich nur, was.“"
+     ],
+     [
+      2265,
+      "Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“"
+     ],
+     [
+      2266,
+      "…"
+     ],
+     [
+      2267,
+      "Lynn: „… Naja.“"
+     ],
+     [
+      2268,
+      "…"
+     ],
+     [
+      2270,
+      "Tim: „Lynn! Wir gehen!“"
+     ],
+     [
+      2271,
+      "…"
+     ],
+     [
+      2274,
+      "Lynn: „Geht schon mal.“"
+     ],
+     [
+      2278,
+      "…"
+     ],
+     [
+      2288,
+      "Irgendwann sitzen wir auf dem Boden."
+     ],
+     [
+      2309,
+      "…"
+     ],
+     [
+      2342,
+      "Lynn: „Und … nach der Prüfung?“"
+     ],
+     [
+      2343,
+      "…"
+     ],
+     [
+      2344,
+      "Ich: „Hm?“"
+     ],
+     [
+      2346,
+      "…"
+     ],
+     [
+      2347,
+      "Lynn: „Schon was vor?“"
+     ],
+     [
+      2348,
+      "…"
+     ],
+     [
+      2349,
+      "Ich: „Kommt drauf an, wer fragt.“"
+     ],
+     [
+      2351,
+      "Lynn: „Ich frag.“"
+     ],
+     [
+      2352,
+      "…"
+     ],
+     [
+      2353,
+      "Lynn: „Montagabend?“"
+     ],
+     [
+      2354,
+      "Ich: „Montagabend.“"
+     ],
+     [
+      2357,
+      "…"
+     ],
+     [
+      2362,
+      "Lynn: „Entspann dich.“"
+     ],
+     [
+      2363,
+      "Lynn: „Höchstens beim zweiten Date.“"
+     ],
+     [
+      2366,
+      "…"
+     ],
+     [
+      2369,
+      "…"
+     ],
+     [
+      2372,
+      "Lynn: „Oh.“"
+     ],
+     [
+      2373,
+      "Lynn: „Alle weg.“"
+     ],
+     [
+      2378,
+      "~ Zwei?"
+     ],
+     [
+      2382,
+      "Drinnen fegt Lena schon Konfetti zusammen."
+     ],
+     [
+      2387,
+      "Zum Abschied umarmt sie mich."
+     ],
+     [
+      2802,
+      "…"
+     ],
+     [
+      2804,
+      "…"
+     ],
+     [
+      3060,
+      "…"
+     ],
+     [
+      3061,
+      "Ich bin auf keinem Foto."
+     ],
+     [
+      3063,
+      "…"
+     ],
+     [
+      3064,
+      "Egal."
+     ],
+     [
+      3065,
+      "…"
+     ],
+     [
+      3116,
+      "Mia."
+     ],
+     [
+      3118,
+      "… Ach du Scheiße."
+     ],
+     [
+      3119,
+      "Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt."
+     ],
+     [
+      3120,
+      "Unterhaltsam ist sie auf jeden Fall."
+     ],
+     [
+      3121,
+      "Und bestimmt nicht nur wild."
+     ],
+     [
+      3161,
+      "…"
+     ],
+     [
+      3162,
+      "Keine Ahnung, ob das heute schlau war."
+     ],
+     [
+      3163,
+      "Aber es fühlt sich verdammt gut an."
+     ],
+     [
+      3164,
+      "Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut"
+     ],
+     [
+      3165,
+      "Ich hör immer noch, wie sie über Tims Krypto-Ding lacht."
+     ],
+     [
+      3166,
+      "Ob sie auch noch lacht, wenn er morgen wirklich Millionär ist?"
+     ],
+     [
+      3167,
+      "Naja."
+     ],
+     [
+      3168,
+      "Manchmal fühlt sich ein Moment einfach unendlich an. Obwohl man weiß, dass er ir"
+     ],
+     [
+      3169,
+      "Aber vielleicht vergisst man eben genau das."
+     ],
+     [
+      3170,
+      "…"
+     ],
+     [
+      3171,
+      "Oder will es vergessen."
+     ],
+     [
+      3172,
+      "Und lässt es einfach zu."
+     ],
+     [
+      3173,
+      "Auf einmal war es zwei Uhr. Gar nicht gemerkt."
+     ],
+     [
+      3174,
+      "…"
+     ],
+     [
+      3175,
+      "Aber schön."
+     ],
+     [
+      3176,
+      "Ich glaub, heute hab ich mal nichts verpasst."
+     ],
+     [
+      3177,
+      "Egal, was draus wird. Daran werd ich mich erinnern."
+     ],
+     [
+      3178,
+      "Verdammte Scheiße, aber wenn’s nichts wird …"
+     ],
+     [
+      3179,
+      "…"
+     ],
+     [
+      3180,
+      "dann bleibt das unter uns."
+     ],
+     [
+      3181,
+      "Ich hab jetzt sogar ein bisschen mehr Bock zu lernen."
+     ],
+     [
+      3182,
+      "Und falls das alles schiefgeht …"
+     ],
+     [
+      3183,
+      "kommt Jonas wieder mit Pizza."
+     ],
+     [
+      3185,
+      "…"
+     ],
+     [
+      3214,
+      "…"
+     ],
+     [
+      3228,
+      "214 neue Nachrichten."
+     ],
+     [
+      3320,
+      "…"
+     ],
+     [
+      3330,
+      "~ Der linke ist meiner."
+     ],
+     [
+      3331,
+      "…"
+     ],
+     [
+      3524,
+      "Ich leg das Handy weg. Zwei Tage noch."
+     ],
+     [
+      3658,
+      "…"
+     ],
+     [
+      3659,
+      "~ Montag."
+     ],
+     [
+      3661,
+      "~ Letzter."
+     ],
+     [
+      3688,
+      "~ Ein Tag."
+     ],
+     [
+      3689,
+      "…"
+     ],
+     [
+      3690,
+      "~ Ein Tag reicht."
+     ],
+     [
+      3691,
+      "…"
+     ],
+     [
+      3692,
+      "~ Muss reichen."
+     ],
+     [
+      3756,
+      "~ Sonntag."
+     ],
+     [
+      3757,
+      "~ Keiner postet was."
+     ],
+     [
+      3758,
+      "~ Alle liegen im Bett und bereuen."
+     ],
+     [
+      3762,
+      "…"
+     ],
+     [
+      3763,
+      "~ Ruhe."
+     ],
+     [
+      3803,
+      "…"
+     ],
+     [
+      3805,
+      "„Lynn kauft bei V einen gebrauchten Laptop …“"
+     ],
+     [
+      3810,
+      "Check. Check. Check."
+     ],
+     [
+      3818,
+      "Es liegt da seit Mittag."
+     ],
+     [
+      3914,
+      "Ich krieg das hin."
+     ],
+     [
+      4057,
+      "~ Wie die letzten zwei Male."
+     ],
+     [
+      4061,
+      "…"
+     ],
+     [
+      4076,
+      "…"
+     ],
+     [
+      4077,
+      "~ … aus dem letzten Durchgang."
+     ],
+     [
+      4088,
+      "…"
+     ],
+     [
+      4092,
+      "…"
+     ],
+     [
+      4119,
+      "~ … Kenn ich. Das hab ich heute durch."
+     ],
+     [
+      4126,
+      "~ … Saldotheorie. Hatte ich auch."
+     ],
+     [
+      4134,
+      "~ … easy."
+     ],
+     [
+      4194,
+      "Wecker auf 6:30."
+     ],
+     [
+      4195,
+      "…"
+     ],
+     [
+      4196,
+      "Noch einer auf 6:35."
+     ],
+     [
+      4197,
+      "…"
+     ],
+     [
+      4198,
+      "Noch einer auf 6:40."
+     ],
+     [
+      4204,
+      "…"
+     ],
+     [
+      4208,
+      "Ich schau nur, wie spät es ist."
+     ],
+     [
+      4246,
+      "…"
+     ],
+     [
+      4251,
+      "~ Noch fünf Stunden."
+     ],
+     [
+      4253,
+      "~ Wenn ich jetzt einschlafe."
+     ],
+     [
+      4255,
+      "~ Letzter."
+     ],
+     [
+      4257,
+      "…"
+     ],
+     [
+      4300,
+      "~ Kaffee. Jacke. Los."
+     ],
+     [
+      4301,
+      "…"
+     ],
+     [
+      4338,
+      "…"
+     ],
+     [
+      4339,
+      "Hinter mir: „Kommt bestimmt Bereicherungsrecht.“"
+     ],
+     [
+      4344,
+      "~ Hab ich."
+     ],
+     [
+      4353,
+      "~ Ich les die Karteikarte von dem vor mir. Nichts bleibt hängen."
+     ],
+     [
+      4354,
+      "…"
+     ],
+     [
+      4355,
+      "~ Das wird was."
+     ],
+     [
+      4384,
+      "…"
+     ],
+     [
+      4386,
+      "Senner: „Bitte reinkommen.“"
+     ],
+     [
+      4395,
+      "Der Prüfungsraum ist still. Nur Papier und Stifte."
+     ],
+     [
+      4396,
+      "Aufgabe 1."
+     ],
+     [
+      4401,
+      "Blau."
+     ],
+     [
+      4404,
+      "„LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“"
+     ],
+     [
+      4430,
+      "Senner: „Noch zehn Minuten.“"
+     ],
+     [
+      4485,
+      "Fall drei. Halb."
+     ],
+     [
+      4487,
+      "…"
+     ],
+     [
+      4488,
+      "~ Eins und zwei sollten passen."
+     ],
+     [
+      4489,
+      "~ Wird schon."
+     ],
+     [
+      4491,
+      "~ Ich denk an zwei Uhr."
+     ],
+     [
+      4493,
+      "…"
+     ],
+     [
+      4536,
+      "…"
+     ],
+     [
+      4543,
+      "Zu Hause …"
+     ],
+     [
+      4544,
+      "…"
+     ],
+     [
+      4545,
+      "Endlich."
+     ],
+     [
+      4546,
+      "…"
+     ],
+     [
+      4547,
+      "Oh Mann."
+     ],
+     [
+      4548,
+      "Ich …"
+     ],
+     [
+      4558,
+      "… weiß nicht mal, wie’s gelaufen ist."
+     ],
+     [
+      4560,
+      "…"
+     ],
+     [
+      4561,
+      "Und jetzt wieder warten, bis –"
+     ],
+     [
+      4695,
+      "Lynn: „Und?“"
+     ],
+     [
+      4696,
+      "Ich: „Weiß ich in sechs Wochen.“"
+     ],
+     [
+      4697,
+      "Lynn: „Und gefühlt?“"
+     ],
+     [
+      4698,
+      "Ich: „Gefühlt hab ich an zwei Uhr gedacht.“"
+     ],
+     [
+      4699,
+      "Lynn: „Das kam bestimmt nicht dran.“"
+     ],
+     [
+      4702,
+      "…"
+     ],
+     [
+      4706,
+      "…"
+     ],
+     [
+      4708,
+      "Ich: „Worauf hattest du eigentlich gewettet? Freitag.“"
+     ],
+     [
+      4709,
+      "Lynn: „Dass du kommst.“"
+     ],
+     [
+      4710,
+      "Ich: „Und gegen wen?“"
+     ],
+     [
+      4712,
+      "Lynn: „Jonas.“"
+     ],
+     [
+      4713,
+      "…"
+     ],
+     [
+      4715,
+      "Lynn: „Ich glaub, der wollte verlieren.“"
+     ],
+     [
+      4717,
+      "Ich: „Du nicht.“"
+     ],
+     [
+      4718,
+      "…"
+     ],
+     [
+      4720,
+      "Lynn: „Ich wollt dir übrigens schreiben. Zweimal.“"
+     ],
+     [
+      4721,
+      "Ich: „Und?“"
+     ],
+     [
+      4723,
+      "Lynn: „Hab’s wieder gelöscht.“"
+     ],
+     [
+      4725,
+      "Ich: „… Kenn ich.“"
+     ],
+     [
+      4727,
+      "Lynn: „Und Freitag.“"
+     ],
+     [
+      4734,
+      "Lynn: „Auf dem Balkon.“"
+     ],
+     [
+      4735,
+      "…"
+     ],
+     [
+      4737,
+      "Lynn: „Denkst du, ich hab’s nicht gemerkt?“"
+     ],
+     [
+      4738,
+      "…"
+     ],
+     [
+      4739,
+      "Lynn: „Ich sag doch.“"
+     ],
+     [
+      4740,
+      "…"
+     ],
+     [
+      4742,
+      "…"
+     ],
+     [
+      4743,
+      "Lynn: „Feigling.“"
+     ],
+     [
+      4744,
+      "…"
+     ],
+     [
+      4749,
+      "Lynn: „Und …“"
+     ],
+     [
+      4750,
+      "…"
+     ],
+     [
+      4751,
+      "Lynn: „Traust du dich nächstes Mal?“"
+     ],
+     [
+      4752,
+      "…"
+     ],
+     [
+      4754,
+      "Ich: „Ja.“"
+     ],
+     [
+      4755,
+      "…"
+     ],
+     [
+      4769,
+      "…"
+     ],
+     [
+      4773,
+      "Lynn: „Unwichtig?“"
+     ],
+     [
+      4774,
+      "…"
+     ],
+     [
+      4776,
+      "Ich: „…“"
+     ],
+     [
+      4779,
+      "…"
+     ]
+    ],
+    "errs": [],
+    "sek": 96
+   },
+   "X5_selten_c": {
+    "ok": true,
+    "pfad": "C → Tanzfläche + Balkon → Gar nicht gemerkt → Montagabend",
+    "wahlen": [
+     "Handy liegen lassen.",
+     "okay. ich komm!",
+     "Senden.",
+     "Licht aus. Gehen.",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Nach vorne gehen",
+     "Reingehen.",
+     "Tanzfläche.",
+     "Mittanzen.",
+     "Handy checken.",
+     "Balkon.",
+     "Ignorieren.",
+     "Ignorieren.",
+     "Stecken lassen.",
+     "Gute Nacht sagen.",
+     "Gute Nacht sagen.",
+     "Lynn, willst du mich heiraten?",
+     "Handy weglegen.",
+     "Anschauen.",
+     "Scheiße.",
+     "Senden.",
+     "Story anschauen.",
+     "Liegen lassen.",
+     "Aufmachen.",
+     "Augen zu."
+    ],
+    "v": [],
+    "z": {
+     "blinzeln": 2,
+     "B22 K10P": 2
+    },
+    "frames": 3807,
+    "toene": 373,
+    "sperrTon": 0,
+    "appTon": 3,
+    "fehler": "",
+    "ev": 252,
+    "flog": [],
+    "besucht": [
+     "PROLOG",
+     "PROLOG_LIEGEN",
+     "K1",
+     "SEMINAR_FLASHBACK",
+     "S18_C",
+     "AUFBRUCH",
+     "AUFBRUCH_GEHEN",
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W4_REIN",
+     "PARTY_ANKUNFT",
+     "HUB",
+     "TANZ",
+     "TANZ_MIT",
+     "TANZ_SHOW",
+     "TANZ_ENDE",
+     "HUB_ZURUECK",
+     "HUB_HANDY",
+     "HUB_BEN",
+     "BALKON",
+     "BALKON_IGN1",
+     "GM_START",
+     "GM_UHR",
+     "GM_STECKEN",
+     "GM_HEIRAT",
+     "HEIMWEG",
+     "NACHT_PARTY",
+     "NP_WEG",
+     "MONOLOG",
+     "SAMSTAG",
+     "M4",
+     "M4_ANSCHAUEN",
+     "M4_DANACH",
+     "M5",
+     "M5_MIES",
+     "M5_LENA",
+     "SAMSTAGABEND",
+     "SA_STORY",
+     "SA_REST",
+     "UEBER_SONNTAG",
+     "SONNTAG",
+     "SO",
+     "SO4",
+     "SO4_LIEGEN",
+     "SO4_ENDE",
+     "SONNTAGNACHT",
+     "SN_AUF",
+     "SN_BETT",
+     "SN_UMDREHEN",
+     "SN_SCHLAF",
+     "EN2",
+     "MO_MORGEN",
+     "MONTAG",
+     "ENDE_TWIST",
+     "ENDE_LYNN",
+     "ENDE"
+    ],
+    "tz": [
+     [
+      143,
+      "Seit zehn Uhr morgens sitze ich hier."
+     ],
+     [
+      146,
+      "… Okay. Seit zehn Uhr morgens bin ich wach."
+     ],
+     [
+      147,
+      "… Aber seit einer Stunde läuft’s."
+     ],
+     [
+      149,
+      "Und das Verrückte ist: Ich versteh’s langsam."
+     ],
+     [
+      150,
+      "Deliktsrecht. Ergibt plötzlich alles Sinn."
+     ],
+     [
+      154,
+      "„A schießt im Hinterhof einen Ball gegen das Küchenfenster von B. Die Scheibe ze"
+     ],
+     [
+      157,
+      "Fremdes Eigentum verletzt. Check."
+     ],
+     [
+      158,
+      "Durch sein Handeln. Kausal. Check."
+     ],
+     [
+      159,
+      "Rechtswidrig. Fahrlässig. Check, check."
+     ],
+     [
+      161,
+      "Schaden: eine Scheibe."
+     ],
+     [
+      162,
+      "§ 823 Absatz 1."
+     ],
+     [
+      163,
+      "…"
+     ],
+     [
+      164,
+      "Ha."
+     ],
+     [
+      165,
+      "Ich musste nicht mal nachschauen."
+     ],
+     [
+      166,
+      "Ich glaub wirklich, diesmal wird’s was."
+     ],
+     [
+      167,
+      "Es macht fast schon Spaß."
+     ],
+     [
+      168,
+      "Ja. Natürlich macht es Spaß. Ich könnte mir nichts Besseres vorstellen."
+     ],
+     [
+      169,
+      "…"
+     ],
+     [
+      172,
+      "Der erste Versuch war schon lustig."
+     ],
+     [
+      174,
+      "Beim zweiten konnte ich mich gar nicht mehr einkriegen vor Lachen."
+     ],
+     [
+      175,
+      "Besonders nach dem Ergebnis."
+     ],
+     [
+      177,
+      "…"
+     ],
+     [
+      179,
+      "…"
+     ],
+     [
+      180,
+      "~ Zeit."
+     ],
+     [
+      181,
+      "~ Kausalität."
+     ],
+     [
+      182,
+      "~ Partys."
+     ],
+     [
+      183,
+      "Irgendwas war halt immer."
+     ],
+     [
+      184,
+      "Aber klar."
+     ],
+     [
+      185,
+      "Alle guten Dinge sind drei."
+     ],
+     [
+      186,
+      "…"
+     ],
+     [
+      187,
+      "Wer’s glaubt."
+     ],
+     [
+      189,
+      "…"
+     ],
+     [
+      191,
+      "Fast drei Jahre Studium. Alles hängt an Montag."
+     ],
+     [
+      193,
+      "…"
+     ],
+     [
+      195,
+      "…"
+     ],
+     [
+      197,
+      "Zehn Minuten Pause. Hab ich mir verdient."
+     ],
+     [
+      216,
+      "Na gut. Zehn Minuten."
+     ],
+     [
+      242,
+      "Das war vor einer Stunde."
+     ],
+     [
+      248,
+      "Bzzz."
+     ],
+     [
+      250,
+      "Jonas."
+     ],
+     [
+      251,
+      "Mein bester Freund. Manchmal zumindest."
+     ],
+     [
+      252,
+      "Seit der Fünften. Nach beiden 5,0ern stand er mit Pizza vor meiner Tür. Ungefrag"
+     ],
+     [
+      253,
+      "Der hält es halt nicht lange ohne seine große Liebe aus."
+     ],
+     [
+      265,
+      "…"
+     ],
+     [
+      270,
+      "Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf."
+     ],
+     [
+      272,
+      "Hinter mir: das Fenster."
+     ],
+     [
+      276,
+      "Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus."
+     ],
+     [
+      281,
+      "Jonas ist natürlich schon da. Roter Becher."
+     ],
+     [
+      282,
+      "An der Küchentür …"
+     ],
+     [
+      284,
+      "…"
+     ],
+     [
+      285,
+      "Ist sie das wirklich?"
+     ],
+     [
+      286,
+      "Lynn."
+     ],
+     [
+      298,
+      "~ Wieder perfekt vorbereitet."
+     ],
+     [
+      299,
+      "~ Gesprächsführung. Ausgerechnet."
+     ],
+     [
+      300,
+      "…"
+     ],
+     [
+      305,
+      "…"
+     ],
+     [
+      307,
+      "…"
+     ],
+     [
+      313,
+      "Lynn: „Behalt ihn.“"
+     ],
+     [
+      314,
+      "…"
+     ],
+     [
+      315,
+      "Die Frau muss wirklich viel von mir halten."
+     ],
+     [
+      316,
+      "… Der hat sogar einen Laserpointer."
+     ],
+     [
+      326,
+      "…"
+     ],
+     [
+      328,
+      "Lynn: „Pass auf. Gleich isser wieder weg.“"
+     ],
+     [
+      329,
+      "Ich: „Schenkung ist Schenkung.“"
+     ],
+     [
+      331,
+      "Lynn: „Spar dir deine Jura-Scheiße.“"
+     ],
+     [
+      334,
+      "…"
+     ],
+     [
+      336,
+      "…"
+     ],
+     [
+      337,
+      "Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“"
+     ],
+     [
+      345,
+      "…"
+     ],
+     [
+      1245,
+      "Ich zieh das Shirt aus, das ich seit heute Mittag anhab."
+     ],
+     [
+      1248,
+      "Das schwarze. Nein. Das andere."
+     ],
+     [
+      1250,
+      "Passt. Glaub ich."
+     ],
+     [
+      1252,
+      "Schlüssel. Handy. Akku 34 %."
+     ],
+     [
+      1253,
+      "Ich dreh mich nochmal um."
+     ],
+     [
+      1256,
+      "…"
+     ],
+     [
+      1257,
+      "Wenn ich diesmal nicht bestehe …"
+     ],
+     [
+      1258,
+      "…"
+     ],
+     [
+      1289,
+      "…"
+     ],
+     [
+      1295,
+      "Kalt. Die Luft riecht nach nassem Laub."
+     ],
+     [
+      1317,
+      "~ Ich hör schon die Musik."
+     ],
+     [
+      1332,
+      "Hm."
+     ],
+     [
+      1333,
+      "…"
+     ],
+     [
+      1334,
+      "~ Vielleicht stehen schon alle in ihren Gruppen."
+     ],
+     [
+      1345,
+      "Alter, singt der schief."
+     ],
+     [
+      1346,
+      "…"
+     ],
+     [
+      1347,
+      "~ Ich glaub, ich dreh doch wieder um."
+     ],
+     [
+      1373,
+      "~ …"
+     ],
+     [
+      1374,
+      "…"
+     ],
+     [
+      1382,
+      "Die Bässe gehen bis auf die Treppe."
+     ],
+     [
+      1482,
+      "Oh Mann …"
+     ],
+     [
+      1483,
+      "…"
+     ],
+     [
+      1484,
+      "Jonas hat nicht zu viel versprochen."
+     ],
+     [
+      1489,
+      "Jonas: „NA ALSO!“"
+     ],
+     [
+      1496,
+      "Laut. Warm."
+     ],
+     [
+      1497,
+      "Lena drückt mir einen Becher in die Hand."
+     ],
+     [
+      1500,
+      "…"
+     ],
+     [
+      1748,
+      "Mia: „Sag was für die Story.“"
+     ],
+     [
+      1749,
+      "Ich: „Was denn?“"
+     ],
+     [
+      1751,
+      "Mia: „Egal. Ist eh schon gepostet.“"
+     ],
+     [
+      1754,
+      "Ich: „Wow. Wie nett.“"
+     ],
+     [
+      1755,
+      "…"
+     ],
+     [
+      1757,
+      "Mia: „Ich war heute schon auf drei Partys.“"
+     ],
+     [
+      1758,
+      "Ich: „Gleichzeitig?“"
+     ],
+     [
+      1759,
+      "Mia: „Story-mäßig, ja.“"
+     ],
+     [
+      1761,
+      "Ich: „Warum drei?“"
+     ],
+     [
+      1763,
+      "Mia: „Falls eine scheiße ist.“"
+     ],
+     [
+      1764,
+      "…"
+     ],
+     [
+      1765,
+      "Mia: „Meistens sind’s dann alle.“"
+     ],
+     [
+      1767,
+      "Mia: „Bist du nicht der Jura-Typ …“"
+     ],
+     [
+      1768,
+      "Ich: „Kommt drauf an, wer fragt.“"
+     ],
+     [
+      1771,
+      "Mia: „Is doch so’n Juristensatz.“"
+     ],
+     [
+      1772,
+      "Ich: „Kommt drauf an.“"
+     ],
+     [
+      1776,
+      "Mia: „Wo warst du vorher?“"
+     ],
+     [
+      1777,
+      "Ich: „Zu Hause.“"
+     ],
+     [
+      1778,
+      "Mia: „Allein?“"
+     ],
+     [
+      1779,
+      "Ich: „Mit Schuldrecht.“"
+     ],
+     [
+      1782,
+      "Mia: „Klingt nach einem, der dich ghostet.“"
+     ],
+     [
+      1783,
+      "Ich: „Zweimal schon.“"
+     ],
+     [
+      1785,
+      "Mia: „Typisch.“"
+     ],
+     [
+      1787,
+      "Mia: „Und du rennst ihm trotzdem hinterher.“"
+     ],
+     [
+      1788,
+      "Ich: „Was bleibt mir übrig?“"
+     ],
+     [
+      1789,
+      "Ich: „Montag. Dritter Versuch.“"
+     ],
+     [
+      1790,
+      "…"
+     ],
+     [
+      1791,
+      "Mia: „Würd mir stinken.“"
+     ],
+     [
+      1793,
+      "Mia: „Kannst du mich verklagen? Bitte.“"
+     ],
+     [
+      1794,
+      "Ich: „Wofür?“"
+     ],
+     [
+      1796,
+      "Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“"
+     ],
+     [
+      1801,
+      "Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“"
+     ],
+     [
+      1802,
+      "Ich: „Nicht ohne Standesamt.“"
+     ],
+     [
+      1804,
+      "Mia: „Dann ist ja gut.“"
+     ],
+     [
+      1808,
+      "Ich: „Muss ich mir Sorgen machen?“"
+     ],
+     [
+      1810,
+      "Mia: „Wieso Sorgen? Dass ich dich auch noch heirate?“"
+     ],
+     [
+      1811,
+      "Mia: „Vielleicht.“"
+     ],
+     [
+      1815,
+      "Mia: „Aber ist ja nicht bindend.“"
+     ],
+     [
+      1816,
+      "…"
+     ],
+     [
+      1817,
+      "Mia: „Zumindest nicht für mich.“"
+     ],
+     [
+      1818,
+      "Ich: „Und die drei ghostest du dann alle?“"
+     ],
+     [
+      1824,
+      "Mia: „Denkst du, ich mach sowas?“"
+     ],
+     [
+      1831,
+      "…"
+     ],
+     [
+      1834,
+      "Mia: „Ich geh halt immer zuerst.“"
+     ],
+     [
+      1847,
+      "Ich: „Alles okay?“"
+     ],
+     [
+      1853,
+      "Mia: „Klar.“"
+     ],
+     [
+      1862,
+      "Mia: „TIM! DAS IST MEIN LIED!“"
+     ],
+     [
+      1879,
+      "Ich tanze. Schlecht. Egal."
+     ],
+     [
+      1894,
+      "~ Fehlen nur die blauen Haare."
+     ],
+     [
+      1898,
+      "~ Hm."
+     ],
+     [
+      1899,
+      "…"
+     ],
+     [
+      1905,
+      "Mia: „So.“"
+     ],
+     [
+      1906,
+      "…"
+     ],
+     [
+      1907,
+      "Mia: „Party Nummer vieeer.“"
+     ],
+     [
+      1586,
+      "~ Ich bin doch hier."
+     ],
+     [
+      1588,
+      "Ich steck es wieder ein."
+     ],
+     [
+      1945,
+      "Lynn: „Du bist ja doch gekommen.“"
+     ],
+     [
+      1946,
+      "…"
+     ],
+     [
+      1947,
+      "Lynn: „Jetzt bin ich ’nen Zehner reicher.“"
+     ],
+     [
+      1948,
+      "Ich: „Ziemlich laut da drin.“"
+     ],
+     [
+      1949,
+      "Lynn: „Zu laut?“"
+     ],
+     [
+      1950,
+      "Ich: „Bisschen.“"
+     ],
+     [
+      1951,
+      "Lynn: „Geht mir auch so.“"
+     ],
+     [
+      1953,
+      "Lynn: „Und? … Wie geht’s meinem Heiligtum?“"
+     ],
+     [
+      1954,
+      "Ich: „Was?“"
+     ],
+     [
+      1957,
+      "Lynn: „Na, der Stift.“"
+     ],
+     [
+      1959,
+      "…"
+     ],
+     [
+      1960,
+      "Ich: „Ach so. Klar hab ich den noch.“"
+     ],
+     [
+      1962,
+      "Lynn: „Und? Schon alle vier Farben durch?“"
+     ],
+     [
+      1963,
+      "Ich: „Rot ist fast leer.“"
+     ],
+     [
+      1971,
+      "…"
+     ],
+     [
+      1972,
+      "Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“"
+     ],
+     [
+      2001,
+      "Lynn: „Aber gleich geht’s weiter. Ich darf ja nicht den unangenehmsten Moment de"
+     ],
+     [
+      2002,
+      "Ich: „Welchen?“"
+     ],
+     [
+      2003,
+      "Lynn: „Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“"
+     ],
+     [
+      2013,
+      "Ich: „Nee. Das sollte man nicht verpassen.“"
+     ],
+     [
+      2132,
+      "Lynn: „Jetzt verpass ich’s doch.“"
+     ],
+     [
+      2133,
+      "…"
+     ],
+     [
+      2135,
+      "Lynn: „Egal.“"
+     ],
+     [
+      2145,
+      "Bzzz. Nochmal."
+     ],
+     [
+      2151,
+      "Ich lass es."
+     ],
+     [
+      2160,
+      "…"
+     ],
+     [
+      2163,
+      "Lynn: „Drinnen erklärt Tim übrigens gerade schon wieder sein Krypto-Ding.“"
+     ],
+     [
+      2164,
+      "Ich: „Ist er schon Millionär?“"
+     ],
+     [
+      2165,
+      "Lynn: „Er sagt, über Nacht.“"
+     ],
+     [
+      2185,
+      "Irgendwann fragt sie, warum ich fast nicht gekommen wär."
+     ],
+     [
+      2186,
+      "Ich erzähl ihr vom dritten Versuch."
+     ],
+     [
+      2188,
+      "Lynn: „Dritter Versuch? Dann hast du ja zweimal nicht aufgegeben.“"
+     ],
+     [
+      2190,
+      "Lynn: „… Oder du bist einfach stur.“"
+     ],
+     [
+      2191,
+      "Ich: „Hartnäckig.“"
+     ],
+     [
+      2192,
+      "Lynn: „Hartnäckig? Du hast dich ja nicht mal getraut, mit mir zu reden.“"
+     ],
+     [
+      2194,
+      "Lynn: „Feigling.“"
+     ],
+     [
+      2195,
+      "Ich: „Hast du darauf auch gewettet?“"
+     ],
+     [
+      2197,
+      "Lynn: „Kein Kommentar.“"
+     ],
+     [
+      2205,
+      "Wir lachen beide."
+     ],
+     [
+      2208,
+      "Lynn: „Warte.“"
+     ],
+     [
+      2209,
+      "Lynn: „Dritter Versuch.“"
+     ],
+     [
+      2210,
+      "Lynn: „Wie viele hast du denn noch?“"
+     ],
+     [
+      2211,
+      "Ich: „Letzter.“"
+     ],
+     [
+      2214,
+      "…"
+     ],
+     [
+      2215,
+      "Lynn: „Oh.“"
+     ],
+     [
+      2216,
+      "…"
+     ],
+     [
+      2217,
+      "Lynn: „Und dann stehst du hier. Auf einem Balkon.“"
+     ],
+     [
+      2218,
+      "Ich: „Sieht so aus.“"
+     ],
+     [
+      2220,
+      "Lynn: „Bereust du’s?“"
+     ],
+     [
+      2221,
+      "…"
+     ],
+     [
+      2223,
+      "Ich: „Frag mich Montag.“"
+     ],
+     [
+      2224,
+      "…"
+     ],
+     [
+      2227,
+      "Sie dreht ihren Becher in der Hand."
+     ],
+     [
+      2228,
+      "Lynn: „Hm.“"
+     ],
+     [
+      2229,
+      "…"
+     ],
+     [
+      2231,
+      "Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“"
+     ],
+     [
+      2232,
+      "Lynn: „Erste Beziehung. Drei Jahre.“"
+     ],
+     [
+      2233,
+      "Ich: „Shit.“"
+     ],
+     [
+      2234,
+      "…"
+     ],
+     [
+      2236,
+      "Lynn: „Und ich hatte noch drei Kapitel.“"
+     ],
+     [
+      2237,
+      "…"
+     ],
+     [
+      2239,
+      "Lynn: „Sie hat die ganze Nacht geheult.“"
+     ],
+     [
+      2240,
+      "Lynn: „Was hätte ich machen sollen.“"
+     ],
+     [
+      2241,
+      "…"
+     ],
+     [
+      2243,
+      "Lynn: „Hättest sie hören müssen.“"
+     ],
+     [
+      2245,
+      "…"
+     ],
+     [
+      2246,
+      "Ich: „Kann ich mir vorstellen.“"
+     ],
+     [
+      2247,
+      "Lynn: „Alle anderen waren an dem Abend am See.“"
+     ],
+     [
+      2248,
+      "Lynn: „Hab ich erst am nächsten Morgen gesehen. Auf Insta.“"
+     ],
+     [
+      2249,
+      "…"
+     ],
+     [
+      2251,
+      "Lynn: „War mir egal.“"
+     ],
+     [
+      2252,
+      "Lynn: „Bestanden hab ich trotzdem. Knapp.“"
+     ],
+     [
+      2253,
+      "…"
+     ],
+     [
+      2254,
+      "Ich: „Okay. Und ich bin auf eine Party gegangen.“"
+     ],
+     [
+      2255,
+      "Ich: „Bisschen was anderes, oder?“"
+     ],
+     [
+      2257,
+      "Lynn: „Bisschen.“"
+     ],
+     [
+      2258,
+      "…"
+     ],
+     [
+      2260,
+      "Ich: „Ich hatte nur so ein Gefühl.“"
+     ],
+     [
+      2261,
+      "…"
+     ],
+     [
+      2262,
+      "Lynn: „Man verpasst immer irgendwas.“"
+     ],
+     [
+      2263,
+      "Ich: „Fragt sich nur, was.“"
+     ],
+     [
+      2265,
+      "Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“"
+     ],
+     [
+      2266,
+      "…"
+     ],
+     [
+      2267,
+      "Lynn: „… Naja.“"
+     ],
+     [
+      2268,
+      "…"
+     ],
+     [
+      2270,
+      "Tim: „Lynn! Wir gehen!“"
+     ],
+     [
+      2271,
+      "…"
+     ],
+     [
+      2274,
+      "Lynn: „Geht schon mal.“"
+     ],
+     [
+      2278,
+      "…"
+     ],
+     [
+      2288,
+      "Irgendwann sitzen wir auf dem Boden."
+     ],
+     [
+      2309,
+      "…"
+     ],
+     [
+      2342,
+      "Lynn: „Und … nach der Prüfung?“"
+     ],
+     [
+      2343,
+      "…"
+     ],
+     [
+      2344,
+      "Ich: „Hm?“"
+     ],
+     [
+      2346,
+      "…"
+     ],
+     [
+      2347,
+      "Lynn: „Schon was vor?“"
+     ],
+     [
+      2348,
+      "…"
+     ],
+     [
+      2349,
+      "Ich: „Kommt drauf an, wer fragt.“"
+     ],
+     [
+      2351,
+      "Lynn: „Ich frag.“"
+     ],
+     [
+      2352,
+      "…"
+     ],
+     [
+      2353,
+      "Lynn: „Montagabend?“"
+     ],
+     [
+      2354,
+      "Ich: „Montagabend.“"
+     ],
+     [
+      2357,
+      "…"
+     ],
+     [
+      2362,
+      "Lynn: „Entspann dich.“"
+     ],
+     [
+      2363,
+      "Lynn: „Höchstens beim zweiten Date.“"
+     ],
+     [
+      2366,
+      "…"
+     ],
+     [
+      2369,
+      "…"
+     ],
+     [
+      2372,
+      "Lynn: „Oh.“"
+     ],
+     [
+      2373,
+      "Lynn: „Alle weg.“"
+     ],
+     [
+      2378,
+      "~ Zwei?"
+     ],
+     [
+      2382,
+      "Drinnen fegt Lena schon Konfetti zusammen."
+     ],
+     [
+      2387,
+      "Zum Abschied umarmt sie mich."
+     ],
+     [
+      2802,
+      "…"
+     ],
+     [
+      2804,
+      "…"
+     ],
+     [
+      3060,
+      "…"
+     ],
+     [
+      3061,
+      "Ich bin auf keinem Foto."
+     ],
+     [
+      3063,
+      "…"
+     ],
+     [
+      3064,
+      "Egal."
+     ],
+     [
+      3065,
+      "…"
+     ],
+     [
+      3116,
+      "Mia."
+     ],
+     [
+      3118,
+      "… Ach du Scheiße."
+     ],
+     [
+      3119,
+      "Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt."
+     ],
+     [
+      3120,
+      "Unterhaltsam ist sie auf jeden Fall."
+     ],
+     [
+      3121,
+      "Und bestimmt nicht nur wild."
+     ],
+     [
+      3161,
+      "…"
+     ],
+     [
+      3162,
+      "Keine Ahnung, ob das heute schlau war."
+     ],
+     [
+      3163,
+      "Aber es fühlt sich verdammt gut an."
+     ],
+     [
+      3164,
+      "Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut"
+     ],
+     [
+      3165,
+      "Ich hör immer noch, wie sie über Tims Krypto-Ding lacht."
+     ],
+     [
+      3166,
+      "Ob sie auch noch lacht, wenn er morgen wirklich Millionär ist?"
+     ],
+     [
+      3167,
+      "Naja."
+     ],
+     [
+      3168,
+      "Manchmal fühlt sich ein Moment einfach unendlich an. Obwohl man weiß, dass er ir"
+     ],
+     [
+      3169,
+      "Aber vielleicht vergisst man eben genau das."
+     ],
+     [
+      3170,
+      "…"
+     ],
+     [
+      3171,
+      "Oder will es vergessen."
+     ],
+     [
+      3172,
+      "Und lässt es einfach zu."
+     ],
+     [
+      3173,
+      "Auf einmal war es zwei Uhr. Gar nicht gemerkt."
+     ],
+     [
+      3174,
+      "…"
+     ],
+     [
+      3175,
+      "Aber schön."
+     ],
+     [
+      3176,
+      "Ich glaub, heute hab ich mal nichts verpasst."
+     ],
+     [
+      3177,
+      "Egal, was draus wird. Daran werd ich mich erinnern."
+     ],
+     [
+      3178,
+      "Verdammte Scheiße, aber wenn’s nichts wird …"
+     ],
+     [
+      3179,
+      "…"
+     ],
+     [
+      3180,
+      "dann bleibt das unter uns."
+     ],
+     [
+      3181,
+      "Ich hab jetzt sogar ein bisschen mehr Bock zu lernen."
+     ],
+     [
+      3182,
+      "Und falls das alles schiefgeht …"
+     ],
+     [
+      3183,
+      "kommt Jonas wieder mit Pizza."
+     ],
+     [
+      3185,
+      "…"
+     ],
+     [
+      3214,
+      "…"
+     ],
+     [
+      3228,
+      "214 neue Nachrichten."
+     ],
+     [
+      3320,
+      "…"
+     ],
+     [
+      3330,
+      "~ Der linke ist meiner."
+     ],
+     [
+      3331,
+      "…"
+     ],
+     [
+      3524,
+      "Ich leg das Handy weg. Zwei Tage noch."
+     ],
+     [
+      3658,
+      "…"
+     ],
+     [
+      3659,
+      "~ Montag."
+     ],
+     [
+      3661,
+      "~ Letzter."
+     ],
+     [
+      3688,
+      "~ Ein Tag."
+     ],
+     [
+      3689,
+      "…"
+     ],
+     [
+      3690,
+      "~ Ein Tag reicht."
+     ],
+     [
+      3691,
+      "…"
+     ],
+     [
+      3692,
+      "~ Muss reichen."
+     ],
+     [
+      3756,
+      "~ Sonntag."
+     ],
+     [
+      3757,
+      "~ Keiner postet was."
+     ],
+     [
+      3758,
+      "~ Alle liegen im Bett und bereuen."
+     ],
+     [
+      3762,
+      "…"
+     ],
+     [
+      3763,
+      "~ Ruhe."
+     ],
+     [
+      3803,
+      "…"
+     ],
+     [
+      3805,
+      "„Lynn kauft bei V einen gebrauchten Laptop …“"
+     ],
+     [
+      3810,
+      "Check. Check. Check."
+     ],
+     [
+      3818,
+      "Es liegt da seit Mittag."
+     ],
+     [
+      3914,
+      "Ich krieg das hin."
+     ],
+     [
+      4057,
+      "~ Wie die letzten zwei Male."
+     ],
+     [
+      4061,
+      "…"
+     ],
+     [
+      4076,
+      "…"
+     ],
+     [
+      4077,
+      "~ … aus dem letzten Durchgang."
+     ],
+     [
+      4088,
+      "…"
+     ],
+     [
+      4092,
+      "…"
+     ],
+     [
+      4119,
+      "~ … Kenn ich. Das hab ich heute durch."
+     ],
+     [
+      4126,
+      "~ … Saldotheorie. Hatte ich auch."
+     ],
+     [
+      4134,
+      "~ … easy."
+     ],
+     [
+      4194,
+      "Wecker auf 6:30."
+     ],
+     [
+      4195,
+      "…"
+     ],
+     [
+      4196,
+      "Noch einer auf 6:35."
+     ],
+     [
+      4197,
+      "…"
+     ],
+     [
+      4198,
+      "Noch einer auf 6:40."
+     ],
+     [
+      4204,
+      "…"
+     ],
+     [
+      4208,
+      "Ich schau nur, wie spät es ist."
+     ],
+     [
+      4246,
+      "…"
+     ],
+     [
+      4251,
+      "~ Noch fünf Stunden."
+     ],
+     [
+      4253,
+      "~ Wenn ich jetzt einschlafe."
+     ],
+     [
+      4255,
+      "~ Letzter."
+     ],
+     [
+      4257,
+      "…"
+     ],
+     [
+      4300,
+      "~ Kaffee. Jacke. Los."
+     ],
+     [
+      4301,
+      "…"
+     ],
+     [
+      4338,
+      "…"
+     ],
+     [
+      4339,
+      "Hinter mir: „Kommt bestimmt Bereicherungsrecht.“"
+     ],
+     [
+      4344,
+      "~ Hab ich."
+     ],
+     [
+      4353,
+      "~ Ich les die Karteikarte von dem vor mir. Nichts bleibt hängen."
+     ],
+     [
+      4354,
+      "…"
+     ],
+     [
+      4355,
+      "~ Das wird was."
+     ],
+     [
+      4384,
+      "…"
+     ],
+     [
+      4386,
+      "Senner: „Bitte reinkommen.“"
+     ],
+     [
+      4395,
+      "Der Prüfungsraum ist still. Nur Papier und Stifte."
+     ],
+     [
+      4396,
+      "Aufgabe 1."
+     ],
+     [
+      4401,
+      "Blau."
+     ],
+     [
+      4404,
+      "„LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“"
+     ],
+     [
+      4430,
+      "Senner: „Noch zehn Minuten.“"
+     ],
+     [
+      4485,
+      "Fall drei. Halb."
+     ],
+     [
+      4487,
+      "…"
+     ],
+     [
+      4488,
+      "~ Eins und zwei sollten passen."
+     ],
+     [
+      4489,
+      "~ Wird schon."
+     ],
+     [
+      4491,
+      "~ Ich denk an zwei Uhr."
+     ],
+     [
+      4493,
+      "…"
+     ],
+     [
+      4536,
+      "…"
+     ],
+     [
+      4543,
+      "Zu Hause …"
+     ],
+     [
+      4544,
+      "…"
+     ],
+     [
+      4545,
+      "Endlich."
+     ],
+     [
+      4546,
+      "…"
+     ],
+     [
+      4547,
+      "Oh Mann."
+     ],
+     [
+      4548,
+      "Ich …"
+     ],
+     [
+      4558,
+      "… weiß nicht mal, wie’s gelaufen ist."
+     ],
+     [
+      4560,
+      "…"
+     ],
+     [
+      4561,
+      "Und jetzt wieder warten, bis –"
+     ],
+     [
+      4695,
+      "Lynn: „Und?“"
+     ],
+     [
+      4696,
+      "Ich: „Weiß ich in sechs Wochen.“"
+     ],
+     [
+      4697,
+      "Lynn: „Und gefühlt?“"
+     ],
+     [
+      4698,
+      "Ich: „Gefühlt hab ich an zwei Uhr gedacht.“"
+     ],
+     [
+      4699,
+      "Lynn: „Das kam bestimmt nicht dran.“"
+     ],
+     [
+      4702,
+      "…"
+     ],
+     [
+      4706,
+      "…"
+     ],
+     [
+      4708,
+      "Ich: „Worauf hattest du eigentlich gewettet? Freitag.“"
+     ],
+     [
+      4709,
+      "Lynn: „Dass du kommst.“"
+     ],
+     [
+      4710,
+      "Ich: „Und gegen wen?“"
+     ],
+     [
+      4712,
+      "Lynn: „Jonas.“"
+     ],
+     [
+      4713,
+      "…"
+     ],
+     [
+      4715,
+      "Lynn: „Ich glaub, der wollte verlieren.“"
+     ],
+     [
+      4717,
+      "Ich: „Du nicht.“"
+     ],
+     [
+      4718,
+      "…"
+     ],
+     [
+      4720,
+      "Lynn: „Ich wollt dir übrigens schreiben. Zweimal.“"
+     ],
+     [
+      4721,
+      "Ich: „Und?“"
+     ],
+     [
+      4723,
+      "Lynn: „Hab’s wieder gelöscht.“"
+     ],
+     [
+      4725,
+      "Ich: „… Kenn ich.“"
+     ],
+     [
+      4727,
+      "Lynn: „Und Freitag.“"
+     ],
+     [
+      4734,
+      "Lynn: „Auf dem Balkon.“"
+     ],
+     [
+      4735,
+      "…"
+     ],
+     [
+      4737,
+      "Lynn: „Denkst du, ich hab’s nicht gemerkt?“"
+     ],
+     [
+      4738,
+      "…"
+     ],
+     [
+      4739,
+      "Lynn: „Ich sag doch.“"
+     ],
+     [
+      4740,
+      "…"
+     ],
+     [
+      4742,
+      "…"
+     ],
+     [
+      4743,
+      "Lynn: „Feigling.“"
+     ],
+     [
+      4744,
+      "…"
+     ],
+     [
+      4749,
+      "Lynn: „Und …“"
+     ],
+     [
+      4750,
+      "…"
+     ],
+     [
+      4751,
+      "Lynn: „Traust du dich nächstes Mal?“"
+     ],
+     [
+      4752,
+      "…"
+     ],
+     [
+      4754,
+      "Ich: „Ja.“"
+     ],
+     [
+      4755,
+      "…"
+     ],
+     [
+      4769,
+      "…"
+     ],
+     [
+      4773,
+      "Lynn: „Unwichtig?“"
+     ],
+     [
+      4774,
+      "…"
+     ],
+     [
+      4776,
+      "Ich: „…“"
+     ],
+     [
+      4779,
+      "…"
+     ]
+    ],
+    "errs": [],
+    "sek": 96
+   }
+  },
+  "nicht_besucht": []
+ }
+}

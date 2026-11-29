@@ -1278,7 +1278,7 @@ const Spiel = (() => {
     k.querySelector('.k-tag').textContent = 'Montag'; k.querySelector('.k-noch').textContent = '';
     k.querySelector('.k-uhr').innerHTML = [...'19:30'].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('');
     k.classList.remove('an', 'langsam', 'vorspann'); void k.offsetWidth; k.classList.add('langsam', 'an');
-    Ton.loop('restaurant', true); Ton.loopLaut && Ton.loopLaut('restaurant', 1, 5);
+    Ton.loop('restaurant', true);   // (kein langes loopLaut: eine laufende Rampe überdauert sonst ein schnelles „@loop restaurant aus“ → W08)
     await warte(2.8); pruef(g);
     // Das Bild lädt einfach weiter: Restaurant blendet unter der Karte ein, die Karte geht weg – kein Schwarz dazwischen
     await zeigeBild('LD1', 'langsam');
