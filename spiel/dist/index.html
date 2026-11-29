@@ -5353,7 +5353,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 @uhr So 11:10
 # Philip 28.11.: Zeitraffer wie im Prolog; ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer (er verschwand und tauchte wieder auf)
 @zeitraffer SO1b
-@lernplan an
+# Philip 29.11. (Gemini Lynn Teil 2): Haken bleiben – „stand“ statt „an“ (an setzt alle Haken zurück)
+@lernplan stand ok1
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
 @ton bzzz leise
@@ -5412,14 +5413,22 @@ Ich leg das Handy weg. Zwei Tage noch.
 @uhr laufen So 19:20
 @warte 2.5
 @loop uhr aus
-@lernplan an
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
+@wenn lp3
+  @lernplan stand ok1 ok2 ok3
+@sonst
+  @lernplan stand ok1 ok2
+@ende
 @lernplan haken 4
 @warte .6
 @lernplan aus
 @bild SO1d langsam
 @warte 1.6
-@lernplan an
+@wenn lp3
+  @lernplan stand ok1 ok2 ok3 ok4
+@sonst
+  @lernplan stand ok1 ok2 ok4
+@ende
 @wenn typ=="zuhause" && weg=="A"
   # Neben dem Lernplan liegt noch die alte Klausur. Er schiebt sie unter den Stapel.
   @klausur
@@ -5821,11 +5830,9 @@ Ich krieg das hin.
 @warte 1
 @handy sperr
 @ton display_klick
+# Philip 29.11.: nur ein Wecker (6:30), den er morgens zweimal auf Schlummern stellt
 Wecker auf 6:30.
 …
-Noch einer auf 6:35.
-…
-Noch einer auf 6:40.
 @handy zu
 # Lynn-Weg: weniger Herzschlag
 @wenn typ=="gluecklich"
@@ -5888,7 +5895,7 @@ Ich schau nur, wie spät es ist.
 @leer
 @loop herzschlag aus
 @effekt einschlafen
-# Morgen (wer schlecht geschlafen hat): drei Wecker
+# Morgen (wer schlecht geschlafen hat): ein Wecker 6:30, zweimal Schlummern (6:35, 6:40)
 @stille
 @schwarz schnitt
 # V8.9: längere Pause vor dem Wecker
@@ -6158,6 +6165,8 @@ Senner: „Noch zehn Minuten.“
 
 # ---- Nach der Prüfung: der Twist ----
 == ENDE_TWIST
+# Gemini Lynn Teil 2 (Philip 29.11.): Prüfung ist vorbei – das Handy darf nicht mehr 11:50 zeigen
+@uhr Mo 12:35
 @uhr aus
 @schwarz
 @loop halle an
@@ -6240,6 +6249,8 @@ Und jetzt wieder warten, bis – >>
 
 # ---- Ende „Leiser“: Pizza ----
 == ENDE_PIZZA
+# Gemini Lynn Teil 2 (Philip 29.11.): Prüfung ist vorbei – das Handy darf nicht mehr 11:50 zeigen
+@uhr Mo 12:35
 @uhr aus
 # Gemini-Prüfung Montag (Philip 29.11.): Pizza-Ende ist „leiser“ – kein Handy-Knopf mehr
 @setze handyweit = 1
@@ -6388,7 +6399,8 @@ Ich: „Ja.“
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
 @warte 5
-@bild N34ZB sehrlangsam
+# Gemini Lynn Teil 2 (Philip 29.11.): weich statt sehrlangsam – die Party im Fenster morpht sonst geisterhaft
+@bild N34ZB weich
 @warte 4
 @effekt vorstellung aus weich
 @endsong aus
