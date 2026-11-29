@@ -61,7 +61,8 @@ const Handy = (() => {
     ['§ 822 BGB – Unentgeltliche Weitergabe', ['Herausgabe durch Dritten', 'Voraussetzung: Entreicherung des Erstempfängers']],
   ];
   const chats = {}; // name -> [{von,text,zeit,typ,haken,bild}]
-  const storyArchiv = {};   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
+  const storyArchiv = {};
+  const storyListe = {}, storyGesehen = new Set();   // Philip 29.11.: alle Storys pro Person (zum Durchklicken), gesehene Ringe werden grau   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
   const meta = {};  // name -> {vorschau, zeit, ungelesen, n}
   let sonst = [];   // V8.9: ungelesene Meldungen anderer Apps (Instagram, Wohlbefinden …) für Zahl am Handy-Knopf
   let zaehler = 0, warteAuf = null;
@@ -253,11 +254,13 @@ const Handy = (() => {
     T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 420);
     return t + 420;
   }
+  let direktVonSperr = false;
   function zeige(name) {
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
-    const mitAnim = APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
+    const direkt = direktVonSperr && (alt === 'sperr' || name === 'story'); direktVonSperr = false;   // Philip 29.11.: Meldung angetippt → App direkt, ohne Homescreen-Animation
+    const mitAnim = !direkt && APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
@@ -501,6 +504,8 @@ const Handy = (() => {
     async chat(name, fix) {
       warteAuf = null;
       const schonDa = offen && app === 'chat' && aktChat === name && !el.classList.contains('weg');
+      // ⚑11/Philip 29.11.: vom Sperrbildschirm (Meldung angetippt) direkt in den Chat – nicht über Homescreen und Liste
+      if (offen && app === 'sperr' && !schonDa) { fix = true; direktVonSperr = true; }
       oeffne(); $('.hhinweis').classList.remove('an');
       if (fix && !schonDa) { const z = $(`.l-zeile[data-n="${name}"]`); if (z) { z.classList.add('druck'); await warte(140); } }
       else if (!schonDa) {
@@ -525,7 +530,20 @@ const Handy = (() => {
     // Patrick 27.11.: beim Selbst-Nachschauen – Homescreen, von dort WhatsApp oder Instagram öffnen; Insta-Meldung antippen = Story dieser Person (sonst Feed)
     home() { oeffne(); homeZahlen(); zeige('home'); },
     instaVonKarte(karte) { const m = (karte.dataset.k || '').match(/^Instagram\|(.*)$/); return m ? m[1] : null; },
-    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(); },
+    // Philip 29.11.: beim Selbst-Nachschauen eine Story über den Ring öffnen; rechts tippen = weiter, links = zurück (über alle Storys der Leiste)
+    storySelbst(name) {
+      const liste = []; (this._storyLeiste || Object.keys(storyListe)).forEach(n => (storyListe[n] || []).forEach((st, i) => liste.push([n, i])));
+      const k = liste.findIndex(x => x[0] === name); if (k < 0) return; this._blaetterListe = liste; this._blaetterPos = k; this._zeigeBlaettern();
+    },
+    _zeigeBlaettern() { const [n, i] = this._blaetterListe[this._blaetterPos]; const st = storyListe[n][i]; this._selbstBlaettern = true; direktVonSperr = app === 'story'; this.story(n, st[0], 6, st[1], st[2], st[3]); this._selbstBlaettern = false; },
+    storyBlaettern(rechts) {
+      if (!this._blaetterListe) { if (rechts) this.feed(true); return; }
+      this._blaetterPos += rechts ? 1 : -1;
+      if (this._blaetterPos < 0) this._blaetterPos = 0;
+      if (this._blaetterPos >= this._blaetterListe.length) { this._blaetterListe = null; this.feed(true); return; }
+      this._zeigeBlaettern();
+    },
+    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(true); },
     // V8.7: ungelesene Nachrichten in einem (stummen) Chat, ohne Ton und ohne Benachrichtigung
     ungelesen(n, zahl, vorschau) { const m = meta[n] || (meta[n] = { ungelesen: 0 }); m.ungelesen = zahl; m.vorschau = vorschau; m.zeit = uhrText(); m.tagIdx = heute(); m.n = ++zaehler; },
     // V8.6: Handy-Knopf – einen Chat nur ansehen (nichts schreiben). Zeigt den Verlauf bis jetzt; ungelesene Nachricht,
@@ -738,6 +756,10 @@ const Handy = (() => {
     // ---- Story ----
     async story(name, code, dauer = 5, zeit = null, aufrufe = null, text = null) {
       storyArchiv[name] = [code, zeit, aufrufe, text];
+      if (!this._selbstBlaettern) { const l = storyListe[name] || (storyListe[name] = []); if (!l.some(x => x[0] === code)) l.push([code, zeit, aufrufe, text]); }
+      storyGesehen.add(name);
+      // Philip 29.11. (⚑2): Story-Meldung (Sperrbildschirm oder Banner oben) angetippt → direkt in die Story, nicht über Homescreen/Insta
+      { const lh = this._letzterHinweis; if ((offen && app === 'sperr') || (lh && lh.k === 'Instagram|' + name && performance.now() - lh.t < 20000)) direktVonSperr = true; this._letzterHinweis = null; }
       oeffne(); zeige('story'); const s = $('[data-app=story]'); this.appGeoeffnet('Instagram', name);
       { const h = s.querySelector('.st-fuss span'); if (h) { h.textContent = '♡'; h.classList.remove('rot'); } }   // V8.9: Herz bei jeder neuen Story wieder leer
       s.querySelector('.st-name').textContent = name; s.querySelector('.st-bild').innerHTML = Spiel.bildHTML(code, true) + (text ? `<div class="st-text st-text-story">${esc(text)}</div>` : '');   // V8.8: Text auf der Story
@@ -760,6 +782,7 @@ const Handy = (() => {
     },
     aufrufe(n) { const b = $('.st-views b'); b.textContent = n; b.parentNode.classList.remove('pop'); void b.offsetWidth; b.parentNode.classList.add('pop'); },
     hinweis(appName, titel, text) {
+      this._letzterHinweis = { k: appName + '|' + titel, t: performance.now() };
       const h = $('.hhinweis'); h.querySelector('b').textContent = titel; h.querySelector('.h-x').textContent = text;
       { const ic = APPICON[appName] || APPICON.WhatsApp; const hi = h.querySelector('.h-ic'); hi.style.background = ic[0]; hi.className = 'h-ic' + (ic[2] ? ' ' + ic[2] : ''); hi.innerHTML = ic[1]; }
       h.classList.remove('an'); void h.offsetWidth; h.classList.add('an'); meldeBzzz(); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('an'), 3500);
@@ -814,14 +837,17 @@ const Handy = (() => {
       while (s.length) { s = s.slice(0, -1); t.textContent = s; Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
       for (const z of ziel) { s += z; t.textContent = s; Ton.spiele('tipp'); await warte(110); }
     },
-    feed() {
+    feed(selbst) {
       oeffne(); zeige('feed'); const r = $('.f-rolle'); this.appGeoeffnet('Instagram'); const jetzt = Spiel.V.uhr || 0;
       const PROFIL = { 'lena.xo': 'LENA_SELFIE', 'x.mia.x': 'MIA_SELFIE', 'tim_k97': 'TIM2' }; const av = (n, cls, st) => `<span class="ig-av ${cls}" style="--c:${farbe(n)}">${PROFIL[n] ? '<i class="fo">' + Spiel.bildHTML(PROFIL[n], true) + '</i>' : '<b>' + n[0] + '</b>'}</span>`;
       const farbe = n => n.includes('lena') ? '#e0558e' : n.includes('mia') ? '#9b6ad8' : n.includes('tim') ? '#22a39a' : n.includes('jonas') ? '#e8833a' : '#5a6a8a';
       const posts = IG_FEED.filter(p => p[2] <= jetzt).reverse();
-      const storys = ['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'];
+      // Philip 29.11.: oben die Story-Leiste – wer eine Story hat, hat einen bunten Ring (grau, wenn schon angesehen), antippen = Story
+      const mitStory = Object.keys(storyListe).filter(n => storyListe[n].length).sort((a, b) => storyGesehen.has(a) - storyGesehen.has(b));
+      const storys = [...mitStory, ...['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'].filter(n => !mitStory.includes(n))];
+      this._storyLeiste = mitStory;
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
-      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
+      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => mitStory.includes(n) ? `<div class="ig-st" data-n="${n}">${av(n, 'gross ring' + (storyGesehen.has(n) ? ' gesehen' : ''))}<small>${n}</small></div>` : `<div class="ig-st">${av(n, 'gross')}<small>${n}</small></div>`).join('')}</div>`;
       // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
       let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
       if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
@@ -837,7 +863,7 @@ const Handy = (() => {
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
       while (zn < IG_ZUFALL.length) h += zufall();
       r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = '';
-      r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
+      r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
     async stumm() {
@@ -898,6 +924,7 @@ const Handy = (() => {
     },
     _dbg() { return { meta: Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { u: m.ungelesen, v: m.vorschau, st: !!m.stumm }])), sonst: sonst.slice() }; },
     reset() {
+      Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);

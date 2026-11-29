@@ -246,6 +246,8 @@
 .ig-av .fo{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.ig-av .fo img,.ig-av .fo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .ig-av.ring{box-shadow:0 0 0 3px #000,0 0 0 6px #d62976}
 .ig-av.ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);z-index:-1}
+.ig-av.ring.gesehen{box-shadow:0 0 0 3px #000,0 0 0 5px #5a5a5a}.ig-av.ring.gesehen::before{background:#5a5a5a}   /* Philip 29.11.: angesehene Story = grauer Ring */
+.ig-st[data-n]{cursor:pointer}
 .ig-av.gross{width:110px;height:110px;font-size:42px}
 .ig-storys{display:flex;gap:22px;padding:14px 18px 18px;overflow:hidden;border-bottom:1px solid #1c1c1c}
 .ig-st{display:flex;flex-direction:column;align-items:center;gap:10px;width:118px;flex:none;isolation:isolate}

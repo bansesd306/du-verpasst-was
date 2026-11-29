@@ -931,6 +931,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .ig-av .fo{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.ig-av .fo img,.ig-av .fo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .ig-av.ring{box-shadow:0 0 0 3px #000,0 0 0 6px #d62976}
 .ig-av.ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);z-index:-1}
+.ig-av.ring.gesehen{box-shadow:0 0 0 3px #000,0 0 0 5px #5a5a5a}.ig-av.ring.gesehen::before{background:#5a5a5a}   /* Philip 29.11.: angesehene Story = grauer Ring */
+.ig-st[data-n]{cursor:pointer}
 .ig-av.gross{width:110px;height:110px;font-size:42px}
 .ig-storys{display:flex;gap:22px;padding:14px 18px 18px;overflow:hidden;border-bottom:1px solid #1c1c1c}
 .ig-st{display:flex;flex-direction:column;align-items:center;gap:10px;width:118px;flex:none;isolation:isolate}
@@ -1665,6 +1667,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @setze knopf = 0
 # glücklicher Weg: Lynns „und? 🙂“ nach der Prüfung (Option im Dokument). 1 = an, 0 = aus
 @setze OPTION_LYNN_UND = 1
+# Philip 29.11.: Übergang Chat → Restaurant (1 = fließend über die Uhrzeit, 2 = Swoosh aus Weiß)
+@setze LYNN_UEBERGANG = 1
 # Bildschirmzeit-Bericht (EN2): Stunden mehr (+) bzw. weniger (−) je Weg – B und Party vorläufig
 @setze ZEIT_B = 9
 @setze ZEIT_PARTY = 4
@@ -4778,6 +4782,8 @@ Ich bin auf keinem Foto. !3
   …
 @ende
 @wenn lynn=="gm"
+  # ⚑1 (Philip 29.11.): Pause nach Jonas/Mia, bevor die Lynn-Gedanken kommen
+  … !2
   Keine Ahnung, ob das heute schlau war.
   Aber es fühlt sich verdammt gut an.
   Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab.
@@ -5340,8 +5346,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Gemini 29.11. (Philip ok): Lernplan weg, sonst verdeckt er die Uhr
 @lernplan aus
 @uhr So 11:10
-# Philip 28.11.: Zeitraffer wie im Prolog mit mehreren Bildern (Mittag: Stuhl leer, dann wieder am Tisch, Lampe aus)
-@zeitraffer N31b SO1b
+# Philip 28.11.: Zeitraffer wie im Prolog; ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer (er verschwand und tauchte wieder auf)
+@zeitraffer SO1b
 @lernplan an
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
@@ -5391,17 +5397,22 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ende
 # Gemini 29.11. (Philip ok): Lernplan während der Zeitraffer weg (Uhr sichtbar), Abend weich überblenden
 @lernplan aus
+# ⚑3 (Philip 29.11.): Nachmittag in Ich-Sicht am Schreibtisch, die Uhr läuft und das Licht wird sichtbar dunkler (statt zweier gleich heller Bilder)
+@ton whoosh_kurz
+@bild TAG1 sanft
 @uhr So 15:50
-@zeitraffer SO1b SO1c
+@loop uhr an
+@warte 1.4
+@bild K10H sehrlangsam
+@uhr laufen So 19:20
+@warte 2.5
+@loop uhr aus
 @lernplan an
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
 @lernplan haken 4
 @warte .6
 @lernplan aus
-@uhr So 19:20
-@loop uhr an
 @bild SO1d langsam
-@loop uhr aus
 @warte 1.6
 @lernplan an
 @wenn typ=="zuhause" && weg=="A"
@@ -5579,8 +5590,8 @@ Ich krieg das hin.
 @leer
 @warte 2
 # V8.8 (M): Jonas mittags
-# W07/W11: Mittag am Schreibtisch (wie Weg A); Philip 28.11.: Zeitraffer mit mehreren Bildern wie im Prolog
-@zeitraffer N31b SO1b
+# W07/W11: Mittag am Schreibtisch (wie Weg A); ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer
+@zeitraffer SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
 @setze jonasliegen = 0
@@ -5607,10 +5618,18 @@ Ich krieg das hin.
 @handy zu
 
 == SB_ABEND
-# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel; Zeitsprung mit Schwarz dazwischen
-@schwarz langsam
+# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel
+# ⚑3 (Philip 29.11.): kein Schwarz mehr – Ich-Sicht am Tisch, die Uhr läuft, das Licht wird dunkler, dann das Zimmer am Abend
+@ton whoosh_kurz
+@bild TAG1 sanft
+@uhr So 17:00
+@loop uhr an
+@warte 1.2
+@bild K10H sehrlangsam
+@uhr laufen So 22:31
+@warte 2.5
+@loop uhr aus
 @raum nacht
-@uhr springe So 22:31
 @bild SO1d langsam
 # V8.5: 23:12 → 22:31, weil danach die Sonntagnacht um 22:40 beginnt
 # V8.9: wer mittags liegen gelassen hat, liest Jonas erst jetzt
@@ -6288,20 +6307,15 @@ Jonas: „Du verpasst was.“ >>
 
 # ---- Lynn-Ende: Montagabend (V8, Weg „Gar nicht gemerkt“) ----
 == ENDE_LYNN
-# Philip 29.11.: Zimmer und Ton ganz langsam weg, Uhrzeit nur kurz, Restaurant-Ton kommt im Schwarz,
-# und wenn das Bild ganz da ist, hat sie „Und?“ schon gefragt
-@handy zu
-@ausklingen 3
-@schwarz sehrlangsam
-@stille
-@warte .6
+# Philip 29.11.: vom Chat direkt weiter – Handy bleibt in der Hand, alles geht zusammen langsam ins Schwarz,
+# die Uhrzeit kommt mit dem Restaurant schon dahinter, das Bild lädt einfach weiter, und „Und?“ steht schon da
+@wenn LYNN_UEBERGANG==2
+  @uebergang_lynn weiss
+@sonst
+  @uebergang_lynn fliessend
+@ende
 @uhr Mo 19:30
-@karte kurz Montag. 19:30.
-@loop restaurant an
-@loop restaurant laut 1 3
-@warte 1.6
-@bild LD1 langsam
-@warte 1.3
+@warte .6
 @sofort
 Lynn: „Und?“
 Ich: „Weiß ich in sechs Wochen.“
@@ -6354,19 +6368,21 @@ Lynn: „Ich sag doch.“
 Lynn: „Feigling.“
 … !2.5
 @schwarz langsam
+# Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
+@effekt traum aus
 @stille
 Lynn: „Und …“
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
-@effekt traum aus
-@effekt vorstellung
-@bild N34ZA sehrlangsam
-@warte 3.5
+# Philip 29.11.: „Ja.“ noch im Schwarz, erst dann kommt die Vorstellung (Bild und Rand zusammen, mit dem Flashback-Ton)
 Ich: „Ja.“
+… !1
+@bild N34ZA sehrlangsam
+@effekt vorstellung
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
-@warte 2
+@warte 5
 @bild N34ZB sehrlangsam
 @warte 4
 @effekt vorstellung aus weich
@@ -6387,7 +6403,8 @@ Ich: „…“
 @ton handy_ablegen
 … !3
 @abzeichen Montagabend
-@titel durch
+# Philip 29.11.: Titel über Lynns Lächeln statt auf Schwarz
+@titel durchbild
 -> ENDE
 
 == ENDE
@@ -6697,7 +6714,7 @@ const BILDER = {
 //   TÖNE: Name → Datei (leer = still). vol = Lautstärke (1 = normal)
 //   Neue Datei: in den Ordner ton/ legen und hier eintragen.
 // =====================================================================
-const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4328, 0.0954, 0.1396, 0.313]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.3766, 0.263, 0.2823, 0.5546]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6068, 0.3284, 0.0906, 0.1185]}, "N14ss": {"basis": "N14s", "box": [0.6068, 0.3284, 0.0906, 0.1203]}, "N14ks": {"basis": "N14k", "box": [0.6099, 0.3302, 0.0906, 0.1203]}, "N14hs": {"basis": "N14h", "box": [0.6068, 0.3358, 0.0911, 0.1119]}};
+const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4328, 0.0954, 0.1396, 0.313]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.3766, 0.263, 0.2823, 0.5546]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6068, 0.3284, 0.0906, 0.1185]}, "N14ss": {"basis": "N14s", "box": [0.6068, 0.3284, 0.0906, 0.1203]}, "N14ks": {"basis": "N14k", "box": [0.6099, 0.3302, 0.0906, 0.1203]}, "N14hs": {"basis": "N14h", "box": [0.6068, 0.3358, 0.0911, 0.1119]}, "LNSnzz": {"basis": "LNSn", "box": [0.3979, 0.2843, 0.2016, 0.1491]}, "LNSl1zz": {"basis": "LNSl1", "box": [0.3974, 0.2833, 0.2057, 0.1519]}, "LNStzz": {"basis": "LNSt", "box": [0.3984, 0.2882, 0.1995, 0.1418]}, "LNSzz": {"basis": "LNS", "box": [0.3979, 0.2826, 0.2115, 0.1511]}};
 // Gesichts-Varianten pro Bild: blink (Augen zu), spricht {Sprecher: Variante}, mimik (gelegentlich, wenn niemand spricht)
 const VARIANTEN = {
   N35t: { spricht: { Mia: "N35ts" } },   // V8.9 Gemini-Mund
@@ -6717,6 +6734,7 @@ const VARIANTEN = {
   N19n: { blink: ["N19nz"] },
   N14c: { blink: ["LNN2z"], spricht: { Lynn: "LNN2s" } },   // V9.3b: redet (Patrick 27.11.)
   LNSe: { blink: ["LNSez"] },
+  LNSn: { blink: ["LNSnzz"] }, LNSl1: { blink: ["LNSl1zz"] }, LNSt: { blink: ["LNStzz"] }, LNS: { blink: ["LNSzz"] },   // Philip 29.11.: Schwester-Geschichte, langsam und selten (engine.js blinzle)
   N14d: { blink: ["LNL2z"] },  N14be: { blink: ["N14bez"] },
   LD1: { blink: ["LDz"], spricht: { Lynn: "LDs" } },
   N37: { blink: ["N37z"], spricht: { Jonas: "N37s" } },
@@ -7396,7 +7414,8 @@ const Handy = (() => {
     ['§ 822 BGB – Unentgeltliche Weitergabe', ['Herausgabe durch Dritten', 'Voraussetzung: Entreicherung des Erstempfängers']],
   ];
   const chats = {}; // name -> [{von,text,zeit,typ,haken,bild}]
-  const storyArchiv = {};   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
+  const storyArchiv = {};
+  const storyListe = {}, storyGesehen = new Set();   // Philip 29.11.: alle Storys pro Person (zum Durchklicken), gesehene Ringe werden grau   // Patrick 27.11.: zuletzt gezeigte Story pro Person (Antippen der Insta-Meldung beim Nachschauen)
   const meta = {};  // name -> {vorschau, zeit, ungelesen, n}
   let sonst = [];   // V8.9: ungelesene Meldungen anderer Apps (Instagram, Wohlbefinden …) für Zahl am Handy-Knopf
   let zaehler = 0, warteAuf = null;
@@ -7588,11 +7607,13 @@ const Handy = (() => {
     T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 420);
     return t + 420;
   }
+  let direktVonSperr = false;
   function zeige(name) {
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
-    const mitAnim = APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
+    const direkt = direktVonSperr && (alt === 'sperr' || name === 'story'); direktVonSperr = false;   // Philip 29.11.: Meldung angetippt → App direkt, ohne Homescreen-Animation
+    const mitAnim = !direkt && APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
@@ -7836,6 +7857,8 @@ const Handy = (() => {
     async chat(name, fix) {
       warteAuf = null;
       const schonDa = offen && app === 'chat' && aktChat === name && !el.classList.contains('weg');
+      // ⚑11/Philip 29.11.: vom Sperrbildschirm (Meldung angetippt) direkt in den Chat – nicht über Homescreen und Liste
+      if (offen && app === 'sperr' && !schonDa) { fix = true; direktVonSperr = true; }
       oeffne(); $('.hhinweis').classList.remove('an');
       if (fix && !schonDa) { const z = $(`.l-zeile[data-n="${name}"]`); if (z) { z.classList.add('druck'); await warte(140); } }
       else if (!schonDa) {
@@ -7860,7 +7883,20 @@ const Handy = (() => {
     // Patrick 27.11.: beim Selbst-Nachschauen – Homescreen, von dort WhatsApp oder Instagram öffnen; Insta-Meldung antippen = Story dieser Person (sonst Feed)
     home() { oeffne(); homeZahlen(); zeige('home'); },
     instaVonKarte(karte) { const m = (karte.dataset.k || '').match(/^Instagram\|(.*)$/); return m ? m[1] : null; },
-    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(); },
+    // Philip 29.11.: beim Selbst-Nachschauen eine Story über den Ring öffnen; rechts tippen = weiter, links = zurück (über alle Storys der Leiste)
+    storySelbst(name) {
+      const liste = []; (this._storyLeiste || Object.keys(storyListe)).forEach(n => (storyListe[n] || []).forEach((st, i) => liste.push([n, i])));
+      const k = liste.findIndex(x => x[0] === name); if (k < 0) return; this._blaetterListe = liste; this._blaetterPos = k; this._zeigeBlaettern();
+    },
+    _zeigeBlaettern() { const [n, i] = this._blaetterListe[this._blaetterPos]; const st = storyListe[n][i]; this._selbstBlaettern = true; direktVonSperr = app === 'story'; this.story(n, st[0], 6, st[1], st[2], st[3]); this._selbstBlaettern = false; },
+    storyBlaettern(rechts) {
+      if (!this._blaetterListe) { if (rechts) this.feed(true); return; }
+      this._blaetterPos += rechts ? 1 : -1;
+      if (this._blaetterPos < 0) this._blaetterPos = 0;
+      if (this._blaetterPos >= this._blaetterListe.length) { this._blaetterListe = null; this.feed(true); return; }
+      this._zeigeBlaettern();
+    },
+    selbstInsta(titel) { const a = titel && storyArchiv[titel]; if (a) this.story(titel, a[0], 6, a[1], a[2], a[3]); else this.feed(true); },
     // V8.7: ungelesene Nachrichten in einem (stummen) Chat, ohne Ton und ohne Benachrichtigung
     ungelesen(n, zahl, vorschau) { const m = meta[n] || (meta[n] = { ungelesen: 0 }); m.ungelesen = zahl; m.vorschau = vorschau; m.zeit = uhrText(); m.tagIdx = heute(); m.n = ++zaehler; },
     // V8.6: Handy-Knopf – einen Chat nur ansehen (nichts schreiben). Zeigt den Verlauf bis jetzt; ungelesene Nachricht,
@@ -8073,6 +8109,10 @@ const Handy = (() => {
     // ---- Story ----
     async story(name, code, dauer = 5, zeit = null, aufrufe = null, text = null) {
       storyArchiv[name] = [code, zeit, aufrufe, text];
+      if (!this._selbstBlaettern) { const l = storyListe[name] || (storyListe[name] = []); if (!l.some(x => x[0] === code)) l.push([code, zeit, aufrufe, text]); }
+      storyGesehen.add(name);
+      // Philip 29.11. (⚑2): Story-Meldung (Sperrbildschirm oder Banner oben) angetippt → direkt in die Story, nicht über Homescreen/Insta
+      { const lh = this._letzterHinweis; if ((offen && app === 'sperr') || (lh && lh.k === 'Instagram|' + name && performance.now() - lh.t < 20000)) direktVonSperr = true; this._letzterHinweis = null; }
       oeffne(); zeige('story'); const s = $('[data-app=story]'); this.appGeoeffnet('Instagram', name);
       { const h = s.querySelector('.st-fuss span'); if (h) { h.textContent = '♡'; h.classList.remove('rot'); } }   // V8.9: Herz bei jeder neuen Story wieder leer
       s.querySelector('.st-name').textContent = name; s.querySelector('.st-bild').innerHTML = Spiel.bildHTML(code, true) + (text ? `<div class="st-text st-text-story">${esc(text)}</div>` : '');   // V8.8: Text auf der Story
@@ -8095,6 +8135,7 @@ const Handy = (() => {
     },
     aufrufe(n) { const b = $('.st-views b'); b.textContent = n; b.parentNode.classList.remove('pop'); void b.offsetWidth; b.parentNode.classList.add('pop'); },
     hinweis(appName, titel, text) {
+      this._letzterHinweis = { k: appName + '|' + titel, t: performance.now() };
       const h = $('.hhinweis'); h.querySelector('b').textContent = titel; h.querySelector('.h-x').textContent = text;
       { const ic = APPICON[appName] || APPICON.WhatsApp; const hi = h.querySelector('.h-ic'); hi.style.background = ic[0]; hi.className = 'h-ic' + (ic[2] ? ' ' + ic[2] : ''); hi.innerHTML = ic[1]; }
       h.classList.remove('an'); void h.offsetWidth; h.classList.add('an'); meldeBzzz(); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('an'), 3500);
@@ -8149,14 +8190,17 @@ const Handy = (() => {
       while (s.length) { s = s.slice(0, -1); t.textContent = s; Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
       for (const z of ziel) { s += z; t.textContent = s; Ton.spiele('tipp'); await warte(110); }
     },
-    feed() {
+    feed(selbst) {
       oeffne(); zeige('feed'); const r = $('.f-rolle'); this.appGeoeffnet('Instagram'); const jetzt = Spiel.V.uhr || 0;
       const PROFIL = { 'lena.xo': 'LENA_SELFIE', 'x.mia.x': 'MIA_SELFIE', 'tim_k97': 'TIM2' }; const av = (n, cls, st) => `<span class="ig-av ${cls}" style="--c:${farbe(n)}">${PROFIL[n] ? '<i class="fo">' + Spiel.bildHTML(PROFIL[n], true) + '</i>' : '<b>' + n[0] + '</b>'}</span>`;
       const farbe = n => n.includes('lena') ? '#e0558e' : n.includes('mia') ? '#9b6ad8' : n.includes('tim') ? '#22a39a' : n.includes('jonas') ? '#e8833a' : '#5a6a8a';
       const posts = IG_FEED.filter(p => p[2] <= jetzt).reverse();
-      const storys = ['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'];
+      // Philip 29.11.: oben die Story-Leiste – wer eine Story hat, hat einen bunten Ring (grau, wenn schon angesehen), antippen = Story
+      const mitStory = Object.keys(storyListe).filter(n => storyListe[n].length).sort((a, b) => storyGesehen.has(a) - storyGesehen.has(b));
+      const storys = [...mitStory, ...['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'].filter(n => !mitStory.includes(n))];
+      this._storyLeiste = mitStory;
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
-      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
+      let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => mitStory.includes(n) ? `<div class="ig-st" data-n="${n}">${av(n, 'gross ring' + (storyGesehen.has(n) ? ' gesehen' : ''))}<small>${n}</small></div>` : `<div class="ig-st">${av(n, 'gross')}<small>${n}</small></div>`).join('')}</div>`;
       // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
       let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
       if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
@@ -8172,7 +8216,7 @@ const Handy = (() => {
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
       while (zn < IG_ZUFALL.length) h += zufall();
       r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = '';
-      r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
+      r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
     async stumm() {
@@ -8233,6 +8277,7 @@ const Handy = (() => {
     },
     _dbg() { return { meta: Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { u: m.ungelesen, v: m.vorschau, st: !!m.stumm }])), sonst: sonst.slice() }; },
     reset() {
+      Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
@@ -8969,9 +9014,12 @@ const Spiel = (() => {
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      // Philip 29.11.: Story-Ring oben antippen = Story; in der Story rechts tippen = weiter, links = zurück
+      if (Handy.app === 'feed') { const rg = e.target.closest('.ig-st[data-n]'); if (rg) { Handy.storySelbst(rg.dataset.n); Ton.spiele('tipp', { vol: .5 }); return; } }
+      if (Handy.app === 'story') { const r = $('#handy').getBoundingClientRect(); Handy.storyBlaettern(e.clientX > r.left + r.width * .35); Ton.spiele('tipp', { vol: .4 }); return; }
       if (Handy.app === 'feed') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false }; return; }
       if (Handy.app === 'chat') { if (e.target.closest('.c-kopf .zur')) { Handy.lesenZuListe(); Ton.spiele('tipp', { vol: .5 }); } return; }
-      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
+      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(true); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
       if (['feed', 'story', 'liste'].includes(Handy.app)) return;
     }
     blickZu();
@@ -9313,15 +9361,16 @@ const Spiel = (() => {
   let letztesBlinzeln = 0;
   function blinzle() {
     const lynn = aktBild && aktBild.stimmung === 'balkon' && aktBild.figur;   // Patrick 27.11.: Lynn auf dem Balkon blinzelt wie in der alten Demo öfter (2–6 s, manchmal doppelt)
-    const naechst = () => setTimeout(blinzle, lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
+    const ruhig = aktBild && /^LNS/.test(aktBild.code);   // Philip 29.11.: Schwester-Geschichte – seltener und langsamer
+    const naechst = () => setTimeout(blinzle, ruhig ? 4500 + Math.random() * 5000 : lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
     if (B.classList.contains('einfrieren')) return naechst();
     const bls = [...welt.querySelectorAll('.ebene.an .ov-v.blink, .ebene.an img.blink')].filter(b => !b.classList.contains('fest'));
     const jetzt = performance.now();
     if (bls.length && jetzt - letztesBlinzeln > (lynn ? 1800 : 3000)) {
       letztesBlinzeln = jetzt;
       const bl = bls[Math.random() * bls.length | 0];
-      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 200);
-      if (lynn && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
+      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), ruhig ? 300 : 200);
+      if (lynn && !ruhig && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
     }
     naechst();
   }
@@ -9859,7 +9908,8 @@ const Spiel = (() => {
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
       case 'stille': Ton.stille(); break;
       case 'ausklingen': Ton.ausklingen(+a || 3); break;   // Philip 29.11.: Raumton/Schleifen weich aus (Lynn-Ende)
-      case 'sofort': textSofort = true; break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
+      case 'sofort': textSofort = true; break;
+      case 'uebergang_lynn': await uebergangLynn(a || 'fliessend'); break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
       case 'musik': {
         if (teile[0] === 'aus') { Ton.musik('aus', teile[1]); break; }
         if (teile[0] === 'lied') { Ton.musik('lied', teile[1]); break; }
@@ -9998,11 +10048,63 @@ const Spiel = (() => {
     });
     pruef(g); await warte(3); wahlEl.innerHTML = ''; welt.style.filter = ''; welt.style.transition = '';
   }
+  // Philip 29.11.: Übergang von Lynns „und?“ im Chat ins Restaurant. fliessend = Handy und Zimmer gehen zusammen langsam ins Schwarz,
+  // die Uhrzeit kommt, dahinter lädt das Restaurant schon und wird ohne Zwischenschwarz ganz hell; weiss = Swoosh, Weißblende, Szene aus dem Weiß
+  async function uebergangLynn(art) {
+    const sw = $('#schwarz'), hd = $('#handy'), k = $('#karte'), g = gen;
+    zeigeTextbox(false);
+    if (art === 'weiss') {
+      const w = $('#weiss'); Ton.spiele('whoosh_kurz', { vol: 1 }); Ton.ausklingen(.5);
+      w.style.animation = 'none'; w.style.zIndex = 50; w.style.transition = 'opacity .45s ease-in'; void w.offsetWidth; w.style.opacity = '1';
+      await warte(.5); pruef(g); Handy.zu(); hd.style.visibility = 'hidden'; Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();
+      await zeigeBild('LD1', 'schnitt'); Ton.loop('restaurant', true); zeigeUhr();
+      await warte(.35); w.style.transition = 'opacity 1.8s ease-out'; w.style.opacity = '0';
+      await warte(1.9); w.style.transition = ''; w.style.zIndex = ''; w.style.animation = ''; w.style.opacity = ''; hd.style.visibility = '';
+      return;
+    }
+    // fliessend
+    Ton.ausklingen(3.2);
+    hd.style.transition = 'opacity 3s ease-in-out'; hd.style.opacity = '0';
+    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an');
+    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.transition = '';
+    Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
+    await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
+    // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
+    const hg = k.querySelector('.k-hg'), e = eintrag('LD1'); hg.style.backgroundImage = e && e.datei ? `url(${e.datei})` : 'none'; hg.style.filter = 'blur(10px) brightness(.62) saturate(.9)';   // Philip: Restaurant hinter der Uhrzeit schon gut zu ahnen
+    k.querySelector('.k-tag').textContent = 'Montag'; k.querySelector('.k-noch').textContent = '';
+    k.querySelector('.k-uhr').innerHTML = [...'19:30'].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('');
+    k.classList.remove('an', 'langsam', 'vorspann'); void k.offsetWidth; k.classList.add('langsam', 'an');
+    Ton.loop('restaurant', true); Ton.loopLaut && Ton.loopLaut('restaurant', 1, 5);
+    await warte(2.8); pruef(g);
+    // Das Bild lädt einfach weiter: Restaurant blendet unter der Karte ein, die Karte geht weg – kein Schwarz dazwischen
+    await zeigeBild('LD1', 'langsam');
+    k.style.transition = 'opacity 2.2s ease'; k.classList.remove('an', 'langsam');
+    await warte(2.3); k.style.transition = ''; hg.style.filter = '';
+  }
   async function titel(art) {
     const ti = $('#titel'), sp = ti.querySelector('span');
     let von = { x: 960, y: 900, s: .3 };
     if (art === 'blase') { const bl = [...document.querySelectorAll('#handy .msg .blase')].pop(); if (bl) { const r = bl.getBoundingClientRect(), rb = B.getBoundingClientRect(), sk = rb.width / 1920; von = { x: (r.left + r.width / 2 - rb.left) / sk, y: (r.top + r.height / 2 - rb.top) / sk, s: .22 }; } }
     sp.innerHTML = 'Du <i>verpasst</i> was'; sp.classList.remove('durch', 'zieh'); sp.style.transition = 'none'; sp.style.transform = `translate(${von.x - 960}px,${von.y - 540}px) scale(${von.s})`; sp.style.opacity = .9;
+    if (art === 'durchbild') {
+      // Philip 29.11.: Lynn-Ende – Titel groß über Lynns Lächeln (kein Schwarz vorher), wird durchgestrichen, die Endmusik setzt ein,
+      // dann wird das Bild ganz langsam dunkel; die Musik läuft in den Endbildschirm weiter
+      sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
+      zeigeTextbox(false); Ton.ausklingen && Ton.ausklingen(3);
+      const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 2s ease'; sw.style.opacity = '.28'; sw.classList.add('an');   // nur leicht abdunkeln, damit der Titel lesbar ist
+      welt.style.transition = 'visibility 0s 999s';
+      await warte(1.2);
+      sp.style.transition = 'opacity 1.8s ease'; sp.style.opacity = 1;
+      await warte(2.6);
+      Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();   // Raumton ist aus, Haken-Ton wieder hörbar
+      sp.classList.add('zieh'); Ton.spiele('haken', { vol: 1.1 }); await warte(.9);
+      await warte(1.2); if (!Ton.outroLauter(.57, 4)) Ton.outro('warm');
+      await warte(3.5);
+      sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
+      { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
+      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.transition = '';
+      await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
+    }
     if (art === 'durch') {
       // Lynn-Ende: Titel blendet ein, ein Rotstift streicht ihn durch, 2 s Stille, dann erst die Musik
       sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;

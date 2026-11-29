@@ -41,6 +41,8 @@
 @setze knopf = 0
 # glücklicher Weg: Lynns „und? 🙂“ nach der Prüfung (Option im Dokument). 1 = an, 0 = aus
 @setze OPTION_LYNN_UND = 1
+# Philip 29.11.: Übergang Chat → Restaurant (1 = fließend über die Uhrzeit, 2 = Swoosh aus Weiß)
+@setze LYNN_UEBERGANG = 1
 # Bildschirmzeit-Bericht (EN2): Stunden mehr (+) bzw. weniger (−) je Weg – B und Party vorläufig
 @setze ZEIT_B = 9
 @setze ZEIT_PARTY = 4
@@ -3154,6 +3156,8 @@ Ich bin auf keinem Foto. !3
   …
 @ende
 @wenn lynn=="gm"
+  # ⚑1 (Philip 29.11.): Pause nach Jonas/Mia, bevor die Lynn-Gedanken kommen
+  … !2
   Keine Ahnung, ob das heute schlau war.
   Aber es fühlt sich verdammt gut an.
   Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab.
@@ -3716,8 +3720,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Gemini 29.11. (Philip ok): Lernplan weg, sonst verdeckt er die Uhr
 @lernplan aus
 @uhr So 11:10
-# Philip 28.11.: Zeitraffer wie im Prolog mit mehreren Bildern (Mittag: Stuhl leer, dann wieder am Tisch, Lampe aus)
-@zeitraffer N31b SO1b
+# Philip 28.11.: Zeitraffer wie im Prolog; ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer (er verschwand und tauchte wieder auf)
+@zeitraffer SO1b
 @lernplan an
 @lernplan haken 2
 # V9.1 (C16): Meldung, er lernt weiter
@@ -3767,17 +3771,22 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ende
 # Gemini 29.11. (Philip ok): Lernplan während der Zeitraffer weg (Uhr sichtbar), Abend weich überblenden
 @lernplan aus
+# ⚑3 (Philip 29.11.): Nachmittag in Ich-Sicht am Schreibtisch, die Uhr läuft und das Licht wird sichtbar dunkler (statt zweier gleich heller Bilder)
+@ton whoosh_kurz
+@bild TAG1 sanft
 @uhr So 15:50
-@zeitraffer SO1b SO1c
+@loop uhr an
+@warte 1.4
+@bild K10H sehrlangsam
+@uhr laufen So 19:20
+@warte 2.5
+@loop uhr aus
 @lernplan an
 # V8.6 (Philip): nicht mehr alles schaffen. Zu Hause/Lynn-Weg: Fälle 1–5 bleiben offen. Party: auch Deliktsrecht offen.
 @lernplan haken 4
 @warte .6
 @lernplan aus
-@uhr So 19:20
-@loop uhr an
 @bild SO1d langsam
-@loop uhr aus
 @warte 1.6
 @lernplan an
 @wenn typ=="zuhause" && weg=="A"
@@ -3955,8 +3964,8 @@ Ich krieg das hin.
 @leer
 @warte 2
 # V8.8 (M): Jonas mittags
-# W07/W11: Mittag am Schreibtisch (wie Weg A); Philip 28.11.: Zeitraffer mit mehreren Bildern wie im Prolog
-@zeitraffer N31b SO1b
+# W07/W11: Mittag am Schreibtisch (wie Weg A); ⚑3 (Philip 29.11.): ohne das leere Freitagszimmer
+@zeitraffer SO1b
 @uhr springe So 12:40
 # V8.9 (Patrick 24.11.): erst vibriert es (Handy liegt), dann schaut er drauf, dann der Chat
 @setze jonasliegen = 0
@@ -3983,10 +3992,18 @@ Ich krieg das hin.
 @handy zu
 
 == SB_ABEND
-# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel; Zeitsprung mit Schwarz dazwischen
-@schwarz langsam
+# W06/W07 (Patrick 28.11.): abends sitzt er am Schreibtisch, draußen dunkel
+# ⚑3 (Philip 29.11.): kein Schwarz mehr – Ich-Sicht am Tisch, die Uhr läuft, das Licht wird dunkler, dann das Zimmer am Abend
+@ton whoosh_kurz
+@bild TAG1 sanft
+@uhr So 17:00
+@loop uhr an
+@warte 1.2
+@bild K10H sehrlangsam
+@uhr laufen So 22:31
+@warte 2.5
+@loop uhr aus
 @raum nacht
-@uhr springe So 22:31
 @bild SO1d langsam
 # V8.5: 23:12 → 22:31, weil danach die Sonntagnacht um 22:40 beginnt
 # V8.9: wer mittags liegen gelassen hat, liest Jonas erst jetzt
@@ -4664,20 +4681,15 @@ Jonas: „Du verpasst was.“ >>
 
 # ---- Lynn-Ende: Montagabend (V8, Weg „Gar nicht gemerkt“) ----
 == ENDE_LYNN
-# Philip 29.11.: Zimmer und Ton ganz langsam weg, Uhrzeit nur kurz, Restaurant-Ton kommt im Schwarz,
-# und wenn das Bild ganz da ist, hat sie „Und?“ schon gefragt
-@handy zu
-@ausklingen 3
-@schwarz sehrlangsam
-@stille
-@warte .6
+# Philip 29.11.: vom Chat direkt weiter – Handy bleibt in der Hand, alles geht zusammen langsam ins Schwarz,
+# die Uhrzeit kommt mit dem Restaurant schon dahinter, das Bild lädt einfach weiter, und „Und?“ steht schon da
+@wenn LYNN_UEBERGANG==2
+  @uebergang_lynn weiss
+@sonst
+  @uebergang_lynn fliessend
+@ende
 @uhr Mo 19:30
-@karte kurz Montag. 19:30.
-@loop restaurant an
-@loop restaurant laut 1 3
-@warte 1.6
-@bild LD1 langsam
-@warte 1.3
+@warte .6
 @sofort
 Lynn: „Und?“
 Ich: „Weiß ich in sechs Wochen.“
@@ -4730,19 +4742,21 @@ Lynn: „Ich sag doch.“
 Lynn: „Feigling.“
 … !2.5
 @schwarz langsam
+# Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
+@effekt traum aus
 @stille
 Lynn: „Und …“
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
-@effekt traum aus
-@effekt vorstellung
-@bild N34ZA sehrlangsam
-@warte 3.5
+# Philip 29.11.: „Ja.“ noch im Schwarz, erst dann kommt die Vorstellung (Bild und Rand zusammen, mit dem Flashback-Ton)
 Ich: „Ja.“
+… !1
+@bild N34ZA sehrlangsam
+@effekt vorstellung
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
-@warte 2
+@warte 5
 @bild N34ZB sehrlangsam
 @warte 4
 @effekt vorstellung aus weich
@@ -4763,7 +4777,8 @@ Ich: „…“
 @ton handy_ablegen
 … !3
 @abzeichen Montagabend
-@titel durch
+# Philip 29.11.: Titel über Lynns Lächeln statt auf Schwarz
+@titel durchbild
 -> ENDE
 
 == ENDE

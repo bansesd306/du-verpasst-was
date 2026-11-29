@@ -218,9 +218,12 @@ const Spiel = (() => {
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      // Philip 29.11.: Story-Ring oben antippen = Story; in der Story rechts tippen = weiter, links = zurück
+      if (Handy.app === 'feed') { const rg = e.target.closest('.ig-st[data-n]'); if (rg) { Handy.storySelbst(rg.dataset.n); Ton.spiele('tipp', { vol: .5 }); return; } }
+      if (Handy.app === 'story') { const r = $('#handy').getBoundingClientRect(); Handy.storyBlaettern(e.clientX > r.left + r.width * .35); Ton.spiele('tipp', { vol: .4 }); return; }
       if (Handy.app === 'feed') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false }; return; }
       if (Handy.app === 'chat') { if (e.target.closest('.c-kopf .zur')) { Handy.lesenZuListe(); Ton.spiele('tipp', { vol: .5 }); } return; }
-      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
+      if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(true); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
       if (['feed', 'story', 'liste'].includes(Handy.app)) return;
     }
     blickZu();
@@ -562,15 +565,16 @@ const Spiel = (() => {
   let letztesBlinzeln = 0;
   function blinzle() {
     const lynn = aktBild && aktBild.stimmung === 'balkon' && aktBild.figur;   // Patrick 27.11.: Lynn auf dem Balkon blinzelt wie in der alten Demo öfter (2–6 s, manchmal doppelt)
-    const naechst = () => setTimeout(blinzle, lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
+    const ruhig = aktBild && /^LNS/.test(aktBild.code);   // Philip 29.11.: Schwester-Geschichte – seltener und langsamer
+    const naechst = () => setTimeout(blinzle, ruhig ? 4500 + Math.random() * 5000 : lynn ? 2000 + Math.random() * 4000 : 3200 + Math.pow(Math.random(), 1.4) * 6500);   // Patrick 26.11.: unregelmäßig (3,2–9,7 s), nie schnell
     if (B.classList.contains('einfrieren')) return naechst();
     const bls = [...welt.querySelectorAll('.ebene.an .ov-v.blink, .ebene.an img.blink')].filter(b => !b.classList.contains('fest'));
     const jetzt = performance.now();
     if (bls.length && jetzt - letztesBlinzeln > (lynn ? 1800 : 3000)) {
       letztesBlinzeln = jetzt;
       const bl = bls[Math.random() * bls.length | 0];
-      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 200);
-      if (lynn && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
+      bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), ruhig ? 300 : 200);
+      if (lynn && !ruhig && Math.random() < .15) setTimeout(() => { bl.classList.add('zu'); setTimeout(() => bl.classList.remove('zu'), 170); }, 520);
     }
     naechst();
   }
@@ -1108,7 +1112,8 @@ const Spiel = (() => {
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
       case 'stille': Ton.stille(); break;
       case 'ausklingen': Ton.ausklingen(+a || 3); break;   // Philip 29.11.: Raumton/Schleifen weich aus (Lynn-Ende)
-      case 'sofort': textSofort = true; break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
+      case 'sofort': textSofort = true; break;
+      case 'uebergang_lynn': await uebergangLynn(a || 'fliessend'); break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
       case 'musik': {
         if (teile[0] === 'aus') { Ton.musik('aus', teile[1]); break; }
         if (teile[0] === 'lied') { Ton.musik('lied', teile[1]); break; }
@@ -1247,11 +1252,63 @@ const Spiel = (() => {
     });
     pruef(g); await warte(3); wahlEl.innerHTML = ''; welt.style.filter = ''; welt.style.transition = '';
   }
+  // Philip 29.11.: Übergang von Lynns „und?“ im Chat ins Restaurant. fliessend = Handy und Zimmer gehen zusammen langsam ins Schwarz,
+  // die Uhrzeit kommt, dahinter lädt das Restaurant schon und wird ohne Zwischenschwarz ganz hell; weiss = Swoosh, Weißblende, Szene aus dem Weiß
+  async function uebergangLynn(art) {
+    const sw = $('#schwarz'), hd = $('#handy'), k = $('#karte'), g = gen;
+    zeigeTextbox(false);
+    if (art === 'weiss') {
+      const w = $('#weiss'); Ton.spiele('whoosh_kurz', { vol: 1 }); Ton.ausklingen(.5);
+      w.style.animation = 'none'; w.style.zIndex = 50; w.style.transition = 'opacity .45s ease-in'; void w.offsetWidth; w.style.opacity = '1';
+      await warte(.5); pruef(g); Handy.zu(); hd.style.visibility = 'hidden'; Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();
+      await zeigeBild('LD1', 'schnitt'); Ton.loop('restaurant', true); zeigeUhr();
+      await warte(.35); w.style.transition = 'opacity 1.8s ease-out'; w.style.opacity = '0';
+      await warte(1.9); w.style.transition = ''; w.style.zIndex = ''; w.style.animation = ''; w.style.opacity = ''; hd.style.visibility = '';
+      return;
+    }
+    // fliessend
+    Ton.ausklingen(3.2);
+    hd.style.transition = 'opacity 3s ease-in-out'; hd.style.opacity = '0';
+    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an');
+    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.transition = '';
+    Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
+    await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
+    // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
+    const hg = k.querySelector('.k-hg'), e = eintrag('LD1'); hg.style.backgroundImage = e && e.datei ? `url(${e.datei})` : 'none'; hg.style.filter = 'blur(10px) brightness(.62) saturate(.9)';   // Philip: Restaurant hinter der Uhrzeit schon gut zu ahnen
+    k.querySelector('.k-tag').textContent = 'Montag'; k.querySelector('.k-noch').textContent = '';
+    k.querySelector('.k-uhr').innerHTML = [...'19:30'].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('');
+    k.classList.remove('an', 'langsam', 'vorspann'); void k.offsetWidth; k.classList.add('langsam', 'an');
+    Ton.loop('restaurant', true); Ton.loopLaut && Ton.loopLaut('restaurant', 1, 5);
+    await warte(2.8); pruef(g);
+    // Das Bild lädt einfach weiter: Restaurant blendet unter der Karte ein, die Karte geht weg – kein Schwarz dazwischen
+    await zeigeBild('LD1', 'langsam');
+    k.style.transition = 'opacity 2.2s ease'; k.classList.remove('an', 'langsam');
+    await warte(2.3); k.style.transition = ''; hg.style.filter = '';
+  }
   async function titel(art) {
     const ti = $('#titel'), sp = ti.querySelector('span');
     let von = { x: 960, y: 900, s: .3 };
     if (art === 'blase') { const bl = [...document.querySelectorAll('#handy .msg .blase')].pop(); if (bl) { const r = bl.getBoundingClientRect(), rb = B.getBoundingClientRect(), sk = rb.width / 1920; von = { x: (r.left + r.width / 2 - rb.left) / sk, y: (r.top + r.height / 2 - rb.top) / sk, s: .22 }; } }
     sp.innerHTML = 'Du <i>verpasst</i> was'; sp.classList.remove('durch', 'zieh'); sp.style.transition = 'none'; sp.style.transform = `translate(${von.x - 960}px,${von.y - 540}px) scale(${von.s})`; sp.style.opacity = .9;
+    if (art === 'durchbild') {
+      // Philip 29.11.: Lynn-Ende – Titel groß über Lynns Lächeln (kein Schwarz vorher), wird durchgestrichen, die Endmusik setzt ein,
+      // dann wird das Bild ganz langsam dunkel; die Musik läuft in den Endbildschirm weiter
+      sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
+      zeigeTextbox(false); Ton.ausklingen && Ton.ausklingen(3);
+      const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 2s ease'; sw.style.opacity = '.28'; sw.classList.add('an');   // nur leicht abdunkeln, damit der Titel lesbar ist
+      welt.style.transition = 'visibility 0s 999s';
+      await warte(1.2);
+      sp.style.transition = 'opacity 1.8s ease'; sp.style.opacity = 1;
+      await warte(2.6);
+      Ton.stille(); Ton.klangZurueck && Ton.klangZurueck();   // Raumton ist aus, Haken-Ton wieder hörbar
+      sp.classList.add('zieh'); Ton.spiele('haken', { vol: 1.1 }); await warte(.9);
+      await warte(1.2); if (!Ton.outroLauter(.57, 4)) Ton.outro('warm');
+      await warte(3.5);
+      sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
+      { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
+      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.transition = '';
+      await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
+    }
     if (art === 'durch') {
       // Lynn-Ende: Titel blendet ein, ein Rotstift streicht ihn durch, 2 s Stille, dann erst die Musik
       sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
