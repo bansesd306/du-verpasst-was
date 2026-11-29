@@ -4547,10 +4547,10 @@ Und jetzt wieder warten, bis – >>
 Hm? !1
 @schwarz langsam
 @ton schritte_holz 2.4s
-@warte 1.4
+@warte .6
 # Gemini-Prüfung 26.11.: Tür geht auf, bevor Jonas spricht
 @ton tuer_auf leise
-@warte .8
+@warte .5
 @raum aus
 @bild N37
 # Gemini-Prüfung Montag: erst die Pizza sehen
