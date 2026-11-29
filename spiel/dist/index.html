@@ -6288,13 +6288,21 @@ Jonas: „Du verpasst was.“ >>
 
 # ---- Lynn-Ende: Montagabend (V8, Weg „Gar nicht gemerkt“) ----
 == ENDE_LYNN
+# Philip 29.11.: Zimmer und Ton ganz langsam weg, Uhrzeit nur kurz, Restaurant-Ton kommt im Schwarz,
+# und wenn das Bild ganz da ist, hat sie „Und?“ schon gefragt
 @handy zu
-@schwarz langsam
+@ausklingen 3
+@schwarz sehrlangsam
 @stille
-@karte Montag. 19:30.
+@warte .6
 @uhr Mo 19:30
+@karte kurz Montag. 19:30.
 @loop restaurant an
+@loop restaurant laut 1 3
+@warte 1.6
 @bild LD1 langsam
+@warte 1.3
+@sofort
 Lynn: „Und?“
 Ich: „Weiß ich in sechs Wochen.“
 Lynn: „Und gefühlt?“
@@ -9026,6 +9034,7 @@ const Spiel = (() => {
     if ((stil === 'C' || stil === 'D') && !schnell) { kamera.style.transformOrigin = '63% 30%'; kamera.style.transition = 'transform 3.5s ease-in-out'; kamera.style.transform = ins.sprecher === 'Lynn' ? 'scale(1.07)' : 'scale(1)'; }
   }
   let textZahl = 0;
+  let textSofort = false;
   async function text(ins) {
     const g = gen; textZahl++;
     if (partyAn) partyWechsel();
@@ -9039,7 +9048,7 @@ const Spiel = (() => {
     zeigeTextbox(true); textEl.textContent = '';
     verlauf.push({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll); if (verlauf.length > 60) verlauf.shift();
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
-    tippt = true; ueberspringen = false; let s = '';
+    tippt = true; ueberspringen = false; if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';
     const vtIdx = ins.vertipp ? voll.indexOf(ins.vertipp) : -1; let vtFertig = false, zeichenNr = 0;
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
@@ -9715,7 +9724,7 @@ const Spiel = (() => {
   }
   function naechstesBild() { for (let i = pc + 1; i < prog.length; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') return p.arg.split(/\s+/)[0]; if (p.t === 'cmd' && p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.t === 'wahl') return null; } return null; }
   async function karte(arg) {
-    let t = arg;
+    let t = arg; const kurz = arg.startsWith('kurz '); if (kurz) t = arg = arg.slice(5);   // Philip 29.11.: Uhrzeit nur kurz, ohne Tippen
     if (arg.startsWith('auto')) { const z = zeit(arg.slice(4).trim()); V.uhr = Math.max(V.uhr, z); const d = Math.floor(V.uhr / 1440); t = `${TAGE[d]}. ${uhrText()}. Noch ${Math.floor((PRUEFUNG - V.uhr) / 60)} Stunden.`; zeigeUhr(); }
     zeigeTextbox(false); Handy.zu();
     verlauf.push({ n: '', t, g: false });
@@ -9744,7 +9753,7 @@ const Spiel = (() => {
     }
     if (zahl !== null) letzterCountdown = { z: zahl, e: einheit };
     await abzeichenZeigen();
-    await warte(erste ? 2.2 : 1.2); await tipp(); Ton.introAus(erste ? 6 : 2.4);
+    if (kurz) await warte(1.3); else { await warte(erste ? 2.2 : 1.2); await tipp(); } Ton.introAus(erste ? 6 : 2.4);
     // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
     // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
     { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
@@ -9795,7 +9804,8 @@ const Spiel = (() => {
       }
       case 'karte': PR('karte', a); await karte(a); break;
       case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if (m === 'geste' && LYNN_POSEN.includes(teile[0])) gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
-      case 'schwarz': zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
+      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
+      zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
       case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
           const fertig = teile.map(c => lade(eintrag(c).datei));
           await Promise.race([Promise.all(fertig), new Promise(r => setTimeout(r, 6000))]); }
@@ -9848,6 +9858,8 @@ const Spiel = (() => {
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
       case 'stille': Ton.stille(); break;
+      case 'ausklingen': Ton.ausklingen(+a || 3); break;   // Philip 29.11.: Raumton/Schleifen weich aus (Lynn-Ende)
+      case 'sofort': textSofort = true; break;   // Philip 29.11.: nächster Text steht schon da (Lynn-Ende „Und?“)
       case 'musik': {
         if (teile[0] === 'aus') { Ton.musik('aus', teile[1]); break; }
         if (teile[0] === 'lied') { Ton.musik('lied', teile[1]); break; }

@@ -27,6 +27,7 @@ async def main():
         t0=time.time()
         await pg.evaluate(f"Spiel._debug.neustart('{LABEL}', V => Object.assign(V, {json.dumps(V)}))")
         letzt=0
+        altT=['',0]; MINSICHT=float(os.environ.get('MINSICHT','0'))   # MINSICHT=2: jede Textbox mind. 2 s lesbar (Demo-Videos)
         while time.time()-t0<SEK:
             st=await pg.evaluate("""()=>({b:[...document.querySelectorAll('#wahl button')].map(x=>x.textContent), w:!!document.querySelector('#weiter.an'), t:(document.querySelector('#textbox.an')||{}).textContent||'', nr:Spiel._debug.aktuell?Spiel._debug.aktuell.nr+1:0, s:!!document.querySelector('.schirm.an')})""")
             el=time.time()-t0
@@ -35,7 +36,8 @@ async def main():
                 await pg.wait_for_timeout(1500); k=min(WAHL,len(st['b'])-1)
                 log.append(f'{el:6.2f} z{st["nr"]} WAHL {st["b"][k]}')
                 await pg.evaluate(f"document.querySelectorAll('#wahl button')[{k}]?.click()")
-            elif st['w'] and el-letzt>1.4:
+            if st['t']!=altT[0]: altT[0]=st['t']; altT[1]=el
+            elif st['w'] and el-letzt>1.4 and el-altT[1]>=MINSICHT:
                 log.append(f'{el:6.2f} z{st["nr"]} TIPP {st["t"][:60]}'); letzt=el
                 await pg.evaluate("Spiel._debug.tippen()")
             await pg.wait_for_timeout(100)

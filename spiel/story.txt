@@ -4664,13 +4664,21 @@ Jonas: „Du verpasst was.“ >>
 
 # ---- Lynn-Ende: Montagabend (V8, Weg „Gar nicht gemerkt“) ----
 == ENDE_LYNN
+# Philip 29.11.: Zimmer und Ton ganz langsam weg, Uhrzeit nur kurz, Restaurant-Ton kommt im Schwarz,
+# und wenn das Bild ganz da ist, hat sie „Und?“ schon gefragt
 @handy zu
-@schwarz langsam
+@ausklingen 3
+@schwarz sehrlangsam
 @stille
-@karte Montag. 19:30.
+@warte .6
 @uhr Mo 19:30
+@karte kurz Montag. 19:30.
 @loop restaurant an
+@loop restaurant laut 1 3
+@warte 1.6
 @bild LD1 langsam
+@warte 1.3
+@sofort
 Lynn: „Und?“
 Ich: „Weiß ich in sechs Wochen.“
 Lynn: „Und gefühlt?“
