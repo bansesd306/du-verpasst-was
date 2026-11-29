@@ -161,6 +161,8 @@
   function frame() {
     RF.frames++;
     if (document.querySelector('#analoguhr.an')) RF.analogSeitBild = true;
+    // 29.11.: im Schnelllauf ist die große Uhr manchmal kürzer als ein Frame an – Klassenwechsel direkt mitschreiben (W03 GM_UHR war sonst zufällig rot)
+    if (!RF.auBeob) { const au = document.querySelector('#analoguhr'); if (au) { RF.auBeob = new MutationObserver(() => { if (au.classList.contains('an')) RF.analogSeitBild = true; }); RF.auBeob.observe(au, { attributes: true, attributeFilter: ['class'] }); } }
     try {
       if (!versteckt && typeof Spiel !== 'undefined' && document.querySelector('#handy .app')) versteckt = sammleVersteckte();
       const chat = document.querySelector('[data-app=chat]');
