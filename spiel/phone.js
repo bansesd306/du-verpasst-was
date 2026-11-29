@@ -18,20 +18,30 @@ const IG = {"herz": "<svg viewBox=\"0 0 24 24\" class=\"igi\"><path d=\"M12 20.3
 const IG_KOPF = `<div class="ig-kopf"><span class="ig-logo">Instagram</span><span class="ig-kic">${IG.plus}${IG.herz}<span class="ig-dm">${IG.senden}<i>2</i></span></span></div>`;
 const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}<span class="ig-ich"></span></div>`;
 // Feed nach Uhrzeit: nur, was es zu dem Zeitpunkt schon gibt (Minuten ab Freitag 0:00), neueste oben
-const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['jonas.k', 'BALKON_AUSSEN', 1210, 'frische luft vor dem sturm 🌙'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
+const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
   ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
 // Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
-// [Name, Farbe, gesponsert, Bild-HTML, Text, Likes]
+// [Name, Farbe, gesponsert, Bild-HTML, Text, Likes, Seitenverhältnis (sonst 4/5)]
+// Philip 29.11. nachts: seine Bilder dazu (Fisch als Video), Fußball/Katze/FOMO-Wort raus; je 2 von seinen, 1 eigener
 const IG_ZUFALL = [
+  ['curiosidades_fantasticas', '#e0702a', 0, `<video src="vid/IG_FISCH.mp4" poster="img/IG_FISCH.webp" muted autoplay loop playsinline></video>`, 'er schaut direkt in deine seele 🐟👁️', 48213, '4/5'],
+  ['zirbelnews', '#c4361d', 0, `<img src="img/IG_ZIRBEL.webp" alt="">`, 'Gregoritsch, der Trashtalk-König 😭 #bundesliga', 21877],
   ['ki.alltag', '#4b6cff', 1, `<div class="zp zp-ki"><div class="zp-ki-t">Ich hab die KI gefragt …</div><div class="zp-bl ich">soll ich heute lernen oder auf die party?</div><div class="zp-bl ki">Klingt, als wüsstest du die Antwort schon. 🙂</div><div class="zp-bl ich">das ist keine antwort</div><div class="zp-bl ki zp-tippt"><i></i><i></i><i></i></div></div>`, 'KI als Lebensberatung? 🤖 Teil 3 morgen', 4182],
-  ['bolzplatz.memes', '#1f8a4c', 0, `<div class="zp zp-fb"><div class="zp-fb-t">Ich nach dem Ausgleich in der 90.+7 im Kreisliga-Derby:</div><div class="zp-fb-e">🏃‍♂️💨</div><div class="zp-fb-ball">⚽</div><div class="zp-fb-s">SV Hinterdorf 2:2 FC Vorstadt</div></div>`, 'kreisliga ist die wahre champions league 😤', 9311],
+  ['bild811', '#5b5b66', 0, `<img src="img/IG_POVELTERN.webp" alt="">`, 'jedes. mal. 😭 #pov #eltern', 133402],
+  ['abgefaktenews', '#f2c400', 0, `<img src="img/IG_TRIKOT.webp" alt="">`, 'Wer hat das bitte freigegeben 💀 #dfb #trikot', 18645, '1/1'],
   ['jura.memes', '#8a5a2b', 0, `<div class="zp zp-jura"><div class="zp-jura-a">Prof: „Das ist nicht examensrelevant.“</div><div class="zp-jura-b">Das Examen:</div><div class="zp-jura-e">👁️👄👁️</div><div class="zp-jura-p">§</div></div>`, '§ 119 sagt hallo 🙃 #jura #examen', 2207],
-  ['katzenalltag', '#e08a3c', 0, `<div class="zp zp-katze"><div class="zp-katze-e">🐈</div><div class="zp-katze-k">asdfghjklööööööö</div><div class="zp-katze-t">Er hat wieder den Schreibtisch übernommen.</div></div>`, 'home office mit kollege 🐈 #catsofinstagram', 15420],
-  ['wortdestages', '#2a2233', 0, `<div class="zp zp-wort"><div class="zp-wort-k">WORT DES TAGES</div><div class="zp-wort-w">FOMO</div><div class="zp-wort-a">[ˈfoːmo] · Nomen, die</div><div class="zp-wort-d">Die Angst, etwas zu verpassen, während man gerade etwas verpasst.</div></div>`, 'kennt ihr? 👀', 3876],
+  ['hazymeme', '#8b6cff', 0, `<img src="img/IG_BANANE.webp" alt="">`, 'er war so motiviert 💀', 254310],
+  ['nordwind.store', '#c9b9a3', 1, `<img src="img/IG_JACKE.webp" alt="">`, 'Bis zu 45 % auf Winterjacken ❄️ Nur noch dieses Wochenende.', 1094],
   ['news.kompakt', '#d4282f', 0, `<div class="zp zp-news"><div class="zp-news-c">STUDIE</div><div class="zp-news-t">Junge Erwachsene entsperren ihr Handy über 80-mal am Tag</div><div class="zp-news-q">Im Schnitt alle 12 Minuten. Am häufigsten: ohne Grund.</div><div class="zp-news-l">news.kompakt</div></div>`, 'Wie oft schaust du drauf? 📱 Schreib’s in die Kommentare', 6034],
+  ['herrenmode.fails', '#2f8f3a', 0, `<img src="img/IG_ANZUG.webp" alt="">`, 'outfit für die nächste hochzeit: gefunden 💚', 7731],
+  ['beste.tweets', '#1d9bf0', 0, `<img src="img/IG_PIERS.webp" alt="">`, 'platz 40 ist trotzdem platz 40 😭', 39120],
   ['mealprep.max', '#3aa17e', 0, `<div class="zp zp-essen"><div class="zp-essen-t">5-Minuten-Bowl</div><div class="zp-essen-e">🥑 🍳 🍚 🌶️</div><div class="zp-essen-l"><span>Reis von gestern</span><span>2 Eier</span><span>½ Avocado</span><span>Chili-Crunch</span></div><div class="zp-essen-p">32 g Protein</div></div>`, 'faulste bowl der welt, schmeckt trotzdem 🔥', 1288],
+  ['zdfinfo', '#fa7d19', 0, `<img src="img/IG_CRUSH.webp" alt="">`, 'Woran du erkennst, ob dein Crush auf dich steht 💛 Die Wissenschaft hat Antworten.', 5208],
+  ['promi.radar', '#d6336c', 0, `<img src="img/IG_RAAB.webp" alt="">`, 'Raab macht einfach, was er will 🐴', 26554],
   ['reisefieber.de', '#ff7a45', 1, `<div class="zp zp-reise"><div class="zp-reise-s"></div><div class="zp-reise-o">LISSABON</div><div class="zp-reise-p">ab 39 €</div><div class="zp-reise-d">✈️ Fr – So · nur dieses Wochenende</div></div>`, 'wer kommt mit? 🇵🇹 #wochenendtrip', 742],
+  ['wallstreetoasis', '#0b2a4a', 0, `<img src="img/IG_FRISUR.webp" alt="">`, 'where do you land? 💇‍♂️', 61930],
+  ['echte.hausmannskost', '#9a6a3a', 0, `<img src="img/IG_LEBERKAESE.webp" alt="">`, 'Schneckenleberkäse 🐌 sowas Feines! Echte Hausmannskost.', 3317, '4/3'],
   ['memes.ohne.kontext', '#111', 0, `<div class="zp zp-pov"><div class="zp-pov-t">POV: du sagst „nur noch eine Folge“</div><div class="zp-pov-u">03:12</div><div class="zp-pov-e">🫠</div></div>`, 'jeden. einzelnen. abend.', 28155],
   ['lea.trainiert', '#c2489a', 0, `<div class="zp zp-fit"><div class="zp-fit-d">DAY 47 / 75</div><div class="zp-fit-e">💪</div><div class="zp-fit-l"><span>✅ kein Zucker</span><span>✅ 10.000 Schritte</span><span>❌ kein Handy vorm Schlafen</span></div></div>`, 'einer von drei ist doch gut oder 😅', 977],
 ];
@@ -689,6 +699,18 @@ const Handy = (() => {
       await warte(300);
     },
     fotozoomWeg() { el.querySelectorAll('.fotogross').forEach(e => e.remove()); },
+    // Philip 29.11.: Foto im Chat antippen = groß (ganzes Bild), nochmal tippen = zurück
+    fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); requestAnimationFrame(() => r.classList.add('an')); },
+    get fotoOffen() { return !!el.querySelector('.fotogross.selbst'); },
+    fotoGrossZu() { el.querySelectorAll('.fotogross.selbst').forEach(e => { e.classList.remove('an'); setTimeout(() => e.remove(), 400); }); },
+    // Philip 29.11.: Insta-Feed selbst scrollen (Mausrad oder Wischen); das automatische Scrollen hält dann an
+    feedZiehen(dy) {
+      const r = $('.f-rolle'); const f = $('.ig-fenster'); if (!r || !f || app !== 'feed') return;
+      const sk = el.getBoundingClientRect().height / (el.offsetHeight || 1) || 1;
+      if (this._feedY == null) { const m = new DOMMatrix(getComputedStyle(r).transform); this._feedY = m.m42; r.classList.remove('rollt'); }
+      const max = Math.max(0, r.scrollHeight - f.clientHeight);
+      this._feedY = Math.min(0, Math.max(-max, this._feedY + dy / sk)); r.style.transform = `translateY(${this._feedY}px)`;
+    },
     async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); return sende(); },
     tippe, sende, loesche,
     async eintippen(text) { await tippe(text); },
@@ -802,8 +824,9 @@ const Handy = (() => {
       let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => `<div class="ig-st">${av(n, 'gross ring')}<small>${n}</small></div>`).join('')}</div>`;
       // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
       let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
       const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length;
-        return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild">${z[3]}</div>
+        return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild"${z[6] ? ` style="aspect-ratio:${z[6]}"` : ''}>${z[3]}</div>
         <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
       if (posts.length < 2) h += zufall();
       posts.forEach((p, i) => { const likes = 37 + ((p[1].length * 97 + i * 53) % 260);
@@ -811,7 +834,7 @@ const Handy = (() => {
         <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${likes} Mal</b></div><div class="ig-tx"><b>${p[0]}</b> ${esc(p[3])}</div><div class="ig-tx grau">Vor ${zeitText(p[2])}</div></div>`;
         if (i % 2 === 1) h += zufall(); });
       h += zufall() + zufall();
-      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
+      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = ''; r.classList.remove('rollt'); void r.offsetWidth; r.classList.add('rollt');
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
     async stumm() {
@@ -875,7 +898,7 @@ const Handy = (() => {
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
-      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this.zu();
+      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this._feedNr = 0; this.zu();
     },
   };
 })();

@@ -161,8 +161,15 @@ const Spiel = (() => {
   }
   let uhrJetzt = null;
   function rueckZu() { if (uhrJetzt !== null) { $('#uhr').textContent = uhrJetzt; uhrJetzt = null; } rueckPos = -1; pausiert = false; rb.classList.remove('an'); const rbb = $('#rueckbild'); rbb.classList.remove('an', 'handy'); rbb.innerHTML = ''; textbox.style.visibility = ''; }
+  let feedDruck = null;   // Philip 29.11.: Insta-Feed selbst scrollen
   function aufTippen(e) {
     if (e.target.closest('button,#debug,.schirm,select,input')) return;
+    // Philip 29.11.: Foto im Chat antippen = groß, nochmal tippen = zurück; im Feed wischen = scrollen (nur Tippen ohne Wischen geht weiter)
+    if (Handy.offen && e.target.closest('#handy')) {
+      if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      if (Handy.app === 'feed' && e.type === 'pointerdown') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false, weiter: true }; return; }
+    }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
     if (tippt) { ueberspringen = true; return; }
@@ -209,6 +216,9 @@ const Spiel = (() => {
       if (Handy.app === 'sperr') { blickDruck = { y: e.clientY, y0: e.clientY, ziel: e.target, zug: false }; return; }
       // V8.6: in der Liste einen Chat antippen = nur lesen; im Chat „←“ = zurück zur Liste
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
+      if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
+      if (Handy.app === 'feed') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false }; return; }
       if (Handy.app === 'chat') { if (e.target.closest('.c-kopf .zur')) { Handy.lesenZuListe(); Ton.spiele('tipp', { vol: .5 }); } return; }
       if (Handy.app === 'home') { const h = e.target.closest('.hm-app'); if (h) { const id = h.dataset.h; Ton.spiele('tipp', { vol: .5 }); if (id === 'whatsapp') Handy.liste(); else if (id === 'instagram') Handy.feed(); else { h.classList.add('tipp'); setTimeout(() => h.classList.remove('tipp'), 160); } } return; }
       if (['feed', 'story', 'liste'].includes(Handy.app)) return;
@@ -217,6 +227,10 @@ const Spiel = (() => {
   }, true);
   B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
   let blickDruck = null;
+  B.addEventListener('pointermove', e => { const d = feedDruck; if (!d) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 8) d.zug = true; if (d.zug) Handy.feedZiehen(dy); }, true);
+  B.addEventListener('pointerup', e => { const d = feedDruck; feedDruck = null; if (!d) return; e.stopPropagation(); if (!d.zug && d.weiter) aufTippen({ target: B, type: 'tipp' }); }, true);
+  B.addEventListener('pointercancel', () => { feedDruck = null; }, true);
+  B.addEventListener('wheel', e => { if (Handy.offen && Handy.app === 'feed' && e.target.closest('#handy')) { e.preventDefault(); Handy.feedZiehen(-e.deltaY); } }, { passive: false });
   B.addEventListener('pointermove', e => { const d = blickDruck; if (!d || !blick.offen) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 10) d.zug = true; if (d.zug) Handy.sperrScroll(-dy); }, true);
   B.addEventListener('pointerup', e => {
     const d = blickDruck; blickDruck = null; if (!d || !blick.offen) return; e.stopPropagation(); if (d.zug) return;

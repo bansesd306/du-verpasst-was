@@ -2409,7 +2409,8 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 @warte 2.3
 @ton johlen dumpf vol1.6
 @warte 1
-@ton! gelaechter dumpf vol1.9
+# G01 (29.11.): Gelächter-Datei ist 10,5 s lang – nur so lange warten wie gedacht (4,8 s, siehe oben)
+@ton! gelaechter dumpf vol1.9 4.8s
 Was war das?
 ? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
 ? „Story posten: Beste Party 🎉“ -> BAD_POSTEN +handy
@@ -2815,6 +2816,8 @@ Hm.
 @bild TIM_FEIER_1 langsam
 # Patrick 26.11. (A13): weniger gedämpft
 @musik spaet mittel
+# Gemini-Prüfung 29.11. (Punkt 12, Philip okay): 13 s auf einem Bild – langsam heranzoomen
+@effekt heranzoomen
 @wenn tanz
   # V8.7 (Philip 03:03): Mias „Party Nummer vier“
   ~ Die vierte war’s dann wohl.
@@ -2845,6 +2848,9 @@ Und eine ist ja keine. !3
 @analoguhr aus
 # V9.1 (Patrick 26.11., B5): das Beste der Afterparty passiert hinter ihm – er sieht es erst Samstag
 @handy sperr
+# Gemini-Prüfung 29.11. (Punkt 1, Philip okay): „Ich scroll weiter.“ – er entsperrt und scrollt wirklich durch Insta
+@warte .8
+@handy feed
 @ton gelaechter leise
 Hinter mir lachen alle über irgendwas.
 Ich scroll weiter.
@@ -2867,10 +2873,11 @@ Ich geh. Keiner merkt’s. !2
 # V8.5: nach der Afterparty angezogen aufs Bett (N07)
 @uhr Sa 03:26
 @raum nacht
-@bild N07 sehrlangsam
+# Gemini-Prüfung 29.11. (Punkt 6, Philip okay): Bild war erst nach 3 s ganz da und sofort von der Karte überdeckt
+@bild N07 langsam
 @uhr zeigen sofort
 @ton decke1
-@warte 3
+@warte 3.5
 @stille
 -> SAMSTAG_1420
 
@@ -3357,7 +3364,8 @@ Ich bin auf keinem Foto. !3
 @ton tinnitus
 # V8.9 (Fehlerprotokoll): Vögel leise parallel zum Pfeifen einblenden
 @ton voegel ein4 lp4500 vol.55
-@warte 5
+# Gemini-Prüfung 29.11. (Punkt 11, Philip: auf 4 kürzen)
+@warte 4
 @bild SO schnitt
 @raum tag
 ~ … mein Kopf …
@@ -3409,7 +3417,8 @@ Ich bin auf keinem Foto. !3
 … !1.5
 # V8.5: Balkonfoto auch auf dem Afterparty-Weg
 @foto BALKON_GRUPPE Lena
-@warte 1.5
+# Gemini-Prüfung 29.11. (Punkt 7, Philip okay): Foto in Ruhe anschauen
+@tipp
 @handy chat Tim
 # V8.8 (J1-12): Tims eigenes Selfie von der Feier, er klein hinten
 @foto TIM2 Tim
@@ -3481,8 +3490,9 @@ Glaub ich.
 # V9.1 (Patrick 26.11., B7): er bleibt am Handy, scrollt woanders – und es kommt nichts
 @handy feed
 @warte 3.5
-@handy gruppe
-@warte 2.5
+# Gemini-Prüfung 29.11. (Punkt 3, Philip okay): „gruppe“ wartete auf eine neue Nachricht – kurz auf die Liste schauen, es kommt nichts
+@handy liste
+@warte 1.8
 @handy zu
 Ich leg das Handy weg. Zwei Tage noch.
 # V9.1 (Patrick 26.11., B9): der Samstag vergeht sichtbar – ohne Text
@@ -3511,9 +3521,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   @bild N02D langsam
   @ton decke1
   @warte 2.5
-  @schwarz langsam
-  @warte 1.5
-  @uhr Sa 23:40
+  # Gemini-Prüfung 29.11. (Punkt 4, Philip okay): nicht schwarz und dann dasselbe Bett noch mal – die Uhr läuft sichtbar bis 23:40
+  @uhr springe Sa 23:40
+  @warte 1
   -> SAMSTAGABEND
 @ende
 @wenn typ=="zuhause" && weg=="B"

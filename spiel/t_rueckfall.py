@@ -37,6 +37,7 @@ REGELN = {
  'W10': 'Akku Montag 06:40 ≥ 95 % (lädt über Nacht)',
  'W11': 'Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett',
  'W12': 'Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle',
+ 'G01': 'Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm',
  'DATEIEN': 'Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)',
  'H26': 'Die Uhr läuft nie rückwärts (23:51 → 23:50)',
  'H30': 'Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler',
@@ -92,6 +93,40 @@ def statisch():
             elif not (dist / toene[k]).exists(): probleme.append(f'z{z} Tondatei {toene[k]} fehlt')
         m = re.match(r'@loop\s+(\S+)', l)
         if m and m.group(1) not in loops: probleme.append(f'z{z} Schleife {m.group(1)} fehlt in audio.js')
+    # G01 (Gemini-Prüfung 29.11., Philip: gleiche Fehler überall automatisch finden)
+    import subprocess
+    def tonlaenge(k):
+        f = dist / toene.get(k, '') if toene.get(k) else None
+        if not f or not f.exists(): return 0
+        o = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip()
+        try: return float(o)
+        except ValueError: return 0
+    zeilen = st.split('\n'); g01 = []
+    def naechste(i, k):
+        out = []
+        for j in range(i + 1, min(len(zeilen), i + 40)):
+            z2 = zeilen[j].strip()
+            if z2 and not z2.startswith('#'): out.append((j + 1, z2))
+            if len(out) >= k: break
+        return out
+    for i, l in enumerate(zeilen):
+        l = l.strip()
+        m = re.match(r'@ton!\s+(\S+)(.*)', l)
+        if m and not re.search(r'\b\d+(\.\d+)?s\b', m.group(2)):
+            d = tonlaenge(m.group(1))
+            if d > 5: g01.append(f'z{i+1} @ton! {m.group(1)} hält {d + .8:.1f} s an')
+        if re.match(r'@bild \S+ sehrlangsam', l):
+            w = 0
+            for j, n in naechste(i, 8):
+                mw = re.match(r'@warte ([\d.]+)', n)
+                if mw: w += float(mw.group(1)); continue
+                if re.match(r'(->|@karte|@kapitel)', n) and w < 5: g01.append(f'z{i+1} {l} nur {w} s bis {n}')
+                if not n.startswith('@') or re.match(r'(->|@karte|@kapitel|@bild|@schwarz)', n): break
+        if re.match(r'@handy sperr', l):
+            for j, n in naechste(i, 4):
+                if n.startswith('@handy'): break
+                if not n.startswith('@') and re.search(r'scroll', n, re.I): g01.append(f'z{j} „{n}“ auf dem Sperrbildschirm')
+    r['G01'] = (not g01, f'{len(g01)} Stellen' + (': ' + '; '.join(g01[:10]) if g01 else ''))
     r['DATEIEN'] = (not probleme, f'{len(probleme)} Probleme' + (': ' + '; '.join(probleme[:12]) if probleme else ''))
     return r
 
