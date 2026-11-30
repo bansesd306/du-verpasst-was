@@ -44,7 +44,7 @@
     ['M3/k1 · Tim wartet auf Lynn, „Die anderen sind drüben“', 'ABSCHIED_A', 'Lynn glücklich', { lynn: 'gm_geschaut' }],
     ['M7 · Lynn: „Na also.“ (mit zu Tim)', 'ZU_TIM', 'Party'],
     ['M6 · „Ich muss echt nach Hause“ (laut gesagt)', 'ABSCHIED_O', 'Party'],
-    ['M5/T6 · Wette: „bevor sie geht“, längere Pause', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['T6/k8/k17 · Spät-Weg: Jacken, Pause, Jonas „Na endlich.“', 'SP1', 'Party', { ankunft: '23:50' }],
     ['T4 · Pause nach „Ich weiß nicht.“ (Küche)', 'KUECHE', 'Party'],
     ['T3 · Lynn schweigt (Balkon)', 'GM_DRAUF', 'Lynn glücklich'],
     ['T5 · Tims Feier, Pause vor Lynn', 'AFTERPARTY', 'Afterparty'],
@@ -61,6 +61,17 @@
     ['Text 12 · Flow: „So fühlt sich das also an.“', 'ANRUF_FLOW', 'Zuhause A'],
     ['Text 15 · Samstag nach Lynn: „Montagabend hab ich was vor.“', 'M5_LENA', 'Lynn glücklich', { lynn: 'gm' }],
     ['Text 16 · Bettmonolog Mia: „Ich geh halt immer zuerst.“', 'MONOLOG', 'Party', { lynn: 'geschaut' }],
+    // Story-Prüfung kleine Punkte 30.11. mittags (Philip: „Den Rest kannst du machen“, M5 zurück)
+    ['k2 · Lena: Entwurf „alles gute!!“', 'S4_ANTWORT', 'Zuhause B'],
+    ['k10 · „So lang wie heute lag ich noch nie.“', 'S4_SCHLUMMER', 'Zuhause B'],
+    ['k5 · „Akku geht so.“', 'AUFBRUCH', 'Zuhause A'],
+    ['k16 · Doch bleiben nach „Ich komm!“', 'AUFBRUCH_BLEIBEN', 'Zuhause A', { weg: '' }],
+    ['k11 · Lynn: „der Freund meiner Schwester“', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
+    ['k14 · Handy weg: „Na gut.“', 'NACHT_ZUHAUSE', 'Zuhause A', { handyweg: 1 }],
+    ['k15 · Heimweg: „Ich lieg einfach da. Angezogen.“', 'HEIMWEG', 'Party'],
+    ['k3 · Samstag: „gefällt deine Story“ nur nach Post', 'SAMSTAG', 'Party', { gepostet: 1 }],
+    ['k9 · Jonas „tatsächlich“ nur mit Lernstand', 'M5_MIES', 'Zuhause A', { lernstand: 4 }],
+    ['k6 · Lerngruppe: Kai statt Ben', 'SONNTAGNACHT', 'Zuhause A'],
   ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }

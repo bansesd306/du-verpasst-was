@@ -832,7 +832,7 @@ Den Vorhang auch.
 @handy chat Lena
 @entwurf sorry, muss echt lernen 🙈
 @entwurf bin leider raus 😕
-@eingabe alles gute nochmal!! 🎉
+@eingabe alles gute!! 🎉
 ? „Senden.“ -> S4_GESENDET
 ? „Löschen.“ -> S4_GELOESCHT
 
@@ -866,7 +866,7 @@ Den Vorhang auch.
 == S4_SCHLUMMER
 @handy zu
 @bild N02
-Weiter als letztes Mal bin ich schon.
+Immerhin. So lang wie heute lag ich noch nie.
 @ton bzzz
 @benachrichtigung Instagram | lena.xo | lena.xo ist jetzt live 🔴
 # V8.8 (7b B): eigene Live-Bilder
@@ -1254,7 +1254,7 @@ Das schwarze. Nein. Das andere.
 @uhr +3
 Passt. Glaub ich.
 @bild N08
-Schlüssel. Handy. Akku 34 %.
+Schlüssel. Handy. Akku geht so.
 Ich dreh mich nochmal um.
 @bild N09
 @loop lampe an
@@ -1276,6 +1276,8 @@ Okay. Diesmal wirklich.
 @pfad Doch bleiben
 @wenn weg==""
   # (offen: „Doch bleiben.“ direkt nach „Ich komm!“ – vorläufig dieselbe Wahl wie nach dem Umdrehen)
+  # Story-Prüfung k16 (Philip 30.11.)
+  ~ Jonas bringt mich um.
   ? „Hinsetzen.“ -> ZURUECK_A
   ? „Aufs Bett.“ -> ZURUECK_B
 @ende
@@ -2252,7 +2254,7 @@ Sie dreht ihren Becher in der Hand.
 Lynn: „Hm.“
 … !3
 @bild LNSn gesicht
-Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“
+Lynn: „Vor meiner Zwischenprüfung hat der Freund meiner Schwester Schluss gemacht.“
 Lynn: „Erste Beziehung. Drei Jahre.“
 Ich: „Shit.“
 … !2
@@ -2480,6 +2482,7 @@ Was war das?
 
 == BAD_POSTEN
 @handy post BAD_POST Beste Party 🎉
+@setze gepostet
 @aufrufe 3
 3 Aufrufe.
 …
@@ -2763,7 +2766,7 @@ Fast draußen. Ich dreh mich nochmal um.
 @ton tuer_auf
 @musik party tuer
 @bild SP1
-Ich leg meine dazu.
+Im Flur ein Berg Jacken. Ich leg meine dazu.
 @abzeichen Zwischen den Jacken
 @setze lied
 @wenn !mama
@@ -2786,12 +2789,15 @@ Lena: „Schön, dass du doch noch gekommen bist.“
 Ich: „Ist eigentlich …“
 Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
 … !2
-Jonas: „Sie hat gewettet, dass du noch kommst, bevor sie geht.“
-…
-Jonas: „Schuldet mir ’nen Zehner.“
-? „Mit zu Tim.“ -> AFTERPARTY +handy
+Jonas: „Schuldet mir übrigens ’nen Zehner.“
+# Story-Prüfung k17 (Philip 30.11.): Jonas reagiert
+? „Mit zu Tim.“ -> SP_TIM +handy
 ? „Nach Hause.“ -> SP_HEIM
 ? „Noch bleiben.“ -> SP_BLEIBEN
+
+== SP_TIM
+Jonas: „Na endlich.“
+-> AFTERPARTY
 
 == SP_BLEIBEN
 @pfad+ Noch bleiben
@@ -2894,6 +2900,8 @@ Hm.
 @uhr zeigen sofort
 @ton decke1
 @warte 3
+# Story-Prüfung k15 (Philip 30.11.): bis zur Karte vergeht eine Stunde
+Ich lieg einfach da. Angezogen. !2
 -> NACHT_PARTY
 
 # ---- Afterparty (nicht ausgespielt) ----
@@ -3024,6 +3032,8 @@ Ich geh. Keiner merkt’s. !2
   # Patrick 26.11. (A3): keine Schrittgeräusche
   @ton decke2
   @warte 1.8
+  # Story-Prüfung k14 (Philip 30.11.): er holt es doch
+  Na gut.
   @setze handyweit = 0
   @abzeichen Außer Reichweite
 @sonst
@@ -3289,7 +3299,10 @@ Ich bin auf keinem Foto. !3
 # Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 10:32
 @karte Samstag. 10:32. Noch 46 Stunden.
-@handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
+# Story-Prüfung k3 (Philip 30.11.): nur, wer im Bad gepostet hat
+@wenn gepostet
+  @handy meldung Instagram | Instagram | ben.r gefällt deine Story | 09:47
+@ende
 # V8.8 (G19): das Stumm-Symbol vom Freitag ist weg (Wecker/neuer Tag)
 @handy laut
 # M1
@@ -3480,7 +3493,10 @@ Ich bin auf keinem Foto. !3
 @karte Samstag. 14:20. Noch 42 Stunden.
 @uhr Sa 14:20
 @handy laut
-@handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
+# Story-Prüfung k3 (Philip 30.11.): nur, wer im Bad gepostet hat
+@wenn gepostet
+  @handy meldung Instagram | Instagram | ben.r gefällt deine Story | 09:47
+@ende
 @schwarz
 # V8.6 (Philip): Kater – erst das Pfeifen im Ohr, dann der Gedanke
 @ton tinnitus
@@ -3571,7 +3587,8 @@ Glaub ich.
   @schreibt Jonas 2.5
   @nachricht! Jonas: sag mir nicht, dass du gestern nichts gelernt hast
   # Patrick 26.11. (Flagge): auf dem Lernweg hat er wirklich gelernt
-  @wenn weg=="A"
+  # Story-Prüfung k9 (Philip 30.11.): nur, wer wirklich gelernt hat
+  @wenn weg=="A" && lernstand>=LERN_MITTEL
     @tippe tatsächlich
     @nachricht Jonas: crazy
   @sonst
@@ -4203,8 +4220,8 @@ Ich krieg das hin.
 @nachricht! Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
 @nachricht Mara: senner fragt angeblich IMMER bereicherungsrecht
 # V9.1 (Patrick 26.11., B3)
-@nachricht Ben: ayrton senner 🏎
-@nachricht Paul: ↪ Ben: ayrton senner 🏎 ⏎ leider nicht. der ist wenigstens tot
+@nachricht Kai: ayrton senner 🏎
+@nachricht Paul: ↪ Kai: ayrton senner 🏎 ⏎ leider nicht. der ist wenigstens tot
 @nachricht Mara: broo übertreib nicht 😭
 # Patrick 26.11. (Flagge): als Antwort auf Mara, nicht auf den Witz
 @nachricht Paul: ↪ Mara: senner fragt angeblich IMMER bereicherungsrecht ⏎ woher weißt du das
