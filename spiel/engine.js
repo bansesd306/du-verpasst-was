@@ -617,6 +617,8 @@ const Spiel = (() => {
   const POOL = Object.keys(BILDER).filter(k => BILDER[k].pool && BILDER[k].datei);
   const RUFE = ['WOOO', 'Noch einen!', 'Wo ist Lena?!', 'DREH LAUTER'];
   let partyTimer = [];
+  let lichtTimer = 0;
+  function lichtshowAus() { clearTimeout(lichtTimer); document.querySelectorAll('#lichtshow i.an').forEach(i => i.classList.remove('an')); }
   function party(an) {
     partyAn = an; $('#licht').classList.toggle('an', an); partyTimer.forEach(clearTimeout); partyTimer = [];
     welt.querySelectorAll('.ebene.an > .innen').forEach(h => h.classList.toggle('schwenk', an && aktBild && aktBild.stimmung === 'party'));
@@ -703,6 +705,16 @@ const Spiel = (() => {
         (async () => { while (p > 0 && g === gen && t.style.opacity === '1') { p -= 1.2; t.style.setProperty('--t', p + '%'); await new Promise(r => setTimeout(r, 70)); await pause(); } })();
         break;
       }
+      case 'blitze': {   // 30.11. (Philip): kleine Lichtblitze am Ende der Mia-Szene. Nur opacity-Animation auf 4 fertigen Kreisen, ~1 Blitz je 0,8–2 s, max. 14 s
+        lichtshowAus(); if (arg === 'aus') break;
+        const L = [...$('#lichtshow').children]; let n = 0; const g0 = gen;
+        const los = () => {
+          if (g0 !== gen || n++ >= 9) return;
+          if (!Handy.offen) { const i = L[Math.random() * L.length | 0]; i.style.transform = `translate(${(Math.random() * 1500 + 100) | 0}px,${(Math.random() * 600 + 60) | 0}px)`; i.classList.remove('an'); void i.offsetWidth; i.classList.add('an'); }
+          lichtTimer = setTimeout(los, 800 + Math.random() * 1200);
+        };
+        lichtTimer = setTimeout(los, 500); break;
+      }
       case 'tanzen': B.classList.toggle('tanzen', arg !== 'aus'); if (arg !== 'aus') { welt.style.filter = 'saturate(1.4) blur(1.5px)'; kamera.style.transform = 'scale(1.08)'; } else { welt.style.filter = ''; kamera.style.transform = ''; } break;
       case 'tasche': { const t = $('#tasche'); if (arg === 'aus') t.classList.remove('an'); else { t.querySelector('b').textContent = arg; t.classList.add('an'); } break; }
       case 'handylicht': {
@@ -724,7 +736,7 @@ const Spiel = (() => {
       }
       case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
-      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); Ton.lautMaster(.9); break;
+      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);
     }
   }
@@ -778,7 +790,9 @@ const Spiel = (() => {
     const v = neu.querySelector('video'); try { await v.play(); } catch (e) { }
     if (name === 'weg') Ton.loop('schritte', true);
     // Ende weich: die Kamerafahrt bremst in den letzten Sekunden ab, statt hart stehen zu bleiben
-    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); requestAnimationFrame(bremse); };
+    // 30.11. (Philip): weg.mp4 – ab ~5,7 s ist die Figur weg (löst sich auf), danach fährt nur noch die leere Straße schneller weiter. Deshalb: Schritte enden bei 5,45 s, das Video bei 5,85 s (kein Abbremsen mehr, das wirkte wie „läuft plötzlich schneller“)
+    const WEG_SCHRITTE_AUS = 5.45, WEG_ENDE = 5.85;
+    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; if (name === 'weg') { if (v.currentTime >= WEG_SCHRITTE_AUS && !v._sAus) { v._sAus = 1; Ton.loop('schritte', false); } if (v.currentTime >= WEG_ENDE) { v.pause(); v.onended && v.onended(); return; } } else { const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); } requestAnimationFrame(bremse); };
     requestAnimationFrame(bremse);
     if (schnell) { v.pause(); vz += 12; if (name === 'weg') Ton.loop('schritte', false); return; }
     const g = gen;

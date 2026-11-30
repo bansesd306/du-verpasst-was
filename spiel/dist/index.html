@@ -695,6 +695,16 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #buehne.tanzflaeche #welt::before{left:-35%;animation-name:gestalt2;will-change:transform}
 @keyframes gestalt2{0%{transform:translateX(0)}38%{transform:translateX(500%)}100%{transform:translateX(500%)}}
 
+/* 30.11. Lichtshow am Ende der Tanzszene: 4 fertige Farbkreise (Verlauf, kein Blur/Filter/Blend), nur opacity wird animiert – billig auch im Sparmodus */
+#lichtshow{z-index:5;overflow:hidden}
+#lichtshow i{position:absolute;left:0;top:0;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;opacity:0;will-change:opacity}
+#lichtshow i:nth-child(1){background:radial-gradient(circle closest-side,rgba(255,47,160,.85),rgba(255,47,160,.35) 55%,rgba(255,47,160,0))}
+#lichtshow i:nth-child(2){background:radial-gradient(circle closest-side,rgba(47,139,255,.85),rgba(47,139,255,.35) 55%,rgba(47,139,255,0))}
+#lichtshow i:nth-child(3){background:radial-gradient(circle closest-side,rgba(255,178,47,.8),rgba(255,178,47,.32) 55%,rgba(255,178,47,0))}
+#lichtshow i:nth-child(4){background:radial-gradient(circle closest-side,rgba(150,90,255,.85),rgba(150,90,255,.35) 55%,rgba(150,90,255,0))}
+#lichtshow i.an{animation:lsblitz .42s ease-out}
+@keyframes lsblitz{0%{opacity:0}12%{opacity:.62}100%{opacity:0}}
+
 /* ---------- Handy (Samsung / One UI, Dunkelmodus) ---------- */
 /* V8.9 (Patrick 24.11., Animation 3): Handy kommt leicht schräg aus der Hand unten rechts, richtet sich auf, liegt ruhig in der Hand (minimales Wackeln);
    Display geht erst beim Ankommen an und beim Weglegen zuerst aus. Rein = weich abbremsen, raus = schneller beschleunigen. */
@@ -3581,6 +3591,8 @@ Alle Hände oben. Meine nicht.
 # Philip 29.11. abends: das Grinse-Gesicht N35fg raus („Katastrophe“)
 # Philip 30.11.: wieder wie früher (22.–27.11.) – lacht, dann frech/flirty, „Party Nummer vieeer“ im normalen frechen Gesicht, dann Augen zu
 # (die „Katastrophe“ war das Lach-Gesicht, das unter dem kleineren Bild hervorschaute – in engine.js gesicht() behoben)
+# Philip 30.11.: kleine Lichtblitze, damit es wie eine Lichtshow wirkt (billig: nur opacity)
+@effekt blitze
 @gesicht N35fl 1.3
 @gesicht aus 1.1
 @gesicht N35fg .5
@@ -3590,6 +3602,7 @@ Mia: „Party Nummer vieeer.“
 @warte .4
 @gesicht N35fgz .95 langsam
 @bild N35w langsam
+@effekt blitze aus
 @musik mia leise
 @uhr +15
 # V8.6 (Philip): nachdem Mia weg ist, länger bleiben und das Lied ausklingen lassen
@@ -7058,7 +7071,7 @@ const ZWISCHEN = {
   <div id="kamera"><div id="welt"></div><div id="fenster" class="ov"></div><div id="handylicht" class="ov"><div class="g"></div><div class="raum"></div></div><div id="autolicht" class="ov"><i></i></div><canvas id="partikel" class="ov"></canvas></div>
   <div id="traumrand" class="ov"></div><div id="traumglow" class="ov"></div>
   <div id="licht" class="ov"><div class="l l1"></div><div class="l l2"></div><div class="l l3"></div></div>
-  <div id="blitz" class="ov"></div><div id="weiss" class="ov"></div><div id="strobo" class="ov"></div><div id="vignette" class="ov"></div><div id="koernung" class="ov"></div><div id="rufe" class="ov"></div>
+  <div id="blitz" class="ov"></div><div id="weiss" class="ov"></div><div id="strobo" class="ov"></div><div id="lichtshow" class="ov"><i></i><i></i><i></i><i></i></div><div id="vignette" class="ov"></div><div id="koernung" class="ov"></div><div id="rufe" class="ov"></div>
   <div id="zettel"></div><div id="klausur"><img class="kl-s s0" src="img/kl0.webp" alt=""><img class="kl-s s1" src="img/kl1.webp" alt=""><img class="kl-s s2" src="img/kl2.webp" alt=""><img class="kl-s s3" src="img/kl3.webp" alt=""><img class="kl-s s4" src="img/kl4.webp" alt=""></div><div id="karteikarten"></div><div id="lernplan"><h3>Sonntag</h3><ul><li>Schuldrecht AT</li><li>BGB AT</li><li>Deliktsrecht</li><li>Bereicherungsrecht</li><li>Fälle 1–5</li></ul></div><div id="schema"><h3>§ 823 I BGB</h3><ol><li>Rechtsgut verletzt</li><li>Handlung</li><li>Kausalität</li><li>Rechtswidrigkeit</li><li>Verschulden</li></ol><div class="th">tippen</div></div><div id="tasche"><b>23</b></div>
   <div id="schwarz" class="ov an"></div><div id="grossuhr"></div><div id="analoguhr"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="rgba(255,255,255,.03)" stroke="#e8e8e8" stroke-width="5"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(0 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(6 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(12 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(18 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(24 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(30 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(36 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(42 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(48 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(54 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(60 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(66 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(72 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(78 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(84 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(90 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(96 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(102 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(108 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(114 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(120 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(126 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(132 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(138 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(144 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(150 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(156 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(162 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(168 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(174 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(180 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(186 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(192 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(198 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(204 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(210 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(216 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(222 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(228 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(234 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(240 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(246 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(252 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(258 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(264 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(270 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(276 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(282 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(288 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(294 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(300 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(306 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(312 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(318 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(324 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(330 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(336 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(342 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(348 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(354 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><g class="zg zh"><line x1="200" y1="200" x2="200" y2="105" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g><g class="zg zm"><line x1="200" y1="215" x2="200" y2="52" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><circle cx="200" cy="200" r="10" fill="#fff"/></svg><div class="ad"></div></div>
   <div id="banner"></div><div id="anrufmini"></div>
@@ -9679,6 +9692,8 @@ const Spiel = (() => {
   const POOL = Object.keys(BILDER).filter(k => BILDER[k].pool && BILDER[k].datei);
   const RUFE = ['WOOO', 'Noch einen!', 'Wo ist Lena?!', 'DREH LAUTER'];
   let partyTimer = [];
+  let lichtTimer = 0;
+  function lichtshowAus() { clearTimeout(lichtTimer); document.querySelectorAll('#lichtshow i.an').forEach(i => i.classList.remove('an')); }
   function party(an) {
     partyAn = an; $('#licht').classList.toggle('an', an); partyTimer.forEach(clearTimeout); partyTimer = [];
     welt.querySelectorAll('.ebene.an > .innen').forEach(h => h.classList.toggle('schwenk', an && aktBild && aktBild.stimmung === 'party'));
@@ -9765,6 +9780,16 @@ const Spiel = (() => {
         (async () => { while (p > 0 && g === gen && t.style.opacity === '1') { p -= 1.2; t.style.setProperty('--t', p + '%'); await new Promise(r => setTimeout(r, 70)); await pause(); } })();
         break;
       }
+      case 'blitze': {   // 30.11. (Philip): kleine Lichtblitze am Ende der Mia-Szene. Nur opacity-Animation auf 4 fertigen Kreisen, ~1 Blitz je 0,8–2 s, max. 14 s
+        lichtshowAus(); if (arg === 'aus') break;
+        const L = [...$('#lichtshow').children]; let n = 0; const g0 = gen;
+        const los = () => {
+          if (g0 !== gen || n++ >= 9) return;
+          if (!Handy.offen) { const i = L[Math.random() * L.length | 0]; i.style.transform = `translate(${(Math.random() * 1500 + 100) | 0}px,${(Math.random() * 600 + 60) | 0}px)`; i.classList.remove('an'); void i.offsetWidth; i.classList.add('an'); }
+          lichtTimer = setTimeout(los, 800 + Math.random() * 1200);
+        };
+        lichtTimer = setTimeout(los, 500); break;
+      }
       case 'tanzen': B.classList.toggle('tanzen', arg !== 'aus'); if (arg !== 'aus') { welt.style.filter = 'saturate(1.4) blur(1.5px)'; kamera.style.transform = 'scale(1.08)'; } else { welt.style.filter = ''; kamera.style.transform = ''; } break;
       case 'tasche': { const t = $('#tasche'); if (arg === 'aus') t.classList.remove('an'); else { t.querySelector('b').textContent = arg; t.classList.add('an'); } break; }
       case 'handylicht': {
@@ -9786,7 +9811,7 @@ const Spiel = (() => {
       }
       case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
-      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); Ton.lautMaster(.9); break;
+      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);
     }
   }
@@ -9840,7 +9865,9 @@ const Spiel = (() => {
     const v = neu.querySelector('video'); try { await v.play(); } catch (e) { }
     if (name === 'weg') Ton.loop('schritte', true);
     // Ende weich: die Kamerafahrt bremst in den letzten Sekunden ab, statt hart stehen zu bleiben
-    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); requestAnimationFrame(bremse); };
+    // 30.11. (Philip): weg.mp4 – ab ~5,7 s ist die Figur weg (löst sich auf), danach fährt nur noch die leere Straße schneller weiter. Deshalb: Schritte enden bei 5,45 s, das Video bei 5,85 s (kein Abbremsen mehr, das wirkte wie „läuft plötzlich schneller“)
+    const WEG_SCHRITTE_AUS = 5.45, WEG_ENDE = 5.85;
+    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; if (name === 'weg') { if (v.currentTime >= WEG_SCHRITTE_AUS && !v._sAus) { v._sAus = 1; Ton.loop('schritte', false); } if (v.currentTime >= WEG_ENDE) { v.pause(); v.onended && v.onended(); return; } } else { const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); } requestAnimationFrame(bremse); };
     requestAnimationFrame(bremse);
     if (schnell) { v.pause(); vz += 12; if (name === 'weg') Ton.loop('schritte', false); return; }
     const g = gen;

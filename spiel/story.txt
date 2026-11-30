@@ -1906,6 +1906,8 @@ Alle Hände oben. Meine nicht.
 # Philip 29.11. abends: das Grinse-Gesicht N35fg raus („Katastrophe“)
 # Philip 30.11.: wieder wie früher (22.–27.11.) – lacht, dann frech/flirty, „Party Nummer vieeer“ im normalen frechen Gesicht, dann Augen zu
 # (die „Katastrophe“ war das Lach-Gesicht, das unter dem kleineren Bild hervorschaute – in engine.js gesicht() behoben)
+# Philip 30.11.: kleine Lichtblitze, damit es wie eine Lichtshow wirkt (billig: nur opacity)
+@effekt blitze
 @gesicht N35fl 1.3
 @gesicht aus 1.1
 @gesicht N35fg .5
@@ -1915,6 +1917,7 @@ Mia: „Party Nummer vieeer.“
 @warte .4
 @gesicht N35fgz .95 langsam
 @bild N35w langsam
+@effekt blitze aus
 @musik mia leise
 @uhr +15
 # V8.6 (Philip): nachdem Mia weg ist, länger bleiben und das Lied ausklingen lassen
