@@ -1446,7 +1446,21 @@ const Spiel = (() => {
       springe(label);
     }
     if (vorab) vorab(V);   // V8.8 (G61): Weg-Variablen setzen, bevor das Skript losläuft
-    lauf();
+    // 30.11. (Philip, Testversion): nach einem Sprung stand unter Text/Handy nur Schwarz – im echten Spiel steht dort das Bild von davor.
+    // Darum: Bilder ab der Sprungstelle zuerst laden und, wenn die Szene nicht selbst mit Bild/Karte/Schwarz anfängt, das letzte Bild davor zeigen.
+    const vorBild = label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
+    if (vorBild) { const g = gen; zeigeBild(vorBild, 'schnitt').then(() => { if (g === gen) lauf(); }); } else lauf();
+  }
+  function bildVorSprung(li) {
+    prog.slice(li, li + 300).forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const e = eintrag(p.arg.split(/\s+/)[0]); if (e.datei) lade(e.datei); } });
+    for (let j = li + 1; j < prog.length; j++) {   // fängt die Szene selbst mit einem Bild an? Dann nichts davor zeigen
+      const p = prog[j];
+      if (p.t === 'text' || p.t === 'wahl' || p.t === 'sprung' || p.t === 'wenn') break;
+      if (p.t === 'cmd' && /^(bild|karte|kapitel|schwarz|zeitraffer|montage|film)$/.test(p.name)) return null;
+      if (p.t === 'cmd' && /^(handy|benachrichtigung|tippe|entwurf|eingabe|nachricht|warte)$/.test(p.name)) break;
+    }
+    for (let j = li - 1; j >= 0; j--) { const p = prog[j]; if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; return BILDER[c] && BILDER[c].datei ? c : null; } }
+    return null;
   }
 
   // ---------------- Ende ----------------
