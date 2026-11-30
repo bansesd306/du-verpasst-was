@@ -568,6 +568,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #sprungmenue .wege button.an{background:#ffa23c;border-color:#ffa23c;color:#1a0d05;font-weight:700}
 #sprungmenue .titel1{flex:none;padding:10px 12px 0;font-weight:700;font-size:14px;color:#ffd08a}
 #sprungmenue .titel1 small{font-weight:400;color:#8d9ab5;font-size:12px}
+#sprungmenue .neu-liste{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049;max-height:32vh;overflow:auto}
+#sprungmenue .neu-liste button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #2e6b3a;background:#0f2a16;border-radius:10px;padding:7px 10px;color:#cdeed5}
+#sprungmenue .neu-liste button i{font-size:11px;opacity:.7;font-style:normal}
 #sprungmenue .wegstart{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049}
 #sprungmenue .wegstart button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #6b4a1e;background:#2a1c0b;border-radius:10px;padding:7px 10px}
 #sprungmenue .wegstart button b{font-size:14px;color:#ffc47a}
@@ -1781,7 +1784,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @verlauf Tim | 28.12. | 20:11 | Tim: silvester bei mir? 🎆
 @verlauf Tim | 28.12. | 20:30 | Ich: bin bei meinen eltern
 @verlauf Tim | 28.12. | 20:30 | Tim: schwach 😤
-@verlauf Jonas | 12. Juli | 19:48 | Jonas: bin unten. mach auf 🍕
+@verlauf Jonas | 12.07. | 19:48 | Jonas: bin unten. mach auf 🍕
 @verlauf Felix | 04.01. | 22:15 | Felix: bro hast du noch mein ladekabel
 @verlauf Oma | 06.01. | 11:30 | Oma: Gott segne dich mein Junge ❤️
 @verlauf Lena | Dienstag | 16:20 | Lena: heyy 🥰 hab gehört montag ist dein großer tag??
@@ -3344,6 +3347,7 @@ Ich war da nicht dabei.
 Ich lache trotzdem mit.
 „Weißt du noch, als –“ „HAHA, ja!“
 Ich weiß nicht.
+… !2
 @schwarz
 @ton! glas
 @warte 1.2
@@ -3850,6 +3854,17 @@ Ich lass es.
 @musik party tuer
 # V8.9 (Philip 24.11.): Uhr einmal groß zeigen, dann verschwindet sie
 @uhr verstecken
+# Story-Fix K1 (30.11.): Lied nicht verschwinden lassen (früh angekommen, Balkon, Warten/Stecken lassen)
+@wenn !lied && ankunft<=22:45
+  @setze lied
+  @uhr springe 22:45
+  @musik lied dumpf
+  Drinnen singen alle Happy Birthday.
+  Lynn: „Jetzt verpass ich’s doch.“
+  …
+  Lynn: „Egal.“
+  @musik lied aus
+@ende
 # Storycheck 3 (Z4): nie rückwärts – ist es schon später als 23:25, zeigt sie die echte Zeit
 @analoguhr mind 23:25 ecke
 …
@@ -4024,6 +4039,7 @@ Irgendwann sitzen wir auf dem Boden.
 @effekt waermer aus
 @bild N34Ls
 Lynn sagt nichts mehr. Sie schaut in die Stadt.
+… !3
 # V8.7 (D17)
 Irgendwann steht sie auf.
 Lynn: „Ich geh mal rein.“
@@ -4242,7 +4258,8 @@ Umarmung trotzdem.
 @bild TV0
 @wenn lynn=="gm_geschaut"
   # Storycheck 3 (Patrick 24.11.): Tim ist noch da, die anderen sind schon bei ihm
-  Tim: „Ey, warte. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
+  # Story-Fix M3 (30.11.): Tim wartet nur noch auf Lynn
+  Tim: „Ey, warte. Ich wart nur noch auf Lynn. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
 @sonst
   Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
 @ende
@@ -4280,13 +4297,19 @@ Lynn: „Also, wenn du willst.“
 @gesicht N19nl
 Ich: „Ich … eigentlich wollt ich grad …“
 @gesicht aus
-@wenn tanz
-  # V8.8 (G24): Mia ist schon gegangen
-  Lynn: „Jonas kommt. Lena und Ben. Mia ist wohl schon da.“
+@wenn lynn=="gm_geschaut"
+  # Story-Fix M3 (30.11.): die anderen sind schon bei Tim
+  Lynn: „Die anderen sind schon alle drüben.“
 @sonst
-  Lynn: „Jonas kommt. Lena, Mia. Und Ben.“
-  @effekt wackeln
-  @ton herzschlag vol.4
+  @wenn tanz
+    # V8.8 (G24): Mia ist schon gegangen
+    # Story-Fix k1 (30.11.): Lena fegt bei sich Konfetti, kommt nicht mit zu Tim
+    Lynn: „Jonas kommt. Ben auch. Mia ist wohl schon da.“
+  @sonst
+    Lynn: „Jonas kommt. Mia. Und Ben.“
+    @effekt wackeln
+    @ton herzschlag vol.4
+  @ende
 @ende
 … !3
 ? „Okay. Ich komm mit.“ -> ZU_TIM +handy
@@ -4294,6 +4317,11 @@ Ich: „Ich … eigentlich wollt ich grad …“
 ? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
 
 == ZU_TIM
+# Story-Fix M7 (30.11.): Lynn reagiert
+@gesicht N19nl
+Lynn: „Na also.“
+… !1.5
+@gesicht aus
 -> AFTERPARTY
 
 == A_HEIM
@@ -4353,7 +4381,7 @@ Na gut …
 @party an
 @musik party laut
 @bild A1
-Morgen ist Lerntag.
+Ich: „Ich muss echt nach Hause. Morgen ist Lerntag.“
 @bild A1W
 Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
@@ -4438,8 +4466,10 @@ Lena: „Schön, dass du doch noch gekommen bist.“
 @bild FEUER
 Ich: „Ist eigentlich …“
 Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
+… !2
+Jonas: „Sie hat gewettet, dass du noch kommst, bevor sie geht.“
 …
-Jonas: „Schuldet mir übrigens ’nen Zehner.“
+Jonas: „Schuldet mir ’nen Zehner.“
 ? „Mit zu Tim.“ -> AFTERPARTY +handy
 ? „Nach Hause.“ -> SP_HEIM
 ? „Noch bleiben.“ -> SP_BLEIBEN
@@ -4575,6 +4605,7 @@ Hm.
 Die vom Konzert erzählen vom Konzert.
 @bild TIM_FEIER_3 langsam
 Alle lachen über einen Moment, den ich nicht kenne.
+… !2
 # V8.7 (D19)
 Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
 … !2
@@ -5101,7 +5132,7 @@ Ich bin auf keinem Foto. !3
     @entwurf hey, wie war die party noch?
     @wenn typ=="party"
       # Storycheck 3 (Z11, Patrick 24.11.): nach dem Draufschau-Weg hat sie sich im Flur verabschiedet – nicht „auf einmal weg“
-      @wenn lynn!="gm_geschaut"
+      @wenn lynn==""
         @entwurf du warst auf einmal weg
       @ende
     @sonst
@@ -5168,7 +5199,7 @@ Ich bin auf keinem Foto. !3
 @ende
 # V8.7 (D7)
 @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
-@nachricht Jonas: MORITZ 😭
+@nachricht Jonas: DER FORSTER MORITZ 😭🧯
 # V9.1 (Patrick 26.11., B5): Tim auf dem Sofa – passiert, während er gescrollt hat
 @foto TIM_SCHLAEFT Jonas
 @nachricht Jonas: LEGENDÄR 😭😭
@@ -5589,7 +5620,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Gemini Lynn (Philip 29.11.): erst das Bild, dann der Text
 @warte 1.2
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
-Es liegt da seit Mittag.
+Das Handy liegt da seit Mittag.
 @leer
 # Patrick 24.11.: Regen in der Pause nur minimal leiser, danach wieder normal
 @loop regen laut 0.8 1.5
@@ -6118,10 +6149,16 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @sonst
   ~ Hab ich.
 @ende
-@wenn paulGeholfen
+@wenn paulGeholfen && !gefickt
   Paul: „Hey! Danke nochmal für Freitag. Fall 12 hab ich nur wegen dir gecheckt.“
   Ich: „Kausalität.“
   Paul: „Ehrenmann.“
+@ende
+# Story-Fix M2 (30.11.): wer der Lerngruppe „fickt euch einfach“ geschickt hat
+@wenn paulGeholfen && gefickt
+  Paul: „Hey. Wegen gestern Nacht …“
+  … !1.5
+  Paul: „Passt schon. Danke trotzdem für Freitag.“
 @ende
 # V9.1 (Patrick 26.11., B12): bei allen, die schlecht gelernt haben
 @wenn lernstand<LERN_MITTEL
@@ -6393,7 +6430,7 @@ Und jetzt wieder warten, bis – >>
 @warte 1.5
 @schreibt Jonas 3
 @nachricht! Jonas: du verpasst was.
-@warte 1
+@warte 2
 @titel blase
 -> ENDE
 
@@ -6465,7 +6502,7 @@ Jonas: „Bereit für heute Abend?“
 @ende
 Jonas: „Du verpasst was.“ >>
 @gesicht N37b
-@warte 1
+@warte 1.6
 @leer
 @warte .4
 @titel text
@@ -7642,7 +7679,7 @@ const IG_KOPF = `<div class="ig-kopf"><span class="ig-logo">Instagram</span><spa
 const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}<span class="ig-ich"></span></div>`;
 // Feed nach Uhrzeit: nur, was es zu dem Zeitpunkt schon gibt (Minuten ab Freitag 0:00), neueste oben
 const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
-  ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
+  ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1420, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
 // Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
 // [Name, Farbe, gesponsert, Bild-HTML, Text, Likes, Seitenverhältnis (sonst 4/5)]
@@ -10733,10 +10770,26 @@ Spiel.init();
   // Uhr beim Springen: Uhrzeit aus der Abschnitts-Überschrift, sonst Kapitelbeginn
   const KAPUHR = { K1: '21:07', K2: '21:20', KNOTEN: '21:20', K3: '21:40', K4: null, K5: 'Sa 10:32', K6: 'So 09:00', EPILOG: 'Mo 07:30' };
   const TABNAME = { PROLOG: 'Prolog', K1: '1 Start', K2: '2 Zuhause', KNOTEN: 'Aufbruch + Weg', K3: '3 Party', K4: '4 Nacht', K5: '5 Sa–Mo', EPILOG: 'Epilog' };
+  // 30.11. Story-Fixes: Sprungliste „Neu geändert“ (Szene, Weg, Zusatzwerte) – Reihenfolge wie berichte/story_fixes_liste.md
+  const NEU = [
+    ['K1 · Lied auf dem Balkon (Warten/Stecken lassen)', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
+    ['M1/k4 · „Der Forster Moritz“ im Chat (Afterparty)', 'SAMSTAG_1420', 'Afterparty'],
+    ['M3/k1 · Tim wartet auf Lynn, „Die anderen sind drüben“', 'ABSCHIED_A', 'Lynn glücklich', { lynn: 'gm_geschaut' }],
+    ['M7 · Lynn: „Na also.“ (mit zu Tim)', 'ZU_TIM', 'Party'],
+    ['M6 · „Ich muss echt nach Hause“ (laut gesagt)', 'ABSCHIED_O', 'Party'],
+    ['M5/T6 · Wette: „bevor sie geht“, längere Pause', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['T4 · Pause nach „Ich weiß nicht.“ (Küche)', 'KUECHE', 'Party'],
+    ['T3 · Lynn schweigt (Balkon)', 'GM_DRAUF', 'Lynn glücklich'],
+    ['T5 · Tims Feier, Pause vor Lynn', 'AFTERPARTY', 'Afterparty'],
+    ['M4 · Entwurf „du warst auf einmal weg“ (nur ohne Balkon)', 'M4B', 'Party', { lynn: '' }],
+    ['M2 · Paul am Montag nach „fickt euch einfach“', 'MONTAG', 'Party', { paulGeholfen: true, gefickt: 1 }],
+    ['T1 · „du verpasst was.“ länger stehen (Blaues Licht)', 'TWIST_SCHLUSS', 'Party'],
+    ['T2 · Pizza-Ende, längere Pause vor dem Titel', 'ENDE_PIZZA', 'Party'],
+  ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }
 
-  function springen(label, kapId, absName, uhrFest) {
+  function springen(label, kapId, absName, uhrFest, extra) {
     const w = WEGE[wegWahl], z = zeileVon[label];
     if (window.Ton) Ton.init();
     // V8.8 (G61): Weg-Variablen setzen, BEVOR das Skript losläuft (sonst nimmt es an der Sprungstelle falsche Zweige)
@@ -10746,10 +10799,12 @@ Spiel.init();
     const vw = Object.assign({}, w.v);
     if (partyWeg && z < SETZT.kap3) { delete vw.ankunft; delete vw.kueche; delete vw.balkon; delete vw.besucht; delete vw.tanz; delete vw.mittanzen; delete vw.punkte; delete vw.afterpartyStory; }
     setze(vw);
+    if (extra) setze(extra);   // 30.11.: Zusatzwerte der Liste „Neu geändert“ (nach den Weg-Werten)
     if (partyWeg && z > SETZT.mama) V.mama = true;   // Patrick 26.11.: Mama kam schon vor dem Haus – nach dem Sprung nicht nochmal in der Küche
     // typ / lynn nur, wenn das Skript sie an dieser Stelle schon gesetzt hätte
     if (z > SETZT[w.typ]) V.typ = w.typ; else if (partyWeg && z > SETZT.party) V.typ = 'party';
     if (w.lynn === 'gm' && z > SETZT.lynn_gm) V.lynn = 'gm'; else if (w.lynn && z > SETZT.lynn_geschaut) V.lynn = 'geschaut';
+    if (extra && extra.lynn != null) V.lynn = extra.lynn;
     // Uhr
     let uhr = (absName.match(/(\d{1,2}:\d{2})/) || [])[1] || KAPUHR[kapId];
     if (kapId === 'K4') uhr = partyWeg ? 'Sa 01:00' : '23:40';
@@ -10771,6 +10826,8 @@ Spiel.init();
   const panel = document.createElement('div'); panel.id = 'sprungmenue';
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   panel.innerHTML = `<div class="kopf"><b>Springen</b><span>Testversion</span><button type="button" class="neu">↺ Szene neu starten</button><button type="button" class="zu" aria-label="Schließen">✕</button></div>
+    <div class="titel1">★ Neu geändert <small>(Story-Fixes 30.11. – Szene tippen, springt mit passendem Weg)</small></div>
+    <div class="neu-liste">${NEU.map(([t, l, w, x], i) => `<button type="button" data-neu="${i}"><b>${esc(t)}</b><i>${esc(w)} · ${l}</i></button>`).join('')}</div>
     <div class="titel1">1 · Weg starten <small>(springt sofort an den Anfang des Wegs)</small></div>
     <div class="wegstart">${Object.entries(WEGE).map(([w, d]) => `<button type="button" data-start="${esc(w)}"><b>▶ ${esc(w)}</b><i>${esc(d.info)}</i></button>`).join('')}</div>
     <div class="titel1">2 · Oder Szene wählen <small>– gespielt als Weg:</small></div>
@@ -10791,6 +10848,7 @@ Spiel.init();
     if (b.classList.contains('zu')) panel.classList.remove('an');
     else if (b.classList.contains('neu')) { if (window.Ton) Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
     else if (b.dataset.tab) { tabNr = +b.dataset.tab; try { localStorage.setItem('dvw-sprung-tab', tabNr); } catch (x) { } tabsZeigen(); }
+    else if (b.dataset.neu) { const [t, l, w, x] = NEU[+b.dataset.neu]; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (e) { } wegeZeigen(); const k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', null, x); }
     else if (b.dataset.start) { const w = b.dataset.start; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (x) { } wegeZeigen(); const l = WEGE[w].start, k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', WEGE[w].uhr); }
     else if (b.dataset.weg) { wegWahl = b.dataset.weg; try { localStorage.setItem('dvw-sprung-weg', wegWahl); } catch (x) { } wegeZeigen(); }
     else if (b.dataset.l) springen(b.dataset.l, b.dataset.k, b.dataset.a || '');
