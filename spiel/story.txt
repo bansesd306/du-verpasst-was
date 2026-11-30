@@ -866,7 +866,8 @@ Den Vorhang auch.
 == S4_SCHLUMMER
 @handy zu
 @bild N02
-Immerhin. So lang wie heute lag ich noch nie.
+# Story-Prüfung k10 (Philip 30.11.): „Weiter als letztes Mal bin ich schon.“ gestrichen
+@warte 1.5
 @ton bzzz
 @benachrichtigung Instagram | lena.xo | lena.xo ist jetzt live 🔴
 # V8.8 (7b B): eigene Live-Bilder

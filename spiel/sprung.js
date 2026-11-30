@@ -63,7 +63,6 @@
     ['Text 16 · Bettmonolog Mia: „Ich geh halt immer zuerst.“', 'MONOLOG', 'Party', { lynn: 'geschaut' }],
     // Story-Prüfung kleine Punkte 30.11. mittags (Philip: „Den Rest kannst du machen“, M5 zurück)
     ['k2 · Lena: Entwurf „alles gute!!“', 'S4_ANTWORT', 'Zuhause B'],
-    ['k10 · „So lang wie heute lag ich noch nie.“', 'S4_SCHLUMMER', 'Zuhause B'],
     ['k5 · „Akku geht so.“', 'AUFBRUCH', 'Zuhause A'],
     ['k16 · Doch bleiben nach „Ich komm!“', 'AUFBRUCH_BLEIBEN', 'Zuhause A', { weg: '' }],
     ['k11 · Lynn: „der Freund meiner Schwester“', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
