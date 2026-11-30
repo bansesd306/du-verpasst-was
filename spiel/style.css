@@ -675,3 +675,12 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #kamera.lachwackeln{animation:lachwackeln .6s ease-out}
 @keyframes lachwackeln{15%{transform:translate(3px,-2px)}35%{transform:translate(-3px,2px)}55%{transform:translate(2px,1px)}75%{transform:translate(-1px,-1px)}}
 .einfrieren .balkonfigur{animation-play-state:paused!important}
+/* 30.11. (Philip: Mia-Szene stürzt auf iPhone/Mac ab, Tablet ruckelt) – gleiche Optik, viel weniger Rechenlast:
+   Partylicht ohne Weichzeichner-Filter (weicher Verlauf statt blur(80px) auf 800-px-Kreisen),
+   dunkle Gestalt bewegt sich per transform statt left (kein Neuzeichnen samt blur in jedem Bild) */
+#licht .l{filter:none;width:1120px;height:1120px;margin:-160px 0 0 -160px}
+#licht .l1{background:radial-gradient(circle closest-side,#ff2fa0 43%,rgba(255,47,160,.84) 57%,rgba(255,47,160,.5) 71%,rgba(255,47,160,.16) 86%,rgba(255,47,160,0) 100%)}
+#licht .l2{background:radial-gradient(circle closest-side,#2f8bff 43%,rgba(47,139,255,.84) 57%,rgba(47,139,255,.5) 71%,rgba(47,139,255,.16) 86%,rgba(47,139,255,0) 100%);margin:-160px -160px 0 0}
+#licht .l3{background:radial-gradient(circle closest-side,#ffb22f 43%,rgba(255,178,47,.84) 57%,rgba(255,178,47,.5) 71%,rgba(255,178,47,.16) 86%,rgba(255,178,47,0) 100%);margin:0 0 -160px -160px}
+#buehne.tanzflaeche #welt::before{left:-35%;animation-name:gestalt2;will-change:transform}
+@keyframes gestalt2{0%{transform:translateX(0)}38%{transform:translateX(500%)}100%{transform:translateX(500%)}}
