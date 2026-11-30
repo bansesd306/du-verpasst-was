@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #rahmen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-#buehne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+#buehne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;outline:2400px solid #000}   /* ⚑11 (Philip 29.11.): schwarzer Rand außen um die Bühne – am Handy blitzten neben dem Schwarzbild dünne Linien vom letzten Bild durch */
 
 /* ---------- Hintergrund ---------- */
 #kamera{position:absolute;inset:0;transition:transform 1.2s ease}
@@ -75,6 +75,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 @keyframes korn{0%{transform:translate(0,0)}25%{transform:translate(-40px,20px)}50%{transform:translate(30px,-30px)}75%{transform:translate(-20px,-40px)}}
 #schwarz{background:#000;opacity:0;transition:opacity .5s;inset:-6px}   /* V9.1 (A12): kein heller Streifen am Rand bei krummen Bildschirmbreiten */
 #schwarz.an{opacity:1}
+   /* ⚑10 (Philip 29.11. abends): der Flashback-Rand bleibt auch im Schwarz stehen */
 #schwarz.langsam{transition:opacity 1.8s}
 #traumglow{opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at 50% 45%,rgba(255,230,190,.28) 0,rgba(255,210,150,.12) 45%,rgba(255,240,220,.55) 100%);mix-blend-mode:screen}
 #traumrand{opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(255,232,200,.22) 66%,rgba(255,238,215,.5) 88%,rgba(255,244,228,.66) 100%)}
@@ -510,6 +511,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 .ebene .innen img.ov-v{position:absolute;inset:auto;object-fit:fill;opacity:0;transition:opacity .7s ease;pointer-events:none}   /* Patrick 26.11.: Lächeln geht weich zurück statt schlagartig */
 .ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.kurz{transition:opacity .18s ease}
 .ebene .innen img.ov-v.klapp{transition:opacity .2s ease-in-out}   /* ⚑7: Mund auf/zu beim Reden */
+.ebene .innen.balkonfigur img.ov-v.klapp, .ebene .innen.balkonfigur img.ov-v.spricht, .ebene .innen.balkonfigur img.ov-v.kurz { transition: opacity .32s ease-in-out; }
 .ebene .innen.laedt img.ov-v,.ebene .innen.laedt img.fw,.ebene .innen.laedt img.blink{visibility:hidden}   /* Patrick 26.11.: kein Mund auf Schwarz, solange das Bild lädt */
 .ebene .innen img.ov-v.blink{transition:opacity .08s linear}   /* 25.11.: hart umschalten, sonst kurz Geisteraugen */
 .ebene .innen img.ov-v.zu,.ebene .innen img.ov-v.spricht,.ebene .innen img.ov-v.fest{opacity:1}
@@ -526,6 +528,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #buehne.tanzflaeche #kamera{animation:wippen .66s ease-in-out infinite}
 @keyframes wippen{0%,100%{translate:0 0}50%{translate:0 4px}}
 #buehne.tanzflaeche #welt::before{content:'';position:absolute;z-index:3;left:-30%;bottom:-25%;width:30%;height:95%;border-radius:45% 45% 10% 10%;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,12,.92),rgba(5,5,12,.6) 55%,transparent 72%);filter:blur(18px);animation:gestalt 11s linear infinite;pointer-events:none}
+#buehne.tanzflaeche.tanznah #welt::before{display:none}
 @keyframes gestalt{0%{left:-35%}38%{left:115%}100%{left:115%}}
 #welt.spiegel .ebene.an{transform:scaleX(-1)}
 #weiss.kurz.an{animation:weissblitz .22s ease-out}
@@ -682,6 +685,15 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #kamera.lachwackeln{animation:lachwackeln .6s ease-out}
 @keyframes lachwackeln{15%{transform:translate(3px,-2px)}35%{transform:translate(-3px,2px)}55%{transform:translate(2px,1px)}75%{transform:translate(-1px,-1px)}}
 .einfrieren .balkonfigur{animation-play-state:paused!important}
+/* 30.11. (Philip: Mia-Szene stürzt auf iPhone/Mac ab, Tablet ruckelt) – gleiche Optik, viel weniger Rechenlast:
+   Partylicht ohne Weichzeichner-Filter (weicher Verlauf statt blur(80px) auf 800-px-Kreisen),
+   dunkle Gestalt bewegt sich per transform statt left (kein Neuzeichnen samt blur in jedem Bild) */
+#licht .l{filter:none;width:1120px;height:1120px;margin:-160px 0 0 -160px}
+#licht .l1{background:radial-gradient(circle closest-side,#ff2fa0 43%,rgba(255,47,160,.84) 57%,rgba(255,47,160,.5) 71%,rgba(255,47,160,.16) 86%,rgba(255,47,160,0) 100%)}
+#licht .l2{background:radial-gradient(circle closest-side,#2f8bff 43%,rgba(47,139,255,.84) 57%,rgba(47,139,255,.5) 71%,rgba(47,139,255,.16) 86%,rgba(47,139,255,0) 100%);margin:-160px -160px 0 0}
+#licht .l3{background:radial-gradient(circle closest-side,#ffb22f 43%,rgba(255,178,47,.84) 57%,rgba(255,178,47,.5) 71%,rgba(255,178,47,.16) 86%,rgba(255,178,47,0) 100%);margin:0 0 -160px -160px}
+#buehne.tanzflaeche #welt::before{left:-35%;animation-name:gestalt2;will-change:transform}
+@keyframes gestalt2{0%{transform:translateX(0)}38%{transform:translateX(500%)}100%{transform:translateX(500%)}}
 
 /* ---------- Handy (Samsung / One UI, Dunkelmodus) ---------- */
 /* V8.9 (Patrick 24.11., Animation 3): Handy kommt leicht schräg aus der Hand unten rechts, richtet sich auf, liegt ruhig in der Hand (minimales Wackeln);
@@ -1597,6 +1609,10 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #zimmer.licht-aus #z-handy.blip .an,#zimmer.licht-aus #z-handyglow.blip{animation:none!important}
 #zimmer #z-titelblock,#zimmer #z-titel{transition:none}
 }#zimmer #z-s-bilanz{gap:30px;background:#000;box-shadow:0 0 0 3000px #000;z-index:60}
+#zimmer.bilanz-an{background:#000}
+#zimmer.bilanz-an>*:not(#z-s-bilanz){visibility:hidden!important}
+#zimmer #z-s-gefuehl{z-index:9}
+#zimmer.bilanz-an #z-s-bilanz{transition:none}
 #zimmer #z-s-bilanz .bilanz{display:flex;flex-direction:column;gap:18px;opacity:1}
 #zimmer #z-s-bilanz .bilanz p{font:400 40px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#c9d2e6;opacity:0;transition:opacity 1s}
 #zimmer #z-s-bilanz .bilanz p.da{opacity:1}
@@ -1615,6 +1631,39 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #zimmer #z-s-bilanz #z-k-bweiter.da{opacity:1;pointer-events:auto}
 #zimmer #z-s-bilanz .trenn{display:none}
 #zimmer #z-s-abz .trenn{font-style:normal}
+
+/* Vorspann: Hinweise und Ladebildschirm (30.11.). Eigene Ebene über allem, skaliert mit der Fensterhöhe/-breite (auch Hochformat). */
+#vorspann{position:fixed;inset:0;z-index:300;background:#000;color:#e9edf7;display:none;align-items:center;justify-content:center;
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(13px,min(2.4vw,3.9vh),26px);line-height:1.35;overflow:auto;-webkit-overflow-scrolling:touch;
+  transition:opacity .7s;padding:2vh 5vw;text-align:left}
+#vorspann.an{display:flex}
+#vorspann.weg{opacity:0;pointer-events:none}
+#vorspann *{box-sizing:border-box}
+#vorspann .vs-in{width:min(36em,100%);margin:auto}
+#vorspann h2{font-weight:600;font-size:1.5em;letter-spacing:.02em;margin:0 0 .7em;color:#fff}
+#vorspann ul{list-style:none;margin:0;padding:0}
+#vorspann li{display:flex;gap:.8em;align-items:flex-start;margin:0 0 .6em;color:#e9edf7;animation:vsein .7s both}
+#vorspann li:nth-child(2){animation-delay:.12s}#vorspann li:nth-child(3){animation-delay:.24s}#vorspann li:nth-child(4){animation-delay:.36s}#vorspann li:nth-child(5){animation-delay:.48s}
+#vorspann li i{font-style:normal;width:1.5em;text-align:center;flex:none;filter:grayscale(.25)}
+#vorspann .vs-neben{margin:.9em 0 1.2em;color:#8d9ab5;font-size:.88em;animation:vsein .7s .6s both}
+#vorspann button{font:inherit;font-weight:600;color:#fff;background:#ff4fa3;border:0;border-radius:999px;padding:.55em 1.8em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vorspann button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#vorspann .vs-ok{animation:vsein .7s .75s both}
+#vorspann .vs-s2{display:none;text-align:center}
+#vorspann.laden .vs-s1{display:none}
+#vorspann.laden .vs-s2{display:block}
+#vorspann .vs-sub{color:#8d9ab5;margin:0 0 1.4em}
+#vorspann .vs-leiste{height:.35em;background:#1b2236;border-radius:99px;overflow:hidden;max-width:24em;margin:0 auto}
+#vorspann .vs-fuell{height:100%;background:linear-gradient(90deg,#ffa23c,#ff4fa3);transform-origin:left;transform:scaleX(0);border-radius:99px}
+#vorspann .vs-prozent{margin:.7em 0 0;color:#8d9ab5;font-size:.85em;font-variant-numeric:tabular-nums;min-height:1.4em}
+#vorspann .vs-los{display:none;margin-top:1.2em}
+#vorspann.bereit .vs-los{display:inline-block;animation:vsein .6s both}
+#vorspann.bereit .vs-prozent{visibility:hidden}
+#vorspann .vs-spaeter{display:none;margin-top:1.6em;background:none;color:#8d9ab5;font-weight:400;font-size:.85em;text-decoration:underline;padding:.4em}
+#vorspann.lang:not(.bereit) .vs-spaeter{display:inline-block}
+@keyframes vsein{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#vorspann li,#vorspann .vs-ok,#vorspann.bereit .vs-los{animation:none}#vorspann{transition:none}}
 
 </style>
 </head>
@@ -2627,7 +2676,11 @@ Aber auch nicht nichts.
 „L leiht sich von F ein Fahrrad und fährt es gegen eine Laterne …“
 …
 „L leiht sich von F ein Fahrrad …“
-„Lynn leiht sich …“ ⌫ynn
+# ⚑6 (Philip 29.11.): der Verschreiber L → Lynn kommt pro Durchlauf nur einmal (hier, am Sonntag oder in der Prüfung)
+@wenn !vertippt
+  „Lynn leiht sich …“ ⌫ynn
+  @setze vertippt = 1
+@ende
 @schema 1 still
 @schema aus
 @bild K10P
@@ -3525,8 +3578,12 @@ Alle Hände oben. Meine nicht.
 # ⚑3 (Philip 28.11.): letztes Bild vor der Nahaufnahme langsamer überblenden
 @bild N35f langsam
 # v5: langsames, sauberes Überblenden ohne Augen-Sprung; Grinsen & Zwinkern länger halten
-@gesicht N35fl 1.25
-@gesicht N35fg 1.15 langsam
+# Philip 29.11. abends: das Grinse-Gesicht N35fg raus („Katastrophe“)
+# Philip 30.11.: wieder wie früher (22.–27.11.) – lacht, dann frech/flirty, „Party Nummer vieeer“ im normalen frechen Gesicht, dann Augen zu
+# (die „Katastrophe“ war das Lach-Gesicht, das unter dem kleineren Bild hervorschaute – in engine.js gesicht() behoben)
+@gesicht N35fl 1.3
+@gesicht aus 1.1
+@gesicht N35fg .5
 Mia: „So.“
 … !1
 Mia: „Party Nummer vieeer.“
@@ -3968,9 +4025,9 @@ Lynn: „Ich geh mal rein.“
 @effekt tasche aus
 # Patrick 25.11.: erst nah von außen (er von hinten), dann Ich-Sicht – Lynn sitzend (drei deckungsgleiche Bilder)
 # Gemini Lynn (Philip 29.11.): kurz schwarz als Kameraschnitt – auf N34Z3 sitzt Lynn rechts, auf N34S5 links (sonst Geisterfiguren über Kreuz)
-@schwarz langsam
-@warte .3
-@bild N34S5 langsam
+# ⚑3 (Philip 29.11.): nur kurz abdunkeln (wie ein Kameraschnitt), kein langes Schwarzbild
+@schwarz
+@bild N34S5 sanft
 # Patrick 25.11. (OFFEN_LYNN_TEXT Nr. 4): Lynn fragt zögerlich, in Stücken; „Ich frag.“
 Lynn: „Und … nach der Prüfung?“
 … !1.5
@@ -4830,13 +4887,15 @@ Ich bin auf keinem Foto. !3
   … !3
   Aber schön.
   Ich glaub, heute hab ich mal nichts verpasst.
-  Egal, was draus wird. Daran werd ich mich erinnern.
+  # ⚑4 (Philip 29.11.): „Daran werd ich mich erinnern“ und „mehr Bock zu lernen“ raus; Gedankengang mit Pausen, Pointe „unter uns“, dann Jonas
+  … !1.5
+  Egal, was draus wird.
+  … !2
   Verdammte Scheiße, aber wenn’s nichts wird …
   … !4
   dann bleibt das unter uns.
-  Ich hab jetzt sogar ein bisschen mehr Bock zu lernen.
-  Und falls das alles schiefgeht …
-  kommt Jonas wieder mit Pizza.
+  … !4
+  Und Jonas tröstet mich wieder mit Pizza.
 @ende
 … !2
 # Gemini Lynn (Philip 29.11.): Textbox weg, bevor die Augen zugehen
@@ -5233,6 +5292,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 # alle anderen: Lern-Zeitraffer am Schreibtisch bei Tag, die Uhr läuft bis zum Abend
 @bild TAG1 langsam
 @raum tag
+@wenn lynn=="gm"
+  # ⚑4 (Philip 29.11.): man merkt, dass er nach dem Abend mit Lynn richtig Lust zu lernen hat
+  @warte 1
+  ~ Okay. Schuldrecht.
+  ~ Komisch. Heute hab ich da richtig Bock drauf.
+@ende
 @loop uhr an
 @ton blaettern
 @uhr springe Sa 13:30
@@ -5489,7 +5554,12 @@ Ich leg das Handy weg. Zwei Tage noch.
 @lernplan aus
 …
 # V8.8 (K): Verschreiber, ganz kurz, kein Gedanke dazu
-„Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+@wenn !vertippt
+  „Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+  @setze vertippt = 1
+@sonst
+  „L kauft bei V einen gebrauchten Laptop …“
+@ende
 # Gemini Lynn (Philip 29.11.): Textbox weg vor dem Schwarz
 @leer
 @schwarz langsam
@@ -6091,11 +6161,15 @@ Aufgabe 1.
 @bild N25B weich
 @ton! stift
 Blau.
-@wenn typ=="gluecklich"
-  # V8.8 (K): Verschreiber nur auf dem Lynn-Weg
-  „LynnA könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫Lynn
+# Philip 29.11. nachts (B29): er schreibt jetzt – Stift in der Hand, Schreibton nur hier
+@bild N25Sa weich
+@ton PR3_stift 3s
+# ⚑6 (Philip 29.11.): im Fall heißt die Person L – wer den Verschreiber noch nicht hatte, tippt hier „Lynn“ und löscht es wieder
+@wenn !vertippt
+  „Lynn könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫ynn
+  @setze vertippt = 1
 @sonst
-  „A könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+  „L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
 @ende
 @wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"
   @schema 5
@@ -6107,7 +6181,7 @@ Blau.
   … !2
   ~ Das liegt da vorne. Aus.
   … !2
-  @bild N25B weich
+  @bild N25Sa weich
   ~ … Wo war ich?
   @schema 5
 @ende
@@ -6164,6 +6238,9 @@ Senner: „Noch zehn Minuten.“
 @wenn lernstand>=LERN_HOCH
   # V8.9 (Philip): gute Stufe – alles fertig
   Fall drei. Fertig.
+  # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
+  # Philip 29.11. nachts: Raum bleibt leer (N25LS = N25L mit schreibender Hand), kein volles Bild mehr nach „Noch zehn Minuten“
+  @bild N25LS weich
   @ton PR3_stift 2.5s
   ~ Ich les noch mal drüber.
   … !2
@@ -6177,7 +6254,7 @@ Senner: „Noch zehn Minuten.“
 @wenn lernstand>=LERN_MITTEL && lernstand<LERN_HOCH
   # V8.9 (Philip): Zwischenstufe – eins und zwei gut, Fall drei halb
   Fall drei. Halb.
-  @ton PR3_stift 1.6s
+  # ⚑7 (Philip 29.11.): der Stift liegt auf dem Tisch (N25L) – kein Schreibton
   … !2
   ~ Eins und zwei sollten passen.
   ~ Wird schon.
@@ -6191,6 +6268,9 @@ Senner: „Noch zehn Minuten.“
   # V8.9 (Philip): wenigstens steht bei eins und zwei was
   … !1.5
   ~ Bei eins und zwei steht wenigstens was.
+  # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
+  # Philip 29.11. nachts: Raum bleibt leer (N25LS), kein volles Bild mehr nach „Noch zehn Minuten“
+  @bild N25LS weich
   @ton PR3_stift 1.1s
   … !1
   ~ Zehn Minuten.
@@ -6426,6 +6506,8 @@ Lynn: „Und Freitag.“
 @schwarz langsam
 @warte .8
 @effekt traum
+# ⚑8 (Philip 29.11.): ganz leise, gedämpft die Party von drinnen – distanziert, nur solange der Flashback läuft
+@musik party hauch langsam
 @bild N34Z3 langsam
 @warte 3
 Lynn: „Auf dem Balkon.“
@@ -6439,8 +6521,10 @@ Lynn: „Ich sag doch.“
 … !1.5
 Lynn: „Feigling.“
 … !2.5
+# ⚑9 (Philip 29.11.): die Party blendet mit dem Schwarz aus, „Und …“ ist still
+@musik aus
+# Philip 29.11. abends: im Schwarz KEIN gelber Rand – der Rand gehört nur zum Flashback-Bild; langsam aus- und einblenden
 @schwarz langsam
-# Philip 29.11.: Flashback-Rand geht mit dem Schwarz weg (nicht auf dem Schwarz stehen lassen)
 @effekt traum aus
 @stille
 # Gemini Lynn (Philip 29.11.): „Und …“ steht mindestens 1 s
@@ -6448,16 +6532,19 @@ Lynn: „Und …“ !1
 … !1.5
 Lynn: „Traust du dich nächstes Mal?“
 … !2
-# Philip 29.11.: „Ja.“ noch im Schwarz, erst dann kommt die Vorstellung (Bild und Rand zusammen, mit dem Flashback-Ton)
+# Philip 29.11.: „Ja.“ noch im Schwarz
 Ich: „Ja.“
-… !1
-@bild N34ZA sehrlangsam
+# ⚑10: danach gleich das Bild mit dem halben Arm hinter ihrem Rücken, kurz warten, dann Arm ganz um sie, dann langsam rüberziehen
+@leer
 @effekt vorstellung
+@bild N34Z3a langsam
 # Patrick 28.11.: der warme Endsong nur ganz, ganz leise im Flashback; zurück im Restaurant aus, beim Endbildschirm wieder richtig
 @endsong leise
-@warte 5
-# Gemini Lynn Teil 2 (Philip 29.11.): weich statt sehrlangsam – die Party im Fenster morpht sonst geisterhaft
-@bild N34ZB weich
+@warte 2
+@bild N34ZA langsam
+@warte 2.5
+# Gemini Lynn Teil 2 (Philip 29.11.): N34ZB nicht über 8 s – die Party im Fenster morpht sonst geisterhaft
+@bild N34ZB langsam
 @warte 4
 @effekt vorstellung aus weich
 @endsong aus
@@ -6762,6 +6849,8 @@ const BILDER = {
   N38n: { datei: "img/N38n.webp", text: "Rückblende Seminar: Lynn ganz nah, Grinsen hinter den Fingern (V8)", stimmung: "traum", figur: true },
   N25L: { datei: "img/N25L.webp", text: "Prüfungsraum fast leer, noch zehn Minuten (V8)", stimmung: "pruefung" },
   N25S: { datei: "img/N25S.webp", text: "Prüfungsraum, er schreibt mit Lynns lila Stift (Gemini 28.11., B29)", stimmung: "pruefung" },
+  N25Sa: { datei: "img/N25Sa.webp", text: "wie N25S, Uhr 9:04 – er schreibt ab „Lynn könnte …“ (Philip 29.11. nachts)", stimmung: "pruefung" },
+  N25LS: { datei: "img/N25LS.webp", text: "Prüfungsraum fast leer (N25L) mit schreibender Hand aus N25S (Philip 29.11. nachts)", stimmung: "pruefung" },
   N25B: { datei: "img/N25B.webp", text: "Nah: Blatt, Lynns Stift, blaue Mine (V8)", stimmung: "pruefung" },
   N25V: { datei: "img/N25V.webp", text: "Gang vor dem Prüfungsraum, Leute mit Karteikarten (V8)", stimmung: "pruefung" },
   LD1:  { datei: "img/LD1.webp", text: "Lynn-Ende: Lynn gegenüber im Restaurant, Kleid (V8)", stimmung: "restaurant", figur: true },
@@ -6795,7 +6884,7 @@ const BILDER = {
 //   TÖNE: Name → Datei (leer = still). vol = Lautstärke (1 = normal)
 //   Neue Datei: in den Ordner ton/ legen und hier eintragen.
 // =====================================================================
-const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4318, 0.0944, 0.1411, 0.3139]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.4167, 0.1704, 0.1609, 0.2639]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6073, 0.3321, 0.0854, 0.1147]}, "N14ss": {"basis": "N14s", "box": [0.5854, 0.3349, 0.1057, 0.1119]}, "N14ks": {"basis": "N14k", "box": [0.6115, 0.3442, 0.0729, 0.1073]}, "N14hs": {"basis": "N14h", "box": [0.6062, 0.3302, 0.0844, 0.1175]}, "LNSnzz": {"basis": "LNSn", "box": [0.3979, 0.2843, 0.2016, 0.1491]}, "LNSl1zz": {"basis": "LNSl1", "box": [0.3974, 0.2833, 0.2057, 0.1519]}, "LNStzz": {"basis": "LNSt", "box": [0.3984, 0.2882, 0.1995, 0.1418]}, "LNSzz": {"basis": "LNS", "box": [0.3979, 0.2826, 0.2115, 0.1511]}, "LNSns": {"basis": "LNSn", "box": [0.4443, 0.475, 0.101, 0.1593]}, "LNSts": {"basis": "LNSt", "box": [0.4464, 0.4739, 0.1031, 0.1586]}};
+const OVERLAYS = {"B12z": {"basis": "B12", "box": [0.4099, 0.2929, 0.1953, 0.1716]}, "B12g": {"basis": "B12", "box": [0.4146, 0.3946, 0.1896, 0.2295]}, "B12s": {"basis": "B12", "box": [0.4427, 0.4748, 0.1349, 0.2491]}, "N13Lz1": {"basis": "N13L", "box": [0.5974, 0.2276, 0.1766, 0.2659]}, "N13Lz2": {"basis": "N13L", "box": [0.2792, 0.2659, 0.101, 0.1203]}, "N13Ls": {"basis": "N13L", "box": [0.2844, 0.3526, 0.1042, 0.1549]}, "B12Az": {"basis": "B12A", "box": [0.2938, 0.3611, 0.0786, 0.0509]}, "B12Ag": {"basis": "B12A", "box": [0.5589, 0.162, 0.1604, 0.4185]}, "N35cz": {"basis": "N35c", "box": [0.5359, 0.237, 0.2042, 0.2046]}, "N35cs": {"basis": "N35c", "box": [0.5776, 0.3898, 0.1646, 0.2556]}, "N35ck": {"basis": "N35c", "box": [0.5318, 0.2333, 0.2151, 0.1972]}, "N35bg": {"basis": "N35b", "box": [0.5698, 0.2843, 0.1427, 0.1741]}, "N35bs": {"basis": "N35b", "box": [0.5818, 0.3204, 0.1406, 0.2194]}, "N35fl": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35fg": {"basis": "N35f", "box": [0.3688, 0.2287, 0.2594, 0.45]}, "N35fgz": {"basis": "N35f", "box": [0.3682, 0.2278, 0.2625, 0.4519]}, "N19z": {"basis": "N19", "box": [0.5188, 0.2139, 0.2068, 0.2009]}, "N19s": {"basis": "N19", "box": [0.5094, 0.1769, 0.2224, 0.4352]}, "N19t": {"basis": "N19", "box": [0.5089, 0.1787, 0.1901, 0.4213]}, "N19l": {"basis": "N19", "box": [0.5193, 0.1917, 0.1786, 0.3278]}, "N20g": {"basis": "N20", "box": [0.5354, 0.2333, 0.0891, 0.1722]}, "LDz": {"basis": "LD1", "box": [0.4354, 0.188, 0.1307, 0.1204]}, "LDs": {"basis": "LD1", "box": [0.4615, 0.2907, 0.0823, 0.1435]}, "LD2": {"basis": "LD1", "box": [0.4172, 0.0435, 0.1781, 0.3944]}, "LD3": {"basis": "LD1", "box": [0.4375, 0.6287, 0.2839, 0.3713]}, "LD4": {"basis": "LD1", "box": [0.2484, 0.8204, 0.2297, 0.1796]}, "LDw": {"basis": "LD1", "box": [0.4318, 0.0944, 0.1411, 0.3139]}, "LDa": {"basis": "LD1", "box": [0.438, 0.1574, 0.1307, 0.1213]}, "LDh": {"basis": "LD1", "box": [0.4167, 0.1704, 0.1609, 0.2639]}, "N37z": {"basis": "N37", "box": [0.3932, 0.1546, 0.1115, 0.1213]}, "N37s": {"basis": "N37", "box": [0.401, 0.225, 0.1021, 0.1741]}, "N37b": {"basis": "N37", "box": [0.3693, 0.0287, 0.1365, 0.3148]}, "N38bz": {"basis": "N38b", "box": [0.2135, 0.262, 0.1391, 0.113]}, "N38bl": {"basis": "N38b", "box": [0.2115, 0.2444, 0.1401, 0.2861]}, "TV3": {"basis": "TV1", "box": [0.4682, 0.1685, 0.0693, 0.0972]}, "LENA_NAH_z": {"basis": "LENA_NAH", "box": [0.4495, 0.2972, 0.1734, 0.1694]}, "LENA_NAH_s": {"basis": "LENA_NAH", "box": [0.4557, 0.2685, 0.1578, 0.3611]}, "LENA_NAH_l": {"basis": "LENA_NAH", "box": [0.4547, 0.2685, 0.1526, 0.3611]}, "N19nz": {"basis": "N19n", "box": [0.5292, 0.2352, 0.1922, 0.1435]}, "N19nl": {"basis": "N19n", "box": [0.5245, 0.3426, 0.0573, 0.1333]}, "N14zo": {"basis": "N14", "box": [0.5766, 0.2108, 0.1505, 0.1129]}, "N35ns": {"basis": "N35n", "box": [0.5948, 0.35, 0.1115, 0.1676]}, "N35ss": {"basis": "N35s", "box": [0.6036, 0.3498, 0.0964, 0.166]}, "MIA_GRINST_cs": {"basis": "MIA_GRINST_c", "box": [0.4526, 0.3639, 0.1031, 0.1611]}, "N35bes": {"basis": "N35be", "box": [0.5917, 0.35, 0.1292, 0.1694]}, "N35ts": {"basis": "N35t", "box": [0.599, 0.3537, 0.0948, 0.1565]}, "LNN2z": {"basis": "N14c", "box": [0.4042, 0.2948, 0.199, 0.1297]}, "LNL2z": {"basis": "N14d", "box": [0.4047, 0.2463, 0.1974, 0.1772]}, "N14bez": {"basis": "N14be", "box": [0.4828, 0.2593, 0.1672, 0.1139]}, "LNN2s": {"basis": "N14c", "box": [0.4286, 0.4487, 0.1505, 0.1959]}, "LNSez": {"basis": "LNSe", "box": [0.3979, 0.2836, 0.2026, 0.1511]}, "N35fla": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N35flm": {"basis": "N35f", "box": [0.3672, 0.112, 0.2755, 0.6861]}, "N38z": {"basis": "N38", "box": [0.2214, 0.2741, 0.1255, 0.1009]}, "N14ms": {"basis": "N14", "box": [0.6073, 0.3405, 0.0839, 0.1026]}, "N14ss": {"basis": "N14s", "box": [0.6073, 0.3405, 0.0807, 0.1026]}, "N14ks": {"basis": "N14k", "box": [0.6115, 0.3442, 0.0729, 0.1073]}, "N14hs": {"basis": "N14h", "box": [0.6083, 0.3414, 0.0807, 0.1026]}, "LNSnzz": {"basis": "LNSn", "box": [0.3979, 0.2843, 0.2016, 0.1491]}, "LNSl1zz": {"basis": "LNSl1", "box": [0.3974, 0.2833, 0.2057, 0.1519]}, "LNStzz": {"basis": "LNSt", "box": [0.3984, 0.2882, 0.1995, 0.1418]}, "LNSzz": {"basis": "LNS", "box": [0.3979, 0.2826, 0.2115, 0.1511]}, "LNSns": {"basis": "LNSn", "box": [0.4443, 0.475, 0.101, 0.1593]}, "LNSts": {"basis": "LNSt", "box": [0.4464, 0.4739, 0.1031, 0.1586]}};
 // Gesichts-Varianten pro Bild: blink (Augen zu), spricht {Sprecher: Variante}, mimik (gelegentlich, wenn niemand spricht)
 const VARIANTEN = {
   N35t: { spricht: { Mia: "N35ts" } },   // V8.9 Gemini-Mund
@@ -6916,7 +7005,7 @@ const TOENE = {
 };
 
 // Testhilfe: Stoppuhr am Ende anzeigen (für die Abgabe auf false stellen)
-const TESTMODUS = true;
+const TESTMODUS = false;
 
 // Abzeichen: Symbol und Farben (Sammlung, Toast, Endbildschirm)
 // Abzeichen: Symbol, Farbe 1, Farbe 2, was man dafür getan hat, vager Hinweis (wenn verpasst)
@@ -7121,6 +7210,29 @@ const ZWISCHEN = {
 </div></div>
 <button id="vollbildknopf" type="button" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" class="auf"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="zu"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 <div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>
+<div id="vorspann"><div class="vs-in">
+  <section class="vs-s1">
+   <h2>Kurz vorweg</h2>
+   <ul>
+    <li><i>📱</i><span>Am besten am Handy spielen, im Querformat.</span></li>
+    <li><i>🔊</i><span>Ton an, am besten mit Kopfhörern.</span></li>
+    <li><i>📳</i><span>Vibration an.</span></li>
+    <li><i>☀️</i><span>Helle Ansicht: Dunkelmodus und „dunkle Website-Ansicht“ im Browser ausschalten.</span></li>
+    <li><i>🔁</i><span>Mindestens zweimal spielen: mehr Wege, mehr Enden, und das Erklärvideo ergibt mehr Sinn.</span></li>
+   </ul>
+   <p class="vs-neben">Nicht zwischendurch neu laden – dein Spielstand bleibt auf diesem Gerät.</p>
+   <button type="button" class="vs-ok">Verstanden</button>
+  </section>
+  <section class="vs-s2">
+   <h2 class="vs-titel2">Bitte kurz warten</h2>
+   <p class="vs-sub">Bilder und Töne werden geladen …</p>
+   <div class="vs-leiste"><div class="vs-fuell"></div></div>
+   <div class="vs-prozent">0 %</div>
+   <button type="button" class="vs-los">Los</button>
+   <button type="button" class="vs-spaeter">Trotzdem schon starten</button>
+  </section>
+</div></div>
+
 <script>
 // =====================================================================
 //   TON – echte Aufnahmen aus der Liste TOENE. Fehlt eine Datei, bleibt
@@ -7133,6 +7245,10 @@ const Ton = (() => {
   const loops = {}, loopGain = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
+  // sondern für jeden Safari (auch Mac), jedes Android-Gerät und Geräte mit wenig Speicher. Nur großer Desktop-Chrome/-Firefox lädt alles vor.
+  const SPAR = window.SPARMODUS = IOS || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent)) || /Android|Mobile/.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8;
+  const TON_BUDGET = 90e6;   // Sparmodus: höchstens so viel große Musik gleichzeitig entpackt im Speicher (Bytes)
   const GROSSE = [];
   let musik = null, liedNode = null, introNode = null, outroNode = null, gesperrt = false, outroNr = 0, musikNr = 0, liedNr = 0;
 
@@ -7162,12 +7278,31 @@ const Ton = (() => {
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
-    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (IOS && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { P[k] = buf; if (IOS && buf.length * buf.numberOfChannels * 4 > 20e6) { GROSSE.push(k); while (GROSSE.length > 3) { const alt = GROSSE.shift(); delete P[alt]; delete ladend[alt]; delete R[alt]; } } return buf; }).catch(() => { delete ladend[k]; return null; });
+    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
+  }
+  // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
+  const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse_betrunken|halle)$/;
+  function mono(b) {
+    const m = ctx.createBuffer(1, b.length, b.sampleRate), z = m.getChannelData(0), l = b.getChannelData(0), r = b.getChannelData(1);
+    for (let i = 0; i < z.length; i++) z[i] = (l[i] + r[i]) * .7071;   // Lautstärke wie vorher (Stimmengewirr ist links/rechts verschieden)
+    return m;
+  }
+  // Sparmodus: große Stücke nach „zuletzt gebraucht“ freigeben, bis das Budget passt. Was gerade läuft, bleibt (die Quelle hält es ohnehin).
+  const zuletzt = {};
+  const aktiv = {};   // Name -> Zahl laufender Quellen
+  function laeuft(k) { return (aktiv[k] || 0) > 0; }
+  function raeumeTon(neu) {
+    const groesse = k => P[k] ? P[k].length * P[k].numberOfChannels * 4 : 0;
+    let summe = GROSSE.reduce((a, k) => a + groesse(k), 0);
+    const kandidaten = GROSSE.filter(k => k !== neu && !laeuft(k)).sort((a, b) => (zuletzt[a] || 0) - (zuletzt[b] || 0));
+    while (summe > TON_BUDGET && kandidaten.length) { const alt = kandidaten.shift(); summe -= groesse(alt); GROSSE.splice(GROSSE.indexOf(alt), 1); delete P[alt]; delete ladend[alt]; delete R[alt]; }
   }
   const now = () => ctx.currentTime;
   function quelle(k, ziel, o = {}) {
-    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null;
+    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null; zuletzt[k] = performance.now();
     const s = ctx.createBufferSource(); s.buffer = b; s.loop = !!o.loop;
+    aktiv[k] = (aktiv[k] || 0) + 1; s.addEventListener('ended', () => { aktiv[k]--; }, { once: true });
+    if (SPAR && GROSSE.length) raeumeTon(k);   // Budget auch dann einhalten, wenn ein Stück nur zu Ende geht/wechselt
     if (o.rate) s.playbackRate.value = o.rate;
     const g = ctx.createGain(); g.gain.value = (eintrag(k).vol || 1) * (o.vol == null ? 1 : o.vol) * (o.leise ? .4 : 1);
     let kette = s;
@@ -7268,7 +7403,7 @@ const Ton = (() => {
     if (def === 'pruefung') {
       const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop());
       let aktiv = true, q = null, t = null;
-      const schub = () => { if (!aktiv) return; const d = .5 + Math.random() * 2.4; q = quelle('PR3_stift', g, { ab: Math.random() * 3.2, dauer: d, vol: .2 + Math.random() * .08 }); t = setTimeout(() => { t = setTimeout(schub, 350 + Math.random() * (Math.random() < .3 ? 3800 : 1400)); }, d * 1000); };
+      const schub = () => { if (!aktiv) return; const d = .5 + Math.random() * 2.4; q = quelle('PR3_stift', g, { ab: Math.random() * 3.2, dauer: d, vol: .05 + Math.random() * .03, lp: 1500 }); t = setTimeout(() => { t = setTimeout(schub, 1500 + Math.random() * (Math.random() < .4 ? 6000 : 3000)); }, d * 1000); };   // Philip 29.11. nachts: die anderen schreiben nur noch leise und weit weg – sonst klingt es, als schreibe er selbst
       schub(); stops.push(() => { aktiv = false; clearTimeout(t); try { q && q.stop(); } catch (e) { } });
     }
     else if (def === 'lampe') stops.push(synthLampe(g));
@@ -7280,7 +7415,7 @@ const Ton = (() => {
 
   // ---------- Musik ----------
   const STUFEN = {
-    laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], telefon: [.3, 1300],
+    laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], hauch: [.09, 280], telefon: [.3, 1300],   /* hauch: ⚑8 (Philip 29.11.) Party im Flashback, ganz leise und weit weg */
     still: [0, 18000], strasse2: [.32, 420], strasse3: [.48, 650], strasse4: [.7, 1100], aufnahme: [.8, 18000]
   };
   function stelle(art, langsam) {
@@ -7371,6 +7506,7 @@ const Ton = (() => {
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
+    speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
     miaSpring(ab) {
       if (!ctx || !musik || musik.art !== 'mia') return;
@@ -7433,6 +7569,46 @@ const Ton = (() => {
 </script>
 <script>
 // =====================================================================
+//  VORSPANN (30.11.): schwarzer Hinweisbildschirm → „Bitte kurz warten“ mit Ladebalken → „Fertig.“ → Homescreen.
+//  Ohne Musik. Der Tipp auf „Verstanden“ ist die Nutzergeste (Ton freischalten). Geladen wird in engine.js (vorladenAlle);
+//  hier wird nur der Stand angezeigt. Wer nicht warten will, kann nach 45 s trotzdem starten.
+// =====================================================================
+const Vorspann = (() => {
+  const el = document.getElementById('vorspann');
+  const $ = s => el.querySelector(s);
+  let a = null, phase = 0, balken = 0, takt = null, t0 = 0, fertig = false;
+  const nachher = () => { el.classList.add('weg'); setTimeout(() => { el.style.display = 'none'; }, 800); };
+  function los() {
+    if (fertig) return; fertig = true; clearInterval(takt);
+    a.los(); nachher();
+  }
+  function tick() {
+    const ziel = a.ende() ? 1 : a.stand();
+    balken += (ziel - balken) * .18 + (ziel > balken ? .002 : 0); if (ziel - balken < .004) balken = ziel;
+    $('.vs-fuell').style.transform = 'scaleX(' + balken.toFixed(3) + ')';
+    $('.vs-prozent').textContent = Math.round(balken * 100) + ' %';
+    if (balken >= 1 && a.ende() && phase === 2) { phase = 3; el.classList.add('bereit'); $('.vs-titel2').textContent = 'Fertig.'; $('.vs-sub').textContent = 'Alles geladen.'; $('.vs-los').focus({ preventScroll: true }); }
+    if (phase === 2 && Date.now() - t0 > 45000) el.classList.add('lang');
+  }
+  function weiter() {
+    if (phase !== 1) return; phase = 2; t0 = Date.now();
+    a.ton();
+    el.classList.add('laden');
+    takt = setInterval(tick, 120); tick();
+  }
+  return {
+    zeigen(arg) {
+      a = arg; el.classList.add('an'); phase = 1;
+      $('.vs-ok').addEventListener('click', weiter);
+      $('.vs-los').addEventListener('click', los);
+      $('.vs-spaeter').addEventListener('click', los);
+    },
+  };
+})();
+
+</script>
+<script>
+// =====================================================================
 //   HANDY – Samsung / One UI, Dunkelmodus (alles HTML, keine Bilder nötig)
 // =====================================================================
 const KONTAKTE = {
@@ -7463,7 +7639,6 @@ const IG_ZUFALL = [
   ['zirbelnews', '#c4361d', 0, `<img src="img/IG_ZIRBEL.webp" alt="">`, 'Gregoritsch, der Trashtalk-König 😭 #bundesliga', 21877],
   ['ki.alltag', '#4b6cff', 1, `<div class="zp zp-ki"><div class="zp-ki-t">Ich hab die KI gefragt …</div><div class="zp-bl ich">soll ich heute lernen oder auf die party?</div><div class="zp-bl ki">Klingt, als wüsstest du die Antwort schon. 🙂</div><div class="zp-bl ich">das ist keine antwort</div><div class="zp-bl ki zp-tippt"><i></i><i></i><i></i></div></div>`, 'KI als Lebensberatung? 🤖 Teil 3 morgen', 4182],
   ['bild811', '#5b5b66', 0, `<img src="img/IG_POVELTERN.webp" alt="">`, 'jedes. mal. 😭 #pov #eltern', 133402],
-  ['abgefaktenews', '#f2c400', 0, `<img src="img/IG_TRIKOT.webp" alt="">`, 'Wer hat das bitte freigegeben 💀 #dfb #trikot', 18645, '1/1'],
   ['jura.memes', '#8a5a2b', 0, `<div class="zp zp-jura"><div class="zp-jura-a">Prof: „Das ist nicht examensrelevant.“</div><div class="zp-jura-b">Das Examen:</div><div class="zp-jura-e">👁️👄👁️</div><div class="zp-jura-p">§</div></div>`, '§ 119 sagt hallo 🙃 #jura #examen', 2207],
   ['hazymeme', '#8b6cff', 0, `<img src="img/IG_BANANE.webp" alt="">`, 'er war so motiviert 💀', 254310],
   ['nordwind.store', '#c9b9a3', 1, `<img src="img/IG_JACKE.webp" alt="">`, 'Bis zu 45 % auf Winterjacken ❄️ Nur noch dieses Wochenende.', 1094],
@@ -7759,6 +7934,7 @@ const Handy = (() => {
     let vorher = null, tag = null;
     if (!liste.length) box.insertAdjacentHTML('beforeend', '<div class="c-system">🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.</div>');
     liste.forEach(m => { const t = tagVon(m); if (t !== tag) { box.insertAdjacentHTML('beforeend', `<div class="c-tag"><span>${esc(t)}</span></div>`); tag = t; vorher = null; } box.appendChild(bubble(m, vorher)); vorher = m; });
+    box.querySelectorAll('.blase').forEach(b => b.style.animation = 'none');   // ⚑5 (Philip 29.11.): beim Öffnen/Neuaufbau nicht alle Blasen einblenden – sah aus, als zoomt der Chat kurz raus
     box.scrollTop = box.scrollHeight;
   }
   const tagVon = m => m.tagText || tagLabel(m.tagIdx == null ? 0 : m.tagIdx);
@@ -8675,7 +8851,14 @@ const Rahmen = (() => {
     }
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
-    return new Promise(r => { knopf.onclick = ev => { ev.stopPropagation(); bw.classList.remove('bilanz-an'); [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; }); r(); }; });
+    // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
+    return new Promise(r => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null;
+      const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
+      const fertig = () => { if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
+        bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
+        r(); if (dk) { void dk.offsetWidth; dk.style.transition = 'opacity 1.4s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1500); } };
+      if (reduziert) return fertig();
+      sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
   }
   function abzeichen(modus, nurText) {
     if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(clearTimeout); plaene = pl; return; }
@@ -8864,6 +9047,8 @@ const Rahmen = (() => {
       const liste = $('g-liste'); liste.innerHTML = '';
       const gAntwort = await new Promise(r => [1, 2, 3].forEach(i => { const b = document.createElement('button'); b.className = 'knopf'; b.type = 'button'; const txt = T('gefuehl_' + i, '[Antwort ' + i + ' – offen]'); b.textContent = txt; b.onclick = ev => { ev.stopPropagation(); r({ i, txt }); }; liste.appendChild(b); }) || zeige('s-gefuehl'));
       if (gAntwort) { S().gefuehle = S().gefuehle || []; S().gefuehle.push({ ende: name, nr: gAntwort.i, text: gAntwort.txt, t: new Date().toISOString() }); sichern(); if (window.Protokoll) try { Protokoll.log('gefuehl', name + ': ' + gAntwort.txt); } catch (e) { } }
+      // Philip 29.11. nachts: Frage erst ganz ausblenden, dann die Endkarte (vorher lagen beide Texte kurz übereinander)
+      zeige(null); if (!reduziert) await new Promise(r => plan(r, 800));
       endeKarte(name, .9);
       await new Promise(r => weiterWarter = r);
       if (nachKarte) { zeige(null); await nachKarte(); }
@@ -9106,6 +9291,13 @@ const Spiel = (() => {
     blickZu();
   }, true);
   B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  // Philip 29.11. nachts: beim Jonas-Anruf auch die grünen/roten Knöpfe im Handy antippbar (lösen „Rangehen.“/„Ablehnen.“ aus)
+  document.addEventListener('click', ev => {
+    const k = ev.target && ev.target.closest && ev.target.closest('.a-gruen, .a-rot'); if (!k) return;
+    const wort = k.classList.contains('a-gruen') ? 'Rangehen' : 'Ablehnen';
+    const b = [...document.querySelectorAll('#wahl button')].find(x => x.textContent.includes(wort));
+    if (b) { ev.stopPropagation(); ev.preventDefault(); b.click(); }
+  }, true);
   let blickDruck = null;
   B.addEventListener('pointermove', e => { const d = feedDruck; if (!d) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 8) d.zug = true; if (d.zug) Handy.feedZiehen(dy); }, true);
   B.addEventListener('pointerup', e => { const d = feedDruck; feedDruck = null; if (!d) return; e.stopPropagation(); if (!d.zug && d.weiter) aufTippen({ target: B, type: 'tipp' }); }, true);
@@ -9139,6 +9331,9 @@ const Spiel = (() => {
   let gesteGeskriptet = false;
   async function lynnGeste(ins) {
     if (gesteGeskriptet) { gesteGeskriptet = false; return; }
+    // kurze Einwürfe („Zu laut?“): auf der aktuellen Pose bleiben, wenn sie schon ein Lynn-Sprech-Overlay hat
+    if (ins.sprecher === 'Lynn' && aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht && VARIANTEN[aktBild.code].spricht.Lynn
+      && ersetze(ins.text).replace(/\{\w+\}/g, '').length < 18) return;
     // Philip 28.11.: Demo-Varianten, wie lebendig Lynn auf dem Balkon wirkt (V.lynnStil): A = wie V5, B = Mimik beim Zuhören,
     // C = B + Kamera fährt langsam an ihr Gesicht, wenn sie redet, D = C + jede dritte Zeile ein Schnitt in die Nahaufnahme
     const stil = V.lynnStil || 'B';   // Philip 28.11.: B = Bildfolge wie C, aber ohne Ranzoomen und ohne Nahaufnahme
@@ -9181,18 +9376,17 @@ const Spiel = (() => {
     const vtIdx = ins.vertipp ? voll.indexOf(ins.vertipp) : -1; let vtFertig = false, zeichenNr = 0;
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
-    if (spEl) spEl.classList.add('spricht');
     // ⚑7 (Philip 28.11.): Mund geht beim Reden auf und zu statt nur offen zu bleiben; an Satzzeichen/Pausen zu
-    let mundT = 0, letzteSilbe = performance.now();
+    let mundT = 0, letzteSilbe = 0;
     const klappe = spEl && (!KLAPPMUND || KLAPPMUND.includes(ins.sprecher)) && !schnell ? setInterval(() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
       const jetzt = performance.now();
       // Philip 28.11. 23 Uhr: kein Auf-zu-Klappen mehr (wirkte „aufgerissen“) – wie bei Mia offen, solange sie redet,
       // nur in Sprechpausen (Komma, Punkt, …) weich zu
-      spEl.classList.toggle('spricht', jetzt - letzteSilbe <= 240);
+      spEl.classList.toggle('spricht', jetzt - letzteSilbe <= 380);
     }, 30) : 0;
-    if (klappe) spEl.classList.add('klapp');
+    if (klappe) spEl.classList.add('klapp'); else if (spEl) spEl.classList.add('spricht');
     for (let i = 0; i < teile.length; i++) {
       const t = teile[i];
       // V8.9 (Patrick 24.11.): {schreib} = Stift kratzt, bis der Haken kommt – Schreiben und „Check“ überlappen nicht
@@ -9290,6 +9484,8 @@ const Spiel = (() => {
     if (!VORRAT[datei]) { const im = new Image(); im.decoding = 'async'; im.src = datei; VORRAT[datei] = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; })).catch(() => { }); }
     return VORRAT[datei];
   }
+  // Ladestand für den Vorspann (Hinweis- und Ladebildschirm): fertig/gesamt gewichtet, eilig = ohne Bremse
+  const LADEN = { gesamt: 1, fertig: 0, ende: false, eilig: true, warten: [] };
   function vorladenAlle() {
     // in Spielreihenfolge: die Bilder, die als Erstes kommen, zuerst
     const reihe = []; prog.forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; const e = eintrag(c); if (e.datei && !reihe.includes(e.datei)) reihe.push(e.datei); if (e.blinzeln && BILDER[e.blinzeln]) reihe.push(BILDER[e.blinzeln].datei); } }); if (typeof ZWISCHEN !== 'undefined') Object.values(ZWISCHEN).forEach(c => { if (BILDER[c] && !reihe.includes(BILDER[c].datei)) reihe.push(BILDER[c].datei); });
@@ -9299,12 +9495,25 @@ const Spiel = (() => {
     // V8.9: Gesichts-Overlays (blinzeln, sprechen, Mimik) mitladen – sonst poppen sie erst nach dem Bild auf
     if (typeof OVERLAYS !== 'undefined') Object.keys(OVERLAYS).forEach(k => { const d = 'img/' + k + '.webp'; if (!reihe.includes(d)) reihe.push(d); });
     ['MD1', 'MD2', 'MD3', 'MD4', 'MM01', 'MM02', 'MM03', 'MM04', 'MM05', 'MM06', 'MM07', 'MM08', 'MM09', 'MK1', 'MK2', 'MK3'].forEach(c => { const d = BILDER[c] && BILDER[c].datei; if (d && !reihe.includes(d)) reihe.push(d); });   // V9.3e: Mia-Montage
-    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen
+    // 30.11.: Töne und Videos auch holen (nur in den Browser-Zwischenspeicher, nichts dekodieren), damit der Ladebildschirm „alles“ meint.
+    // Gewicht fürs Fortschrittsbalken: Bild 1, Ton/Video 5 (grob nach Dateigröße)
+    const aufg = reihe.map(d => ({ d, w: 1 })), schon = new Set(reihe);
+    const dazu = d => { if (d && !schon.has(d)) { schon.add(d); aufg.push({ d, w: 5 }); } };
+    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
+    (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
+    LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
+    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen (solange der Vorspann offen ist: ungebremst)
     // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
-    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const hole = d => IOS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
-    let i = 0; const naechstes = () => { if (i >= reihe.length) return; const idx = i++; const d = reihe[idx]; hole(d).then(() => setTimeout(naechstes, idx < 28 ? 15 : 70)); };
-    for (let k = 0; k < 4; k++) naechstes();
+    // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
+    const holeRoh = d => fetch(d).then(r => r.blob()).catch(() => { });
+    const hole = x => (window.SPARMODUS || !/\.(webp|jpe?g|png)$/i.test(x.d)) ? holeRoh(x.d) : lade(x.d);
+    let i = 0, laufend = 0;
+    const naechstes = () => {
+      if (i >= aufg.length) { if (laufend === 0 && !LADEN.ende) { LADEN.ende = true; LADEN.fertig = LADEN.gesamt; LADEN.warten.splice(0).forEach(f => f()); } return; }
+      const idx = i++, x = aufg[idx]; laufend++;
+      hole(x).then(() => { laufend--; LADEN.fertig += x.w; setTimeout(naechstes, LADEN.eilig ? 0 : idx < 28 ? 15 : 70); });
+    };
+    for (let k = 0; k < (LADEN.eilig ? 6 : 4); k++) naechstes();
   }
   // 25.11. (Patrick): einzelne Birnen der Lichterkette leuchten kurz auf (alle 0,45–1,5 s eine, Stärke zufällig)
   (function birnenTakt() {
@@ -9364,7 +9573,7 @@ const Spiel = (() => {
     if (modus === 'dunkel') innen.querySelectorAll('img,.ph').forEach(x => x.classList.add(e.fensterLichter ? 'f-nachtaus' : 'f-dunkel'));   // V8.9: Fensterblick nachts heller, Lichter gegenüber aus
     huelle.appendChild(innen); neu.appendChild(huelle);
     // (Gemini-Prüfung 28.11. Punkt 4 – Schnitt statt Überblenden Totale↔Nahaufnahme – auf Philips Wunsch wieder zurück: Überblenden ist ihm lieber)
-    const dauer = modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .85 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .95 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
+    const dauer = modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .55 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .55 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
     neu.style.transition = `opacity ${dauer}s ease`;
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
@@ -9377,6 +9586,7 @@ const Spiel = (() => {
     // Patrick 27.11.: kleines Wackeln beim Lachen und wenn Mia näher rankommt
     if (!schnell && (/^(N14b|N14lb|N14la|N14rz|MIA_GRINST)/.test(code) || (/^(MIA|N35)/.test(code) && (modus === 'ran' || modus === 'ruck')))) { kamera.classList.remove('lachwackeln'); void kamera.offsetWidth; kamera.classList.add('lachwackeln'); setTimeout(() => kamera.classList.remove('lachwackeln'), 700); }
     B.classList.toggle('tanzflaeche', /^(N35|MM|MK|N32b|MIA_(?!HANDY_LEER))/.test(code));
+    B.classList.toggle('tanznah', /^(N35f|MM|MK)/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht)
     // Patrick 26.11.: beim Überblenden wurde es zwischen zwei Bildern kurz dunkler (beide halb durchsichtig über Schwarz).
     // Jetzt bleibt das alte Bild voll stehen, das neue blendet darüber ein, danach wird das alte entfernt.
     alt.forEach((a, idx) => { if (ausSchwarz) { a.remove(); return; } const op = idx === 0 ? '1' : getComputedStyle(a).opacity; a.style.transition = 'none'; a.style.opacity = op; a.style.zIndex = 0; if (modus === 'halb') { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform 1.6s ease-in'; h.style.transform = 'scale(1.18)'; } } a.classList.remove('an'); setTimeout(() => a.remove(), dauer * 1000 + 120); });
@@ -9387,7 +9597,7 @@ const Spiel = (() => {
     { const h = $('#handylicht'); if (e.fernLicht) { h.style.setProperty('--fx', e.fernLicht[0]); h.style.setProperty('--fy', e.fernLicht[1]); } else { h.style.removeProperty('--fx'); h.style.removeProperty('--fy'); } }
     const hl = $('#handylicht .g'); if (e.handy) { const [x, y, w, h] = e.handy; Object.assign(hl.style, { left: x * 1920 + 'px', top: y * 1080 + 'px', width: w * 1920 + 'px', height: h * 1080 + 'px' }); }
     if (modus === 'schnitt' || modus === 'zoom' || modus === 'schock') return;
-    await warte(Math.min(dauer, .5));
+    await warte(modus === 'geste' || modus === 'gesicht' || modus === 'pose' ? dauer : Math.min(dauer, .5));
   }
   // ---------------- Gesichts-Varianten (Overlays) ----------------
   function overlayHTML(code) {
@@ -9405,7 +9615,12 @@ const Spiel = (() => {
     welt.querySelectorAll('.ebene.an .ov-v.fest').forEach(e => {
       if (!ks.includes(e.dataset.k) || !an) {
         e.style.transition = '';
-        if (an && ks.length) {
+        // Philip 30.11.: alte Ebene nur festhalten, wenn die neue sie ganz abdeckt – sonst schaut z. B. Mias großes Lach-Gesicht
+        // (N35fl) unter dem kleineren Augen-zu-Bild hervor und das Gesicht „verzieht sich“; dann normal überblenden wie früher
+        const deckt = ks.length && ks.every(x => { const a = typeof OVERLAYS !== 'undefined' && OVERLAYS[e.dataset.k], b = typeof OVERLAYS !== 'undefined' && OVERLAYS[x];
+          if (!a || !b) return true; const [ax, ay, aw, ah] = a.box, [bx, by, bw, bh] = b.box;
+          return bx <= ax + .005 && by <= ay + .005 && bx + bw >= ax + aw - .005 && by + bh >= ay + ah - .005; });
+        if (an && ks.length && deckt) {
           e.classList.toggle('ov-langsam', langsam);
           e.classList.remove('fest');
           e.classList.add('ov-halt');
@@ -9814,9 +10029,11 @@ const Spiel = (() => {
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
+  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
   (function takt() {
-    if (partyAn && Ton.bereit) { const v = Ton.pegel(); B.style.setProperty('--beat', v.toFixed(3)); }
-    else B.style.setProperty('--beat', 0);
+    // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
+    const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
+    if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
     requestAnimationFrame(takt);
   })();
 
@@ -9933,7 +10150,7 @@ const Spiel = (() => {
         { const z = zeit(a); if (!(V.uhr > z && V.uhr - z <= blickPlus)) V.uhr = z; blickPlus = 0; } zeigeUhr(); break;   // V9.3: Handy-Minuten nicht wieder zurückdrehen
       }
       case 'karte': PR('karte', a); await karte(a); break;
-      case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if (m === 'geste' && LYNN_POSEN.includes(teile[0])) gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
+      case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if ((m === 'geste' && LYNN_POSEN.includes(teile[0])) || LYNN_POSEN.includes(teile[0]) || teile[0] === 'N14ru' || teile[0] === 'N14c') gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
       case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
       zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
       case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
@@ -10270,7 +10487,7 @@ const Spiel = (() => {
   function neustart(label, vorab) {
     gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
-    Ton.outroAus(); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;
+    Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
       const ende = labels['PROLOG']; prog.slice(0, ende).forEach(p => { if (p.t === 'cmd' && ['setze', 'text', 'abzeichenliste', 'gruppe', 'verlauf'].includes(p.name)) befehl(p); });
       springe(label);
@@ -10287,6 +10504,8 @@ const Spiel = (() => {
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an');
+    // ⚑11 (Philip 29.11.): am Handy blitzten am Ende kurz zwei alte Bilder auf – Schwarz festhalten, Bildebenen weg, bevor der Endbildschirm kommt
+    { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.style.opacity = ''; sw.classList.add('an'); welt.querySelectorAll('.ebene').forEach(e => e.remove()); aktBild = null; }
     const testUhr = TESTMODUS ? async () => { stoppuhrZeigen(ende); const su = $('#stoppuhr'); su.classList.add('an'); await knopfWarten(su.querySelector('button')); su.classList.remove('an'); } : null;
     Rahmen.variante = V.typ === 'gluecklich' ? 'lynn' : '';
     await Rahmen.ende(ende, neu, testUhr);
@@ -10424,8 +10643,17 @@ const Spiel = (() => {
       spielen() { Ton.init(); neustart(); },
     });
     grundzustand();
-    Rahmen.start(false);
-    setTimeout(vorladenAlle, 200);
+    // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
+    // Automatische Tests (navigator.webdriver) überspringen ihn, ?vorspann=an erzwingt ihn dort.
+    const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined';
+    if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
+    else Vorspann.zeigen({
+      stand: () => LADEN.ende ? 1 : Math.min(.99, LADEN.fertig / LADEN.gesamt),
+      ende: () => LADEN.ende, warten: f => LADEN.warten.push(f),
+      ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
+      los: () => { LADEN.eilig = false; Rahmen.start(false); },
+    });
+    setTimeout(vorladenAlle, ohneVorspann ? 200 : 50);
   }
 
   return {
