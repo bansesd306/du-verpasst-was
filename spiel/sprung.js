@@ -52,6 +52,19 @@
     ['M2 · Paul am Montag nach „fickt euch einfach“', 'MONTAG', 'Party', { paulGeholfen: true, gefickt: 1 }],
     ['T1 · „du verpasst was.“ länger stehen (Blaues Licht)', 'TWIST_SCHLUSS', 'Party'],
     ['T2 · Pizza-Ende, längere Pause vor dem Titel', 'ENDE_PIZZA', 'Party'],
+    // 30.11. Übergänge (berichte/uebergaenge_pruefung.md)
+    ['Ü1 · „Schlafen.“: langsam ins Bett, Uhr läuft', 'L10', 'Zuhause A', { lynnGeschrieben: true, uhr: '23:41' }],
+    ['Ü2 · Lynn geht rein: „Bis mir kalt ist.“', 'GM_DRAUF', 'Lynn glücklich'],
+    ['Ü3 · Küche: „Irgendwann geht das Licht aus.“', 'KUECHE', 'Party'],
+    ['Ü4 · Spät-Weg „Nach Hause.“: Jonas reagiert', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['Ü5 · Prüfungsende: „Stifte weg.“', 'MONTAG', 'Zuhause A'],
+    ['Ü6 · Happy Birthday nach der Tanzfläche', 'TANZ_ENDE', 'Party', { ankunft: '22:30', uhr: '22:50' }],
+    ['Ü7 · Weg B Samstag: scrollen, es wird dunkel', 'M5_LENA', 'Zuhause B'],
+    ['Ü8 · Spät umgedreht: Gedanke vor „Licht aus“', 'UMDREHEN_SPAET', 'Zuhause A', { uhr: '23:05' }],
+    ['Ü9 · Treppe beim Ankommen überblendet', 'W4_REIN', 'Party'],
+    ['Ü10 · Bad: Uhr läuft sichtbar', 'BAD', 'Party', { uhr: '22:50' }],
+    ['Ü12 · Sonntagnacht: Wachliegen bis 01:47', 'SN_BETT', 'Zuhause B'],
+    ['Ü14 · Aufstehen vom Bett (Weg A)', 'KAP2_A', 'Zuhause A'],
   ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }
@@ -80,7 +93,7 @@
       const fest = { So: 'So 09:00', Mo: /Ende/.test(absName) ? 'Mo 18:30' : /Prüfung/.test(absName) ? 'Mo 11:00' : 'Mo 06:30', Sa: /abend/.test(absName) ? 'Sa 19:00' : 'Sa 10:32' };
       uhr = uhr && !/^(Sa|So|Mo) /.test(uhr) ? tag + ' ' + uhr : fest[tag];
     }
-    if (uhrFest) uhr = uhrFest;
+    if (uhrFest) uhr = uhrFest; else if (extra && extra.uhr) uhr = extra.uhr;   // 30.11.: Liste „Neu geändert“ darf die Uhr vorgeben
     if (uhr) { V.uhr = Spiel._debug.zeit(uhr); V.uhr_zeigen = true; }
     Spiel._debug.zeigeUhr();
     });
