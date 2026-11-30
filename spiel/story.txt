@@ -1904,7 +1904,11 @@ Alle Hände oben. Meine nicht.
 @bild N35f langsam
 # v5: langsames, sauberes Überblenden ohne Augen-Sprung; Grinsen & Zwinkern länger halten
 # Philip 29.11. abends: das Grinse-Gesicht N35fg raus („Katastrophe“)
-@gesicht N35fl 1.25
+# Philip 30.11.: wieder wie früher (22.–27.11.) – lacht, dann frech/flirty, „Party Nummer vieeer“ im normalen frechen Gesicht, dann Augen zu
+# (die „Katastrophe“ war das Lach-Gesicht, das unter dem kleineren Bild hervorschaute – in engine.js gesicht() behoben)
+@gesicht N35fl 1.3
+@gesicht aus 1.1
+@gesicht N35fg .5
 Mia: „So.“
 … !1
 Mia: „Party Nummer vieeer.“

@@ -536,7 +536,12 @@ const Spiel = (() => {
     welt.querySelectorAll('.ebene.an .ov-v.fest').forEach(e => {
       if (!ks.includes(e.dataset.k) || !an) {
         e.style.transition = '';
-        if (an && ks.length) {
+        // Philip 30.11.: alte Ebene nur festhalten, wenn die neue sie ganz abdeckt – sonst schaut z. B. Mias großes Lach-Gesicht
+        // (N35fl) unter dem kleineren Augen-zu-Bild hervor und das Gesicht „verzieht sich“; dann normal überblenden wie früher
+        const deckt = ks.length && ks.every(x => { const a = typeof OVERLAYS !== 'undefined' && OVERLAYS[e.dataset.k], b = typeof OVERLAYS !== 'undefined' && OVERLAYS[x];
+          if (!a || !b) return true; const [ax, ay, aw, ah] = a.box, [bx, by, bw, bh] = b.box;
+          return bx <= ax + .005 && by <= ay + .005 && bx + bw >= ax + aw - .005 && by + bh >= ay + ah - .005; });
+        if (an && ks.length && deckt) {
           e.classList.toggle('ov-langsam', langsam);
           e.classList.remove('fest');
           e.classList.add('ov-halt');
