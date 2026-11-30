@@ -568,6 +568,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #sprungmenue .wege button.an{background:#ffa23c;border-color:#ffa23c;color:#1a0d05;font-weight:700}
 #sprungmenue .titel1{flex:none;padding:10px 12px 0;font-weight:700;font-size:14px;color:#ffd08a}
 #sprungmenue .titel1 small{font-weight:400;color:#8d9ab5;font-size:12px}
+#sprungmenue .neu-liste{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049;max-height:32vh;overflow:auto}
+#sprungmenue .neu-liste button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #2e6b3a;background:#0f2a16;border-radius:10px;padding:7px 10px;color:#cdeed5}
+#sprungmenue .neu-liste button i{font-size:11px;opacity:.7;font-style:normal}
 #sprungmenue .wegstart{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049}
 #sprungmenue .wegstart button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #6b4a1e;background:#2a1c0b;border-radius:10px;padding:7px 10px}
 #sprungmenue .wegstart button b{font-size:14px;color:#ffc47a}
@@ -1211,14 +1214,14 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @keyframes hmKommt{from{opacity:.35;transform:scale(1.06)}to{opacity:1;transform:none}}
 .app.drunter.weiter{animation:hmWeiter .4s cubic-bezier(.3,.7,.2,1) both}
 @keyframes hmWeiter{to{transform:scale(1.08);filter:brightness(.7)}}
-.app.waechst{animation:appWaechst .4s cubic-bezier(.22,.85,.25,1) both;will-change:transform}
+.app.waechst{animation:appWaechst .3s cubic-bezier(.22,.85,.25,1) both;will-change:transform}
 /* Inhalt erscheint erst, wenn das Fenster schon groß ist; vorher sieht man nur die Farbe der App und das Symbol obendrauf */
 /* W01 (28.11.): NICHT die Kinder animieren – eine Opacity-Animation überschreibt deren eigenes opacity:0, dann blitzten
    versteckte Ebenen (Stumm-Menü .c-menue, Stumm-Dialog .c-dialog …) bei jedem App-Öffnen auf. Stattdessen deckt eine Schicht
    in der App-Farbe den Inhalt ab und blendet aus (beim Schrumpfen ein). Prüfung: t_rueckfall.py Regel W01. */
 .app.waechst::after,.app.schrumpft::after{content:'';position:absolute;inset:0;background:inherit;z-index:60;pointer-events:none}
-.app.waechst::after{animation:appDeckeWeg .4s linear both}
-@keyframes appDeckeWeg{0%,35%{opacity:1}75%,100%{opacity:0}}
+.app.waechst::after{animation:appDeckeWeg .3s linear both}
+@keyframes appDeckeWeg{0%,10%{opacity:1}60%,100%{opacity:0}}
 .app.schrumpft::after{animation:appDeckeHer .32s linear both}
 @keyframes appDeckeHer{0%{opacity:0}45%,100%{opacity:1}}
 .flug-ic{position:absolute;z-index:5;pointer-events:none;animation:flugIc .4s cubic-bezier(.22,.85,.25,1) both}
@@ -1672,6 +1675,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #vorspann.bereit .vs-prozent{visibility:hidden}
 #vorspann .vs-spaeter{display:none;margin-top:1.6em;background:none;color:#8d9ab5;font-weight:400;font-size:.85em;text-decoration:underline;padding:.4em}
 #vorspann.lang:not(.bereit) .vs-spaeter{display:inline-block}
+#vorspann .vs-kontakt{margin:2.2em auto 0;max-width:26em;color:#6f7a94;font-size:.78em;line-height:1.45}   /* Philip 30.11.: Kontakt, falls es auf einem Gerät nicht läuft */
 @keyframes vsein{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#vorspann li,#vorspann .vs-ok,#vorspann.bereit .vs-los{animation:none}#vorspann{transition:none}}
 
@@ -1781,7 +1785,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @verlauf Tim | 28.12. | 20:11 | Tim: silvester bei mir? 🎆
 @verlauf Tim | 28.12. | 20:30 | Ich: bin bei meinen eltern
 @verlauf Tim | 28.12. | 20:30 | Tim: schwach 😤
-@verlauf Jonas | 12. Juli | 19:48 | Jonas: bin unten. mach auf 🍕
+@verlauf Jonas | 12.07. | 19:48 | Jonas: bin unten. mach auf 🍕
 @verlauf Felix | 04.01. | 22:15 | Felix: bro hast du noch mein ladekabel
 @verlauf Oma | 06.01. | 11:30 | Oma: Gott segne dich mein Junge ❤️
 @verlauf Lena | Dienstag | 16:20 | Lena: heyy 🥰 hab gehört montag ist dein großer tag??
@@ -1951,13 +1955,14 @@ Der hält es halt nicht lange ohne seine große Liebe aus.
 # V9.1 (Patrick 26.11., E1): nur über den Handy-Knopf zu sehen
 @handy meldung Instagram | x.mia.x | x.mia.x hat ein Reel geteilt
 @bild N03
-Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf.
+# Textveredelung (Philip 30.11.) Nr. 11
+Auf dem Schreibtisch liegen noch die zwei 5,0. Ganz oben.
 @bild K12
-Hinter mir: das Fenster.
+Und draußen …
 @effekt heranzoomen
 # V8.7 (A1): ein, zwei Fenster gehen an/aus, einmal Scheinwerferlicht über die Straße
 @effekt lebendig
-Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus.
+Ich weiß, das ist nur die Stadt. Aber irgendwie sieht sie lebendiger aus als ich.
 @bild N02
 @handy gruppe
 @foto N26 Mia
@@ -2083,6 +2088,10 @@ Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
 @setze weg = "A"
 @uhr 21:20
 @uhr zeigen
+# Übergänge Ü14 (Philip 30.11.): er steht hörbar vom Bett auf
+@handy zu
+@ton decke2
+@warte .6
 @rufe L1
 -> L2
 
@@ -2237,6 +2246,9 @@ Gleich fang ich an.
 @loop oben aus
 @setze weg = "A"
 @pfad A
+# Übergänge Ü14 (Philip 30.11.)
+@ton decke2
+@warte .6
 @rufe L1
 -> L2
 
@@ -2516,7 +2528,7 @@ Den Vorhang auch.
 @handy chat Lena
 @entwurf sorry, muss echt lernen 🙈
 @entwurf bin leider raus 😕
-@eingabe alles gute nochmal!! 🎉
+@eingabe alles gute!! 🎉
 ? „Senden.“ -> S4_GESENDET
 ? „Löschen.“ -> S4_GELOESCHT
 
@@ -2550,7 +2562,8 @@ Den Vorhang auch.
 == S4_SCHLUMMER
 @handy zu
 @bild N02
-Weiter als letztes Mal bin ich schon.
+# Story-Prüfung k10 (Philip 30.11.): „Weiter als letztes Mal bin ich schon.“ gestrichen
+@warte 1.5
 @ton bzzz
 @benachrichtigung Instagram | lena.xo | lena.xo ist jetzt live 🔴
 # V8.8 (7b B): eigene Live-Bilder
@@ -2619,7 +2632,8 @@ Easy.
   ~ … Wo war ich?
   … !1.5
 @ende
-Manchmal ist es echt cool, Dinge zu verstehen.
+# Textveredelung (Philip 30.11.) Nr. 12
+So fühlt sich das also an.
 ~ Kalt.
 @ton tasse
 … !1.5
@@ -2899,8 +2913,13 @@ Wenn ich jetzt losgehe, bin ich kurz vor zwölf da. !3
 
 # ---- 00:50 – Blaue Haken ----
 == L10
-@uhr Sa 00:50
-@bild N02D
+# Übergänge Ü1 (Philip 30.11.): nicht hart vom Schreibtisch ins Bett – langsam schwarz, dann läuft die Uhr im Bett
+@handy zu
+@schwarz langsam
+@warte 1
+@bild N02D langsam
+@uhr springe Sa 00:50
+… !3
 @handy chat Lynn
 @haken blau
 … !3
@@ -2937,7 +2956,7 @@ Das schwarze. Nein. Das andere.
 @uhr +3
 Passt. Glaub ich.
 @bild N08
-Schlüssel. Handy. Akku 34 %.
+Schlüssel. Handy. Akku geht so.
 Ich dreh mich nochmal um.
 @bild N09
 @loop lampe an
@@ -2959,6 +2978,8 @@ Okay. Diesmal wirklich.
 @pfad Doch bleiben
 @wenn weg==""
   # (offen: „Doch bleiben.“ direkt nach „Ich komm!“ – vorläufig dieselbe Wahl wie nach dem Umdrehen)
+  # Story-Prüfung k16 (Philip 30.11.)
+  ~ Jonas bringt mich um.
   ? „Hinsetzen.“ -> ZURUECK_A
   ? „Aufs Bett.“ -> ZURUECK_B
 @ende
@@ -3066,7 +3087,8 @@ Alter, singt der schief.
 @ende
 
 == W4_REIN
-@bild TREPPE_HELL schnitt
+# Übergänge Ü9 (Philip 30.11.): Ortswechsel überblenden
+@bild TREPPE_HELL langsam
 Die Bässe gehen bis auf die Treppe.
 -> PARTY_ANKUNFT
 
@@ -3133,9 +3155,12 @@ Die Bässe gehen bis auf die Treppe.
 ? „Aufs Bett.“ -> ZURUECK_B
 
 == UMDREHEN_SPAET
+# Übergänge Ü8 (Philip 30.11.): ein Gedanke, bevor das Licht wieder ausgeht; Blende statt Schnitt
+~ Für Lernen ist es zu spät. Für die Party auch.
+… !2
 @loop lampe aus
 @ton! lichtschalter
-@schwarz schnitt
+@schwarz
 @warte 1
 -> NACHT_ZUHAUSE
 
@@ -3228,7 +3253,10 @@ Lena drückt mir einen Becher in die Hand.
     @setze lied
     @uhr springe 22:45
     @musik lied dumpf
-    @warte 5
+    # Übergänge Ü6 (Philip 30.11.): erst kurz das Lied hören, dann ein kurzer Gedanke
+    @warte 2.5
+    ~ Happy Birthday. Gerade noch mitgekriegt.
+    @warte 1.5
     @musik lied aus
     @musik party laut
   @ende
@@ -3344,6 +3372,7 @@ Ich war da nicht dabei.
 Ich lache trotzdem mit.
 „Weißt du noch, als –“ „HAHA, ja!“
 Ich weiß nicht.
+… !2
 @schwarz
 @ton! glas
 @warte 1.2
@@ -3363,6 +3392,10 @@ Jonas: „Der ist so dicht, der kann nix dafür.“
 @uhr +5
 @wenn !lied
   @setze lied
+  # Übergänge Ü3 (Philip 30.11.): zwischen Tims Bier und der Torte vergeht Zeit
+  @leer
+  @warte 1.2
+  Irgendwann geht das Licht aus.
   @uhr springe 22:45
   @setze gesungen
   @bild N32d funken
@@ -3617,7 +3650,10 @@ Mia: „Party Nummer vieeer.“
   # Küche verpasst: das Lied nur gedämpft durch die Tür
   @setze lied
   @musik lied dumpf
-  @warte 5
+  # Übergänge Ü6 (Philip 30.11.)
+  @warte 2.5
+  ~ Happy Birthday. Gerade noch mitgekriegt.
+  @warte 1.5
   @musik lied aus
 @ende
 -> HUB_ZURUECK
@@ -3850,6 +3886,17 @@ Ich lass es.
 @musik party tuer
 # V8.9 (Philip 24.11.): Uhr einmal groß zeigen, dann verschwindet sie
 @uhr verstecken
+# Story-Fix K1 (30.11.): Lied nicht verschwinden lassen (früh angekommen, Balkon, Warten/Stecken lassen)
+@wenn !lied && ankunft<=22:45
+  @setze lied
+  @uhr springe 22:45
+  @musik lied dumpf
+  Drinnen singen alle Happy Birthday.
+  Lynn: „Jetzt verpass ich’s doch.“
+  …
+  Lynn: „Egal.“
+  @musik lied aus
+@ende
 # Storycheck 3 (Z4): nie rückwärts – ist es schon später als 23:25, zeigt sie die echte Zeit
 @analoguhr mind 23:25 ecke
 …
@@ -3923,7 +3970,7 @@ Sie dreht ihren Becher in der Hand.
 Lynn: „Hm.“
 … !3
 @bild LNSn gesicht
-Lynn: „Vor meiner Zwischenprüfung hat meine Schwester Schluss gemacht.“
+Lynn: „Vor meiner Zwischenprüfung hat der Freund meiner Schwester Schluss gemacht.“
 Lynn: „Erste Beziehung. Drei Jahre.“
 Ich: „Shit.“
 … !2
@@ -4024,13 +4071,17 @@ Irgendwann sitzen wir auf dem Boden.
 @effekt waermer aus
 @bild N34Ls
 Lynn sagt nichts mehr. Sie schaut in die Stadt.
+… !3
 # V8.7 (D17)
 Irgendwann steht sie auf.
 Lynn: „Ich geh mal rein.“
 # Gemini-Prüfung 28.11. (Punkt 10): sie geht weg, Bild bleibt nicht stehen
 @warte .6
 @schwarz langsam
-… !2
+# Übergänge Ü2 (Philip 30.11.): das Schwarz bekommt einen Inhalt (15 Minuten allein draußen)
+Ich bleib draußen sitzen. Bis mir kalt ist. !3
+@leer
+@warte 1.5
 @uhr springe Sa 00:40
 -> ABSCHIED_A
 
@@ -4110,7 +4161,8 @@ Zum Abschied umarmt sie mich.
 
 # ---- Bad und Feuerlöscher (gegen 23:20, für alle) ----
 == BAD
-@uhr mind 23:20
+# Übergänge Ü10 (Philip 30.11.): Uhr läuft sichtbar statt zu springen
+@uhr springe 23:20
 @setze imBad
 @party aus
 @loop wind aus
@@ -4150,6 +4202,7 @@ Was war das?
 
 == BAD_POSTEN
 @handy post BAD_POST Beste Party 🎉
+@setze gepostet
 @aufrufe 3
 3 Aufrufe.
 …
@@ -4172,6 +4225,11 @@ Was war das?
 @warte 1.5
 …
 Kann ich nicht einfach an beiden Orten sein?
+# Textveredelung (Philip 30.11.) Nr. 10: Mias „Story-mäßig, ja.“ kommt zurück
+@wenn tanz
+  … !1.5
+  ~ Story-mäßig, ja.
+@ende
 @handy zu
 -> BAD_RAUS
 
@@ -4234,7 +4292,8 @@ Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
 @ton umarmung
 Umarmung trotzdem.
-@schwarz schnitt
+# Übergänge Ü9 (Philip 30.11.): kurze Blende statt Schnitt
+@schwarz
 @musik club dumpf
 ~ … Langweiler.
 … !1.5
@@ -4242,7 +4301,8 @@ Umarmung trotzdem.
 @bild TV0
 @wenn lynn=="gm_geschaut"
   # Storycheck 3 (Patrick 24.11.): Tim ist noch da, die anderen sind schon bei ihm
-  Tim: „Ey, warte. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
+  # Story-Fix M3 (30.11.): Tim wartet nur noch auf Lynn
+  Tim: „Ey, warte. Ich wart nur noch auf Lynn. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
 @sonst
   Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
 @ende
@@ -4280,13 +4340,19 @@ Lynn: „Also, wenn du willst.“
 @gesicht N19nl
 Ich: „Ich … eigentlich wollt ich grad …“
 @gesicht aus
-@wenn tanz
-  # V8.8 (G24): Mia ist schon gegangen
-  Lynn: „Jonas kommt. Lena und Ben. Mia ist wohl schon da.“
+@wenn lynn=="gm_geschaut"
+  # Story-Fix M3 (30.11.): die anderen sind schon bei Tim
+  Lynn: „Die anderen sind schon alle drüben.“
 @sonst
-  Lynn: „Jonas kommt. Lena, Mia. Und Ben.“
-  @effekt wackeln
-  @ton herzschlag vol.4
+  @wenn tanz
+    # V8.8 (G24): Mia ist schon gegangen
+    # Story-Fix k1 (30.11.): Lena fegt bei sich Konfetti, kommt nicht mit zu Tim
+    Lynn: „Jonas kommt. Ben auch. Mia ist wohl schon da.“
+  @sonst
+    Lynn: „Jonas kommt. Mia. Und Ben.“
+    @effekt wackeln
+    @ton herzschlag vol.4
+  @ende
 @ende
 … !3
 ? „Okay. Ich komm mit.“ -> ZU_TIM +handy
@@ -4294,6 +4360,11 @@ Ich: „Ich … eigentlich wollt ich grad …“
 ? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
 
 == ZU_TIM
+# Story-Fix M7 (30.11.): Lynn reagiert
+@gesicht N19nl
+Lynn: „Na also.“
+… !1.5
+@gesicht aus
 -> AFTERPARTY
 
 == A_HEIM
@@ -4353,13 +4424,14 @@ Na gut …
 @party an
 @musik party laut
 @bild A1
-Morgen ist Lerntag.
+Ich: „Ich muss echt nach Hause. Morgen ist Lerntag.“
 @bild A1W
 Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
 @ton umarmung
 Umarmung trotzdem.
-@schwarz schnitt
+# Übergänge Ü9 (Philip 30.11.): kurze Blende statt Schnitt
+@schwarz
 @musik club dumpf
 ~ … Langweiler.
 … !1.5
@@ -4401,7 +4473,8 @@ Fast draußen. Ich dreh mich nochmal um.
 @ton schloss leise
 @musik party dumpf
 @setze treppe
-@bild TREPPE schnitt
+# Übergänge Ü9 (Philip 30.11.): Ortswechsel überblenden
+@bild TREPPE langsam
 @ton treppe 6s
 … !3
 @musik party strasse 2
@@ -4416,7 +4489,7 @@ Fast draußen. Ich dreh mich nochmal um.
 @ton tuer_auf
 @musik party tuer
 @bild SP1
-Ich leg meine dazu.
+Im Flur ein Berg Jacken. Ich leg meine dazu.
 @abzeichen Zwischen den Jacken
 @setze lied
 @wenn !mama
@@ -4438,11 +4511,23 @@ Lena: „Schön, dass du doch noch gekommen bist.“
 @bild FEUER
 Ich: „Ist eigentlich …“
 Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
-…
+… !2
 Jonas: „Schuldet mir übrigens ’nen Zehner.“
-? „Mit zu Tim.“ -> AFTERPARTY +handy
-? „Nach Hause.“ -> SP_HEIM
+# Story-Prüfung k17 (Philip 30.11.): Jonas reagiert
+? „Mit zu Tim.“ -> SP_TIM +handy
+? „Nach Hause.“ -> SP_GEHEN
 ? „Noch bleiben.“ -> SP_BLEIBEN
+
+== SP_TIM
+Jonas: „Na endlich.“
+-> AFTERPARTY
+
+# Übergänge Ü4 (Philip 30.11.): er geht nicht wortlos
+== SP_GEHEN
+Ich: „Ich geh wieder.“
+Jonas: „Du bist grad erst gekommen.“
+… !2
+-> SP_HEIM
 
 == SP_BLEIBEN
 @pfad+ Noch bleiben
@@ -4545,6 +4630,8 @@ Hm.
 @uhr zeigen sofort
 @ton decke1
 @warte 3
+# Story-Prüfung k15 (Philip 30.11.): bis zur Karte vergeht eine Stunde
+Ich lieg einfach da. Angezogen. !2
 -> NACHT_PARTY
 
 # ---- Afterparty (nicht ausgespielt) ----
@@ -4575,10 +4662,16 @@ Hm.
 Die vom Konzert erzählen vom Konzert.
 @bild TIM_FEIER_3 langsam
 Alle lachen über einen Moment, den ich nicht kenne.
+… !2
 # V8.7 (D19)
 Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
 … !2
-~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+# Textveredelung (Philip 30.11.) Nr. 7: wer im Bad Tims Wohnzimmer auf Insta gesehen hat („Sieht voller aus.“)
+@wenn imBad
+  ~ … Auf dem Foto sah’s besser aus.
+@sonst
+  ~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+@ende
 @schwarz
 @musik spaet dumpf
 # V8.7 (D29): von Lenas Party aus 23:50, nach dem langen Balkon (Gar nicht gemerkt … Draufschauen) erst 00:40
@@ -4669,6 +4762,8 @@ Ich geh. Keiner merkt’s. !2
   # Patrick 26.11. (A3): keine Schrittgeräusche
   @ton decke2
   @warte 1.8
+  # Story-Prüfung k14 (Philip 30.11.): er holt es doch
+  Na gut.
   @setze handyweit = 0
   @abzeichen Außer Reichweite
 @sonst
@@ -4845,6 +4940,10 @@ Ich bin auf keinem Foto. !3
   Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt.
   Unterhaltsam ist sie auf jeden Fall.
   Und bestimmt nicht nur wild.
+  # Textveredelung (Philip 30.11.) Nr. 16
+  … !1.5
+  „Ich geh halt immer zuerst.“
+  … !2
 @ende
 @wenn lynn=="" && ankunft<=23:30
   … !1.5
@@ -4930,7 +5029,10 @@ Ich bin auf keinem Foto. !3
 # Gemini Lynn (Philip 29.11.): Uhr vor der Karte stellen – sonst blitzt danach kurz die alte Zeit oben rechts
 @uhr Sa 10:32
 @karte Samstag. 10:32. Noch 46 Stunden.
-@handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
+# Story-Prüfung k3 (Philip 30.11.): nur, wer im Bad gepostet hat
+@wenn gepostet
+  @handy meldung Instagram | Instagram | ben.r gefällt deine Story | 09:47
+@ende
 # V8.8 (G19): das Stumm-Symbol vom Freitag ist weg (Wecker/neuer Tag)
 @handy laut
 # M1
@@ -4938,7 +5040,7 @@ Ich bin auf keinem Foto. !3
 # V8.9: Vögel blenden leise ein – Etappe 2: sanft ins Morgenlicht statt 0-ms-Schnitt
 @ton voegel ein4 lp4500 vol.55
 @warte 3
-@bild SO langsam
+@bild SO_ICH langsam
 @raum tag
 # Gemini Lynn (Philip 29.11.): erst kurz das Zimmer im Morgenlicht, dann das Handy
 @warte 1.8
@@ -5101,7 +5203,7 @@ Ich bin auf keinem Foto. !3
     @entwurf hey, wie war die party noch?
     @wenn typ=="party"
       # Storycheck 3 (Z11, Patrick 24.11.): nach dem Draufschau-Weg hat sie sich im Flur verabschiedet – nicht „auf einmal weg“
-      @wenn lynn!="gm_geschaut"
+      @wenn lynn==""
         @entwurf du warst auf einmal weg
       @ende
     @sonst
@@ -5121,7 +5223,10 @@ Ich bin auf keinem Foto. !3
 @karte Samstag. 14:20. Noch 42 Stunden.
 @uhr Sa 14:20
 @handy laut
-@handy meldung Instagram | Instagram | ben.r gefällt dein Beitrag | 09:47
+# Story-Prüfung k3 (Philip 30.11.): nur, wer im Bad gepostet hat
+@wenn gepostet
+  @handy meldung Instagram | Instagram | ben.r gefällt deine Story | 09:47
+@ende
 @schwarz
 # V8.6 (Philip): Kater – erst das Pfeifen im Ohr, dann der Gedanke
 @ton tinnitus
@@ -5129,7 +5234,7 @@ Ich bin auf keinem Foto. !3
 @ton voegel ein4 lp4500 vol.55
 # Gemini-Prüfung 29.11. (Punkt 11, Philip: auf 4 kürzen)
 @warte 4
-@bild SO schnitt
+@bild SO_ICH schnitt
 @raum tag
 ~ … mein Kopf …
 … !2
@@ -5168,7 +5273,7 @@ Ich bin auf keinem Foto. !3
 @ende
 # V8.7 (D7)
 @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
-@nachricht Jonas: MORITZ 😭
+@nachricht Jonas: DER FORSTER MORITZ 😭🧯
 # V9.1 (Patrick 26.11., B5): Tim auf dem Sofa – passiert, während er gescrollt hat
 @foto TIM_SCHLAEFT Jonas
 @nachricht Jonas: LEGENDÄR 😭😭
@@ -5194,7 +5299,7 @@ Glaub ich.
 
 # ---- M5: Jonas ----
 == M5
-@bild SO
+@bild SO_ICH
 @handy chat Jonas
 @wenn zugesagt && typ=="zuhause"
   @nachricht Jonas: du lebst ja noch 😂
@@ -5212,7 +5317,8 @@ Glaub ich.
   @schreibt Jonas 2.5
   @nachricht! Jonas: sag mir nicht, dass du gestern nichts gelernt hast
   # Patrick 26.11. (Flagge): auf dem Lernweg hat er wirklich gelernt
-  @wenn weg=="A"
+  # Story-Prüfung k9 (Philip 30.11.): nur, wer wirklich gelernt hat
+  @wenn weg=="A" && lernstand>=LERN_MITTEL
     @tippe tatsächlich
     @nachricht Jonas: crazy
   @sonst
@@ -5295,11 +5401,20 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ende
 @wenn typ=="zuhause" && weg=="B"
   # Weg B: der Tag vergeht im Bett mit dem Handy
-  @bild SO langsam
+  # Übergänge Ü7 (Philip 30.11.): man sieht ihn scrollen, und es wird dunkel, während die Uhr läuft
+  @bild SO_ICH langsam
+  ~ Nur noch kurz.
+  @handy sperr
+  @warte .8
+  @handy feed
+  @warte 3.5
+  @handy zu
   @uhr springe Sa 15:10
   @warte 1.2
-  @uhr springe Sa 19:30
-  @warte 1.2
+  @bild N02 sehrlangsam
+  @raum nacht
+  @uhr laufen Sa 19:30
+  @warte 5
   -> SAMSTAGABEND
 @ende
 # alle anderen: Lern-Zeitraffer am Schreibtisch bei Tag, die Uhr läuft bis zum Abend
@@ -5309,7 +5424,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   # ⚑4 (Philip 29.11.): man merkt, dass er nach dem Abend mit Lynn richtig Lust zu lernen hat
   @warte 1
   ~ Okay. Schuldrecht.
-  ~ Komisch. Heute hab ich da richtig Bock drauf.
+  # Textveredelung (Philip 30.11.) Nr. 15
+  … !1.5
+  ~ Montagabend hab ich was vor.
 @ende
 @loop uhr an
 @ton blaettern
@@ -5346,7 +5463,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 @karte Samstag. 23:10. Noch 33 Stunden.
 @raum nacht
 @wenn typ=="zuhause" && weg=="B"
-  @bild N02 schnitt
+  # Übergänge Ü7/Ü9 (Philip 30.11.): nach der Karte weich statt Schnitt
+  @bild N02 langsam
   # V8.9 (Patrick 24.11.): erst vibriert es, dann nimmt er das Handy
   @ton bzzz
   @warte .9
@@ -5589,7 +5707,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Gemini Lynn (Philip 29.11.): erst das Bild, dann der Text
 @warte 1.2
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
-Es liegt da seit Mittag.
+Das Handy liegt da seit Mittag.
 @leer
 # Patrick 24.11.: Regen in der Pause nur minimal leiser, danach wieder normal
 @loop regen laut 0.8 1.5
@@ -5842,8 +5960,8 @@ Ich krieg das hin.
 @nachricht! Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
 @nachricht Mara: senner fragt angeblich IMMER bereicherungsrecht
 # V9.1 (Patrick 26.11., B3)
-@nachricht Ben: ayrton senner 🏎
-@nachricht Paul: ↪ Ben: ayrton senner 🏎 ⏎ leider nicht. der ist wenigstens tot
+@nachricht Kai: ayrton senner 🏎
+@nachricht Paul: ↪ Kai: ayrton senner 🏎 ⏎ leider nicht. der ist wenigstens tot
 @nachricht Mara: broo übertreib nicht 😭
 # Patrick 26.11. (Flagge): als Antwort auf Mara, nicht auf den Witz
 @nachricht Paul: ↪ Mara: senner fragt angeblich IMMER bereicherungsrecht ⏎ woher weißt du das
@@ -5976,7 +6094,8 @@ Wecker auf 6:30.
   @loop herzschlag aus
 @ende
 … !3
-@uhr Mo 01:47
+# Übergänge Ü12 (Philip 30.11.): das Wachliegen läuft sichtbar
+@uhr laufen Mo 01:47
 @ton decke1
 @handy sperr
 Ich schau nur, wie spät es ist.
@@ -6071,6 +6190,8 @@ Ich schau nur, wie spät es ist.
 @banner Outlook | Uni | Erinnerung: Prüfung Mo 9:00
 @warte 1.6
 @banner aus
+# Übergänge Ü14 (Philip 30.11.): die Uhr steht beim Kaffee nicht mehr auf 06:40
+@uhr springe Mo 07:50
 ~ Kaffee. Jacke. Los.
 … !1.5
 -> MONTAG
@@ -6118,10 +6239,16 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @sonst
   ~ Hab ich.
 @ende
-@wenn paulGeholfen
+@wenn paulGeholfen && !gefickt
   Paul: „Hey! Danke nochmal für Freitag. Fall 12 hab ich nur wegen dir gecheckt.“
   Ich: „Kausalität.“
   Paul: „Ehrenmann.“
+@ende
+# Story-Fix M2 (30.11.): wer der Lerngruppe „fickt euch einfach“ geschickt hat
+@wenn paulGeholfen && gefickt
+  Paul: „Hey. Wegen gestern Nacht …“
+  … !1.5
+  Paul: „Passt schon. Danke trotzdem für Freitag.“
 @ende
 # V9.1 (Patrick 26.11., B12): bei allen, die schlecht gelernt haben
 @wenn lernstand<LERN_MITTEL
@@ -6202,7 +6329,10 @@ Blau.
 # B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
 @bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
-  Ich denk an den Feuerlöscher.
+  # Textveredelung (Philip 30.11.) Nr. 4: gesehen hat er ihn auf keinem dieser Wege richtig
+  ~ Ich denk an den Feuerlöscher.
+  … !1.5
+  ~ Den ich nicht mal richtig gesehen hab.
 @ende
 @uhr laufen Mo 11:50
 @bild N25L langsam
@@ -6296,6 +6426,11 @@ Senner: „Noch zehn Minuten.“
   @ende
 @ende
 @loop pruefung aus
+# Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
+@ton PR3_stift aus
+@warte .8
+Senner: „Die Zeit ist um. Stifte weg.“
+… !2
 @setze handyweit = 0
 # Rausgehen
 @schwarz langsam
@@ -6393,7 +6528,7 @@ Und jetzt wieder warten, bis – >>
 @warte 1.5
 @schreibt Jonas 3
 @nachricht! Jonas: du verpasst was.
-@warte 1
+@warte 2
 @titel blase
 -> ENDE
 
@@ -6465,7 +6600,7 @@ Jonas: „Bereit für heute Abend?“
 @ende
 Jonas: „Du verpasst was.“ >>
 @gesicht N37b
-@warte 1
+@warte 1.6
 @leer
 @warte .4
 @titel text
@@ -6495,6 +6630,15 @@ Lynn: „Das kam bestimmt nicht dran.“
 @warte .8
 … !2
 @gesicht aus langsam
+# Textveredelung (Philip 30.11.) Nr. 1B: „Bereust du’s?“ – „Frag mich Montag.“ vom Balkon wird eingelöst
+Lynn: „Es ist Montag.“
+… !1.5
+Lynn: „Ich frag.“
+… !1.5
+Lynn: „Bereust du’s?“
+… !2.5
+Ich: „Nein.“
+… !2
 Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
 Lynn: „Dass du kommst.“
 Ich: „Und gegen wen?“
@@ -6619,6 +6763,7 @@ const BILDER = {
   N03:  { datei: "img/N03.webp",  text: "Tischecke, zwei Klausuren mit 5,0", stimmung: "zimmer" },
   N1:   { datei: "img/N1.webp",   text: "Bett nachts, Handy neben dem Kissen", stimmung: "nacht", handy: [0.516, 0.664, 0.135, 0.104] },
   SO:   { datei: "img/SO.webp",   text: "Bett bei Tag, Handy leuchtet", stimmung: "tag" },
+  SO_ICH: { datei: "img/SO_ICH.webp", text: "Ich-Sicht aus dem Bett bei Tag, Samstag (Gemini, Philip 30.11.)", stimmung: "tag", bett: true },
   N08:  { datei: "img/N08.webp",  text: "Hand an der Zimmertür, innen", stimmung: "zimmer" },
   T:    { datei: "img/T.webp",    text: "Hand an der Zimmertür, außen (dunkel)", stimmung: "nacht" },
   N31a: { datei: "img/N31a.webp", text: "Zeitraffer: Morgen, er im Bett am Handy", stimmung: "morgen" },
@@ -7243,6 +7388,7 @@ const ZWISCHEN = {
    <div class="vs-prozent">0 %</div>
    <button type="button" class="vs-los">Los</button>
    <button type="button" class="vs-spaeter">Trotzdem schon starten</button>
+   <p class="vs-kontakt">Läuft das Spiel auf deinem Gerät nicht richtig? Schreib mir kurz, dann behebe ich das.</p>
   </section>
 </div></div>
 
@@ -7642,7 +7788,7 @@ const IG_KOPF = `<div class="ig-kopf"><span class="ig-logo">Instagram</span><spa
 const IG_NAV = `<div class="ig-nav">${IG.home}${IG.reels}${IG.senden}${IG.suche}<span class="ig-ich"></span></div>`;
 // Feed nach Uhrzeit: nur, was es zu dem Zeitpunkt schon gibt (Minuten ab Freitag 0:00), neueste oben
 const IG_FEED = [['tim_k97', 'HAUS_WEIT', 1080, 'gleich geht’s los 🏠'], ['lena.xo', 'TREPPE_HELL', 1150, 'treppenhaus ist bereit 😂'], ['x.mia.x', 'HAUS', 1250, 'lenas haus, wir kommen 🪩'], ['tim_k97', 'N32c', 1305, 'vorglühen 🍻'], ['jonas.k', 'B12A', 1305, 'BIRTHDAY GIRL 🎂'], ['lena.xo', 'N13', 1320, 'meine lieblingsmenschen ❤️'], ['x.mia.x', 'N35M1', 1325, 'party nr. 3 🪩'],
-  ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1402, 'ich sag nix 🧯'],
+  ['nightcrew', 'N32a', 1350, 'friday mood'], ['x.mia.x', 'N32d', 1367, 'HAPPY BDAY LENAAA'], ['lena.xo', 'TORTE', 1372, 'die torte 😭🎂'], ['tim_k97', 'FEUER', 1420, 'ich sag nix 🧯'],
   ['x.mia.x', 'TIM_FEIER_4', 1470, 'nummer 4 🫶'], ['lena.xo', 'A1', 1480, 'noch nicht müde'], ['tim_k97', 'TIM_FEIER_1', 1500, 'afterparty 🔥']];
 // Philip 29.11.: fremde Insta-Beiträge zwischen den Party-Bildern (zum Durchscrollen, damit nicht immer dieselben Bilder kommen)
 // [Name, Farbe, gesponsert, Bild-HTML, Text, Likes, Seitenverhältnis (sonst 4/5)]
@@ -7869,12 +8015,12 @@ const Handy = (() => {
     home.classList.add('drunter'); neu.classList.add('wartet');
     let t = el.classList.contains('aufwachen') ? 280 : 0;
     if (famAlt && altEl && zielVon(altEl, famAlt)) { altEl.classList.add('schrumpft'); flugSymbol(famAlt, true); T(() => altEl.classList.remove('schrumpft'), 330); t += 400; }
-    else { home.classList.add('kommt'); t += 480; }
+    else { t += 60; }   // 30.11. (Philip): kein Home-Einzoomen mehr vor dem Öffnen – das war die erste Zoom-Bewegung, danach die zweite (App wächst) = Ruckeln
     const tipp = el.querySelector(`[data-h=${fam}]`);
-    T(() => tipp && tipp.classList.add('tipp'), t - 150);
+    T(() => tipp && tipp.classList.add('tipp'), Math.max(0, t - 60));
     T(() => { tipp && tipp.classList.remove('tipp'); neu.classList.remove('wartet'); if (zielVon(neu, fam)) { neu.classList.add('waechst'); home.classList.add('weiter'); flugSymbol(fam); } }, t);
-    T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 420);
-    return t + 420;
+    T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 300);
+    return t + 300;
   }
   let direktVonSperr = false;
   function zeige(name) {
@@ -8189,6 +8335,7 @@ const Handy = (() => {
       let vorher = null, tag = null;
       if (!liste.length) box.insertAdjacentHTML('beforeend', '<div class="c-system">🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.</div>');
       liste.forEach(m => { const t = tagVon(m); if (t !== tag) { box.insertAdjacentHTML('beforeend', `<div class="c-tag"><span>${esc(t)}</span></div>`); tag = t; vorher = null; } box.appendChild(bubble(m, vorher)); vorher = m; });
+      box.querySelectorAll('.blase').forEach(b => b.style.animation = 'none');   // 30.11. (Philip, Video): wenn nach 400 ms .sofort wegfällt, startete die Blasen-Animation neu → Blase verschwand und sprang nach vorne
       zeige('chat'); box.scrollTop = box.scrollHeight;
     },
     lesenZuListe() { renderListe(); zeige('liste'); },
@@ -8485,7 +8632,7 @@ const Handy = (() => {
       h += zufall() + zufall();
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
       while (zn < IG_ZUFALL.length) h += zufall();
-      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = '';
+      r.innerHTML = h + h.replace(/<div class="ig-storys">.*?<\/div>(?=<div class="ig-post">)/s, ''); /* 30.11.: zweite Hälfte ohne Story-Leiste */ this._feedY = null; r.style.transform = '';
       r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
@@ -10216,6 +10363,7 @@ const Spiel = (() => {
       case 'schema': await schema(a); break;
       case 'tipp': await tipp(); break;
       case 'ton': case 'ton!': {
+        if (teile[1] === 'aus') { Ton.stoppe(teile[0], .3); break; }   // Übergänge Ü5 (30.11.): @ton NAME aus – gemerkten Ton (z. B. PR3_stift) beenden
         let n = teile[0]; const o = { leise: teile.includes('leise'), dumpf: teile.includes('dumpf') };
         if (teile.includes('fenster')) { o.lp = 1100; o.vol = .8; }
         teile.forEach(x => { let m = x.match(/^ab(\d+(?:\.\d+)?)$/); if (m) o.ab = +m[1]; m = x.match(/^lp(\d+)$/); if (m) o.lp = +m[1]; m = x.match(/^vol(\d+(?:\.\d+)?)$/); if (m) o.vol = +m[1]; m = x.match(/^rate(\d+(?:\.\d+)?)$/); if (m) o.rate = +m[1]; m = x.match(/^(\d+(?:\.\d+)?)s$/); if (m) o.dauer = +m[1]; m = x.match(/^ein(\d+(?:\.\d+)?)$/); if (m) o.einblenden = +m[1]; m = x.match(/^aus(\d+(?:\.\d+)?)$/); if (m) o.ausblenden = +m[1]; });   // V8.9: ein4 = 4 s einblenden
@@ -10520,7 +10668,21 @@ const Spiel = (() => {
       springe(label);
     }
     if (vorab) vorab(V);   // V8.8 (G61): Weg-Variablen setzen, bevor das Skript losläuft
-    lauf();
+    // 30.11. (Philip, Testversion): nach einem Sprung stand unter Text/Handy nur Schwarz – im echten Spiel steht dort das Bild von davor.
+    // Darum: Bilder ab der Sprungstelle zuerst laden und, wenn die Szene nicht selbst mit Bild/Karte/Schwarz anfängt, das letzte Bild davor zeigen.
+    const vorBild = label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
+    if (vorBild) { const g = gen; zeigeBild(vorBild, 'schnitt').then(() => { if (g === gen) lauf(); }); } else lauf();
+  }
+  function bildVorSprung(li) {
+    prog.slice(li, li + 300).forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const e = eintrag(p.arg.split(/\s+/)[0]); if (e.datei) lade(e.datei); } });
+    for (let j = li + 1; j < prog.length; j++) {   // fängt die Szene selbst mit einem Bild an? Dann nichts davor zeigen
+      const p = prog[j];
+      if (p.t === 'text' || p.t === 'wahl' || p.t === 'sprung' || p.t === 'wenn') break;
+      if (p.t === 'cmd' && /^(bild|karte|kapitel|schwarz|zeitraffer|montage|film)$/.test(p.name)) return null;
+      if (p.t === 'cmd' && /^(handy|benachrichtigung|tippe|entwurf|eingabe|nachricht|warte)$/.test(p.name)) break;
+    }
+    for (let j = li - 1; j >= 0; j--) { const p = prog[j]; if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; return BILDER[c] && BILDER[c].datei ? c : null; } }
+    return null;
   }
 
   // ---------------- Ende ----------------
@@ -10733,10 +10895,58 @@ Spiel.init();
   // Uhr beim Springen: Uhrzeit aus der Abschnitts-Überschrift, sonst Kapitelbeginn
   const KAPUHR = { K1: '21:07', K2: '21:20', KNOTEN: '21:20', K3: '21:40', K4: null, K5: 'Sa 10:32', K6: 'So 09:00', EPILOG: 'Mo 07:30' };
   const TABNAME = { PROLOG: 'Prolog', K1: '1 Start', K2: '2 Zuhause', KNOTEN: 'Aufbruch + Weg', K3: '3 Party', K4: '4 Nacht', K5: '5 Sa–Mo', EPILOG: 'Epilog' };
+  // 30.11. Story-Fixes: Sprungliste „Neu geändert“ (Szene, Weg, Zusatzwerte) – Reihenfolge wie berichte/story_fixes_liste.md
+  const NEU = [
+    ['K1 · Lied auf dem Balkon (Warten/Stecken lassen)', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
+    ['M1/k4 · „Der Forster Moritz“ im Chat (Afterparty)', 'SAMSTAG_1420', 'Afterparty'],
+    ['M3/k1 · Tim wartet auf Lynn, „Die anderen sind drüben“', 'ABSCHIED_A', 'Lynn glücklich', { lynn: 'gm_geschaut' }],
+    ['M7 · Lynn: „Na also.“ (mit zu Tim)', 'ZU_TIM', 'Party'],
+    ['M6 · „Ich muss echt nach Hause“ (laut gesagt)', 'ABSCHIED_O', 'Party'],
+    ['T6/k8/k17 · Spät-Weg: Jacken, Pause, „Mit zu Tim“ → Jonas „Na endlich.“', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['T4 · Pause nach „Ich weiß nicht.“ (Küche)', 'KUECHE', 'Party'],
+    ['T3 · Lynn schweigt (Balkon)', 'GM_DRAUF', 'Lynn glücklich'],
+    ['T5 · Tims Feier, Pause vor Lynn', 'AFTERPARTY', 'Afterparty'],
+    ['M4 · Entwurf „du warst auf einmal weg“ (nur ohne Balkon)', 'M4B', 'Party', { lynn: '' }],
+    ['M2 · Paul am Montag nach „fickt euch einfach“', 'MONTAG', 'Party', { paulGeholfen: true, gefickt: 1 }],
+    ['T1 · „du verpasst was.“ länger stehen (Blaues Licht)', 'TWIST_SCHLUSS', 'Party'],
+    ['T2 · Pizza-Ende, längere Pause vor dem Titel', 'ENDE_PIZZA', 'Party'],
+    // Textveredelung 30.11. (Philip): 1B, 4, 7, 10, 11, 12, 15, 16
+    ['Text 1B · Lynn-Ende: „Es ist Montag. Ich frag. Bereust du’s?“', 'ENDE_LYNN', 'Lynn glücklich'],
+    ['Text 4 · Prüfung: Feuerlöscher „nicht mal richtig gesehen“', 'MONTAG', 'Party'],
+    ['Text 7 · Tims Feier: „Auf dem Foto sah’s besser aus.“', 'AFTERPARTY', 'Afterparty', { imBad: 1, tanz: false }],
+    ['Text 10 · Bad: „Story-mäßig, ja.“', 'BAD_SCHAUEN', 'Party'],
+    ['Text 11 · Fensterblick „lebendiger als ich“', 'K1', 'Zuhause A'],
+    ['Text 12 · Flow: „So fühlt sich das also an.“', 'ANRUF_FLOW', 'Zuhause A'],
+    ['Text 15 · Samstag nach Lynn: „Montagabend hab ich was vor.“', 'M5_LENA', 'Lynn glücklich', { lynn: 'gm' }],
+    ['Text 16 · Bettmonolog Mia: „Ich geh halt immer zuerst.“', 'MONOLOG', 'Party', { lynn: 'geschaut' }],
+    // Story-Prüfung kleine Punkte 30.11. mittags (Philip: „Den Rest kannst du machen“, M5 zurück)
+    ['k2 · Lena: Entwurf „alles gute!!“', 'S4_ANTWORT', 'Zuhause B'],
+    ['k5 · „Akku geht so.“', 'AUFBRUCH', 'Zuhause A'],
+    ['k16 · Doch bleiben nach „Ich komm!“', 'AUFBRUCH_BLEIBEN', 'Zuhause A', { weg: '' }],
+    ['k11 · Lynn: „der Freund meiner Schwester“', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
+    ['k14 · Handy weg: „Na gut.“', 'NACHT_ZUHAUSE', 'Zuhause A', { handyweg: 1 }],
+    ['k15 · Heimweg: „Ich lieg einfach da. Angezogen.“', 'HEIMWEG', 'Party'],
+    ['k3 · Samstag: „gefällt deine Story“ nur nach Post', 'SAMSTAG', 'Party', { gepostet: 1 }],
+    ['k9 · Jonas „tatsächlich“ nur mit Lernstand', 'M5_MIES', 'Zuhause A', { lernstand: 4 }],
+    ['k6 · Lerngruppe: Kai statt Ben', 'SONNTAGNACHT', 'Zuhause A'],
+    // 30.11. Übergänge (berichte/uebergaenge_pruefung.md)
+    ['Ü1 · „Schlafen.“: langsam ins Bett, Uhr läuft', 'L10', 'Zuhause A', { lynnGeschrieben: true, uhr: '23:41' }],
+    ['Ü2 · Lynn geht rein: „Bis mir kalt ist.“', 'GM_DRAUF', 'Lynn glücklich'],
+    ['Ü3 · Küche: „Irgendwann geht das Licht aus.“', 'KUECHE', 'Party'],
+    ['Ü4 · Spät-Weg „Nach Hause.“: Jonas reagiert', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['Ü5 · Prüfungsende: „Stifte weg.“', 'MONTAG', 'Zuhause A'],
+    ['Ü6 · Happy Birthday nach der Tanzfläche', 'TANZ_ENDE', 'Party', { ankunft: '22:30', uhr: '22:50' }],
+    ['Ü7 · Weg B Samstag: scrollen, es wird dunkel', 'M5_LENA', 'Zuhause B'],
+    ['Ü8 · Spät umgedreht: Gedanke vor „Licht aus“', 'UMDREHEN_SPAET', 'Zuhause A', { uhr: '23:05' }],
+    ['Ü9 · Treppe beim Ankommen überblendet', 'W4_REIN', 'Party'],
+    ['Ü10 · Bad: Uhr läuft sichtbar', 'BAD', 'Party', { uhr: '22:50' }],
+    ['Ü12 · Sonntagnacht: Wachliegen bis 01:47', 'SN_BETT', 'Zuhause B'],
+    ['Ü14 · Aufstehen vom Bett (Weg A)', 'KAP2_A', 'Zuhause A'],
+  ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }
 
-  function springen(label, kapId, absName, uhrFest) {
+  function springen(label, kapId, absName, uhrFest, extra) {
     const w = WEGE[wegWahl], z = zeileVon[label];
     if (window.Ton) Ton.init();
     // V8.8 (G61): Weg-Variablen setzen, BEVOR das Skript losläuft (sonst nimmt es an der Sprungstelle falsche Zweige)
@@ -10746,10 +10956,12 @@ Spiel.init();
     const vw = Object.assign({}, w.v);
     if (partyWeg && z < SETZT.kap3) { delete vw.ankunft; delete vw.kueche; delete vw.balkon; delete vw.besucht; delete vw.tanz; delete vw.mittanzen; delete vw.punkte; delete vw.afterpartyStory; }
     setze(vw);
+    if (extra) setze(extra);   // 30.11.: Zusatzwerte der Liste „Neu geändert“ (nach den Weg-Werten)
     if (partyWeg && z > SETZT.mama) V.mama = true;   // Patrick 26.11.: Mama kam schon vor dem Haus – nach dem Sprung nicht nochmal in der Küche
     // typ / lynn nur, wenn das Skript sie an dieser Stelle schon gesetzt hätte
     if (z > SETZT[w.typ]) V.typ = w.typ; else if (partyWeg && z > SETZT.party) V.typ = 'party';
     if (w.lynn === 'gm' && z > SETZT.lynn_gm) V.lynn = 'gm'; else if (w.lynn && z > SETZT.lynn_geschaut) V.lynn = 'geschaut';
+    if (extra && extra.lynn != null) V.lynn = extra.lynn;
     // Uhr
     let uhr = (absName.match(/(\d{1,2}:\d{2})/) || [])[1] || KAPUHR[kapId];
     if (kapId === 'K4') uhr = partyWeg ? 'Sa 01:00' : '23:40';
@@ -10758,7 +10970,7 @@ Spiel.init();
       const fest = { So: 'So 09:00', Mo: /Ende/.test(absName) ? 'Mo 18:30' : /Prüfung/.test(absName) ? 'Mo 11:00' : 'Mo 06:30', Sa: /abend/.test(absName) ? 'Sa 19:00' : 'Sa 10:32' };
       uhr = uhr && !/^(Sa|So|Mo) /.test(uhr) ? tag + ' ' + uhr : fest[tag];
     }
-    if (uhrFest) uhr = uhrFest;
+    if (uhrFest) uhr = uhrFest; else if (extra && extra.uhr) uhr = extra.uhr;   // 30.11.: Liste „Neu geändert“ darf die Uhr vorgeben
     if (uhr) { V.uhr = Spiel._debug.zeit(uhr); V.uhr_zeigen = true; }
     Spiel._debug.zeigeUhr();
     });
@@ -10771,6 +10983,8 @@ Spiel.init();
   const panel = document.createElement('div'); panel.id = 'sprungmenue';
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   panel.innerHTML = `<div class="kopf"><b>Springen</b><span>Testversion</span><button type="button" class="neu">↺ Szene neu starten</button><button type="button" class="zu" aria-label="Schließen">✕</button></div>
+    <div class="titel1">★ Neu geändert <small>(Story-Fixes 30.11. – Szene tippen, springt mit passendem Weg)</small></div>
+    <div class="neu-liste">${NEU.map(([t, l, w, x], i) => `<button type="button" data-neu="${i}"><b>${esc(t)}</b><i>${esc(w)} · ${l}</i></button>`).join('')}</div>
     <div class="titel1">1 · Weg starten <small>(springt sofort an den Anfang des Wegs)</small></div>
     <div class="wegstart">${Object.entries(WEGE).map(([w, d]) => `<button type="button" data-start="${esc(w)}"><b>▶ ${esc(w)}</b><i>${esc(d.info)}</i></button>`).join('')}</div>
     <div class="titel1">2 · Oder Szene wählen <small>– gespielt als Weg:</small></div>
@@ -10791,6 +11005,7 @@ Spiel.init();
     if (b.classList.contains('zu')) panel.classList.remove('an');
     else if (b.classList.contains('neu')) { if (window.Ton) Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
     else if (b.dataset.tab) { tabNr = +b.dataset.tab; try { localStorage.setItem('dvw-sprung-tab', tabNr); } catch (x) { } tabsZeigen(); }
+    else if (b.dataset.neu) { const [t, l, w, x] = NEU[+b.dataset.neu]; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (e) { } wegeZeigen(); const k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', null, x); }
     else if (b.dataset.start) { const w = b.dataset.start; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (x) { } wegeZeigen(); const l = WEGE[w].start, k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', WEGE[w].uhr); }
     else if (b.dataset.weg) { wegWahl = b.dataset.weg; try { localStorage.setItem('dvw-sprung-weg', wegWahl); } catch (x) { } wegeZeigen(); }
     else if (b.dataset.l) springen(b.dataset.l, b.dataset.k, b.dataset.a || '');
