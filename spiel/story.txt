@@ -3351,7 +3351,7 @@ Ich bin auf keinem Foto. !3
 # V8.9: Vögel blenden leise ein – Etappe 2: sanft ins Morgenlicht statt 0-ms-Schnitt
 @ton voegel ein4 lp4500 vol.55
 @warte 3
-@bild SO langsam
+@bild SO_ICH langsam
 @raum tag
 # Gemini Lynn (Philip 29.11.): erst kurz das Zimmer im Morgenlicht, dann das Handy
 @warte 1.8
@@ -3545,7 +3545,7 @@ Ich bin auf keinem Foto. !3
 @ton voegel ein4 lp4500 vol.55
 # Gemini-Prüfung 29.11. (Punkt 11, Philip: auf 4 kürzen)
 @warte 4
-@bild SO schnitt
+@bild SO_ICH schnitt
 @raum tag
 ~ … mein Kopf …
 … !2
@@ -3610,7 +3610,7 @@ Glaub ich.
 
 # ---- M5: Jonas ----
 == M5
-@bild SO
+@bild SO_ICH
 @handy chat Jonas
 @wenn zugesagt && typ=="zuhause"
   @nachricht Jonas: du lebst ja noch 😂
@@ -3713,7 +3713,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 @wenn typ=="zuhause" && weg=="B"
   # Weg B: der Tag vergeht im Bett mit dem Handy
   # Übergänge Ü7 (Philip 30.11.): man sieht ihn scrollen, und es wird dunkel, während die Uhr läuft
-  @bild SO langsam
+  @bild SO_ICH langsam
   ~ Nur noch kurz.
   @handy sperr
   @warte .8

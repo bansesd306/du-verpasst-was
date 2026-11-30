@@ -24,6 +24,7 @@ const BILDER = {
   N03:  { datei: "img/N03.webp",  text: "Tischecke, zwei Klausuren mit 5,0", stimmung: "zimmer" },
   N1:   { datei: "img/N1.webp",   text: "Bett nachts, Handy neben dem Kissen", stimmung: "nacht", handy: [0.516, 0.664, 0.135, 0.104] },
   SO:   { datei: "img/SO.webp",   text: "Bett bei Tag, Handy leuchtet", stimmung: "tag" },
+  SO_ICH: { datei: "img/SO_ICH.webp", text: "Ich-Sicht aus dem Bett bei Tag, Samstag (Gemini, Philip 30.11.)", stimmung: "tag", bett: true },
   N08:  { datei: "img/N08.webp",  text: "Hand an der Zimmertür, innen", stimmung: "zimmer" },
   T:    { datei: "img/T.webp",    text: "Hand an der Zimmertür, außen (dunkel)", stimmung: "nacht" },
   N31a: { datei: "img/N31a.webp", text: "Zeitraffer: Morgen, er im Bett am Handy", stimmung: "morgen" },
