@@ -49,6 +49,7 @@ buehne = f'''<div id="rahmen"><div id="buehne">
    <div class="vs-prozent">0 %</div>
    <button type="button" class="vs-los">Los</button>
    <button type="button" class="vs-spaeter">Trotzdem schon starten</button>
+   <p class="vs-kontakt">Läuft das Spiel auf deinem Gerät nicht richtig? Schreib mir kurz, dann behebe ich das.</p>
   </section>
 </div></div>
 '''
