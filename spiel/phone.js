@@ -246,12 +246,12 @@ const Handy = (() => {
     home.classList.add('drunter'); neu.classList.add('wartet');
     let t = el.classList.contains('aufwachen') ? 280 : 0;
     if (famAlt && altEl && zielVon(altEl, famAlt)) { altEl.classList.add('schrumpft'); flugSymbol(famAlt, true); T(() => altEl.classList.remove('schrumpft'), 330); t += 400; }
-    else { home.classList.add('kommt'); t += 480; }
+    else { t += 60; }   // 30.11. (Philip): kein Home-Einzoomen mehr vor dem Öffnen – das war die erste Zoom-Bewegung, danach die zweite (App wächst) = Ruckeln
     const tipp = el.querySelector(`[data-h=${fam}]`);
-    T(() => tipp && tipp.classList.add('tipp'), t - 150);
+    T(() => tipp && tipp.classList.add('tipp'), Math.max(0, t - 60));
     T(() => { tipp && tipp.classList.remove('tipp'); neu.classList.remove('wartet'); if (zielVon(neu, fam)) { neu.classList.add('waechst'); home.classList.add('weiter'); flugSymbol(fam); } }, t);
-    T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 420);
-    return t + 420;
+    T(() => { neu.classList.remove('waechst'); home.classList.remove('drunter', 'kommt', 'weiter'); }, t + 300);
+    return t + 300;
   }
   let direktVonSperr = false;
   function zeige(name) {
@@ -862,7 +862,7 @@ const Handy = (() => {
       h += zufall() + zufall();
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
       while (zn < IG_ZUFALL.length) h += zufall();
-      r.innerHTML = h + h.replace('ig-storys', 'ig-storys nb'); this._feedY = null; r.style.transform = '';
+      r.innerHTML = h + h.replace(/<div class="ig-storys">.*?<\/div>(?=<div class="ig-post">)/s, ''); /* 30.11.: zweite Hälfte ohne Story-Leiste */ this._feedY = null; r.style.transform = '';
       r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
     video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
