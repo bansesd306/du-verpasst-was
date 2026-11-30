@@ -9,6 +9,10 @@ const Ton = (() => {
   const loops = {}, loopGain = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
+  // sondern für jeden Safari (auch Mac), jedes Android-Gerät und Geräte mit wenig Speicher. Nur großer Desktop-Chrome/-Firefox lädt alles vor.
+  const SPAR = window.SPARMODUS = IOS || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent)) || /Android|Mobile/.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8;
+  const TON_BUDGET = 90e6;   // Sparmodus: höchstens so viel große Musik gleichzeitig entpackt im Speicher (Bytes)
   const GROSSE = [];
   let musik = null, liedNode = null, introNode = null, outroNode = null, gesperrt = false, outroNr = 0, musikNr = 0, liedNr = 0;
 
@@ -38,12 +42,31 @@ const Ton = (() => {
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
-    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (IOS && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { P[k] = buf; if (IOS && buf.length * buf.numberOfChannels * 4 > 20e6) { GROSSE.push(k); while (GROSSE.length > 3) { const alt = GROSSE.shift(); delete P[alt]; delete ladend[alt]; delete R[alt]; } } return buf; }).catch(() => { delete ladend[k]; return null; });
+    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
+  }
+  // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
+  const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse_betrunken|halle)$/;
+  function mono(b) {
+    const m = ctx.createBuffer(1, b.length, b.sampleRate), z = m.getChannelData(0), l = b.getChannelData(0), r = b.getChannelData(1);
+    for (let i = 0; i < z.length; i++) z[i] = (l[i] + r[i]) * .7071;   // Lautstärke wie vorher (Stimmengewirr ist links/rechts verschieden)
+    return m;
+  }
+  // Sparmodus: große Stücke nach „zuletzt gebraucht“ freigeben, bis das Budget passt. Was gerade läuft, bleibt (die Quelle hält es ohnehin).
+  const zuletzt = {};
+  const aktiv = {};   // Name -> Zahl laufender Quellen
+  function laeuft(k) { return (aktiv[k] || 0) > 0; }
+  function raeumeTon(neu) {
+    const groesse = k => P[k] ? P[k].length * P[k].numberOfChannels * 4 : 0;
+    let summe = GROSSE.reduce((a, k) => a + groesse(k), 0);
+    const kandidaten = GROSSE.filter(k => k !== neu && !laeuft(k)).sort((a, b) => (zuletzt[a] || 0) - (zuletzt[b] || 0));
+    while (summe > TON_BUDGET && kandidaten.length) { const alt = kandidaten.shift(); summe -= groesse(alt); GROSSE.splice(GROSSE.indexOf(alt), 1); delete P[alt]; delete ladend[alt]; delete R[alt]; }
   }
   const now = () => ctx.currentTime;
   function quelle(k, ziel, o = {}) {
-    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null;
+    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null; zuletzt[k] = performance.now();
     const s = ctx.createBufferSource(); s.buffer = b; s.loop = !!o.loop;
+    aktiv[k] = (aktiv[k] || 0) + 1; s.addEventListener('ended', () => { aktiv[k]--; }, { once: true });
+    if (SPAR && GROSSE.length) raeumeTon(k);   // Budget auch dann einhalten, wenn ein Stück nur zu Ende geht/wechselt
     if (o.rate) s.playbackRate.value = o.rate;
     const g = ctx.createGain(); g.gain.value = (eintrag(k).vol || 1) * (o.vol == null ? 1 : o.vol) * (o.leise ? .4 : 1);
     let kette = s;
@@ -247,6 +270,7 @@ const Ton = (() => {
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
+    speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
     miaSpring(ab) {
       if (!ctx || !musik || musik.art !== 'mia') return;

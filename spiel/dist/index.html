@@ -684,6 +684,15 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #kamera.lachwackeln{animation:lachwackeln .6s ease-out}
 @keyframes lachwackeln{15%{transform:translate(3px,-2px)}35%{transform:translate(-3px,2px)}55%{transform:translate(2px,1px)}75%{transform:translate(-1px,-1px)}}
 .einfrieren .balkonfigur{animation-play-state:paused!important}
+/* 30.11. (Philip: Mia-Szene stürzt auf iPhone/Mac ab, Tablet ruckelt) – gleiche Optik, viel weniger Rechenlast:
+   Partylicht ohne Weichzeichner-Filter (weicher Verlauf statt blur(80px) auf 800-px-Kreisen),
+   dunkle Gestalt bewegt sich per transform statt left (kein Neuzeichnen samt blur in jedem Bild) */
+#licht .l{filter:none;width:1120px;height:1120px;margin:-160px 0 0 -160px}
+#licht .l1{background:radial-gradient(circle closest-side,#ff2fa0 43%,rgba(255,47,160,.84) 57%,rgba(255,47,160,.5) 71%,rgba(255,47,160,.16) 86%,rgba(255,47,160,0) 100%)}
+#licht .l2{background:radial-gradient(circle closest-side,#2f8bff 43%,rgba(47,139,255,.84) 57%,rgba(47,139,255,.5) 71%,rgba(47,139,255,.16) 86%,rgba(47,139,255,0) 100%);margin:-160px -160px 0 0}
+#licht .l3{background:radial-gradient(circle closest-side,#ffb22f 43%,rgba(255,178,47,.84) 57%,rgba(255,178,47,.5) 71%,rgba(255,178,47,.16) 86%,rgba(255,178,47,0) 100%);margin:0 0 -160px -160px}
+#buehne.tanzflaeche #welt::before{left:-35%;animation-name:gestalt2;will-change:transform}
+@keyframes gestalt2{0%{transform:translateX(0)}38%{transform:translateX(500%)}100%{transform:translateX(500%)}}
 
 /* ---------- Handy (Samsung / One UI, Dunkelmodus) ---------- */
 /* V8.9 (Patrick 24.11., Animation 3): Handy kommt leicht schräg aus der Hand unten rechts, richtet sich auf, liegt ruhig in der Hand (minimales Wackeln);
@@ -7165,6 +7174,10 @@ const Ton = (() => {
   const loops = {}, loopGain = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
+  // sondern für jeden Safari (auch Mac), jedes Android-Gerät und Geräte mit wenig Speicher. Nur großer Desktop-Chrome/-Firefox lädt alles vor.
+  const SPAR = window.SPARMODUS = IOS || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent)) || /Android|Mobile/.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8;
+  const TON_BUDGET = 90e6;   // Sparmodus: höchstens so viel große Musik gleichzeitig entpackt im Speicher (Bytes)
   const GROSSE = [];
   let musik = null, liedNode = null, introNode = null, outroNode = null, gesperrt = false, outroNr = 0, musikNr = 0, liedNr = 0;
 
@@ -7194,12 +7207,31 @@ const Ton = (() => {
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
-    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (IOS && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { P[k] = buf; if (IOS && buf.length * buf.numberOfChannels * 4 > 20e6) { GROSSE.push(k); while (GROSSE.length > 3) { const alt = GROSSE.shift(); delete P[alt]; delete ladend[alt]; delete R[alt]; } } return buf; }).catch(() => { delete ladend[k]; return null; });
+    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
+  }
+  // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
+  const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse_betrunken|halle)$/;
+  function mono(b) {
+    const m = ctx.createBuffer(1, b.length, b.sampleRate), z = m.getChannelData(0), l = b.getChannelData(0), r = b.getChannelData(1);
+    for (let i = 0; i < z.length; i++) z[i] = (l[i] + r[i]) * .7071;   // Lautstärke wie vorher (Stimmengewirr ist links/rechts verschieden)
+    return m;
+  }
+  // Sparmodus: große Stücke nach „zuletzt gebraucht“ freigeben, bis das Budget passt. Was gerade läuft, bleibt (die Quelle hält es ohnehin).
+  const zuletzt = {};
+  const aktiv = {};   // Name -> Zahl laufender Quellen
+  function laeuft(k) { return (aktiv[k] || 0) > 0; }
+  function raeumeTon(neu) {
+    const groesse = k => P[k] ? P[k].length * P[k].numberOfChannels * 4 : 0;
+    let summe = GROSSE.reduce((a, k) => a + groesse(k), 0);
+    const kandidaten = GROSSE.filter(k => k !== neu && !laeuft(k)).sort((a, b) => (zuletzt[a] || 0) - (zuletzt[b] || 0));
+    while (summe > TON_BUDGET && kandidaten.length) { const alt = kandidaten.shift(); summe -= groesse(alt); GROSSE.splice(GROSSE.indexOf(alt), 1); delete P[alt]; delete ladend[alt]; delete R[alt]; }
   }
   const now = () => ctx.currentTime;
   function quelle(k, ziel, o = {}) {
-    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null;
+    let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null; zuletzt[k] = performance.now();
     const s = ctx.createBufferSource(); s.buffer = b; s.loop = !!o.loop;
+    aktiv[k] = (aktiv[k] || 0) + 1; s.addEventListener('ended', () => { aktiv[k]--; }, { once: true });
+    if (SPAR && GROSSE.length) raeumeTon(k);   // Budget auch dann einhalten, wenn ein Stück nur zu Ende geht/wechselt
     if (o.rate) s.playbackRate.value = o.rate;
     const g = ctx.createGain(); g.gain.value = (eintrag(k).vol || 1) * (o.vol == null ? 1 : o.vol) * (o.leise ? .4 : 1);
     let kette = s;
@@ -7403,6 +7435,7 @@ const Ton = (() => {
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
+    speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
     miaSpring(ab) {
       if (!ctx || !musik || musik.art !== 'mia') return;
@@ -9334,8 +9367,8 @@ const Spiel = (() => {
     ['MD1', 'MD2', 'MD3', 'MD4', 'MM01', 'MM02', 'MM03', 'MM04', 'MM05', 'MM06', 'MM07', 'MM08', 'MM09', 'MK1', 'MK2', 'MK3'].forEach(c => { const d = BILDER[c] && BILDER[c].datei; if (d && !reihe.includes(d)) reihe.push(d); });   // V9.3e: Mia-Montage
     // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen
     // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
-    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const hole = d => IOS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
+    // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
+    const hole = d => window.SPARMODUS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
     let i = 0; const naechstes = () => { if (i >= reihe.length) return; const idx = i++; const d = reihe[idx]; hole(d).then(() => setTimeout(naechstes, idx < 28 ? 15 : 70)); };
     for (let k = 0; k < 4; k++) naechstes();
   }
@@ -9848,9 +9881,11 @@ const Spiel = (() => {
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
+  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
   (function takt() {
-    if (partyAn && Ton.bereit) { const v = Ton.pegel(); B.style.setProperty('--beat', v.toFixed(3)); }
-    else B.style.setProperty('--beat', 0);
+    // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
+    const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
+    if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
     requestAnimationFrame(takt);
   })();
 

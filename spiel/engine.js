@@ -424,8 +424,8 @@ const Spiel = (() => {
     ['MD1', 'MD2', 'MD3', 'MD4', 'MM01', 'MM02', 'MM03', 'MM04', 'MM05', 'MM06', 'MM07', 'MM08', 'MM09', 'MK1', 'MK2', 'MK3'].forEach(c => { const d = BILDER[c] && BILDER[c].datei; if (d && !reihe.includes(d)) reihe.push(d); });   // V9.3e: Mia-Montage
     // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen
     // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
-    const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const hole = d => IOS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
+    // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
+    const hole = d => window.SPARMODUS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
     let i = 0; const naechstes = () => { if (i >= reihe.length) return; const idx = i++; const d = reihe[idx]; hole(d).then(() => setTimeout(naechstes, idx < 28 ? 15 : 70)); };
     for (let k = 0; k < 4; k++) naechstes();
   }
@@ -938,9 +938,11 @@ const Spiel = (() => {
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
+  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
   (function takt() {
-    if (partyAn && Ton.bereit) { const v = Ton.pegel(); B.style.setProperty('--beat', v.toFixed(3)); }
-    else B.style.setProperty('--beat', 0);
+    // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
+    const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
+    if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
     requestAnimationFrame(takt);
   })();
 
