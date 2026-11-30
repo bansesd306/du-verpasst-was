@@ -28,7 +28,30 @@ buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="verlauf" class="schirm"></div>
 </div></div>
 <button id="vollbildknopf" type="button" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" class="auf"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="zu"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-<div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>'''
+<div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>
+<div id="vorspann"><div class="vs-in">
+  <section class="vs-s1">
+   <h2>Kurz vorweg</h2>
+   <ul>
+    <li><i>📱</i><span>Am besten am Handy spielen, im Querformat.</span></li>
+    <li><i>🔊</i><span>Ton an, am besten mit Kopfhörern.</span></li>
+    <li><i>📳</i><span>Vibration an.</span></li>
+    <li><i>☀️</i><span>Helle Ansicht: Dunkelmodus und „dunkle Website-Ansicht“ im Browser ausschalten.</span></li>
+    <li><i>🔁</i><span>Mindestens zweimal spielen: mehr Wege, mehr Enden, und das Erklärvideo ergibt mehr Sinn.</span></li>
+   </ul>
+   <p class="vs-neben">Nicht zwischendurch neu laden – dein Spielstand bleibt auf diesem Gerät.</p>
+   <button type="button" class="vs-ok">Verstanden</button>
+  </section>
+  <section class="vs-s2">
+   <h2 class="vs-titel2">Bitte kurz warten</h2>
+   <p class="vs-sub">Bilder und Töne werden geladen …</p>
+   <div class="vs-leiste"><div class="vs-fuell"></div></div>
+   <div class="vs-prozent">0 %</div>
+   <button type="button" class="vs-los">Los</button>
+   <button type="button" class="vs-spaeter">Trotzdem schon starten</button>
+  </section>
+</div></div>
+'''
 
 html = f'''<!DOCTYPE html>
 <html lang="de">
@@ -42,6 +65,7 @@ html = f'''<!DOCTYPE html>
 {r('style.css')}
 {r('phone.css')}
 {rahmen_build.css(r('rahmen_src.css'))}
+{r('vorspann.css')}
 </style>
 </head>
 <body>
@@ -66,6 +90,9 @@ html = f'''<!DOCTYPE html>
 {buehne}
 <script>
 {r('audio.js')}
+</script>
+<script>
+{r('vorspann.js')}
 </script>
 <script>
 {r('phone.js')}

@@ -1631,6 +1631,39 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #zimmer #z-s-bilanz .trenn{display:none}
 #zimmer #z-s-abz .trenn{font-style:normal}
 
+/* Vorspann: Hinweise und Ladebildschirm (30.11.). Eigene Ebene über allem, skaliert mit der Fensterhöhe/-breite (auch Hochformat). */
+#vorspann{position:fixed;inset:0;z-index:300;background:#000;color:#e9edf7;display:none;align-items:center;justify-content:center;
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(13px,min(2.4vw,3.9vh),26px);line-height:1.35;overflow:auto;-webkit-overflow-scrolling:touch;
+  transition:opacity .7s;padding:2vh 5vw;text-align:left}
+#vorspann.an{display:flex}
+#vorspann.weg{opacity:0;pointer-events:none}
+#vorspann *{box-sizing:border-box}
+#vorspann .vs-in{width:min(36em,100%);margin:auto}
+#vorspann h2{font-weight:600;font-size:1.5em;letter-spacing:.02em;margin:0 0 .7em;color:#fff}
+#vorspann ul{list-style:none;margin:0;padding:0}
+#vorspann li{display:flex;gap:.8em;align-items:flex-start;margin:0 0 .6em;color:#e9edf7;animation:vsein .7s both}
+#vorspann li:nth-child(2){animation-delay:.12s}#vorspann li:nth-child(3){animation-delay:.24s}#vorspann li:nth-child(4){animation-delay:.36s}#vorspann li:nth-child(5){animation-delay:.48s}
+#vorspann li i{font-style:normal;width:1.5em;text-align:center;flex:none;filter:grayscale(.25)}
+#vorspann .vs-neben{margin:.9em 0 1.2em;color:#8d9ab5;font-size:.88em;animation:vsein .7s .6s both}
+#vorspann button{font:inherit;font-weight:600;color:#fff;background:#ff4fa3;border:0;border-radius:999px;padding:.55em 1.8em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vorspann button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#vorspann .vs-ok{animation:vsein .7s .75s both}
+#vorspann .vs-s2{display:none;text-align:center}
+#vorspann.laden .vs-s1{display:none}
+#vorspann.laden .vs-s2{display:block}
+#vorspann .vs-sub{color:#8d9ab5;margin:0 0 1.4em}
+#vorspann .vs-leiste{height:.35em;background:#1b2236;border-radius:99px;overflow:hidden;max-width:24em;margin:0 auto}
+#vorspann .vs-fuell{height:100%;background:linear-gradient(90deg,#ffa23c,#ff4fa3);transform-origin:left;transform:scaleX(0);border-radius:99px}
+#vorspann .vs-prozent{margin:.7em 0 0;color:#8d9ab5;font-size:.85em;font-variant-numeric:tabular-nums;min-height:1.4em}
+#vorspann .vs-los{display:none;margin-top:1.2em}
+#vorspann.bereit .vs-los{display:inline-block;animation:vsein .6s both}
+#vorspann.bereit .vs-prozent{visibility:hidden}
+#vorspann .vs-spaeter{display:none;margin-top:1.6em;background:none;color:#8d9ab5;font-weight:400;font-size:.85em;text-decoration:underline;padding:.4em}
+#vorspann.lang:not(.bereit) .vs-spaeter{display:inline-block}
+@keyframes vsein{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#vorspann li,#vorspann .vs-ok,#vorspann.bereit .vs-los{animation:none}#vorspann{transition:none}}
+
 </style>
 </head>
 <body>
@@ -7176,6 +7209,29 @@ const ZWISCHEN = {
 </div></div>
 <button id="vollbildknopf" type="button" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" class="auf"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="zu"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 <div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>
+<div id="vorspann"><div class="vs-in">
+  <section class="vs-s1">
+   <h2>Kurz vorweg</h2>
+   <ul>
+    <li><i>📱</i><span>Am besten am Handy spielen, im Querformat.</span></li>
+    <li><i>🔊</i><span>Ton an, am besten mit Kopfhörern.</span></li>
+    <li><i>📳</i><span>Vibration an.</span></li>
+    <li><i>☀️</i><span>Helle Ansicht: Dunkelmodus und „dunkle Website-Ansicht“ im Browser ausschalten.</span></li>
+    <li><i>🔁</i><span>Mindestens zweimal spielen: mehr Wege, mehr Enden, und das Erklärvideo ergibt mehr Sinn.</span></li>
+   </ul>
+   <p class="vs-neben">Nicht zwischendurch neu laden – dein Spielstand bleibt auf diesem Gerät.</p>
+   <button type="button" class="vs-ok">Verstanden</button>
+  </section>
+  <section class="vs-s2">
+   <h2 class="vs-titel2">Bitte kurz warten</h2>
+   <p class="vs-sub">Bilder und Töne werden geladen …</p>
+   <div class="vs-leiste"><div class="vs-fuell"></div></div>
+   <div class="vs-prozent">0 %</div>
+   <button type="button" class="vs-los">Los</button>
+   <button type="button" class="vs-spaeter">Trotzdem schon starten</button>
+  </section>
+</div></div>
+
 <script>
 // =====================================================================
 //   TON – echte Aufnahmen aus der Liste TOENE. Fehlt eine Datei, bleibt
@@ -7508,6 +7564,46 @@ const Ton = (() => {
   };
 })();
 
+
+</script>
+<script>
+// =====================================================================
+//  VORSPANN (30.11.): schwarzer Hinweisbildschirm → „Bitte kurz warten“ mit Ladebalken → „Fertig.“ → Homescreen.
+//  Ohne Musik. Der Tipp auf „Verstanden“ ist die Nutzergeste (Ton freischalten). Geladen wird in engine.js (vorladenAlle);
+//  hier wird nur der Stand angezeigt. Wer nicht warten will, kann nach 45 s trotzdem starten.
+// =====================================================================
+const Vorspann = (() => {
+  const el = document.getElementById('vorspann');
+  const $ = s => el.querySelector(s);
+  let a = null, phase = 0, balken = 0, takt = null, t0 = 0, fertig = false;
+  const nachher = () => { el.classList.add('weg'); setTimeout(() => { el.style.display = 'none'; }, 800); };
+  function los() {
+    if (fertig) return; fertig = true; clearInterval(takt);
+    a.los(); nachher();
+  }
+  function tick() {
+    const ziel = a.ende() ? 1 : a.stand();
+    balken += (ziel - balken) * .18 + (ziel > balken ? .002 : 0); if (ziel - balken < .004) balken = ziel;
+    $('.vs-fuell').style.transform = 'scaleX(' + balken.toFixed(3) + ')';
+    $('.vs-prozent').textContent = Math.round(balken * 100) + ' %';
+    if (balken >= 1 && a.ende() && phase === 2) { phase = 3; el.classList.add('bereit'); $('.vs-titel2').textContent = 'Fertig.'; $('.vs-sub').textContent = 'Alles geladen.'; $('.vs-los').focus({ preventScroll: true }); }
+    if (phase === 2 && Date.now() - t0 > 45000) el.classList.add('lang');
+  }
+  function weiter() {
+    if (phase !== 1) return; phase = 2; t0 = Date.now();
+    a.ton();
+    el.classList.add('laden');
+    takt = setInterval(tick, 120); tick();
+  }
+  return {
+    zeigen(arg) {
+      a = arg; el.classList.add('an'); phase = 1;
+      $('.vs-ok').addEventListener('click', weiter);
+      $('.vs-los').addEventListener('click', los);
+      $('.vs-spaeter').addEventListener('click', los);
+    },
+  };
+})();
 
 </script>
 <script>
@@ -9386,6 +9482,8 @@ const Spiel = (() => {
     if (!VORRAT[datei]) { const im = new Image(); im.decoding = 'async'; im.src = datei; VORRAT[datei] = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; })).catch(() => { }); }
     return VORRAT[datei];
   }
+  // Ladestand für den Vorspann (Hinweis- und Ladebildschirm): fertig/gesamt gewichtet, eilig = ohne Bremse
+  const LADEN = { gesamt: 1, fertig: 0, ende: false, eilig: true, warten: [] };
   function vorladenAlle() {
     // in Spielreihenfolge: die Bilder, die als Erstes kommen, zuerst
     const reihe = []; prog.forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; const e = eintrag(c); if (e.datei && !reihe.includes(e.datei)) reihe.push(e.datei); if (e.blinzeln && BILDER[e.blinzeln]) reihe.push(BILDER[e.blinzeln].datei); } }); if (typeof ZWISCHEN !== 'undefined') Object.values(ZWISCHEN).forEach(c => { if (BILDER[c] && !reihe.includes(BILDER[c].datei)) reihe.push(BILDER[c].datei); });
@@ -9395,12 +9493,25 @@ const Spiel = (() => {
     // V8.9: Gesichts-Overlays (blinzeln, sprechen, Mimik) mitladen – sonst poppen sie erst nach dem Bild auf
     if (typeof OVERLAYS !== 'undefined') Object.keys(OVERLAYS).forEach(k => { const d = 'img/' + k + '.webp'; if (!reihe.includes(d)) reihe.push(d); });
     ['MD1', 'MD2', 'MD3', 'MD4', 'MM01', 'MM02', 'MM03', 'MM04', 'MM05', 'MM06', 'MM07', 'MM08', 'MM09', 'MK1', 'MK2', 'MK3'].forEach(c => { const d = BILDER[c] && BILDER[c].datei; if (d && !reihe.includes(d)) reihe.push(d); });   // V9.3e: Mia-Montage
-    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen
+    // 30.11.: Töne und Videos auch holen (nur in den Browser-Zwischenspeicher, nichts dekodieren), damit der Ladebildschirm „alles“ meint.
+    // Gewicht fürs Fortschrittsbalken: Bild 1, Ton/Video 5 (grob nach Dateigröße)
+    const aufg = reihe.map(d => ({ d, w: 1 })), schon = new Set(reihe);
+    const dazu = d => { if (d && !schon.has(d)) { schon.add(d); aufg.push({ d, w: 5 }); } };
+    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
+    (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
+    LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
+    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen (solange der Vorspann offen ist: ungebremst)
     // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
     // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
-    const hole = d => window.SPARMODUS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
-    let i = 0; const naechstes = () => { if (i >= reihe.length) return; const idx = i++; const d = reihe[idx]; hole(d).then(() => setTimeout(naechstes, idx < 28 ? 15 : 70)); };
-    for (let k = 0; k < 4; k++) naechstes();
+    const holeRoh = d => fetch(d).then(r => r.blob()).catch(() => { });
+    const hole = x => (window.SPARMODUS || !/\.(webp|jpe?g|png)$/i.test(x.d)) ? holeRoh(x.d) : lade(x.d);
+    let i = 0, laufend = 0;
+    const naechstes = () => {
+      if (i >= aufg.length) { if (laufend === 0 && !LADEN.ende) { LADEN.ende = true; LADEN.fertig = LADEN.gesamt; LADEN.warten.splice(0).forEach(f => f()); } return; }
+      const idx = i++, x = aufg[idx]; laufend++;
+      hole(x).then(() => { laufend--; LADEN.fertig += x.w; setTimeout(naechstes, LADEN.eilig ? 0 : idx < 28 ? 15 : 70); });
+    };
+    for (let k = 0; k < (LADEN.eilig ? 6 : 4); k++) naechstes();
   }
   // 25.11. (Patrick): einzelne Birnen der Lichterkette leuchten kurz auf (alle 0,45–1,5 s eine, Stärke zufällig)
   (function birnenTakt() {
@@ -10530,8 +10641,17 @@ const Spiel = (() => {
       spielen() { Ton.init(); neustart(); },
     });
     grundzustand();
-    Rahmen.start(false);
-    setTimeout(vorladenAlle, 200);
+    // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
+    // Automatische Tests (navigator.webdriver) überspringen ihn, ?vorspann=an erzwingt ihn dort.
+    const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined';
+    if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
+    else Vorspann.zeigen({
+      stand: () => LADEN.ende ? 1 : Math.min(.99, LADEN.fertig / LADEN.gesamt),
+      ende: () => LADEN.ende, warten: f => LADEN.warten.push(f),
+      ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
+      los: () => { LADEN.eilig = false; Rahmen.start(false); },
+    });
+    setTimeout(vorladenAlle, ohneVorspann ? 200 : 50);
   }
 
   return {

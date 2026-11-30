@@ -420,6 +420,8 @@ const Spiel = (() => {
     if (!VORRAT[datei]) { const im = new Image(); im.decoding = 'async'; im.src = datei; VORRAT[datei] = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; })).catch(() => { }); }
     return VORRAT[datei];
   }
+  // Ladestand für den Vorspann (Hinweis- und Ladebildschirm): fertig/gesamt gewichtet, eilig = ohne Bremse
+  const LADEN = { gesamt: 1, fertig: 0, ende: false, eilig: true, warten: [] };
   function vorladenAlle() {
     // in Spielreihenfolge: die Bilder, die als Erstes kommen, zuerst
     const reihe = []; prog.forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; const e = eintrag(c); if (e.datei && !reihe.includes(e.datei)) reihe.push(e.datei); if (e.blinzeln && BILDER[e.blinzeln]) reihe.push(BILDER[e.blinzeln].datei); } }); if (typeof ZWISCHEN !== 'undefined') Object.values(ZWISCHEN).forEach(c => { if (BILDER[c] && !reihe.includes(BILDER[c].datei)) reihe.push(BILDER[c].datei); });
@@ -429,12 +431,25 @@ const Spiel = (() => {
     // V8.9: Gesichts-Overlays (blinzeln, sprechen, Mimik) mitladen – sonst poppen sie erst nach dem Bild auf
     if (typeof OVERLAYS !== 'undefined') Object.keys(OVERLAYS).forEach(k => { const d = 'img/' + k + '.webp'; if (!reihe.includes(d)) reihe.push(d); });
     ['MD1', 'MD2', 'MD3', 'MD4', 'MM01', 'MM02', 'MM03', 'MM04', 'MM05', 'MM06', 'MM07', 'MM08', 'MM09', 'MK1', 'MK2', 'MK3'].forEach(c => { const d = BILDER[c] && BILDER[c].datei; if (d && !reihe.includes(d)) reihe.push(d); });   // V9.3e: Mia-Montage
-    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen
+    // 30.11.: Töne und Videos auch holen (nur in den Browser-Zwischenspeicher, nichts dekodieren), damit der Ladebildschirm „alles“ meint.
+    // Gewicht fürs Fortschrittsbalken: Bild 1, Ton/Video 5 (grob nach Dateigröße)
+    const aufg = reihe.map(d => ({ d, w: 1 })), schon = new Set(reihe);
+    const dazu = d => { if (d && !schon.has(d)) { schon.add(d); aufg.push({ d, w: 5 }); } };
+    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
+    (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
+    LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
+    // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen (solange der Vorspann offen ist: ungebremst)
     // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
     // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
-    const hole = d => window.SPARMODUS ? fetch(d).then(r => r.blob()).catch(() => { }) : lade(d);
-    let i = 0; const naechstes = () => { if (i >= reihe.length) return; const idx = i++; const d = reihe[idx]; hole(d).then(() => setTimeout(naechstes, idx < 28 ? 15 : 70)); };
-    for (let k = 0; k < 4; k++) naechstes();
+    const holeRoh = d => fetch(d).then(r => r.blob()).catch(() => { });
+    const hole = x => (window.SPARMODUS || !/\.(webp|jpe?g|png)$/i.test(x.d)) ? holeRoh(x.d) : lade(x.d);
+    let i = 0, laufend = 0;
+    const naechstes = () => {
+      if (i >= aufg.length) { if (laufend === 0 && !LADEN.ende) { LADEN.ende = true; LADEN.fertig = LADEN.gesamt; LADEN.warten.splice(0).forEach(f => f()); } return; }
+      const idx = i++, x = aufg[idx]; laufend++;
+      hole(x).then(() => { laufend--; LADEN.fertig += x.w; setTimeout(naechstes, LADEN.eilig ? 0 : idx < 28 ? 15 : 70); });
+    };
+    for (let k = 0; k < (LADEN.eilig ? 6 : 4); k++) naechstes();
   }
   // 25.11. (Patrick): einzelne Birnen der Lichterkette leuchten kurz auf (alle 0,45–1,5 s eine, Stärke zufällig)
   (function birnenTakt() {
@@ -1564,8 +1579,17 @@ const Spiel = (() => {
       spielen() { Ton.init(); neustart(); },
     });
     grundzustand();
-    Rahmen.start(false);
-    setTimeout(vorladenAlle, 200);
+    // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
+    // Automatische Tests (navigator.webdriver) überspringen ihn, ?vorspann=an erzwingt ihn dort.
+    const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined';
+    if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
+    else Vorspann.zeigen({
+      stand: () => LADEN.ende ? 1 : Math.min(.99, LADEN.fertig / LADEN.gesamt),
+      ende: () => LADEN.ende, warten: f => LADEN.warten.push(f),
+      ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
+      los: () => { LADEN.eilig = false; Rahmen.start(false); },
+    });
+    setTimeout(vorladenAlle, ohneVorspann ? 200 : 50);
   }
 
   return {

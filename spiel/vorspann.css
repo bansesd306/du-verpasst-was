@@ -1,0 +1,32 @@
+/* Vorspann: Hinweise und Ladebildschirm (30.11.). Eigene Ebene über allem, skaliert mit der Fensterhöhe/-breite (auch Hochformat). */
+#vorspann{position:fixed;inset:0;z-index:300;background:#000;color:#e9edf7;display:none;align-items:center;justify-content:center;
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(13px,min(2.4vw,3.9vh),26px);line-height:1.35;overflow:auto;-webkit-overflow-scrolling:touch;
+  transition:opacity .7s;padding:2vh 5vw;text-align:left}
+#vorspann.an{display:flex}
+#vorspann.weg{opacity:0;pointer-events:none}
+#vorspann *{box-sizing:border-box}
+#vorspann .vs-in{width:min(36em,100%);margin:auto}
+#vorspann h2{font-weight:600;font-size:1.5em;letter-spacing:.02em;margin:0 0 .7em;color:#fff}
+#vorspann ul{list-style:none;margin:0;padding:0}
+#vorspann li{display:flex;gap:.8em;align-items:flex-start;margin:0 0 .6em;color:#e9edf7;animation:vsein .7s both}
+#vorspann li:nth-child(2){animation-delay:.12s}#vorspann li:nth-child(3){animation-delay:.24s}#vorspann li:nth-child(4){animation-delay:.36s}#vorspann li:nth-child(5){animation-delay:.48s}
+#vorspann li i{font-style:normal;width:1.5em;text-align:center;flex:none;filter:grayscale(.25)}
+#vorspann .vs-neben{margin:.9em 0 1.2em;color:#8d9ab5;font-size:.88em;animation:vsein .7s .6s both}
+#vorspann button{font:inherit;font-weight:600;color:#fff;background:#ff4fa3;border:0;border-radius:999px;padding:.55em 1.8em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vorspann button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#vorspann .vs-ok{animation:vsein .7s .75s both}
+#vorspann .vs-s2{display:none;text-align:center}
+#vorspann.laden .vs-s1{display:none}
+#vorspann.laden .vs-s2{display:block}
+#vorspann .vs-sub{color:#8d9ab5;margin:0 0 1.4em}
+#vorspann .vs-leiste{height:.35em;background:#1b2236;border-radius:99px;overflow:hidden;max-width:24em;margin:0 auto}
+#vorspann .vs-fuell{height:100%;background:linear-gradient(90deg,#ffa23c,#ff4fa3);transform-origin:left;transform:scaleX(0);border-radius:99px}
+#vorspann .vs-prozent{margin:.7em 0 0;color:#8d9ab5;font-size:.85em;font-variant-numeric:tabular-nums;min-height:1.4em}
+#vorspann .vs-los{display:none;margin-top:1.2em}
+#vorspann.bereit .vs-los{display:inline-block;animation:vsein .6s both}
+#vorspann.bereit .vs-prozent{visibility:hidden}
+#vorspann .vs-spaeter{display:none;margin-top:1.6em;background:none;color:#8d9ab5;font-weight:400;font-size:.85em;text-decoration:underline;padding:.4em}
+#vorspann.lang:not(.bereit) .vs-spaeter{display:inline-block}
+@keyframes vsein{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#vorspann li,#vorspann .vs-ok,#vorspann.bereit .vs-los{animation:none}#vorspann{transition:none}}
