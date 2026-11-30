@@ -399,6 +399,10 @@ Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
 @setze weg = "A"
 @uhr 21:20
 @uhr zeigen
+# Übergänge Ü14 (Philip 30.11.): er steht hörbar vom Bett auf
+@handy zu
+@ton decke2
+@warte .6
 @rufe L1
 -> L2
 
@@ -553,6 +557,9 @@ Gleich fang ich an.
 @loop oben aus
 @setze weg = "A"
 @pfad A
+# Übergänge Ü14 (Philip 30.11.)
+@ton decke2
+@warte .6
 @rufe L1
 -> L2
 
@@ -1217,8 +1224,13 @@ Wenn ich jetzt losgehe, bin ich kurz vor zwölf da. !3
 
 # ---- 00:50 – Blaue Haken ----
 == L10
-@uhr Sa 00:50
-@bild N02D
+# Übergänge Ü1 (Philip 30.11.): nicht hart vom Schreibtisch ins Bett – langsam schwarz, dann läuft die Uhr im Bett
+@handy zu
+@schwarz langsam
+@warte 1
+@bild N02D langsam
+@uhr springe Sa 00:50
+… !3
 @handy chat Lynn
 @haken blau
 … !3
@@ -1386,7 +1398,8 @@ Alter, singt der schief.
 @ende
 
 == W4_REIN
-@bild TREPPE_HELL schnitt
+# Übergänge Ü9 (Philip 30.11.): Ortswechsel überblenden
+@bild TREPPE_HELL langsam
 Die Bässe gehen bis auf die Treppe.
 -> PARTY_ANKUNFT
 
@@ -1453,9 +1466,12 @@ Die Bässe gehen bis auf die Treppe.
 ? „Aufs Bett.“ -> ZURUECK_B
 
 == UMDREHEN_SPAET
+# Übergänge Ü8 (Philip 30.11.): ein Gedanke, bevor das Licht wieder ausgeht; Blende statt Schnitt
+~ Für Lernen ist es zu spät. Für die Party auch.
+… !2
 @loop lampe aus
 @ton! lichtschalter
-@schwarz schnitt
+@schwarz
 @warte 1
 -> NACHT_ZUHAUSE
 
@@ -1548,7 +1564,10 @@ Lena drückt mir einen Becher in die Hand.
     @setze lied
     @uhr springe 22:45
     @musik lied dumpf
-    @warte 5
+    # Übergänge Ü6 (Philip 30.11.): erst kurz das Lied hören, dann ein kurzer Gedanke
+    @warte 2.5
+    ~ Happy Birthday. Gerade noch mitgekriegt.
+    @warte 1.5
     @musik lied aus
     @musik party laut
   @ende
@@ -1684,6 +1703,10 @@ Jonas: „Der ist so dicht, der kann nix dafür.“
 @uhr +5
 @wenn !lied
   @setze lied
+  # Übergänge Ü3 (Philip 30.11.): zwischen Tims Bier und der Torte vergeht Zeit
+  @leer
+  @warte 1.2
+  Irgendwann geht das Licht aus.
   @uhr springe 22:45
   @setze gesungen
   @bild N32d funken
@@ -1938,7 +1961,10 @@ Mia: „Party Nummer vieeer.“
   # Küche verpasst: das Lied nur gedämpft durch die Tür
   @setze lied
   @musik lied dumpf
-  @warte 5
+  # Übergänge Ü6 (Philip 30.11.)
+  @warte 2.5
+  ~ Happy Birthday. Gerade noch mitgekriegt.
+  @warte 1.5
   @musik lied aus
 @ende
 -> HUB_ZURUECK
@@ -2363,7 +2389,10 @@ Lynn: „Ich geh mal rein.“
 # Gemini-Prüfung 28.11. (Punkt 10): sie geht weg, Bild bleibt nicht stehen
 @warte .6
 @schwarz langsam
-… !2
+# Übergänge Ü2 (Philip 30.11.): das Schwarz bekommt einen Inhalt (15 Minuten allein draußen)
+Ich bleib draußen sitzen. Bis mir kalt ist. !3
+@leer
+@warte 1.5
 @uhr springe Sa 00:40
 -> ABSCHIED_A
 
@@ -2443,7 +2472,8 @@ Zum Abschied umarmt sie mich.
 
 # ---- Bad und Feuerlöscher (gegen 23:20, für alle) ----
 == BAD
-@uhr mind 23:20
+# Übergänge Ü10 (Philip 30.11.): Uhr läuft sichtbar statt zu springen
+@uhr springe 23:20
 @setze imBad
 @party aus
 @loop wind aus
@@ -2573,7 +2603,8 @@ Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
 @ton umarmung
 Umarmung trotzdem.
-@schwarz schnitt
+# Übergänge Ü9 (Philip 30.11.): kurze Blende statt Schnitt
+@schwarz
 @musik club dumpf
 ~ … Langweiler.
 … !1.5
@@ -2710,7 +2741,8 @@ Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
 @ton umarmung
 Umarmung trotzdem.
-@schwarz schnitt
+# Übergänge Ü9 (Philip 30.11.): kurze Blende statt Schnitt
+@schwarz
 @musik club dumpf
 ~ … Langweiler.
 … !1.5
@@ -2752,7 +2784,8 @@ Fast draußen. Ich dreh mich nochmal um.
 @ton schloss leise
 @musik party dumpf
 @setze treppe
-@bild TREPPE schnitt
+# Übergänge Ü9 (Philip 30.11.): Ortswechsel überblenden
+@bild TREPPE langsam
 @ton treppe 6s
 … !3
 @musik party strasse 2
@@ -2793,12 +2826,19 @@ Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
 Jonas: „Schuldet mir übrigens ’nen Zehner.“
 # Story-Prüfung k17 (Philip 30.11.): Jonas reagiert
 ? „Mit zu Tim.“ -> SP_TIM +handy
-? „Nach Hause.“ -> SP_HEIM
+? „Nach Hause.“ -> SP_GEHEN
 ? „Noch bleiben.“ -> SP_BLEIBEN
 
 == SP_TIM
 Jonas: „Na endlich.“
 -> AFTERPARTY
+
+# Übergänge Ü4 (Philip 30.11.): er geht nicht wortlos
+== SP_GEHEN
+Ich: „Ich geh wieder.“
+Jonas: „Du bist grad erst gekommen.“
+… !2
+-> SP_HEIM
 
 == SP_BLEIBEN
 @pfad+ Noch bleiben
@@ -3672,11 +3712,20 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ende
 @wenn typ=="zuhause" && weg=="B"
   # Weg B: der Tag vergeht im Bett mit dem Handy
+  # Übergänge Ü7 (Philip 30.11.): man sieht ihn scrollen, und es wird dunkel, während die Uhr läuft
   @bild SO langsam
+  ~ Nur noch kurz.
+  @handy sperr
+  @warte .8
+  @handy feed
+  @warte 3.5
+  @handy zu
   @uhr springe Sa 15:10
   @warte 1.2
-  @uhr springe Sa 19:30
-  @warte 1.2
+  @bild N02 sehrlangsam
+  @raum nacht
+  @uhr laufen Sa 19:30
+  @warte 5
   -> SAMSTAGABEND
 @ende
 # alle anderen: Lern-Zeitraffer am Schreibtisch bei Tag, die Uhr läuft bis zum Abend
@@ -3725,7 +3774,8 @@ Ich leg das Handy weg. Zwei Tage noch.
 @karte Samstag. 23:10. Noch 33 Stunden.
 @raum nacht
 @wenn typ=="zuhause" && weg=="B"
-  @bild N02 schnitt
+  # Übergänge Ü7/Ü9 (Philip 30.11.): nach der Karte weich statt Schnitt
+  @bild N02 langsam
   # V8.9 (Patrick 24.11.): erst vibriert es, dann nimmt er das Handy
   @ton bzzz
   @warte .9
@@ -4355,7 +4405,8 @@ Wecker auf 6:30.
   @loop herzschlag aus
 @ende
 … !3
-@uhr Mo 01:47
+# Übergänge Ü12 (Philip 30.11.): das Wachliegen läuft sichtbar
+@uhr laufen Mo 01:47
 @ton decke1
 @handy sperr
 Ich schau nur, wie spät es ist.
@@ -4450,6 +4501,8 @@ Ich schau nur, wie spät es ist.
 @banner Outlook | Uni | Erinnerung: Prüfung Mo 9:00
 @warte 1.6
 @banner aus
+# Übergänge Ü14 (Philip 30.11.): die Uhr steht beim Kaffee nicht mehr auf 06:40
+@uhr springe Mo 07:50
 ~ Kaffee. Jacke. Los.
 … !1.5
 -> MONTAG
@@ -4684,6 +4737,11 @@ Senner: „Noch zehn Minuten.“
   @ende
 @ende
 @loop pruefung aus
+# Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
+@ton PR3_stift aus
+@warte .8
+Senner: „Die Zeit ist um. Stifte weg.“
+… !2
 @setze handyweit = 0
 # Rausgehen
 @schwarz langsam
