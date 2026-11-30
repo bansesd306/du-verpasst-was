@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<FEEDBACK VERSION="200701" COMMENT="XML-Importfile for mod/feedback">
+     <ITEMS>
+          <ITEM TYPE="label" REQUIRED="0">
+               <ITEMID><![CDATA[1]]></ITEMID>
+               <ITEMTEXT><![CDATA[]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[<p>Anonym, nichts ist Pflicht. Es gibt kein Richtig oder Falsch, nur dein Gefühl.</p>]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="multichoice" REQUIRED="0">
+               <ITEMID><![CDATA[2]]></ITEMID>
+               <ITEMTEXT><![CDATA[Was hat bei dir überwogen?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[ueberwogen]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[r>>>>>Eher FoMO (Angst, etwas zu verpassen)|Eher JoMO (Freude, genau da zu sein, wo ich bin)|Beides abwechselnd|Keins von beiden]]></PRESENTATION>
+               <OPTIONS><![CDATA[h]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="textarea" REQUIRED="0">
+               <ITEMID><![CDATA[3]]></ITEMID>
+               <ITEMTEXT><![CDATA[Welche Gefühle kamen dazu, und wann waren sie am stärksten?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[gefuehle]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[50|6]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="textarea" REQUIRED="0">
+               <ITEMID><![CDATA[4]]></ITEMID>
+               <ITEMTEXT><![CDATA[Gab es eine Entscheidung, die du im echten Leben anders getroffen hättest?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[entscheidung]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[50|6]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="pagebreak" REQUIRED="0">
+               <ITEMID><![CDATA[5]]></ITEMID>
+               <ITEMTEXT><![CDATA[]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="textarea" REQUIRED="0">
+               <ITEMID><![CDATA[6]]></ITEMID>
+               <ITEMTEXT><![CDATA[Hat dich eine Szene an etwas Eigenes erinnert, eine Party, eine Nacht, eine Nachricht, einen Menschen? Was kam da hoch?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[erinnerung]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[50|6]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="multichoice" REQUIRED="0">
+               <ITEMID><![CDATA[7]]></ITEMID>
+               <ITEMTEXT><![CDATA[Wie sehr hast du dich in einer Figur wiedererkannt?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[wiedererkannt]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[r>>>>>1 = gar nicht|2|3|4|5 = total<<<<<1]]></PRESENTATION>
+               <OPTIONS><![CDATA[h]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="textfield" REQUIRED="0">
+               <ITEMID><![CDATA[8]]></ITEMID>
+               <ITEMTEXT><![CDATA[In wem?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[figur]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[40|255]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="multichoice" REQUIRED="0">
+               <ITEMID><![CDATA[9]]></ITEMID>
+               <ITEMTEXT><![CDATA[Wie echt hat sich das Spiel angefühlt?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[echt]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[r>>>>>1 = wie ein Spiel|2|3|4|5 = wie mein eigenes Leben<<<<<1]]></PRESENTATION>
+               <OPTIONS><![CDATA[h]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+          <ITEM TYPE="textfield" REQUIRED="0">
+               <ITEMID><![CDATA[10]]></ITEMID>
+               <ITEMTEXT><![CDATA[Wenn du einer Figur einen Satz sagen könntest: wem, und was?]]></ITEMTEXT>
+               <ITEMLABEL><![CDATA[satz]]></ITEMLABEL>
+               <PRESENTATION><![CDATA[60|255]]></PRESENTATION>
+               <OPTIONS><![CDATA[]]></OPTIONS>
+               <DEPENDITEM><![CDATA[0]]></DEPENDITEM>
+               <DEPENDVALUE><![CDATA[]]></DEPENDVALUE>
+          </ITEM>
+     </ITEMS>
+</FEEDBACK>
