@@ -52,6 +52,15 @@
     ['M2 · Paul am Montag nach „fickt euch einfach“', 'MONTAG', 'Party', { paulGeholfen: true, gefickt: 1 }],
     ['T1 · „du verpasst was.“ länger stehen (Blaues Licht)', 'TWIST_SCHLUSS', 'Party'],
     ['T2 · Pizza-Ende, längere Pause vor dem Titel', 'ENDE_PIZZA', 'Party'],
+    // Textveredelung 30.11. (Philip): 1B, 4, 7, 10, 11, 12, 15, 16
+    ['Text 1B · Lynn-Ende: „Es ist Montag. Ich frag. Bereust du’s?“', 'ENDE_LYNN', 'Lynn glücklich'],
+    ['Text 4 · Prüfung: Feuerlöscher „nicht mal richtig gesehen“', 'MONTAG', 'Party'],
+    ['Text 7 · Tims Feier: „Auf dem Foto sah’s besser aus.“', 'AFTERPARTY', 'Afterparty', { imBad: 1, tanz: false }],
+    ['Text 10 · Bad: „Story-mäßig, ja.“', 'BAD_SCHAUEN', 'Party'],
+    ['Text 11 · Fensterblick „lebendiger als ich“', 'K1', 'Zuhause A'],
+    ['Text 12 · Flow: „So fühlt sich das also an.“', 'ANRUF_FLOW', 'Zuhause A'],
+    ['Text 15 · Samstag nach Lynn: „Montagabend hab ich was vor.“', 'M5_LENA', 'Lynn glücklich', { lynn: 'gm' }],
+    ['Text 16 · Bettmonolog Mia: „Ich geh halt immer zuerst.“', 'MONOLOG', 'Party', { lynn: 'geschaut' }],
   ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }

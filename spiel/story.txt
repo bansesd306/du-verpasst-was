@@ -266,13 +266,14 @@ Der hält es halt nicht lange ohne seine große Liebe aus.
 # V9.1 (Patrick 26.11., E1): nur über den Handy-Knopf zu sehen
 @handy meldung Instagram | x.mia.x | x.mia.x hat ein Reel geteilt
 @bild N03
-Rechts: der Schreibtisch. Die zwei 5,0 liegen obendrauf.
+# Textveredelung (Philip 30.11.) Nr. 11
+Auf dem Schreibtisch liegen noch die zwei 5,0. Ganz oben.
 @bild K12
-Hinter mir: das Fenster.
+Und draußen …
 @effekt heranzoomen
 # V8.7 (A1): ein, zwei Fenster gehen an/aus, einmal Scheinwerferlicht über die Straße
 @effekt lebendig
-Ich weiß, dass das nur die Stadt ist. Aber irgendwie sieht es lebendig aus.
+Ich weiß, das ist nur die Stadt. Aber irgendwie sieht sie lebendiger aus als ich.
 @bild N02
 @handy gruppe
 @foto N26 Mia
@@ -934,7 +935,8 @@ Easy.
   ~ … Wo war ich?
   … !1.5
 @ende
-Manchmal ist es echt cool, Dinge zu verstehen.
+# Textveredelung (Philip 30.11.) Nr. 12
+So fühlt sich das also an.
 ~ Kalt.
 @ton tasse
 … !1.5
@@ -2500,6 +2502,11 @@ Was war das?
 @warte 1.5
 …
 Kann ich nicht einfach an beiden Orten sein?
+# Textveredelung (Philip 30.11.) Nr. 10: Mias „Story-mäßig, ja.“ kommt zurück
+@wenn tanz
+  … !1.5
+  ~ Story-mäßig, ja.
+@ende
 @handy zu
 -> BAD_RAUS
 
@@ -2921,7 +2928,12 @@ Alle lachen über einen Moment, den ich nicht kenne.
 # V8.7 (D19)
 Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
 … !2
-~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+# Textveredelung (Philip 30.11.) Nr. 7: wer im Bad Tims Wohnzimmer auf Insta gesehen hat („Sieht voller aus.“)
+@wenn imBad
+  ~ … Auf dem Foto sah’s besser aus.
+@sonst
+  ~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+@ende
 @schwarz
 @musik spaet dumpf
 # V8.7 (D29): von Lenas Party aus 23:50, nach dem langen Balkon (Gar nicht gemerkt … Draufschauen) erst 00:40
@@ -3188,6 +3200,10 @@ Ich bin auf keinem Foto. !3
   Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt.
   Unterhaltsam ist sie auf jeden Fall.
   Und bestimmt nicht nur wild.
+  # Textveredelung (Philip 30.11.) Nr. 16
+  … !1.5
+  „Ich geh halt immer zuerst.“
+  … !2
 @ende
 @wenn lynn=="" && ankunft<=23:30
   … !1.5
@@ -3652,7 +3668,9 @@ Ich leg das Handy weg. Zwei Tage noch.
   # ⚑4 (Philip 29.11.): man merkt, dass er nach dem Abend mit Lynn richtig Lust zu lernen hat
   @warte 1
   ~ Okay. Schuldrecht.
-  ~ Komisch. Heute hab ich da richtig Bock drauf.
+  # Textveredelung (Philip 30.11.) Nr. 15
+  … !1.5
+  ~ Montagabend hab ich was vor.
 @ende
 @loop uhr an
 @ton blaettern
@@ -4551,7 +4569,10 @@ Blau.
 # B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
 @bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
-  Ich denk an den Feuerlöscher.
+  # Textveredelung (Philip 30.11.) Nr. 4: gesehen hat er ihn auf keinem dieser Wege richtig
+  ~ Ich denk an den Feuerlöscher.
+  … !1.5
+  ~ Den ich nicht mal richtig gesehen hab.
 @ende
 @uhr laufen Mo 11:50
 @bild N25L langsam
@@ -4844,6 +4865,15 @@ Lynn: „Das kam bestimmt nicht dran.“
 @warte .8
 … !2
 @gesicht aus langsam
+# Textveredelung (Philip 30.11.) Nr. 1B: „Bereust du’s?“ – „Frag mich Montag.“ vom Balkon wird eingelöst
+Lynn: „Es ist Montag.“
+… !1.5
+Lynn: „Ich frag.“
+… !1.5
+Lynn: „Bereust du’s?“
+… !2.5
+Ich: „Nein.“
+… !2
 Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
 Lynn: „Dass du kommst.“
 Ich: „Und gegen wen?“
