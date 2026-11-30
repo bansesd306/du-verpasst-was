@@ -96,7 +96,7 @@
 @verlauf Tim | 28.12. | 20:11 | Tim: silvester bei mir? 🎆
 @verlauf Tim | 28.12. | 20:30 | Ich: bin bei meinen eltern
 @verlauf Tim | 28.12. | 20:30 | Tim: schwach 😤
-@verlauf Jonas | 12. Juli | 19:48 | Jonas: bin unten. mach auf 🍕
+@verlauf Jonas | 12.07. | 19:48 | Jonas: bin unten. mach auf 🍕
 @verlauf Felix | 04.01. | 22:15 | Felix: bro hast du noch mein ladekabel
 @verlauf Oma | 06.01. | 11:30 | Oma: Gott segne dich mein Junge ❤️
 @verlauf Lena | Dienstag | 16:20 | Lena: heyy 🥰 hab gehört montag ist dein großer tag??
@@ -1659,6 +1659,7 @@ Ich war da nicht dabei.
 Ich lache trotzdem mit.
 „Weißt du noch, als –“ „HAHA, ja!“
 Ich weiß nicht.
+… !2
 @schwarz
 @ton! glas
 @warte 1.2
@@ -2165,6 +2166,17 @@ Ich lass es.
 @musik party tuer
 # V8.9 (Philip 24.11.): Uhr einmal groß zeigen, dann verschwindet sie
 @uhr verstecken
+# Story-Fix K1 (30.11.): Lied nicht verschwinden lassen (früh angekommen, Balkon, Warten/Stecken lassen)
+@wenn !lied && ankunft<=22:45
+  @setze lied
+  @uhr springe 22:45
+  @musik lied dumpf
+  Drinnen singen alle Happy Birthday.
+  Lynn: „Jetzt verpass ich’s doch.“
+  …
+  Lynn: „Egal.“
+  @musik lied aus
+@ende
 # Storycheck 3 (Z4): nie rückwärts – ist es schon später als 23:25, zeigt sie die echte Zeit
 @analoguhr mind 23:25 ecke
 …
@@ -2339,6 +2351,7 @@ Irgendwann sitzen wir auf dem Boden.
 @effekt waermer aus
 @bild N34Ls
 Lynn sagt nichts mehr. Sie schaut in die Stadt.
+… !3
 # V8.7 (D17)
 Irgendwann steht sie auf.
 Lynn: „Ich geh mal rein.“
@@ -2557,7 +2570,8 @@ Umarmung trotzdem.
 @bild TV0
 @wenn lynn=="gm_geschaut"
   # Storycheck 3 (Patrick 24.11.): Tim ist noch da, die anderen sind schon bei ihm
-  Tim: „Ey, warte. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
+  # Story-Fix M3 (30.11.): Tim wartet nur noch auf Lynn
+  Tim: „Ey, warte. Ich wart nur noch auf Lynn. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
 @sonst
   Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
 @ende
@@ -2595,13 +2609,19 @@ Lynn: „Also, wenn du willst.“
 @gesicht N19nl
 Ich: „Ich … eigentlich wollt ich grad …“
 @gesicht aus
-@wenn tanz
-  # V8.8 (G24): Mia ist schon gegangen
-  Lynn: „Jonas kommt. Lena und Ben. Mia ist wohl schon da.“
+@wenn lynn=="gm_geschaut"
+  # Story-Fix M3 (30.11.): die anderen sind schon bei Tim
+  Lynn: „Die anderen sind schon alle drüben.“
 @sonst
-  Lynn: „Jonas kommt. Lena, Mia. Und Ben.“
-  @effekt wackeln
-  @ton herzschlag vol.4
+  @wenn tanz
+    # V8.8 (G24): Mia ist schon gegangen
+    # Story-Fix k1 (30.11.): Lena fegt bei sich Konfetti, kommt nicht mit zu Tim
+    Lynn: „Jonas kommt. Ben auch. Mia ist wohl schon da.“
+  @sonst
+    Lynn: „Jonas kommt. Mia. Und Ben.“
+    @effekt wackeln
+    @ton herzschlag vol.4
+  @ende
 @ende
 … !3
 ? „Okay. Ich komm mit.“ -> ZU_TIM +handy
@@ -2609,6 +2629,11 @@ Ich: „Ich … eigentlich wollt ich grad …“
 ? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
 
 == ZU_TIM
+# Story-Fix M7 (30.11.): Lynn reagiert
+@gesicht N19nl
+Lynn: „Na also.“
+… !1.5
+@gesicht aus
 -> AFTERPARTY
 
 == A_HEIM
@@ -2668,7 +2693,7 @@ Na gut …
 @party an
 @musik party laut
 @bild A1
-Morgen ist Lerntag.
+Ich: „Ich muss echt nach Hause. Morgen ist Lerntag.“
 @bild A1W
 Jonas: „Langweiler.“
 # Gemini-Prüfung 26.11.: Umarmungston (Jonas)
@@ -2753,8 +2778,10 @@ Lena: „Schön, dass du doch noch gekommen bist.“
 @bild FEUER
 Ich: „Ist eigentlich …“
 Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
+… !2
+Jonas: „Sie hat gewettet, dass du noch kommst, bevor sie geht.“
 …
-Jonas: „Schuldet mir übrigens ’nen Zehner.“
+Jonas: „Schuldet mir ’nen Zehner.“
 ? „Mit zu Tim.“ -> AFTERPARTY +handy
 ? „Nach Hause.“ -> SP_HEIM
 ? „Noch bleiben.“ -> SP_BLEIBEN
@@ -2890,6 +2917,7 @@ Hm.
 Die vom Konzert erzählen vom Konzert.
 @bild TIM_FEIER_3 langsam
 Alle lachen über einen Moment, den ich nicht kenne.
+… !2
 # V8.7 (D19)
 Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
 … !2
@@ -3416,7 +3444,7 @@ Ich bin auf keinem Foto. !3
     @entwurf hey, wie war die party noch?
     @wenn typ=="party"
       # Storycheck 3 (Z11, Patrick 24.11.): nach dem Draufschau-Weg hat sie sich im Flur verabschiedet – nicht „auf einmal weg“
-      @wenn lynn!="gm_geschaut"
+      @wenn lynn==""
         @entwurf du warst auf einmal weg
       @ende
     @sonst
@@ -3483,7 +3511,7 @@ Ich bin auf keinem Foto. !3
 @ende
 # V8.7 (D7)
 @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
-@nachricht Jonas: MORITZ 😭
+@nachricht Jonas: DER FORSTER MORITZ 😭🧯
 # V9.1 (Patrick 26.11., B5): Tim auf dem Sofa – passiert, während er gescrollt hat
 @foto TIM_SCHLAEFT Jonas
 @nachricht Jonas: LEGENDÄR 😭😭
@@ -3904,7 +3932,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 # Gemini Lynn (Philip 29.11.): erst das Bild, dann der Text
 @warte 1.2
 # Storycheck 3 (Z15, Patrick 24.11.): seit Mittag (12:40 „lern grad“); statt „Es ist still.“ eine Pause, Regen und Zimmer laufen weiter
-Es liegt da seit Mittag.
+Das Handy liegt da seit Mittag.
 @leer
 # Patrick 24.11.: Regen in der Pause nur minimal leiser, danach wieder normal
 @loop regen laut 0.8 1.5
@@ -4433,10 +4461,16 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @sonst
   ~ Hab ich.
 @ende
-@wenn paulGeholfen
+@wenn paulGeholfen && !gefickt
   Paul: „Hey! Danke nochmal für Freitag. Fall 12 hab ich nur wegen dir gecheckt.“
   Ich: „Kausalität.“
   Paul: „Ehrenmann.“
+@ende
+# Story-Fix M2 (30.11.): wer der Lerngruppe „fickt euch einfach“ geschickt hat
+@wenn paulGeholfen && gefickt
+  Paul: „Hey. Wegen gestern Nacht …“
+  … !1.5
+  Paul: „Passt schon. Danke trotzdem für Freitag.“
 @ende
 # V9.1 (Patrick 26.11., B12): bei allen, die schlecht gelernt haben
 @wenn lernstand<LERN_MITTEL
@@ -4708,7 +4742,7 @@ Und jetzt wieder warten, bis – >>
 @warte 1.5
 @schreibt Jonas 3
 @nachricht! Jonas: du verpasst was.
-@warte 1
+@warte 2
 @titel blase
 -> ENDE
 
@@ -4780,7 +4814,7 @@ Jonas: „Bereit für heute Abend?“
 @ende
 Jonas: „Du verpasst was.“ >>
 @gesicht N37b
-@warte 1
+@warte 1.6
 @leer
 @warte .4
 @titel text

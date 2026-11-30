@@ -559,6 +559,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:sys
 #sprungmenue .wege button.an{background:#ffa23c;border-color:#ffa23c;color:#1a0d05;font-weight:700}
 #sprungmenue .titel1{flex:none;padding:10px 12px 0;font-weight:700;font-size:14px;color:#ffd08a}
 #sprungmenue .titel1 small{font-weight:400;color:#8d9ab5;font-size:12px}
+#sprungmenue .neu-liste{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049;max-height:32vh;overflow:auto}
+#sprungmenue .neu-liste button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #2e6b3a;background:#0f2a16;border-radius:10px;padding:7px 10px;color:#cdeed5}
+#sprungmenue .neu-liste button i{font-size:11px;opacity:.7;font-style:normal}
 #sprungmenue .wegstart{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:8px 12px 10px;border-bottom:1px solid #253049}
 #sprungmenue .wegstart button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #6b4a1e;background:#2a1c0b;border-radius:10px;padding:7px 10px}
 #sprungmenue .wegstart button b{font-size:14px;color:#ffc47a}

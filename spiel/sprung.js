@@ -37,10 +37,26 @@
   // Uhr beim Springen: Uhrzeit aus der Abschnitts-Überschrift, sonst Kapitelbeginn
   const KAPUHR = { K1: '21:07', K2: '21:20', KNOTEN: '21:20', K3: '21:40', K4: null, K5: 'Sa 10:32', K6: 'So 09:00', EPILOG: 'Mo 07:30' };
   const TABNAME = { PROLOG: 'Prolog', K1: '1 Start', K2: '2 Zuhause', KNOTEN: 'Aufbruch + Weg', K3: '3 Party', K4: '4 Nacht', K5: '5 Sa–Mo', EPILOG: 'Epilog' };
+  // 30.11. Story-Fixes: Sprungliste „Neu geändert“ (Szene, Weg, Zusatzwerte) – Reihenfolge wie berichte/story_fixes_liste.md
+  const NEU = [
+    ['K1 · Lied auf dem Balkon (Warten/Stecken lassen)', 'GM_UHR', 'Lynn glücklich', { lynn: '' }],
+    ['M1/k4 · „Der Forster Moritz“ im Chat (Afterparty)', 'SAMSTAG_1420', 'Afterparty'],
+    ['M3/k1 · Tim wartet auf Lynn, „Die anderen sind drüben“', 'ABSCHIED_A', 'Lynn glücklich', { lynn: 'gm_geschaut' }],
+    ['M7 · Lynn: „Na also.“ (mit zu Tim)', 'ZU_TIM', 'Party'],
+    ['M6 · „Ich muss echt nach Hause“ (laut gesagt)', 'ABSCHIED_O', 'Party'],
+    ['M5/T6 · Wette: „bevor sie geht“, längere Pause', 'SP1', 'Party', { ankunft: '23:50' }],
+    ['T4 · Pause nach „Ich weiß nicht.“ (Küche)', 'KUECHE', 'Party'],
+    ['T3 · Lynn schweigt (Balkon)', 'GM_DRAUF', 'Lynn glücklich'],
+    ['T5 · Tims Feier, Pause vor Lynn', 'AFTERPARTY', 'Afterparty'],
+    ['M4 · Entwurf „du warst auf einmal weg“ (nur ohne Balkon)', 'M4B', 'Party', { lynn: '' }],
+    ['M2 · Paul am Montag nach „fickt euch einfach“', 'MONTAG', 'Party', { paulGeholfen: true, gefickt: 1 }],
+    ['T1 · „du verpasst was.“ länger stehen (Blaues Licht)', 'TWIST_SCHLUSS', 'Party'],
+    ['T2 · Pizza-Ende, längere Pause vor dem Titel', 'ENDE_PIZZA', 'Party'],
+  ];
   let wegWahl = 'Zuhause A';
   try { wegWahl = localStorage.getItem('dvw-sprung-weg') || wegWahl; } catch (e) { }
 
-  function springen(label, kapId, absName, uhrFest) {
+  function springen(label, kapId, absName, uhrFest, extra) {
     const w = WEGE[wegWahl], z = zeileVon[label];
     if (window.Ton) Ton.init();
     // V8.8 (G61): Weg-Variablen setzen, BEVOR das Skript losläuft (sonst nimmt es an der Sprungstelle falsche Zweige)
@@ -50,10 +66,12 @@
     const vw = Object.assign({}, w.v);
     if (partyWeg && z < SETZT.kap3) { delete vw.ankunft; delete vw.kueche; delete vw.balkon; delete vw.besucht; delete vw.tanz; delete vw.mittanzen; delete vw.punkte; delete vw.afterpartyStory; }
     setze(vw);
+    if (extra) setze(extra);   // 30.11.: Zusatzwerte der Liste „Neu geändert“ (nach den Weg-Werten)
     if (partyWeg && z > SETZT.mama) V.mama = true;   // Patrick 26.11.: Mama kam schon vor dem Haus – nach dem Sprung nicht nochmal in der Küche
     // typ / lynn nur, wenn das Skript sie an dieser Stelle schon gesetzt hätte
     if (z > SETZT[w.typ]) V.typ = w.typ; else if (partyWeg && z > SETZT.party) V.typ = 'party';
     if (w.lynn === 'gm' && z > SETZT.lynn_gm) V.lynn = 'gm'; else if (w.lynn && z > SETZT.lynn_geschaut) V.lynn = 'geschaut';
+    if (extra && extra.lynn != null) V.lynn = extra.lynn;
     // Uhr
     let uhr = (absName.match(/(\d{1,2}:\d{2})/) || [])[1] || KAPUHR[kapId];
     if (kapId === 'K4') uhr = partyWeg ? 'Sa 01:00' : '23:40';
@@ -75,6 +93,8 @@
   const panel = document.createElement('div'); panel.id = 'sprungmenue';
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   panel.innerHTML = `<div class="kopf"><b>Springen</b><span>Testversion</span><button type="button" class="neu">↺ Szene neu starten</button><button type="button" class="zu" aria-label="Schließen">✕</button></div>
+    <div class="titel1">★ Neu geändert <small>(Story-Fixes 30.11. – Szene tippen, springt mit passendem Weg)</small></div>
+    <div class="neu-liste">${NEU.map(([t, l, w, x], i) => `<button type="button" data-neu="${i}"><b>${esc(t)}</b><i>${esc(w)} · ${l}</i></button>`).join('')}</div>
     <div class="titel1">1 · Weg starten <small>(springt sofort an den Anfang des Wegs)</small></div>
     <div class="wegstart">${Object.entries(WEGE).map(([w, d]) => `<button type="button" data-start="${esc(w)}"><b>▶ ${esc(w)}</b><i>${esc(d.info)}</i></button>`).join('')}</div>
     <div class="titel1">2 · Oder Szene wählen <small>– gespielt als Weg:</small></div>
@@ -95,6 +115,7 @@
     if (b.classList.contains('zu')) panel.classList.remove('an');
     else if (b.classList.contains('neu')) { if (window.Ton) Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
     else if (b.dataset.tab) { tabNr = +b.dataset.tab; try { localStorage.setItem('dvw-sprung-tab', tabNr); } catch (x) { } tabsZeigen(); }
+    else if (b.dataset.neu) { const [t, l, w, x] = NEU[+b.dataset.neu]; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (e) { } wegeZeigen(); const k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', null, x); }
     else if (b.dataset.start) { const w = b.dataset.start; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (x) { } wegeZeigen(); const l = WEGE[w].start, k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', WEGE[w].uhr); }
     else if (b.dataset.weg) { wegWahl = b.dataset.weg; try { localStorage.setItem('dvw-sprung-weg', wegWahl); } catch (x) { } wegeZeigen(); }
     else if (b.dataset.l) springen(b.dataset.l, b.dataset.k, b.dataset.a || '');
