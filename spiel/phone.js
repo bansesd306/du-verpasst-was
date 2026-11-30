@@ -566,6 +566,7 @@ const Handy = (() => {
       let vorher = null, tag = null;
       if (!liste.length) box.insertAdjacentHTML('beforeend', '<div class="c-system">🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.</div>');
       liste.forEach(m => { const t = tagVon(m); if (t !== tag) { box.insertAdjacentHTML('beforeend', `<div class="c-tag"><span>${esc(t)}</span></div>`); tag = t; vorher = null; } box.appendChild(bubble(m, vorher)); vorher = m; });
+      box.querySelectorAll('.blase').forEach(b => b.style.animation = 'none');   // 30.11. (Philip, Video): wenn nach 400 ms .sofort wegfällt, startete die Blasen-Animation neu → Blase verschwand und sprang nach vorne
       zeige('chat'); box.scrollTop = box.scrollHeight;
     },
     lesenZuListe() { renderListe(); zeige('liste'); },
