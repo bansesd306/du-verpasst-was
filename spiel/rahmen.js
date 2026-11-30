@@ -303,7 +303,14 @@ const Rahmen = (() => {
     }
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
-    return new Promise(r => { knopf.onclick = ev => { ev.stopPropagation(); bw.classList.remove('bilanz-an'); [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; }); r(); }; });
+    // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
+    return new Promise(r => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null;
+      const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
+      const fertig = () => { if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
+        bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
+        r(); if (dk) { void dk.offsetWidth; dk.style.transition = 'opacity 1.4s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1500); } };
+      if (reduziert) return fertig();
+      sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
   }
   function abzeichen(modus, nurText) {
     if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(clearTimeout); plaene = pl; return; }
@@ -492,6 +499,8 @@ const Rahmen = (() => {
       const liste = $('g-liste'); liste.innerHTML = '';
       const gAntwort = await new Promise(r => [1, 2, 3].forEach(i => { const b = document.createElement('button'); b.className = 'knopf'; b.type = 'button'; const txt = T('gefuehl_' + i, '[Antwort ' + i + ' – offen]'); b.textContent = txt; b.onclick = ev => { ev.stopPropagation(); r({ i, txt }); }; liste.appendChild(b); }) || zeige('s-gefuehl'));
       if (gAntwort) { S().gefuehle = S().gefuehle || []; S().gefuehle.push({ ende: name, nr: gAntwort.i, text: gAntwort.txt, t: new Date().toISOString() }); sichern(); if (window.Protokoll) try { Protokoll.log('gefuehl', name + ': ' + gAntwort.txt); } catch (e) { } }
+      // Philip 29.11. nachts: Frage erst ganz ausblenden, dann die Endkarte (vorher lagen beide Texte kurz übereinander)
+      zeige(null); if (!reduziert) await new Promise(r => plan(r, 800));
       endeKarte(name, .9);
       await new Promise(r => weiterWarter = r);
       if (nachKarte) { zeige(null); await nachKarte(); }

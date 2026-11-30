@@ -4482,6 +4482,9 @@ Aufgabe 1.
 @bild N25B weich
 @ton! stift
 Blau.
+# Philip 29.11. nachts (B29): er schreibt jetzt – Stift in der Hand, Schreibton nur hier
+@bild N25Sa weich
+@ton PR3_stift 3s
 # ⚑6 (Philip 29.11.): im Fall heißt die Person L – wer den Verschreiber noch nicht hatte, tippt hier „Lynn“ und löscht es wieder
 @wenn !vertippt
   „Lynn könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫ynn
@@ -4499,7 +4502,7 @@ Blau.
   … !2
   ~ Das liegt da vorne. Aus.
   … !2
-  @bild N25B weich
+  @bild N25Sa weich
   ~ … Wo war ich?
   @schema 5
 @ende
@@ -4557,7 +4560,8 @@ Senner: „Noch zehn Minuten.“
   # V8.9 (Philip): gute Stufe – alles fertig
   Fall drei. Fertig.
   # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
-  @bild N25S weich
+  # Philip 29.11. nachts: Raum bleibt leer (N25LS = N25L mit schreibender Hand), kein volles Bild mehr nach „Noch zehn Minuten“
+  @bild N25LS weich
   @ton PR3_stift 2.5s
   ~ Ich les noch mal drüber.
   … !2
@@ -4586,7 +4590,8 @@ Senner: „Noch zehn Minuten.“
   … !1.5
   ~ Bei eins und zwei steht wenigstens was.
   # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
-  @bild N25S weich
+  # Philip 29.11. nachts: Raum bleibt leer (N25LS), kein volles Bild mehr nach „Noch zehn Minuten“
+  @bild N25LS weich
   @ton PR3_stift 1.1s
   … !1
   ~ Zehn Minuten.

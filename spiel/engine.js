@@ -229,6 +229,13 @@ const Spiel = (() => {
     blickZu();
   }, true);
   B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  // Philip 29.11. nachts: beim Jonas-Anruf auch die grünen/roten Knöpfe im Handy antippbar (lösen „Rangehen.“/„Ablehnen.“ aus)
+  document.addEventListener('click', ev => {
+    const k = ev.target && ev.target.closest && ev.target.closest('.a-gruen, .a-rot'); if (!k) return;
+    const wort = k.classList.contains('a-gruen') ? 'Rangehen' : 'Ablehnen';
+    const b = [...document.querySelectorAll('#wahl button')].find(x => x.textContent.includes(wort));
+    if (b) { ev.stopPropagation(); ev.preventDefault(); b.click(); }
+  }, true);
   let blickDruck = null;
   B.addEventListener('pointermove', e => { const d = feedDruck; if (!d) return; e.stopPropagation(); const dy = e.clientY - d.y; d.y = e.clientY; if (Math.abs(e.clientY - d.y0) > 8) d.zug = true; if (d.zug) Handy.feedZiehen(dy); }, true);
   B.addEventListener('pointerup', e => { const d = feedDruck; feedDruck = null; if (!d) return; e.stopPropagation(); if (!d.zug && d.weiter) aufTippen({ target: B, type: 'tipp' }); }, true);
@@ -1394,7 +1401,7 @@ const Spiel = (() => {
   function neustart(label, vorab) {
     gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
-    Ton.outroAus(); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;
+    Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
       const ende = labels['PROLOG']; prog.slice(0, ende).forEach(p => { if (p.t === 'cmd' && ['setze', 'text', 'abzeichenliste', 'gruppe', 'verlauf'].includes(p.name)) befehl(p); });
       springe(label);

@@ -13,6 +13,7 @@ os.makedirs(VOR, exist_ok=True)
 
 def original(code):
     q = os.path.join(VOR, code + '.webp')
+    if code == 'N25Sa' and not os.path.exists(q): shutil.copy(os.path.join(VOR, 'N25S.webp'), q)
     if not os.path.exists(q): shutil.copy(os.path.join(IMG, code + '.webp'), q)
     return Image.open(q).convert('RGB')
 
@@ -20,7 +21,8 @@ def speichern(im, code):
     im.save(os.path.join(IMG, code + '.webp'), quality=92, method=6)
 
 # Mittelpunkt der Uhr (Pixel im 1920er Bild) und Ziel-Uhrzeit
-UHREN = {'N25': ((1257.5, 186.0), (8, 58)), 'N25S': ((1256.5, 185.0), (10, 40)), 'N25L': ((1256.5, 184.0), (11, 50))}
+UHREN = {'N25': ((1257.5, 186.0), (8, 58)), 'N25S': ((1256.5, 185.0), (10, 40)), 'N25L': ((1256.5, 184.0), (11, 50)),
+         'N25Sa': ((1256.5, 185.0), (9, 4))}   # Philip 29.11. nachts: er schreibt schon bei „Lynn könnte …“ (Anfang der Prüfung)
 # alte Zeiger (10:10 + Sekundenzeiger auf 12): Winkel ab 12 Uhr im Uhrzeigersinn, Länge in px
 ALT = [(303, 23), (308, 23), (50, 37), (54, 37), (58, 37), (0, 37)]
 

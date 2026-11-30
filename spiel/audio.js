@@ -144,7 +144,7 @@ const Ton = (() => {
     if (def === 'pruefung') {
       const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop());
       let aktiv = true, q = null, t = null;
-      const schub = () => { if (!aktiv) return; const d = .5 + Math.random() * 2.4; q = quelle('PR3_stift', g, { ab: Math.random() * 3.2, dauer: d, vol: .2 + Math.random() * .08 }); t = setTimeout(() => { t = setTimeout(schub, 350 + Math.random() * (Math.random() < .3 ? 3800 : 1400)); }, d * 1000); };
+      const schub = () => { if (!aktiv) return; const d = .5 + Math.random() * 2.4; q = quelle('PR3_stift', g, { ab: Math.random() * 3.2, dauer: d, vol: .05 + Math.random() * .03, lp: 1500 }); t = setTimeout(() => { t = setTimeout(schub, 1500 + Math.random() * (Math.random() < .4 ? 6000 : 3000)); }, d * 1000); };   // Philip 29.11. nachts: die anderen schreiben nur noch leise und weit weg – sonst klingt es, als schreibe er selbst
       schub(); stops.push(() => { aktiv = false; clearTimeout(t); try { q && q.stop(); } catch (e) { } });
     }
     else if (def === 'lampe') stops.push(synthLampe(g));

@@ -267,6 +267,8 @@ const BILDER = {
   N38n: { datei: "img/N38n.webp", text: "Rückblende Seminar: Lynn ganz nah, Grinsen hinter den Fingern (V8)", stimmung: "traum", figur: true },
   N25L: { datei: "img/N25L.webp", text: "Prüfungsraum fast leer, noch zehn Minuten (V8)", stimmung: "pruefung" },
   N25S: { datei: "img/N25S.webp", text: "Prüfungsraum, er schreibt mit Lynns lila Stift (Gemini 28.11., B29)", stimmung: "pruefung" },
+  N25Sa: { datei: "img/N25Sa.webp", text: "wie N25S, Uhr 9:04 – er schreibt ab „Lynn könnte …“ (Philip 29.11. nachts)", stimmung: "pruefung" },
+  N25LS: { datei: "img/N25LS.webp", text: "Prüfungsraum fast leer (N25L) mit schreibender Hand aus N25S (Philip 29.11. nachts)", stimmung: "pruefung" },
   N25B: { datei: "img/N25B.webp", text: "Nah: Blatt, Lynns Stift, blaue Mine (V8)", stimmung: "pruefung" },
   N25V: { datei: "img/N25V.webp", text: "Gang vor dem Prüfungsraum, Leute mit Karteikarten (V8)", stimmung: "pruefung" },
   LD1:  { datei: "img/LD1.webp", text: "Lynn-Ende: Lynn gegenüber im Restaurant, Kleid (V8)", stimmung: "restaurant", figur: true },
