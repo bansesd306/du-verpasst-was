@@ -29,8 +29,10 @@
   panel.querySelector('.pm-zu').onclick = zu;
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('an')) zu(); });
   function setze(k, an) { Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
-  panel.querySelector('.pm-fass').addEventListener('click', ev => { const f = ev.target.dataset.f; if (!f) return;
-    schaltbar.forEach(x => { const an = !!FASSUNG[f](x); panel.querySelector(`.pm-z[data-k="${x.k}"] input`).checked = an; if (Probe.an(x.k) !== an) Probe.setze(x.k, an); }); Rahmen.probeKnoepfe(); beschrifte(); });
+  panel.querySelector('.pm-fass').addEventListener('click', ev => { if (ev.target.dataset.f) fassung(ev.target.dataset.f); });
+  function fassung(f) {
+    schaltbar.forEach(x => { const an = !!FASSUNG[f](x); panel.querySelector(`.pm-z[data-k="${x.k}"] input`).checked = an; if (Probe.an(x.k) !== an) Probe.setze(x.k, an); }); Rahmen.probeKnoepfe(); beschrifte();
+  }
   panel.addEventListener('change', e => { const z = e.target.matches('input') && e.target.closest('.pm-z'); if (z) setze(z.dataset.k, e.target.checked); });
   // ---------------- Entscheidungen ----------------
   const MERK = 'duverpasstwas_entscheidung', stand = panel.querySelector('.pm-stand'), notiz = panel.querySelector('.pm-notiz');
@@ -152,17 +154,19 @@
     const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
     if (!x) {
       const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
-      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zwölf stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zwölf stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende"${ja ? '' : ' class="haupt"'}>Zurück ins Spiel</button>${ja ? '<button type="button" data-r="meine" class="haupt">Mit meiner Auswahl spielen</button>' : ''}</nav></div>`;
     } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
     else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
   }
-  const schau = () => { Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
-  function weiter() { vergleichEnde(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
+  const gibZurueck = () => { if (rund && rund.geliehen) { setze(rund.geliehen, false); const z = panel.querySelector(`.pm-z[data-k="${rund.geliehen}"] input`); if (z) z.checked = false; delete rund.geliehen; } };   // war der Punkt ausgeschaltet, ist er nur für die Vorführung an
+  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
   const TUN = {
     schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
     vorher() { if (rund.war === undefined) { rund.war = Probe.an(ding().k); setze(ding().k, false); } schau(); }, neu() { vergleichEnde(); setze(ding().k, true); schau(); },
-    ende() { vergleichEnde(); rund = null; rundZeigen(); Rahmen.menue(); },
+    meine() { fassung('ich'); TUN.ende(); },
+    ende() { vergleichEnde(); gibZurueck(); rund = null; rundZeigen(); Rahmen.menue(); },
   };
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
