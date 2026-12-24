@@ -131,6 +131,7 @@
 #probemenue button:hover{border-color:#7fb0ff}
 #probemenue :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
 .pm-info{margin:12px 0 4px;color:#a9b5cf}
+.pm-fass{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #1d273b}.pm-fass b{flex:1 0 100%}#probemenue .pm-fass button[aria-pressed="true"]{background:#ff9a3c;border-color:#ff9a3c;color:#1b1006}#probemenue .pm-fass button:disabled{opacity:.42;cursor:default}
 #probemenue h3{margin:20px 0 2px;font:700 15px/1.3 system-ui,sans-serif;color:#ffb469}
 .pm-z{padding:14px 0;border-bottom:1px solid #1d273b}.pm-o{display:flex;align-items:center;gap:14px}
 .pm-e{display:flex;gap:8px;margin:10px 0 0 58px}.pm-fest .pm-e{margin-left:0}

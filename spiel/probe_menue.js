@@ -11,31 +11,36 @@
   const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
-  panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+  panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <div class="pm-fass" role="group" aria-label="So spielt das Spiel gerade"><b>So spielt es gerade:</b><button type="button" data-f="aus">Wie bisher</button><button type="button" data-f="rat">Mit den empfohlenen</button><button type="button" data-f="alles">Mit allem</button><button type="button" data-f="ich">Mit meiner Auswahl</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
   const halt = e => e.stopPropagation();
   [knopf, panel].forEach(el => ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)));
-  const alle = panel.querySelector('.pm-alle'), beschrifte = () => { alle.textContent = Probe.LISTE.some(x => Probe.an(x.k)) ? 'Alles aus' : 'Alles an'; };
+  let e = {};
+  // Vier fertige Fassungen auf einen Tipp. „Mit meiner Auswahl“ ist das Spiel, wie es mit Philips „Nehmen“ gebaut würde.
+  const schaltbar = Probe.LISTE.filter(x => !x.bild), FASSUNG = { aus: () => false, rat: x => x.rat && x.art !== 'Inhalt', alles: () => true, ich: x => (e[x.k] || {}).w === 'ja' };
+  const beschrifte = () => { const meine = schaltbar.some(FASSUNG.ich); let schon = false;   // gleichen sich zwei Fassungen, ist nur eine markiert
+    ['ich', 'aus', 'rat', 'alles'].forEach(f => { const b = panel.querySelector(`[data-f="${f}"]`), jetzt = !schon && (f !== 'ich' || meine) && schaltbar.every(x => Probe.an(x.k) === !!FASSUNG[f](x)); schon = schon || jetzt; b.setAttribute('aria-pressed', String(jetzt)); if (f === 'ich') b.disabled = !meine; }); };
   const zu = () => { panel.classList.remove('an'); knopf.focus({ preventScroll: true }); };
-  beschrifte();
   knopf.onclick = () => panel.classList.toggle('an');
   panel.querySelector('.pm-zu').onclick = zu;
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('an')) zu(); });
   function setze(k, an) { Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
-  alle.onclick = () => { const an = alle.textContent === 'Alles an'; panel.querySelectorAll('.pm-z:not(.pm-fest)').forEach(z => { z.querySelector('input').checked = an; setze(z.dataset.k, an); }); };
+  panel.querySelector('.pm-fass').addEventListener('click', ev => { const f = ev.target.dataset.f; if (!f) return;
+    schaltbar.forEach(x => { const an = !!FASSUNG[f](x); panel.querySelector(`.pm-z[data-k="${x.k}"] input`).checked = an; if (Probe.an(x.k) !== an) Probe.setze(x.k, an); }); Rahmen.probeKnoepfe(); beschrifte(); });
   panel.addEventListener('change', e => { const z = e.target.matches('input') && e.target.closest('.pm-z'); if (z) setze(z.dataset.k, e.target.checked); });
   // ---------------- Entscheidungen ----------------
   const MERK = 'duverpasstwas_entscheidung', stand = panel.querySelector('.pm-stand'), notiz = panel.querySelector('.pm-notiz');
-  let e = {}, db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
+  let db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
   const jaKnopf = panel.querySelector('.pm-ja'); let eben = null;   // eben = gerade gemeinsam genommene Kürzel, solange „Rückgängig“ möglich ist
   const merke = () => { try { localStorage.setItem(MERK, JSON.stringify(e)); } catch (x) { } };
   function zeige(hinweis) {
     panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
     if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
-    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
+    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : ''); beschrifte();
   }
   async function schicke() {   // alles, was noch nicht in der Datenbank steht, nacheinander
     if (laeuft) return; laeuft = true; let ok = true;
