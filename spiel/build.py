@@ -118,5 +118,7 @@ Spiel.init();
 import os
 if os.environ.get('ABGABE') == '1':   # V8.8 (G53): öffentliche Fassung ohne Stoppuhr, Sprungmenü, Protokoll
     assert 'const TESTMODUS = true;' in html; html = html.replace('const TESTMODUS = true;', 'const TESTMODUS = false;')
+else:   # Test-Link (claude.ai-Artefakt): Beschreibung für die Suche in der eigenen Artefakt-Liste
+    html = html.replace('<title>Du verpasst was.</title>', '<title>Du verpasst was.</title>\n<meta name="claude:search" content="Testfassung von „Du verpasst was.“, einer deutschen Visual Novel über FoMO: Freitagabend lernen oder zur Party, mit Handy-Chats, Entscheidungen, Ton und mehreren Enden. Dunkle, gemalte Szenen im Querformat, zum Durchtippen am Handy oder Laptop.">', 1)
 (H / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 print('ok', len(html))
