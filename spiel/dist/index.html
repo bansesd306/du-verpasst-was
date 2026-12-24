@@ -15,7 +15,9 @@
 @font-face{font-family:'Patrick Hand';src:url(fonts/hand.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Patrick Hand';src:url(fonts/hand-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+/* 24.12.: overscroll – nach unten bzw. seitlich wischen lädt am Handy nicht mehr die Seite neu / blättert zurück; langes Drücken öffnet kein Bildmenü */
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 #rahmen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
 #buehne{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;outline:2400px solid #000}   /* ⚑11 (Philip 29.11.): schwarzer Rand außen um die Bühne – am Handy blitzten neben dem Schwarzbild dünne Linien vom letzten Bild durch */
 
@@ -7445,8 +7447,10 @@ const Ton = (() => {
   let musik = null, liedNode = null, introNode = null, outroNode = null, gesperrt = false, outroNr = 0, musikNr = 0, liedNr = 0;
 
   let analyser = null, fftDaten = null, pegelSchnitt = 0; const gemerkt = {}; let introSoll = false;
+  let schlaeft = false;
+  function wach() { if (ctx.state === 'suspended' && !schlaeft) ctx.resume().catch(() => { }); }
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { wach(); return; }
     // iPhone: ohne das schweigt Web Audio, wenn der Stumm-Schalter an ist (Safari 16.4+)
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
@@ -7462,10 +7466,9 @@ const Ton = (() => {
     const namen = Object.keys(TOENE).filter(k => eintrag(k).datei && !SPAET_MUSIK.test(k)).sort((a, b) => (b === 'muffled_party') - (a === 'muffled_party') || (b === 'Outro') - (a === 'Outro'));
     let i = 0; const naechste = () => { if (i >= namen.length) return; lade(namen[i++], true).then(naechste); };
     for (let k = 0; k < 3; k++) naechste();
-    // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter
-    document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); });
+    // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter (24.12.: ausgelöst von engine.js sichtWechsel, auch beim Drehen ins Hochformat) → schlaf()
     // 24.12.: Nach Anruf, Wecker oder Siri steht der Ton am iPhone auf „interrupted“ (nicht „suspended“) und kommt nicht immer von selbst zurück → beim nächsten Tippen wieder an
-    const wecke = () => { if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) ctx.resume().catch(() => { }); };
+    const wecke = () => { if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden && !schlaeft) ctx.resume().catch(() => { }); };
     ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wecke, { capture: true, passive: true }));
   }
   function eintrag(k) { const e = TOENE[k]; return typeof e === 'string' ? { datei: e } : (e || {}); }
@@ -7602,7 +7605,7 @@ const Ton = (() => {
   }
   function loopEcht(name, an) {
     if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+    wach();
     if (an && loops[name]) return;
     if (loops[name]) { loops[name](); delete loops[name]; }
     if (!an || gesperrt) return;
@@ -7631,7 +7634,7 @@ const Ton = (() => {
   };
   function stelle(art, langsam) {
     if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+    wach();
     const p = STUFEN[art] || STUFEN.laut; const t = now();
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
     musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setTargetAtTime(p[1], t, .3);
@@ -7733,6 +7736,7 @@ const Ton = (() => {
     },
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
+    schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
     loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
@@ -7761,7 +7765,7 @@ const Ton = (() => {
     },
     stille() { if (!ctx) return; stilleNr++; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
-    klangZurueck() { gesperrt = false; if (!ctx) return; if (ctx.state === 'suspended') ctx.resume().catch(() => { }); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
+    klangZurueck() { gesperrt = false; if (!ctx) return; wach(); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
     ausklingen(sek = 5) {
       if (!ctx) return; const t = now(); const nr = ++ausklingNr;
@@ -7977,7 +7981,7 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    return new Promise(r => setTimeout(r, ms * (Spiel.schnell ? .15 : 1)))
+    return Spiel.sichtWarte(ms * (Spiel.schnell ? .15 : 1))
       .then(() => Spiel.pause())
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
@@ -8237,10 +8241,10 @@ const Handy = (() => {
         const k = Math.floor(Math.random() * (A.length - 8)); const n = Math.min(zeichen.length - i, A.length - k);
         const ab = Math.max(0, A[k] - .03); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
         tippKnoten = Ton.tippLauf(ab, A[k + n - 1] - ab + .16);
-        const t0 = performance.now();
+        const t0 = Spiel.sichtZeit();
         for (let j = 0; j < n; j++) {
-          const soll = (A[k + j] - ab) * 1000; const ist = performance.now() - t0;
-          if (soll > ist) await new Promise(r => setTimeout(r, soll - ist));
+          const soll = (A[k + j] - ab) * 1000; const ist = Spiel.sichtZeit() - t0;
+          if (soll > ist) await Spiel.sichtWarte(soll - ist); else await Spiel.sichtbar();
           if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
           s += zeichen[i + j]; taste(zeichen[i + j]); eingabe(s);
         }
@@ -9474,8 +9478,21 @@ const Spiel = (() => {
   const hochkant = matchMedia('(orientation:portrait)');
   const unsichtbar = () => document.hidden || hochkant.matches;
   const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
+  const sichtbar = async () => { while (unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
+  // Uhr in ms, die stehen bleibt, solange man das Spiel nicht sieht. Vorher galt eine Pause nach dem App-Wechsel als abgelaufen:
+  // ein Text, der 3 s stehen soll, war dann beim Zurückkommen sofort weg.
+  let verdecktSeit = unsichtbar() ? performance.now() : 0, verdecktSumme = 0;
+  const sichtZeit = () => (verdecktSeit || performance.now()) - verdecktSumme;
+  function sichtWechsel() {
+    const weg = unsichtbar();
+    if (weg && !verdecktSeit) verdecktSeit = performance.now(); else if (!weg && verdecktSeit) { verdecktSumme += performance.now() - verdecktSeit; verdecktSeit = 0; }
+    Ton.schlaf(weg);
+    if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
+  }
+  document.addEventListener('visibilitychange', sichtWechsel); hochkant.addEventListener('change', sichtWechsel);
+  async function sichtWarte(ms) { const bis = sichtZeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await sichtbar(); rest = bis - sichtZeit(); } while (rest > 4); }
   let vz = 0;
-  function warte(sek) { vz += sek; const g = gen; return new Promise(r => setTimeout(r, sek * 1000 * (schnell ? .08 : 1))).then(pause).then(() => pruef(g)); }
+  function warte(sek) { vz += sek; const g = gen; return sichtWarte(sek * 1000 * (schnell ? .08 : 1)).then(pause).then(() => pruef(g)); }
   function tipp() {
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
@@ -10081,7 +10098,7 @@ const Spiel = (() => {
   async function shutdown() {
     const g = gen;
     // V8.9 (Patrick 24.11.): erst der ganze Woosh mit steigendem Piepen, am Ende schwarz und Stille (kein Piepen mehr danach)
-    if (aufbauEnde && !schnell) { const rest = (aufbauEnde - performance.now()) / 1000; if (rest > 0 && rest < 10) await new Promise(r => setTimeout(r, rest * 1000)); pruef(g); }
+    if (aufbauEnde && !schnell) { const rest = aufbauEnde - sichtZeit(); if (rest > 0 && rest < 10000) await sichtWarte(rest); pruef(g); }
     const mitPiep = !aufbauEnde; aufbauEnde = 0;
     Handy.zu(); party(false); Ton.stille(); Ton.sperre(true); $('#tunnel').style.opacity = 0;
     $('#schwarz').classList.add('an'); zeigeTextbox(false); Ton.sperre(false); if (mitPiep) Ton.spiele('tinnitus');
@@ -10129,7 +10146,7 @@ const Spiel = (() => {
     aktBild = { code: 'film', stimmung: 'strasse', el: neu };
     const g = gen;
     // Startet das Video nicht (Stromsparmodus am iPhone, Ladefehler, Hänger): nach 5 s ohne Film weiter statt 14 s stehen
-    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); setTimeout(() => r(false), 5000); })]);
+    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); sichtWarte(5000).then(() => r(false)); })]);
     pruef(g);
     const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
     if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
@@ -10141,12 +10158,14 @@ const Spiel = (() => {
     const schritte = (typeof FILM_SCHRITTE !== 'undefined' && FILM_SCHRITTE[name]) || []; let nS = 0; const toene = [];
     const ende = FILM_ENDE[name] || Infinity;
     await new Promise(r => {
-      let fertig = false; const aus = () => { if (fertig) return; fertig = true; clearTimeout(t); r(); };
-      const t = setTimeout(aus, 14000); v.onended = aus; v.onerror = aus;
+      let fertig = false; const aus = () => { if (fertig) return; fertig = true; r(); };
+      sichtWarte(14000).then(aus); v.onended = aus; v.onerror = aus;
       tippWarter = () => { if (v.currentTime > 1.5) aus(); };
       const bild = () => {
         if (fertig) return; if (!v.isConnected || g !== gen) return aus();
         const z = v.currentTime;
+        if (unsichtbar()) v.pause(); else if (v.paused && !v.ended) v.play().catch(() => { });   // gedreht oder App gewechselt: Film hält an und läuft danach weiter
+        if (v.paused && !v.ended) return void requestAnimationFrame(bild);
         while (nS < schritte.length && z >= schritte[nS][0] - .25) { const [zt, vol] = schritte[nS]; const q = v.paused ? null : Ton.filmSchritt(nS, zt - z, vol); if (q) toene.push(q); nS++; }
         if (z >= ende) { v.pause(); return aus(); }
         if (ende === Infinity) { const rest = v.duration - z; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); }   // Ende weich: Kamerafahrt bremst ab statt hart zu stehen
@@ -10508,7 +10527,7 @@ const Spiel = (() => {
         if (n === 'bzzz' && !o.phantom) bzzzMs = performance.now();
         if (n === 'wecker' || n === 'PR3_stift') o.merke = true;   // V8.9: der Haken beendet den Stift   // V8.9: Wecker hört auf, wenn er „Schlummern“ drückt
         const d = n === 'bzzz' ? bzzz(o) : Ton.spiele(n, o);
-        if (n === 'aufbau_shutdown') aufbauEnde = performance.now() + (d || 8) * 1000;
+        if (n === 'aufbau_shutdown') aufbauEnde = sichtZeit() + (d || 8) * 1000;
         if (ins.name === 'ton!' && schnell) vz += (d || 0) + .8;
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
@@ -10929,6 +10948,7 @@ const Spiel = (() => {
     const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
     B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
   }
+  addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
   window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();
   if (window.visualViewport) visualViewport.addEventListener('resize', passe);
 
@@ -11014,7 +11034,7 @@ const Spiel = (() => {
   }
 
   return {
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };

@@ -18,8 +18,10 @@ const Ton = (() => {
   let musik = null, liedNode = null, introNode = null, outroNode = null, gesperrt = false, outroNr = 0, musikNr = 0, liedNr = 0;
 
   let analyser = null, fftDaten = null, pegelSchnitt = 0; const gemerkt = {}; let introSoll = false;
+  let schlaeft = false;
+  function wach() { if (ctx.state === 'suspended' && !schlaeft) ctx.resume().catch(() => { }); }
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { wach(); return; }
     // iPhone: ohne das schweigt Web Audio, wenn der Stumm-Schalter an ist (Safari 16.4+)
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
@@ -35,10 +37,9 @@ const Ton = (() => {
     const namen = Object.keys(TOENE).filter(k => eintrag(k).datei && !SPAET_MUSIK.test(k)).sort((a, b) => (b === 'muffled_party') - (a === 'muffled_party') || (b === 'Outro') - (a === 'Outro'));
     let i = 0; const naechste = () => { if (i >= namen.length) return; lade(namen[i++], true).then(naechste); };
     for (let k = 0; k < 3; k++) naechste();
-    // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter
-    document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); });
+    // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter (24.12.: ausgelöst von engine.js sichtWechsel, auch beim Drehen ins Hochformat) → schlaf()
     // 24.12.: Nach Anruf, Wecker oder Siri steht der Ton am iPhone auf „interrupted“ (nicht „suspended“) und kommt nicht immer von selbst zurück → beim nächsten Tippen wieder an
-    const wecke = () => { if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) ctx.resume().catch(() => { }); };
+    const wecke = () => { if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden && !schlaeft) ctx.resume().catch(() => { }); };
     ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wecke, { capture: true, passive: true }));
   }
   function eintrag(k) { const e = TOENE[k]; return typeof e === 'string' ? { datei: e } : (e || {}); }
@@ -175,7 +176,7 @@ const Ton = (() => {
   }
   function loopEcht(name, an) {
     if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+    wach();
     if (an && loops[name]) return;
     if (loops[name]) { loops[name](); delete loops[name]; }
     if (!an || gesperrt) return;
@@ -204,7 +205,7 @@ const Ton = (() => {
   };
   function stelle(art, langsam) {
     if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(() => { });
+    wach();
     const p = STUFEN[art] || STUFEN.laut; const t = now();
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
     musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setTargetAtTime(p[1], t, .3);
@@ -306,6 +307,7 @@ const Ton = (() => {
     },
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
+    schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
     loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
@@ -334,7 +336,7 @@ const Ton = (() => {
     },
     stille() { if (!ctx) return; stilleNr++; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
-    klangZurueck() { gesperrt = false; if (!ctx) return; if (ctx.state === 'suspended') ctx.resume().catch(() => { }); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
+    klangZurueck() { gesperrt = false; if (!ctx) return; wach(); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
     ausklingen(sek = 5) {
       if (!ctx) return; const t = now(); const nr = ++ausklingNr;

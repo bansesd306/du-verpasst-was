@@ -142,8 +142,21 @@ const Spiel = (() => {
   const hochkant = matchMedia('(orientation:portrait)');
   const unsichtbar = () => document.hidden || hochkant.matches;
   const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
+  const sichtbar = async () => { while (unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
+  // Uhr in ms, die stehen bleibt, solange man das Spiel nicht sieht. Vorher galt eine Pause nach dem App-Wechsel als abgelaufen:
+  // ein Text, der 3 s stehen soll, war dann beim Zurückkommen sofort weg.
+  let verdecktSeit = unsichtbar() ? performance.now() : 0, verdecktSumme = 0;
+  const sichtZeit = () => (verdecktSeit || performance.now()) - verdecktSumme;
+  function sichtWechsel() {
+    const weg = unsichtbar();
+    if (weg && !verdecktSeit) verdecktSeit = performance.now(); else if (!weg && verdecktSeit) { verdecktSumme += performance.now() - verdecktSeit; verdecktSeit = 0; }
+    Ton.schlaf(weg);
+    if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
+  }
+  document.addEventListener('visibilitychange', sichtWechsel); hochkant.addEventListener('change', sichtWechsel);
+  async function sichtWarte(ms) { const bis = sichtZeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await sichtbar(); rest = bis - sichtZeit(); } while (rest > 4); }
   let vz = 0;
-  function warte(sek) { vz += sek; const g = gen; return new Promise(r => setTimeout(r, sek * 1000 * (schnell ? .08 : 1))).then(pause).then(() => pruef(g)); }
+  function warte(sek) { vz += sek; const g = gen; return sichtWarte(sek * 1000 * (schnell ? .08 : 1)).then(pause).then(() => pruef(g)); }
   function tipp() {
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
@@ -749,7 +762,7 @@ const Spiel = (() => {
   async function shutdown() {
     const g = gen;
     // V8.9 (Patrick 24.11.): erst der ganze Woosh mit steigendem Piepen, am Ende schwarz und Stille (kein Piepen mehr danach)
-    if (aufbauEnde && !schnell) { const rest = (aufbauEnde - performance.now()) / 1000; if (rest > 0 && rest < 10) await new Promise(r => setTimeout(r, rest * 1000)); pruef(g); }
+    if (aufbauEnde && !schnell) { const rest = aufbauEnde - sichtZeit(); if (rest > 0 && rest < 10000) await sichtWarte(rest); pruef(g); }
     const mitPiep = !aufbauEnde; aufbauEnde = 0;
     Handy.zu(); party(false); Ton.stille(); Ton.sperre(true); $('#tunnel').style.opacity = 0;
     $('#schwarz').classList.add('an'); zeigeTextbox(false); Ton.sperre(false); if (mitPiep) Ton.spiele('tinnitus');
@@ -797,7 +810,7 @@ const Spiel = (() => {
     aktBild = { code: 'film', stimmung: 'strasse', el: neu };
     const g = gen;
     // Startet das Video nicht (Stromsparmodus am iPhone, Ladefehler, Hänger): nach 5 s ohne Film weiter statt 14 s stehen
-    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); setTimeout(() => r(false), 5000); })]);
+    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); sichtWarte(5000).then(() => r(false)); })]);
     pruef(g);
     const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
     if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
@@ -809,12 +822,14 @@ const Spiel = (() => {
     const schritte = (typeof FILM_SCHRITTE !== 'undefined' && FILM_SCHRITTE[name]) || []; let nS = 0; const toene = [];
     const ende = FILM_ENDE[name] || Infinity;
     await new Promise(r => {
-      let fertig = false; const aus = () => { if (fertig) return; fertig = true; clearTimeout(t); r(); };
-      const t = setTimeout(aus, 14000); v.onended = aus; v.onerror = aus;
+      let fertig = false; const aus = () => { if (fertig) return; fertig = true; r(); };
+      sichtWarte(14000).then(aus); v.onended = aus; v.onerror = aus;
       tippWarter = () => { if (v.currentTime > 1.5) aus(); };
       const bild = () => {
         if (fertig) return; if (!v.isConnected || g !== gen) return aus();
         const z = v.currentTime;
+        if (unsichtbar()) v.pause(); else if (v.paused && !v.ended) v.play().catch(() => { });   // gedreht oder App gewechselt: Film hält an und läuft danach weiter
+        if (v.paused && !v.ended) return void requestAnimationFrame(bild);
         while (nS < schritte.length && z >= schritte[nS][0] - .25) { const [zt, vol] = schritte[nS]; const q = v.paused ? null : Ton.filmSchritt(nS, zt - z, vol); if (q) toene.push(q); nS++; }
         if (z >= ende) { v.pause(); return aus(); }
         if (ende === Infinity) { const rest = v.duration - z; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); }   // Ende weich: Kamerafahrt bremst ab statt hart zu stehen
@@ -1176,7 +1191,7 @@ const Spiel = (() => {
         if (n === 'bzzz' && !o.phantom) bzzzMs = performance.now();
         if (n === 'wecker' || n === 'PR3_stift') o.merke = true;   // V8.9: der Haken beendet den Stift   // V8.9: Wecker hört auf, wenn er „Schlummern“ drückt
         const d = n === 'bzzz' ? bzzz(o) : Ton.spiele(n, o);
-        if (n === 'aufbau_shutdown') aufbauEnde = performance.now() + (d || 8) * 1000;
+        if (n === 'aufbau_shutdown') aufbauEnde = sichtZeit() + (d || 8) * 1000;
         if (ins.name === 'ton!' && schnell) vz += (d || 0) + .8;
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
@@ -1597,6 +1612,7 @@ const Spiel = (() => {
     const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
     B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
   }
+  addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
   window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();
   if (window.visualViewport) visualViewport.addEventListener('resize', passe);
 
@@ -1682,7 +1698,7 @@ const Spiel = (() => {
   }
 
   return {
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };

@@ -124,7 +124,7 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    return new Promise(r => setTimeout(r, ms * (Spiel.schnell ? .15 : 1)))
+    return Spiel.sichtWarte(ms * (Spiel.schnell ? .15 : 1))
       .then(() => Spiel.pause())
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
@@ -384,10 +384,10 @@ const Handy = (() => {
         const k = Math.floor(Math.random() * (A.length - 8)); const n = Math.min(zeichen.length - i, A.length - k);
         const ab = Math.max(0, A[k] - .03); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
         tippKnoten = Ton.tippLauf(ab, A[k + n - 1] - ab + .16);
-        const t0 = performance.now();
+        const t0 = Spiel.sichtZeit();
         for (let j = 0; j < n; j++) {
-          const soll = (A[k + j] - ab) * 1000; const ist = performance.now() - t0;
-          if (soll > ist) await new Promise(r => setTimeout(r, soll - ist));
+          const soll = (A[k + j] - ab) * 1000; const ist = Spiel.sichtZeit() - t0;
+          if (soll > ist) await Spiel.sichtWarte(soll - ist); else await Spiel.sichtbar();
           if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
           s += zeichen[i + j]; taste(zeichen[i + j]); eingabe(s);
         }
