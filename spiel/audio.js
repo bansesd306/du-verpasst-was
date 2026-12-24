@@ -5,6 +5,16 @@
 const Ton = (() => {
   let motor = null;   // laufendes Vibrieren (siehe vibration)
   let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
+  // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
+  // Bis .85 geht der Ton unverändert durch, darüber wird er weich abgerundet statt abgeschnitten. Die Kurve deckt −2 … 2 ab, darum erst halbieren, dann verdoppeln.
+  function spitzenschutz() {
+    try {
+      const vor = ctx.createGain(), kurve = ctx.createWaveShaper(), nach = ctx.createGain(), N = 4097, AB = .85, c = new Float32Array(N);
+      for (let i = 0; i < N; i++) { const x = (i / (N - 1) * 2 - 1) * 2, b = Math.abs(x); c[i] = Math.sign(x) * (b <= AB ? b : AB + (1 - AB) * Math.tanh((b - AB) / (1 - AB))) / 2; }
+      vor.gain.value = .5; kurve.curve = c; nach.gain.value = 2;
+      vor.connect(kurve); kurve.connect(nach); nach.connect(ctx.destination); return vor;
+    } catch (e) { return ctx.destination; }
+  }
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
   const loops = {}, loopGain = {};
@@ -25,7 +35,7 @@ const Ton = (() => {
     // iPhone: ohne das schweigt Web Audio, wenn der Stumm-Schalter an ist (Safari 16.4+)
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0.9; master.connect(spitzenschutz());
     sfx = ctx.createGain(); sfx.connect(master);
     loopsBus = ctx.createGain(); loopsBus.connect(master);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;

@@ -7435,6 +7435,16 @@ const ZWISCHEN = {
 const Ton = (() => {
   let motor = null;   // laufendes Vibrieren (siehe vibration)
   let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
+  // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
+  // Bis .85 geht der Ton unverändert durch, darüber wird er weich abgerundet statt abgeschnitten. Die Kurve deckt −2 … 2 ab, darum erst halbieren, dann verdoppeln.
+  function spitzenschutz() {
+    try {
+      const vor = ctx.createGain(), kurve = ctx.createWaveShaper(), nach = ctx.createGain(), N = 4097, AB = .85, c = new Float32Array(N);
+      for (let i = 0; i < N; i++) { const x = (i / (N - 1) * 2 - 1) * 2, b = Math.abs(x); c[i] = Math.sign(x) * (b <= AB ? b : AB + (1 - AB) * Math.tanh((b - AB) / (1 - AB))) / 2; }
+      vor.gain.value = .5; kurve.curve = c; nach.gain.value = 2;
+      vor.connect(kurve); kurve.connect(nach); nach.connect(ctx.destination); return vor;
+    } catch (e) { return ctx.destination; }
+  }
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
   const loops = {}, loopGain = {};
@@ -7455,7 +7465,7 @@ const Ton = (() => {
     // iPhone: ohne das schweigt Web Audio, wenn der Stumm-Schalter an ist (Safari 16.4+)
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0.9; master.connect(spitzenschutz());
     sfx = ctx.createGain(); sfx.connect(master);
     loopsBus = ctx.createGain(); loopsBus.connect(master);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;
@@ -10558,7 +10568,7 @@ const Spiel = (() => {
         if (teile[1] === 'aus') { Ton.stoppe(teile[0], .3); break; }   // Übergänge Ü5 (30.11.): @ton NAME aus – gemerkten Ton (z. B. PR3_stift) beenden
         let n = teile[0]; const o = { leise: teile.includes('leise'), dumpf: teile.includes('dumpf') };
         if (teile.includes('fenster')) { o.lp = 1100; o.vol = .8; }
-        teile.forEach(x => { let m = x.match(/^ab(\d+(?:\.\d+)?)$/); if (m) o.ab = +m[1]; m = x.match(/^lp(\d+)$/); if (m) o.lp = +m[1]; m = x.match(/^vol(\d+(?:\.\d+)?)$/); if (m) o.vol = +m[1]; m = x.match(/^rate(\d+(?:\.\d+)?)$/); if (m) o.rate = +m[1]; m = x.match(/^(\d+(?:\.\d+)?)s$/); if (m) o.dauer = +m[1]; m = x.match(/^ein(\d+(?:\.\d+)?)$/); if (m) o.einblenden = +m[1]; m = x.match(/^aus(\d+(?:\.\d+)?)$/); if (m) o.ausblenden = +m[1]; });   // V8.9: ein4 = 4 s einblenden
+        teile.forEach(x => { let m = x.match(/^ab(\d*\.?\d+)$/); if (m) o.ab = +m[1]; m = x.match(/^lp(\d+)$/); if (m) o.lp = +m[1]; m = x.match(/^vol(\d*\.?\d+)$/); if (m) o.vol = +m[1]; m = x.match(/^rate(\d*\.?\d+)$/); if (m) o.rate = +m[1]; m = x.match(/^(\d*\.?\d+)s$/); if (m) o.dauer = +m[1]; m = x.match(/^ein(\d*\.?\d+)$/); if (m) o.einblenden = +m[1]; m = x.match(/^aus(\d*\.?\d+)$/); if (m) o.ausblenden = +m[1]; });   // V8.9: ein4 = 4 s einblenden   // N29: „vol.4“ ohne Null davor wurde nicht erkannt, der Herzschlag spielte deshalb in voller Lautstärke
         if (n === 'bzzz_dumpf') { n = 'bzzz'; o.dumpf = true; o.phantom = true; }
         if (n === 'bzzz_doppel') { n = 'bzzz'; setTimeout(() => bzzz(Object.assign({}, o, { leise: true })), 520); }
         if (n === 'bzzz' && !o.phantom) bzzzMs = performance.now();
