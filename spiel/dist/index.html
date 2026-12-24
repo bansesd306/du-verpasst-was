@@ -10946,6 +10946,17 @@ const Spiel = (() => {
     if (IPHONE && !fsGeht()) { toast('iPhone: Safari erlaubt kein Vollbild.<br>Quer halten, dann ist die Leiste fast weg.'); return; }
     if (fsEl()) { vollbildAbgewaehlt = true; vollbildAus(); } else { vollbildAbgewaehlt = false; vollbildAn(); }
   });
+  // 24.12.: Bildschirm wach halten. Handys dunkeln nach 15–30 s ohne Berührung ab; Szenen, die von selbst laufen (Filme, Prüfung, Stille nach der Party),
+  // sind länger. Gilt bis 3 Minuten nach dem letzten Tippen, danach darf das Handy wie gewohnt schlafen.
+  let wach = null, wachHolt = false, zuletztGetippt = 0;
+  async function wachBleiben() {
+    if (wach || wachHolt || document.hidden || !navigator.wakeLock) return; wachHolt = true;
+    try { const w = wach = await navigator.wakeLock.request('screen'); w.addEventListener('release', () => { if (wach === w) wach = null; }); } catch (e) { }
+    wachHolt = false;
+  }
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { zuletztGetippt = Date.now(); wachBleiben(); }, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && zuletztGetippt) { zuletztGetippt = Date.now(); wachBleiben(); } });
+  setInterval(() => { if (wach && Date.now() - zuletztGetippt > 180000) wach.release().catch(() => { }); }, 15000);
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(t => document.addEventListener(t, () => { vbIcon(); setTimeout(passe, 120); setTimeout(passe, 500); }));
   // jeder Tipp am Handy: zurück ins Vollbild (pointerup/touchend zählen als Nutzer-Geste)
   let vollbildAbgewaehlt = false;   // V8.8 (G67): wer es per Knopf beendet, wird nicht zurückgezwungen
