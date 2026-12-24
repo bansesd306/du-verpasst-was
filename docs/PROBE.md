@@ -113,7 +113,11 @@ Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale 
 ## Rundgang im Probe-Menü
 Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGLEICH` in probe_menue.js), nehmen oder weglassen, nächste Karte. Zeigt nur, was noch nicht entschieden ist. Stand in `sessionStorage` (`dvw-rundgang`), weil manche Vorführungen neu laden. Neue Schalter mit sinnvollem Vorher in `VERGLEICH` eintragen.
 
-Oben im Menü „So spielt es gerade“: vier Fassungen auf einen Tipp (wie bisher, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
+Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
 
 ## Ideenfilm
 `tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILM`). Vorschau mit `NUR=.5 DT=100`.
+
+## Andere Browser
+`spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.
+Fallen in WebKit (24.12.): `mix-blend-mode` auf einer WebGL-Fläche und `preserve-3d` mit Animation stehen riesig in der Ecke. Deshalb rechnet das Partylicht dort selbst (`SUMME` in tiefe.js) und die zwei Seiten des Handys bei `hinlegen` drehen sich einzeln.

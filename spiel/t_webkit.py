@@ -1,4 +1,4 @@
-# Durchlauf in WebKit (WebKitGTK, dieselbe Engine wie Safari und jedes iPhone): python3 t_webkit.py [--port 8820] [--aus ORDNER] [WEG …]
+# Durchlauf in WebKit (WebKitGTK, dieselbe Engine wie Safari und jedes iPhone) oder Firefox: python3 t_webkit.py [--motor wk|ff] [--port 8820] [--aus ORDNER] [WEG …]
 # Spielt die Wege schnell bis zum Endbildschirm, sammelt JavaScript-Fehler und macht alle paar Sekunden ein Bild. Einrichten: siehe wk.py
 import sys,time,random,pathlib,os
 H=pathlib.Path(__file__).parent; sys.path.insert(0,str(H)); from wk import WK
@@ -6,7 +6,8 @@ a=sys.argv[1:]
 def opt(n,d):
     if n in a: i=a.index(n); v=a[i+1]; del a[i:i+2]; return v
     return d
-PORT=opt('--port','8820'); AUS=opt('--aus','/tmp/webkit'); WD=int(opt('--wd','4444')); PROBE=opt('--probe','an'); BILD=float(opt('--bild','4'))
+PORT=opt('--port','8820'); AUS=opt('--aus','/tmp/webkit'); WD=int(opt('--wd','4444')); PROBE=opt('--probe','an'); BILD=float(opt('--bild','4')); MOTOR=opt('--motor','wk')
+if MOTOR=='ff': from ff import FF as WK
 ns={}; exec(open(H/'t8.py').read().split('async def spiel')[0],ns); SZ,VERBOTEN,stelle=ns['SZ'],ns['VERBOTEN'],ns['stelle']
 ST="return {s:[...document.querySelectorAll('.schirm.an, #zimmer.an .schirm2.an')].map(x=>x.id), b:[...document.querySelectorAll('#wahl button')].map(x=>x.textContent), nr:Spiel._debug.aktuell?Spiel._debug.aktuell.nr:-1, f:window.__f}"
 os.makedirs(AUS,exist_ok=True)
@@ -30,6 +31,6 @@ for n in a or ['A1_flow_bettweg','C2_gluecklich']:
             time.sleep(.02); stand=stand+1 if st['nr']==alt else 0; alt=st['nr']
             if stand>400: erg=f'HÄNGT bei Zeile {alt+1}'; break
             if time.time()-tb>BILD: tb=time.time(); k.bild(f'{AUS}/{n}_{nb:03d}.png'); nb+=1
-        print(n,erg,round(time.time()-t0),'s, WebKit',k.v,'· Fehler:',k.js('return __f'),'· Protokoll:',k.js('return Spiel._debug.fehlerLog.slice(0,5)'),'·',k.js("return Spiel.pfad.join(' → ')")[:160],flush=True)
+        print(n,erg,round(time.time()-t0),'s,',('' if MOTOR=='ff' else 'WebKit ')+str(k.v),'· Fehler:',k.js('return __f'),'· Protokoll:',k.js('return Spiel._debug.fehlerLog.slice(0,5)'),'·',k.js("return Spiel.pfad.join(' → ')")[:160],flush=True)
     except Exception as e: print(n,'ABBRUCH',type(e).__name__,str(e)[:400])
     finally: k.zu()

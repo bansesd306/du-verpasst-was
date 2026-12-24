@@ -13,17 +13,17 @@
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
     <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
-    <div class="pm-fass" role="group" aria-label="So spielt das Spiel gerade"><b>So spielt es gerade:</b><button type="button" data-f="aus">Wie bisher</button><button type="button" data-f="rat">Mit den empfohlenen</button><button type="button" data-f="alles">Mit allem</button><button type="button" data-f="ich">Mit meiner Auswahl</button></div>
+    <div class="pm-fass" role="group" aria-label="So spielt das Spiel gerade"><b>So spielt es gerade:</b><button type="button" data-f="aus">Wie bisher</button><button type="button" data-f="fuenf">Mit den fünf wichtigsten</button><button type="button" data-f="rat">Mit den empfohlenen</button><button type="button" data-f="alles">Mit allem</button><button type="button" data-f="ich">Mit meiner Auswahl</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
   const halt = e => e.stopPropagation();
   [knopf, panel].forEach(el => ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)));
   let e = {};
-  // Vier fertige Fassungen auf einen Tipp. „Mit meiner Auswahl“ ist das Spiel, wie es mit Philips „Nehmen“ gebaut würde.
-  const schaltbar = Probe.LISTE.filter(x => !x.bild), FASSUNG = { aus: () => false, rat: x => x.rat && x.art !== 'Inhalt', alles: () => true, ich: x => (e[x.k] || {}).w === 'ja' };
+  // Fünf fertige Fassungen auf einen Tipp. „Mit meiner Auswahl“ ist das Spiel, wie es mit Philips „Nehmen“ gebaut würde.
+  const schaltbar = Probe.LISTE.filter(x => !x.bild), FASSUNG = { aus: () => false, fuenf: x => ['breit', 'kraft', 'jonashandy', 'freitag', 'band'].includes(x.k), rat: x => x.rat && x.art !== 'Inhalt', alles: () => true, ich: x => (e[x.k] || {}).w === 'ja' };
   const beschrifte = () => { const meine = schaltbar.some(FASSUNG.ich); let schon = false;   // gleichen sich zwei Fassungen, ist nur eine markiert
-    ['ich', 'aus', 'rat', 'alles'].forEach(f => { const b = panel.querySelector(`[data-f="${f}"]`), jetzt = !schon && (f !== 'ich' || meine) && schaltbar.every(x => Probe.an(x.k) === !!FASSUNG[f](x)); schon = schon || jetzt; b.setAttribute('aria-pressed', String(jetzt)); if (f === 'ich') b.disabled = !meine; }); };
+    ['ich', 'aus', 'fuenf', 'rat', 'alles'].forEach(f => { const b = panel.querySelector(`[data-f="${f}"]`), jetzt = !schon && (f !== 'ich' || meine) && schaltbar.every(x => Probe.an(x.k) === !!FASSUNG[f](x)); schon = schon || jetzt; b.setAttribute('aria-pressed', String(jetzt)); if (f === 'ich') b.disabled = !meine; }); };
   const zu = () => { panel.classList.remove('an'); knopf.focus({ preventScroll: true }); };
   knopf.onclick = () => panel.classList.toggle('an');
   panel.querySelector('.pm-zu').onclick = zu;
