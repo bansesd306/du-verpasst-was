@@ -22,10 +22,11 @@ def probe_js():
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
 QUELLEN = ''.join(p.read_text(encoding='utf-8') for p in H.iterdir() if p.suffix in ('.js', '.css', '.html') and not p.name.startswith('t_')) + (H / 'build.py').read_text(encoding='utf-8')
+TOT = {'B15b', 'LNA3', 'LNA4', 'LNL', 'LNN', 'LNLz', 'LNz', 'W0n'}   # alte Bilder, die nichts mehr aufruft (24.12. im Browser gegen BILDER und OVERLAYS geprüft): bleiben im Ordner, werden aber nicht mitgeladen
 def spieldateien():
     # Töne und Videos nur, wenn das Spiel sie nennt; gibt es eine kleinere Fassung l_<Name> (PROBE leicht), nur die
     def noetig(f): return f.parent.name not in ('ton', 'vid') or f.name.startswith('l_') or f'{f.parent.name}/{f.name}' in QUELLEN and not f.with_name('l_' + f.name).exists()
-    return sorted(f for o in ('img', 'ton', 'vid', 'fonts', 'app') for f in (D / o).rglob('*') if f.is_file() and noetig(f))
+    return sorted(f for o in ('img', 'ton', 'vid', 'fonts', 'app') for f in (D / o).rglob('*') if f.is_file() and f.stem not in TOT and noetig(f))
 rahmen_html = rahmen_build.html(r('rahmen.html'))
 buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="kamera"><div id="welt"></div><div id="fenster" class="ov"></div><div id="handylicht" class="ov"><div class="g"></div><div class="raum"></div></div><div id="autolicht" class="ov"><i></i></div><canvas id="partikel" class="ov"></canvas></div>

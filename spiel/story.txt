@@ -188,6 +188,11 @@ Wer’s glaubt.
 …
 @zettel aus
 Fast drei Jahre Studium. Alles hängt an Montag.
+# PROBE folgen (Idee C1 aus dem Storycheck 24.11.), Entwurf
+@wenn probe_folgen
+  Klappt’s wieder nicht, war’s das.
+  Dann darf ich das nirgends mehr studieren.
+@ende
 @loop uhr an
 … !5
 @loop uhr aus
@@ -719,6 +724,7 @@ Sophie: „Aha.“
 @ton treppe leise dumpf 5s
 @warte 3
 @abzeichen Ich lern.
+@setze sophieGefragt
 -> S4
 
 # ---- 22:20 – Der Abend läuft ----
@@ -1125,6 +1131,15 @@ Aber auch nicht nichts.
 @ton haustuer leise dumpf
 @warte 2.5
 @fenster_aus Sa 01:30
+# PROBE nachhall (C3 aus dem Storycheck 24.11.), Entwurf: sein eigener Satz von 22 Uhr kommt zurück
+@wenn probe_nachhall && sophieGefragt
+  @ton haustuer leise dumpf
+  @warte 1.2
+  Sophie kommt nach Hause. Sie lacht noch auf der Treppe.
+  … !2
+  ~ „Ich lern.“
+  … !2
+@ende
 @bild N02D langsam
 @effekt handylicht an
 @handy feed
@@ -2686,6 +2701,7 @@ Ich: „Ich … eigentlich wollt ich grad …“
 ? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
 
 == ZU_TIM
+@setze mitLynn
 # Story-Fix M7 (30.11.): Lynn reagiert
 @gesicht N19nl
 Lynn: „Na also.“
@@ -2985,6 +3001,11 @@ Ich lieg einfach da. Angezogen. !2
 @ende
 # Philip 29.11.: ungenutzte Bilder von Tims Feier dazu (Tim trägt Mia, Mias Gruppenselfie) – kommen auf diesem Weg sonst nirgends vor
 @bild TIM_FEIER_2 langsam
+# PROBE nachhall (H1 aus dem Storycheck 24.11.), Entwurf: wer Lynn zugesagt hat, verliert sie hier an die Party
+@wenn probe_nachhall && mitLynn
+  Am Anfang steht Lynn noch neben mir.
+  … !1.5
+@ende
 Die vom Konzert erzählen vom Konzert.
 @bild TIM_FEIER_3 langsam
 Alle lachen über einen Moment, den ich nicht kenne.
@@ -4113,6 +4134,10 @@ Ich leg es wieder hin.
   ~ ’Nen Award kriegt sie dafür wahrscheinlich nicht.
   … !2
   ~ Naja.
+  # PROBE nachhall (C5 aus dem Storycheck 24.11.), Entwurf
+  @wenn probe_nachhall
+    ~ Auf keinem bin ich.
+  @ende
   @handy herz
   … !2
 @sonst
@@ -4637,6 +4662,15 @@ Blau.
   @setze vertippt = 1
 @sonst
   „L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+@ende
+# PROBE kreis (C2 aus dem Storycheck 24.11.), Entwurf: Prolog „Ergibt plötzlich alles Sinn.“ → Sonntag „Kommt eh nicht dran.“ → jetzt kommt es dran
+@wenn probe_kreis && ((typ=="zuhause" && weg=="B") || typ=="afterparty")
+  ~ Deliktsrecht.
+  … !2
+  ~ Hab ich gestern durchgestrichen.
+  … !1.5
+  ~ Freitag konnt ich das noch.
+  … !2
 @ende
 @wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"
   @schema 5
@@ -5421,4 +5455,81 @@ Auf der Matratze, ganz rechts.
 @benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
 @warte 5
 @handy zu
+@zum_menue
+
+== PROBE_FOLGEN
+@stille
+@raum nacht
+@bild N03 langsam
+@warte 1.5
+Alle guten Dinge sind drei.
+… !2
+Wer’s glaubt.
+@zettel Dritter und letzter Versuch. Mo, 14.01., 9:00 Uhr · Prüfer: Herr Senner
+…
+@zettel aus
+Fast drei Jahre Studium. Alles hängt an Montag.
+@wenn probe_folgen
+  Klappt’s wieder nicht, war’s das.
+  Dann darf ich das nirgends mehr studieren.
+@ende
+@loop uhr an
+… !5
+@loop uhr aus
+@zum_menue
+
+== PROBE_KREIS
+@stille
+@raum tag
+@bild N25 langsam
+@warte 1.5
+Aufgabe 1.
+@raum aus
+@loop pruefung an
+@bild N25Sa weich
+@ton PR3_stift 3s
+„L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+@wenn probe_kreis
+  ~ Deliktsrecht.
+  … !2
+  ~ Hab ich gestern durchgestrichen.
+  … !1.5
+  ~ Freitag konnt ich das noch.
+  … !2
+@ende
+@schema 2 phantom
+@schema aus
+@bild N25 weich
+… !2
+~ Das liegt da vorne. Aus.
+… !2
+@loop pruefung aus
+@zum_menue
+
+== PROBE_NACHHALL
+@stille
+@raum nacht
+@bild TIM_FEIER_2 langsam
+@musik spaet mittel
+@warte 1.5
+@wenn probe_nachhall
+  Am Anfang steht Lynn noch neben mir.
+  … !1.5
+@ende
+Die vom Konzert erzählen vom Konzert.
+Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
+… !2
+@musik aus
+@schwarz
+@warte 1.5
+@bild K12N
+@warte 1.5
+@wenn probe_nachhall
+  @ton haustuer leise dumpf
+  @warte 1.2
+  Sophie kommt nach Hause. Sie lacht noch auf der Treppe.
+  … !2
+  ~ „Ich lern.“
+  … !2
+@ende
 @zum_menue

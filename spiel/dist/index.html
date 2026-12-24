@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="app/icon-192.png">
 <title>Du verpasst was.</title>
 <meta name="claude:search" content="Testfassung von „Du verpasst was.“, einer deutschen Visual Novel über FoMO: Freitagabend lernen oder zur Party, mit Handy-Chats, Entscheidungen, Ton und mehreren Enden. Dunkle, gemalte Szenen im Querformat, zum Durchtippen am Handy oder Laptop.">
+<link rel="icon" href="app/icon-192.png">
 <!-- PROBE linkbild: was WhatsApp und andere beim Teilen des Links zeigen (Bild: proc/v104_linkbild.py) -->
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="https://bansesd306.github.io/du-verpasst-was/">
 <meta property="og:title" content="Du verpasst was."><meta property="og:description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten."><meta name="description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten.">
@@ -1747,6 +1747,9 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #z-s-hinter .hi-frage button:hover{border-color:rgba(127,176,255,.6)}
 #z-s-hinter .hi-frage button.an{background:#ffb469;border-color:#ffb469;color:#1b1006}
 #z-s-hinter .hi-frage button:focus-visible{outline:4px solid rgba(127,176,255,.7);outline-offset:2px}
+#z-s-hinter .hi-reden{margin:26px 0 0;padding-left:64px;font-size:42px;line-height:1.3}
+#z-s-hinter .hi-reden li{padding:15px 0 15px 14px}
+#z-s-hinter .hi-reden li::marker{color:#ffb469;font-weight:700}
 #z-s-hinter .hi-quellen{columns:2;column-gap:60px;font-size:24px;line-height:1.32;color:#c3cce0;overflow-wrap:anywhere}
 #z-s-hinter .hi-quellen p{margin:0 0 15px;break-inside:avoid}
 #z-s-hinter .hi-leiste{position:absolute;left:150px;right:150px;bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:40px}
@@ -1776,7 +1779,12 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #probemenue :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
 .pm-info{margin:12px 0 4px;color:#a9b5cf}
 #probemenue h3{margin:20px 0 2px;font:700 15px/1.3 system-ui,sans-serif;color:#ffb469}
-.pm-z{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #1d273b}
+.pm-z{padding:14px 0;border-bottom:1px solid #1d273b}.pm-o{display:flex;align-items:center;gap:14px}
+.pm-e{display:flex;gap:8px;margin:10px 0 0 58px}.pm-fest .pm-e{margin-left:0}
+#probemenue .pm-e button{flex:0 1 auto;padding:9px 14px;background:none;color:#a9b5cf}
+#probemenue .pm-e button[aria-pressed="true"]{color:#0b101c;background:#8fe0a8;border-color:#8fe0a8}#probemenue .pm-e button[data-w="nein"][aria-pressed="true"]{background:#c5cde0;border-color:#c5cde0}
+.pm-stand{margin:8px 0 0;font-weight:600}.pm-bild{display:block;margin-top:10px;width:min(300px,100%);height:auto;border-radius:10px}
+.pm-notiz{display:block;width:100%;box-sizing:border-box;margin:8px 0 24px;padding:12px;border:1px solid #33405e;border-radius:12px;background:#121a2b;color:#e9edf7;font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
 .pm-s{flex:1;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .pm-s input{position:absolute;opacity:0;width:44px;height:26px;margin:0}
 .pm-s i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#33405e;transition:background .15s}
@@ -1895,6 +1903,12 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #lesen .le-zu{align-self:flex-end;height:84px;padding:0 48px;border:none;border-radius:42px;background:#f0b35a;color:#20180a;font:600 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #lesen button:focus-visible{outline:4px solid #7fb0ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#lesen.an,#geraeusche div{animation:none}}
+
+/* Auftakt: Fahrt vom Partyfenster an den Schreibtisch, solange das Lied allein läuft (rahmen.js los/auftaktEnde) */
+#zimmer.auftakt{transform-origin:873px 752px;animation:auftakt 7.6s cubic-bezier(.45,0,.3,1) both;pointer-events:none}
+#zimmer.auftakt #z-startui,#zimmer.auftakt #z-handy,#zimmer.auftakt #z-handyglow{opacity:0!important;transition:opacity .8s;animation:none!important}
+#zimmer.auftakt-aus{opacity:0;transition:opacity 1.6s ease}
+@keyframes auftakt{to{transform:translate(87px,-110px) scale(1.95)}}
 
 </style>
 </head>
@@ -6975,6 +6989,7 @@ Ich: „…“
 #   Start nur über das Menü (nach dem Ende „Montagabend“), Schalter „lynnhandy“ in probe.js.
 #   Was feststeht und hier nur von der anderen Seite gezeigt wird:
 #   Wette um zehn Euro gegen Jonas (BALKON, ENDE_LYNN) · „Ich glaub, der wollte verlieren.“ · bis zwei Uhr auf dem Balkon, 4 °C ·
+#   Er hat im ganzen Spiel keinen Namen (Moritz ist der mit dem Feuerlöscher!), bei ihr steht er deshalb als „Stift 🖊️“ ·
 #   Samstagmorgen schreibt sie zweimal und hört wieder auf (M4_DANACH) · „Man verpasst immer irgendwas.“ · Mo 08:40 „viel glück 🍀“ · 19:30 „Und?“
 # =====================================================================
 == EPILOG_LYNN
@@ -7004,7 +7019,7 @@ Ich: „…“
 @leer
 @handy chat Jonas
 @warte 1.4
-@tippe kommt moritz eigentlich auch
+@tippe kommt dein jurist eigentlich auch
 @warte 1
 @nachricht Jonas: der lernt 🙄
 @nachricht Jonas: montag prüfung
@@ -7075,9 +7090,9 @@ Ich: „…“
 ~ Man verpasst immer irgendwas.
 … !2
 @leer
-@handy chat Moritz
+@handy chat Stift
 @warte 2.4
-@handy online Moritz
+@handy online Stift
 @warte 1.6
 ~ Er ist online.
 … !1.2
@@ -7109,7 +7124,7 @@ Ich: „…“
 @karte Montag. 08:41.
 @schwarz
 @warte 1
-@handy chat Moritz
+@handy chat Stift
 @warte 1.6
 @entwurf denk an den finger
 @warte 1
@@ -7170,6 +7185,17 @@ Ich: „Ja.“
 
 == PROBE_MUND
 @stille
+@bild N38
+@warte .8
+Lynn: „Behalt ihn.“
+@bild LP7
+@warte 1
+Lynn: „Pass auf. Gleich isser wieder weg.“
+Ich: „Schenkung ist Schenkung.“
+Lynn: „Spar dir deine Jura-Scheiße.“
+@bild LP9 schnitt
+@warte .8
+Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
 @bild LNSe
 @warte 1
 Lynn: „Und dann stehst du hier. Auf einem Balkon.“
@@ -7285,6 +7311,36 @@ Auf der Matratze, ganz rechts.
 @raum nacht
 @warte 6
 @loop regen aus
+@zum_menue
+
+== PROBE_FEED
+@stille
+@raum nacht
+@uhr mind Sa 01:30
+@bild N02D langsam
+@effekt handylicht an
+@warte 1.2
+@handy feed
+@warte 16
+@handy zu
+@effekt handylicht aus
+@warte .8
+@zum_menue
+
+== PROBE_LIVE
+@stille
+@raum nacht
+@uhr mind 22:20
+@bild N02 langsam
+@warte 1.2
+@ton bzzz
+@warte .9
+@handy sperr
+@benachrichtigung System | Datennutzung | 90 % deines Datenvolumens verbraucht
+@warte .8
+@benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
+@warte 5
+@handy zu
 @zum_menue
 
 </script>
@@ -8001,15 +8057,22 @@ const Probe = (() => {
     { k: 'regen', art: 'Vorschlag', t: 'Sonntagsregen', i: 'Am Sonntag hört man Regen, aber vor dem Fenster schien die Sonne. Jetzt regnet es auch im Bild, mit Tropfen auf der Scheibe.', los: 'regen' },
     { k: 'name', art: 'Vorschlag', t: 'Name mittig im Schwarz', i: 'Spricht jemand im schwarzen Bild, steht der Name über dem Satz in der Mitte statt links.', los: 'name' },
     { k: 'weich', art: 'Vorschlag', t: 'Zwei weiche Schnitte', i: 'Zweimal sprang das Bild hart um, ohne dass etwas passiert: am offenen Fenster und bei Mia auf der Tanzfläche. Beide blenden jetzt kurz über.', los: 'schnitt' },
-    { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In elf Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel bei der Geschichte ihrer Schwester und im Flur. Jetzt ist er auch da leicht offen. Dazu drei Bilder von Mia.', los: 'mund' },
+    { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In 13 Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel beim Stift im Hörsaal und bei der Geschichte ihrer Schwester. Jetzt ist er auch da leicht offen. Beim Laserpointer stand er dauernd offen, jetzt geht er zu, wenn du redest. Dazu drei Bilder von Mia.', los: 'mund' },
     { k: 'blinzeln', art: 'Vorschlag', t: 'Blinzeln in zwölf Bildern mehr', i: 'Mia flirtet fast eine halbe Minute, ohne ein Mal zu blinzeln. Auch Lynn schaut in sechs Bildern starr. Beide blinzeln jetzt überall gleich.', los: 'blinzeln' },
     { k: 'zittern', art: 'Vorschlag', t: 'Handy ruckelt beim Vibrieren', i: 'Das Wackeln war eingebaut, wurde aber von einer anderen Bewegung überdeckt.', los: 'zittern' },
     { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
     { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
     { k: 'schnellstart', art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
+    { k: 'texte', art: 'Vorschlag', t: 'Drei Textstellen', i: '„Schuldrecht AT“ heißt „Schuldrecht BT“ (gelernt wird Delikt und Bereicherung), „ca. 20 Minuten“ heißt „ca. 30 Minuten“ (gemessen 24 bis 39), „Nach vorne gehen“ und „Umdrehen“ bekommen einen Punkt.', los: 'vorspann' },
+    { k: 'feed', art: 'Vorschlag', t: 'Nur echte Posts im Feed', i: 'Sieben Beiträge im Insta-Feed sind selbst gebaut. Ohne sie bleiben deine elf Screenshots und Videos und die Bilder von der Party.', los: 'feed' },
+    { k: 'live', art: 'Vorschlag', t: 'Erfundener Name im Livestream', i: '„drachenlordofficial“ ist eine echte Person, die gemobbt wurde. Hier heißt der Kanal „marv.zockt.nachts“.', los: 'live' },
+    { k: 'abspann', art: 'Vorschlag', t: 'Perchance aus dem Abspann', i: 'Im Spiel ist kein Bild in dem Format, das Perchance ausgibt. Solche Bilder gibt es nur bei den frühen Figurenbögen.', los: 'abspann' },
+    { k: 'leicht', art: 'Vorschlag', t: 'Musik halb so groß', i: 'Sechs Musikstücke sind als 128-kbit-Dateien gespeichert statt als 256: 9,5 statt 18,9 MB, gleich laut, gleiche Schleifen. Hilft allen, die unterwegs mit mobilen Daten spielen.', los: null },
+    { k: 'linkbild', art: 'Vorschlag', t: 'Vorschau beim Teilen', i: 'Wer den Link in WhatsApp verschickt, sieht dieses Bild und einen Satz dazu, statt nur nackten Text. Wirkt nur auf der öffentlichen Seite.', los: null, bild: 'app/vorschau.jpg' },
+    { k: 'auftakt', art: 'Idee', t: 'Fahrt an den Schreibtisch', i: 'Nach „Spielen“ läuft das Lied fünf Sekunden allein, das Bild ist dabei leer. Hier fährt die Kamera in der Zeit vom Partyfenster weg an deinen Schreibtisch. Genauso lang wie vorher.', los: 'auftakt' },
     { k: 'uhrzeit', art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Das bleibt auf dem Gerät.', los: 'woanders' },
-    { k: 'hinter', art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen an dich.', los: 'hinter' },
+    { k: 'hinter', art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen an dich und fünf zum Weiterreden.', los: 'hinter' },
     { k: 'vorspulen', art: 'Idee', t: 'Gelesenes vorspulen', i: 'Ab dem zweiten Durchgang: ein Knopf ▶▶ neben dem Handy-Knopf. Er spult nur, was man schon kennt, und hält bei jeder Entscheidung und bei allem Neuen von selbst an.', los: 'vorspulen' },
     { k: 'fenster', art: 'Idee', t: 'Was du verpasst hast', i: 'Neuer Menüpunkt nach dem ersten Ende: ein Haus bei Nacht mit 24 Fenstern. Wo du warst, brennt Licht. Dunkle Fenster geben einen kleinen Hinweis, wie man hinkommt.', los: 'haus' },
     { k: 'storykarte', art: 'Idee', t: 'Dein Wochenende als Story', i: 'Nach dem Ende gibt es bei den Abzeichen einen Knopf „Als Story“: ein Bild im Story-Format mit den eigenen Zahlen, zum Speichern oder Teilen.', los: 'storykarte' },
@@ -8019,10 +8082,12 @@ const Probe = (() => {
     { k: 'lesen', art: 'Idee', t: 'Lesen und Hören', i: 'Wer langsamer liest, schlecht hört oder keine Lichtblitze verträgt, stellt es sich ein: Tempo, Schriftgröße, Geräusche als Text, Blitze aus. Unten im Menü und im Verlauf.', los: 'lesen' },
     { k: 'offline', art: 'Idee', t: 'Ohne Internet spielbar', i: 'Einmal ganz geladen, läuft das Spiel auch ohne Netz und lässt sich wie eine App auf den Startbildschirm legen. Geht nur auf der eigenen Internetseite, nicht hier im Test-Link.', los: null },
   ];
+  const FEST = null;   // build.py setzt hier für die öffentliche Fassung die Liste der übernommenen Kürzel ein (PROBE_FEST=regen,name …); dann zählen Adresse und Speicher nicht mehr
   const KUERZEL = LISTE.map(x => x.k), stand = {};
   const html = document.documentElement;
   const klassen = () => KUERZEL.forEach(k => html.classList.toggle('p-' + k, stand[k]));
   (() => {
+    if (FEST) { KUERZEL.forEach(k => { stand[k] = FEST.includes(k); }); klassen(); return; }
     let gespeichert = null; try { gespeichert = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { }
     const m = location.search.match(/[?&]probe=([\w,]*)/);
     KUERZEL.forEach(k => { stand[k] = m ? m[1] === 'an' || m[1].split(',').includes(k) : !(gespeichert && gespeichert[k] === false); });
@@ -8117,6 +8182,9 @@ const Probe = (() => {
   // ---------------- Mund leicht offen beim Reden ----------------
   // Kleine Bildstücke aus vorhandenen Bildern derselben Figur (proc/v104_muender.py): img/<Bild>p.webp, box = Lage im Bild
   const MUND = {
+    LP7: { fig: 'Lynn', box: [0.2188, 0.3981, 0.1745, 0.225] },
+    LP9: { fig: 'Lynn', box: [0.2755, 0.4398, 0.0849, 0.1176] },
+    N38: { fig: 'Lynn', box: [0.2427, 0.3685, 0.0849, 0.1306] },
     N14d: { fig: 'Lynn', box: [0.4359, 0.4618, 0.1286, 0.167] },
     LNSl1: { fig: 'Lynn', box: [0.4182, 0.4574, 0.1516, 0.1898] },
     LNS: { fig: 'Lynn', box: [0.4365, 0.4636, 0.1286, 0.1688] },
@@ -8132,6 +8200,14 @@ const Probe = (() => {
     MIA_SM2: { fig: 'Mia', box: [0.6, 0.3454, 0.1026, 0.1491] },
     MIA_GENh: { fig: 'Mia', box: [0.6182, 0.375, 0.063, 0.112] }
   };
+  // leicht: diese Töne gibt es auch als ton/l_<Name>.mp3 (proc/v104_leichter.sh)
+  const LEICHT = /^ton\/(lernflow|lofi_melancholy|restaurant_lofi|ende_warm|party_club2|crowd_cheers)\.mp3$/;
+  // texte, live, abspann: einzelne Wörter, die überall gleich getauscht werden (Skript, Handy, Menü)
+  const WORTE = [
+    ['texte', /Schuldrecht AT/g, 'Schuldrecht BT'], ['texte', /ca\. 20 Minuten/, 'ca. 30 Minuten'], ['texte', /^(Nach vorne gehen|Umdrehen)$/, '$1.'],
+    ['live', /drachenlordofficial/g, 'marv.zockt.nachts'], ['abspann', '(Gemini, Perchance)', '(Gemini)'],
+  ];
+  const MUNDBILD = { LP7: 'img/LP7b.webp' };   // hier stand der Mund immer offen, auch während er redet: Grundbild mit Mund zu
   // Augen zu, für Bilder, in denen bisher nie jemand geblinzelt hat: img/<Bild>pz.webp
   const AUGEN = { N35f: [0.3901, 0.3315, 0.2208, 0.1454], N35s: [0.5839, 0.2388, 0.1281, 0.0849], N35d: [0.5828, 0.238, 0.1286, 0.0796], N35be: [0.5833, 0.2389, 0.1281, 0.0806], MIA_SM: [0.6125, 0.2194, 0.1234, 0.112], MIA_SM2: [0.5818, 0.2361, 0.126, 0.088], N34Ll: [0.4807, 0.2694, 0.1651, 0.1019], N14e: [0.5568, 0.2369, 0.1984, 0.1157], N14w: [0.3771, 0.3041, 0.1932, 0.1138], N14la: [0.5844, 0.2257, 0.137, 0.0858], N14zb: [0.5849, 0.2257, 0.1365, 0.0868], N19sk: [0.5406, 0.2556, 0.1698, 0.1028] };
   function mundSetzen() {
@@ -8151,7 +8227,9 @@ const Probe = (() => {
 
   return {
     LISTE, an: k => !!stand[k], setze, stand: () => Object.assign({}, stand), belebe, ort,
-    datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : datei,
+    datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : stand.mund && MUNDBILD[code] ? MUNDBILD[code] : datei,
+    wort: s => WORTE.reduce((t, [k, von, nach]) => stand[k] ? t.replace(von, nach) : t, s),
+    ton: datei => stand.leicht ? datei.replace(LEICHT, 'ton/l_$1.mp3') : datei,
     modus: (code, modus) => stand.weich && modus === 'schnitt' && WEICH[code] ? 'weich' : modus,
   };
 })();
@@ -8290,11 +8368,12 @@ const Ton = (() => {
     ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wecke, { capture: true, passive: true }));
   }
   function eintrag(k) { const e = TOENE[k]; return typeof e === 'string' ? { datei: e } : (e || {}); }
+  // PROBE leicht: Probe.ton nimmt die kleinere Fassung der Datei
   const ladend = {}; let stilleNr = 0; const nachholen = {};
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
-    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); naht(k, buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
+    return ladend[k] = fetch(Probe.ton(eintrag(k).datei)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); naht(k, buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
   }
   // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
   const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse|halle)$/;
@@ -9127,7 +9206,7 @@ const Handy = (() => {
     // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
     besitzer(wer) {
       const l = wer === 'Lynn'; el.classList.toggle('von-lynn', l); if (l) this.reset();
-      KONTAKTE.Moritz = l ? { farbe: '#5d7fa8', name: 'Moritz', info: 'Seminar Gesprächsführung' } : undefined; if (!l) delete KONTAKTE.Moritz;
+      if (l) KONTAKTE.Stift = { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }; else delete KONTAKTE.Stift;
       KONTAKTE.Lena.name = l ? 'Lena 🎂' : 'Lena 🌻';
     },
     setGruppe(name, mitgl) { gruppe = { name, mitglieder: mitgl }; },
@@ -9546,11 +9625,12 @@ const Handy = (() => {
       const storys = [...mitStory, ...['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'].filter(n => !mitStory.includes(n))];
       this._storyLeiste = mitStory;
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
+      const FREMD = Probe.an('feed') ? IG_ZUFALL.filter(z => !z[3].includes('class="zp ')) : IG_ZUFALL;   // PROBE feed: ohne die sieben selbst gebauten Beiträge
       let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => mitStory.includes(n) ? `<div class="ig-st" data-n="${n}">${av(n, 'gross ring' + (storyGesehen.has(n) ? ' gesehen' : ''))}<small>${n}</small></div>` : `<div class="ig-st">${av(n, 'gross')}<small>${n}</small></div>`).join('')}</div>`;
       // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
-      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % FREMD.length;
       if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
-      let zn = 0; const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length; zn++;
+      let zn = 0; const zufall = () => { const z = FREMD[zi]; zi = (zi + 1) % FREMD.length; zn++;
         return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild"${z[6] ? ` style="aspect-ratio:${z[6]}"` : ''}>${z[3]}</div>
         <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
       if (posts.length < 2) h += zufall();
@@ -9560,7 +9640,7 @@ const Handy = (() => {
         if (i % 2 === 1) h += zufall(); });
       h += zufall() + zufall();
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
-      while (zn < IG_ZUFALL.length) h += zufall();
+      while (zn < FREMD.length) h += zufall();
       r.innerHTML = h + h.replace(/<div class="ig-storys">.*?<\/div>(?=<div class="ig-post">)/s, ''); /* 30.11.: zweite Hälfte ohne Story-Leiste */ this._feedY = null; r.style.transform = '';
       r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
@@ -9638,7 +9718,7 @@ const Handy = (() => {
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
-      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this._feedNr = 0; this.zu();
+      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
     },
   };
 })();
@@ -9652,7 +9732,7 @@ const Handy = (() => {
 // =====================================================================
 const Offline = (() => {
   const erlaubt = 'serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]offline=an/.test(location.search)));
-  const MB = 95; let k = null, text = null, stand = null, sw = null;
+  const MB = 79; let k = null, text = null, stand = null, sw = null;
   function male() {
     if (!k) return; k.style.display = sw && stand && Probe.an('offline') ? '' : 'none'; if (!stand) return;
     const fertig = stand.da >= stand.von; k.disabled = fertig || stand.speichert;
@@ -9696,11 +9776,12 @@ const Storykarte = (() => {
     let g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, 'rgba(10,13,24,.72)'); g.addColorStop(.24, 'rgba(10,13,24,.12)'); g.addColorStop(.55, 'rgba(10,13,24,.12)'); g.addColorStop(.98, 'rgba(10,13,24,1)'); c.fillStyle = g; c.fillRect(0, 0, W, 1080);
     if (e.y) { g = c.createLinearGradient(0, e.y, 0, e.y + 170); g.addColorStop(0, '#0a0d18'); g.addColorStop(1, 'rgba(10,13,24,0)'); c.fillStyle = g; c.fillRect(0, 0, W, e.y + 170); }
     // oben wie bei einer Story: drei Balken (gefundene Enden sind voll), darunter das Spiel
-    const x0 = 70; for (let i = 0; i < 3; i++) { c.fillStyle = i < d.enden ? '#fff' : 'rgba(255,255,255,.32)'; c.beginPath(); c.roundRect(x0 + i * 317, 56, 303, 7, 4); c.fill(); }
+    const x0 = 70; for (let i = 0; i < 3; i++) { c.fillStyle = i < d.enden ? '#fff' : 'rgba(255,255,255,.32)'; c.beginPath(); if (c.roundRect) c.roundRect(x0 + i * 317, 56, 303, 7, 4); else c.rect(x0 + i * 317, 56, 303, 7); c.fill(); }   // iPhones vor iOS 16 kennen roundRect nicht
     if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; c.font = `800 62px ${SCHRIFT}`; let tx = x0; [['DU ', ''], ['VERPASST', 'italic '], [' WAS', '']].forEach(([t, k2]) => { c.font = `${k2}800 62px ${SCHRIFT}`; c.fillText(t, tx, 148); tx += c.measureText(t).width + (k2 ? 10 : 0); }); if ('fontStretch' in c) c.fontStretch = 'normal';
     c.font = `500 38px ${SCHRIFT}`; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText(`${d.enden} von 3 Enden`, x0, 200);
     let y = 1080;
-    if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; const n = d.zahl === 0 ? 'Null' : String(d.zahl); c.font = `800 ${n.length > 2 ? 250 : 300}px ${SCHRIFT}`; const nb = (c.fillText(n, x0 - 8, y + 60), c.measureText(n).width); if ('fontStretch' in c) c.fontStretch = 'normal';
+    if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; const n = d.zahl === 0 ? 'Null' : String(d.zahl); c.font = `800 ${n.length > 2 ? 250 : 300}px ${SCHRIFT}`; let nb = c.measureText(n).width; const nmax = 500; if (nb > nmax) { c.font = `800 ${Math.floor((n.length > 2 ? 250 : 300) * nmax / nb)}px ${SCHRIFT}`; nb = c.measureText(n).width; }   // Safari kann die schmale Schrift hier nicht: dann kleiner statt aus dem Bild
+    c.fillText(n, x0 - 8, y + 60); if ('fontStretch' in c) c.fontStretch = 'normal';
     c.font = `700 62px ${SCHRIFT}`; c.fillText('Mal aufs Handy', x0 + nb + 30, y - 24); c.fillText('geschaut.', x0 + nb + 30, y + 48);
     y += 146; c.font = `500 48px ${SCHRIFT}`; c.fillStyle = '#ffb469'; c.fillText(d.zahl === 0 ? 'Geschaut hat er trotzdem.' : d.leer ? `${d.leer === d.zahl ? (d.zahl === 1 ? 'Da' : 'Jedes Mal') : d.leer + '-mal'} war gar nichts.` : 'Es war jedes Mal was.', x0, y);
     y += 100; if (d.verpasst.length || d.lynn) {
@@ -9713,15 +9794,21 @@ const Storykarte = (() => {
     c.font = `500 38px ${SCHRIFT}`; c.fillStyle = 'rgba(255,255,255,.6)'; c.fillText(/github\.io$/.test(location.hostname) ? (location.host + location.pathname).replace(/index\.html$|\/$/g, '') : 'Ein Spiel über FoMO', x0, 1832);
     return k;
   }
-  let el = null, datei = null;
+  let el = null, datei = null, seite = null;   // seite = Speichern-Funktion der Test-Seite (dort sind Downloads sonst gesperrt)
+  const holeSeite = () => { if (!seite && window.claude && window.claude.use) try { window.claude.use('downloads').then(d => { seite = d; }, () => { }); } catch (e) { } };
+  holeSeite();
   const kann = () => { try { return !!(navigator.canShare && datei && navigator.canShare({ files: [datei] })); } catch (e) { return false; } };
   async function oeffnen(ziel, d) {
     el = ziel; el.classList.add('an'); const img = el.querySelector('img'), teilen = el.querySelector('.sk-teilen'), sichern = el.querySelector('.sk-sichern'); img.removeAttribute('src'); datei = null; teilen.style.display = 'none';
+    holeSeite(); const hinweis = el.querySelector('.sk-leise'), sag = t => { hinweis.textContent = t; }; sag('Klappt das Speichern nicht? Bild lange drücken.');
     const k = await male(d), url = k.toDataURL('image/jpeg', .92); img.src = url; sichern.href = url; sichern.download = 'du-verpasst-was.jpg';
     await new Promise(r => k.toBlob(b => { if (b) datei = new File([b], 'du-verpasst-was.jpg', { type: 'image/jpeg' }); r(); }, 'image/jpeg', .92));
     teilen.style.display = kann() ? '' : 'none';
     teilen.onclick = ev => { ev.stopPropagation(); navigator.share({ files: [datei] }).catch(() => { }); };
-    sichern.onclick = ev => ev.stopPropagation(); el.querySelector('.sk-zu').onclick = ev => { ev.stopPropagation(); el.classList.remove('an'); };
+    sichern.onclick = ev => {
+      ev.stopPropagation(); if (!seite || !datei) return;
+      ev.preventDefault(); seite.save({ filename: 'du-verpasst-was.jpg', data: datei }).then(() => sag('Gespeichert.'), e => { if (!e || e.code !== 'declined') sag('Speichern geht hier nicht. Bild lange drücken.'); });
+    }; el.querySelector('.sk-zu').onclick = ev => { ev.stopPropagation(); el.classList.remove('an'); };
   }
   return { oeffnen, male, zu() { if (el) el.classList.remove('an'); } };
 })();
@@ -9815,7 +9902,7 @@ const Fenster = (() => {
 </script>
 <script>
 // =====================================================================
-//  PROBE „Hinter der Geschichte“ (24.12.): Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen.
+//  PROBE „Hinter der Geschichte“ (24.12.): Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen und fünf zum Weiterreden.
 //  Im Menü zu sehen, sobald man ein Ende gefunden hat. Texte sind ein ENTWURF; Quellen aus docs/video/QUELLEN.md,
 //  am 24.12. noch einmal im Netz nachgeprüft (Milyavskaya nur über Sekundärquellen, die Verlagsseite war nicht lesbar).
 //  szene = Label in story.txt: Wer die Szene nie gespielt hat, sieht das Bild nur im Dunkeln („Diese Szene hast du verpasst.“).
@@ -9825,6 +9912,8 @@ const Hinter = (() => {
     { szene: 'PROLOG', bild: 'B05', zitat: '„Alles hängt an Montag.“', text: 'Studierende spüren FoMO vor allem spät am Tag, gegen Ende der Woche und wenn sie etwas tun müssen. Lernen zum Beispiel. An einem Freitagabend.', quelle: 'Milyavskaya et al., 2018' },
     { szene: 'K1', bild: 'N26', zitat: '„alle kommen. echt alle“', text: 'Das ist die Definition in vier Wörtern. FoMO heißt: ständig befürchten, dass andere gerade etwas Schönes erleben und man selbst fehlt.', quelle: 'Przybylski et al., 2013' },
     { szene: 'L3_SCHEMA', bild: 'K10P', zitat: '„… Wo war ich?“', text: 'Ein typischer Blick aufs Handy dauert keine 30 Sekunden und gilt einer einzigen App. Er kommt aus Gewohnheit, immer in denselben Momenten. Langeweile reicht.', quelle: 'Oulasvirta et al., 2012' },
+    // Seminartext der Hochschule (docs/video/ELHAI_ABGLEICH.md)
+    { szene: 'B_SCHLUSS', bild: 'N02', zitat: '„Noch fünf Minuten.“', text: 'Oft am Handy heißt nicht automatisch zu viel. Bei 308 befragten Erwachsenen hing FoMO nicht damit zusammen, wie oft jemand das Handy nutzt. Sondern damit, ob es den Alltag stört und man schwer davon loskommt. Es waren übrigens fast drei Stunden.', quelle: 'Elhai et al., 2016' },
     { szene: 'ANRUF_FLOW', bild: 'K10H', zitat: '„Manchmal ist es echt cool, Dinge zu verstehen.“', text: 'Das nennt man Flow: Die Aufgabe ist genau schwer genug, und die Zeit ist weg. Wer sich fähig, frei und verbunden fühlt, berichtet auch von weniger FoMO. Was davon zuerst kommt, weiß man nicht.', quelle: 'Csikszentmihalyi, 1990; Przybylski et al., 2013' },
     { szene: 'BALKON_SCHAUEN', bild: 'N14dw', zitat: '„Nur kurz schauen.“', text: '2013 hieß es: Schon ein Handy, das nur daliegt, macht ein Gespräch weniger nah. 2021 haben Forschende das mit 356 Leuten wiederholt und nichts gefunden. Also umstritten. Lynn ist trotzdem reingegangen.', quelle: 'Przybylski & Weinstein, 2013; Linares & Sellier, 2021' },
     { szene: 'BAD', bild: 'N28', zitat: '„Sieht voller aus.“', text: 'Menschen messen sich an anderen, und auf Social Media sieht man vor allem ihre besten Momente. Wer dort viel unterwegs war, verglich sich öfter nach oben und dachte im Schnitt schlechter über sich.', quelle: 'Festinger, 1954; Vogel et al., 2014' },
@@ -9837,10 +9926,13 @@ const Hinter = (() => {
   // eigene Sätze, angelehnt an die Skala von Przybylski et al. (2013), nicht übernommen
   const FRAGEN = ['Ich will wissen, was die anderen gerade machen. Auch wenn mein eigener Abend gut ist.', 'Wenn die anderen ohne mich feiern, denke ich länger daran, als ich will.', 'Ich schaue aufs Handy, obwohl es gar nicht geklingelt hat.', 'Ich sage zu, obwohl ich eigentlich etwas anderes tun müsste.'];
   const ANTWORTEN = ['Kenn ich nicht', 'Manchmal', 'Kenn ich'];
+  // Zum Weiterreden: für zwei, für eine Gruppe oder fürs Seminar (nach docs/video/HINWEIS_LYNN_WEG.md, in eigenen Worten)
+  const REDEN = ['Am Ende steht, was du alles verpasst hast. Was hast du da gespürt? Wolltest du sofort noch mal?', 'Wann war dir das Handy im Spiel egal? Und wann ist es dir sonst egal?', 'Im Bad ist er auf der Party und trotzdem nicht dabei. Kennst du das?', 'Auf dem Balkon reicht ein Blick, und Lynn ist weg. Was hat dich so ein Blick schon gekostet?', 'Hingehen oder lernen: Was hättest du ihm geraten? Und warum fühlt sich beides nach Verpassen an?'];
   const QUELLEN = [
     'Baumeister, R. F., & Leary, M. R. (1995). The need to belong. <i>Psychological Bulletin, 117</i>(3), 497–529. doi.org/10.1037/0033-2909.117.3.497',
     'Csikszentmihalyi, M. (1990). <i>Flow: The psychology of optimal experience</i>. Harper & Row.',
     'Drouin, M., Kaiser, D. H., & Miller, D. A. (2012). Phantom vibrations among undergraduates. <i>Computers in Human Behavior, 28</i>(4), 1490–1496. doi.org/10.1016/j.chb.2012.03.013',
+    'Elhai, J. D., Levine, J. C., Dvorak, R. D., & Hall, B. J. (2016). Fear of missing out, need for touch, anxiety and depression are related to problematic smartphone use. <i>Computers in Human Behavior, 63</i>, 509–516. doi.org/10.1016/j.chb.2016.05.079',
     'Festinger, L. (1954). A theory of social comparison processes. <i>Human Relations, 7</i>(2), 117–140. doi.org/10.1177/001872675400700202',
     'Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). Batching smartphone notifications can improve well-being. <i>Computers in Human Behavior, 101</i>, 84–94. doi.org/10.1016/j.chb.2019.07.016',
     'Flores, J. G. S., Ho, V. A. L.-M., Kok, S. A.-L., & Teoh, A. N. (2023). FOMO predicts bedtime procrastination and poorer sleep quality via rumination. <i>American Journal of Health Behavior, 47</i>(6), 1221–1230. doi.org/10.5993/AJHB.47.6.15',
@@ -9853,7 +9945,7 @@ const Hinter = (() => {
   ];
   const SZENEN = new Set(KARTEN.map(k => k.szene));
   const mal = n => n === 1 ? 'einmal' : n + '-mal';
-  const SEITEN = KARTEN.length + 3;   // Karten, vier Fragen (eine Seite), Ergebnis, Quellen
+  const SEITEN = KARTEN.length + 4;   // Karten, vier Fragen (eine Seite), Ergebnis, Weiterreden, Quellen
   let el = null, api = null, nr = 0, offen = new Set(), antw = [];
 
   function ergebnis() {
@@ -9877,6 +9969,7 @@ const Hinter = (() => {
       t.innerHTML = '<div class="hi-klein">Und du?</div><div class="hi-fragen">' + FRAGEN.map((f, i) => `<div class="hi-frage"><span>${f}</span><div>${ANTWORTEN.map((a, j) => `<button type="button" data-f="${i}" data-a="${j}" class="${antw[i] === j ? 'an' : ''}">${a}</button>`).join('')}</div></div>`).join('') + '</div>';
       t.querySelectorAll('[data-f]').forEach(b => b.onclick = ev => { ev.stopPropagation(); antw[+b.dataset.f] = +b.dataset.a; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b)); knoepfe(); });
     } else if (nr === KARTEN.length + 1) t.innerHTML = ergebnis();
+    else if (nr === KARTEN.length + 2) t.innerHTML = '<div class="hi-klein">Zum Weiterreden</div><p class="hi-leise">Zu zweit, in einer Gruppe oder im Seminar.</p><ol class="hi-reden">' + REDEN.map(f => `<li>${f}</li>`).join('') + '</ol>';
     else t.innerHTML = '<div class="hi-klein">Quellen</div><div class="hi-quellen">' + QUELLEN.map(q => `<p>${q.replace(/ & /g, ' &amp; ')}</p>`).join('') + '</div>';
     t.classList.remove('hi-neu'); void t.offsetWidth; t.classList.add('hi-neu'); knoepfe();
   }
@@ -9921,7 +10014,7 @@ const Rahmen = (() => {
   };
   // Handy auf dem Tisch je Ende: umgedreht / meldet sich ab und zu / Display dauerhaft an
   const HANDY = { 'Leiser': 'unten', 'Blaues Licht': 'hell', 'Montagabend': 'unten' };
-  const T = (k, d) => (api && api.TEXTE[k] != null && api.TEXTE[k] !== '') ? api.TEXTE[k] : d;
+  const T = (k, d) => (api && api.TEXTE[k] != null && api.TEXTE[k] !== '') ? Probe.wort(api.TEXTE[k]) : d;   // PROBE texte, abspann
   const S = () => api.S();
   // Abzeichen: [Name, Symbol, Farbe 1, Farbe 2, was man getan hat, vager Hinweis]
   function ABZ() { return api.abz().map(n => { const s = (typeof ABZ_STIL !== 'undefined' && ABZ_STIL[n]) || ['★', '#ffcf4a', '#ff7a2f', '', '']; return [n, s[0], s[1], s[2], s[3] || '', s[4] || '']; }); }
@@ -10117,7 +10210,15 @@ const Rahmen = (() => {
     bw.classList.remove('weg'); bw.classList.add('an');
     if (!aktiv) { aktiv = true; feuer.an(); clearTimeout(vorbeiT); if (!reduziert) vorbeiT = setTimeout(vorbei, 6000); }
   }
+  // PROBE auftakt: solange der Song am Anfang allein läuft, bleibt der Homescreen stehen und die Kamera fährt vom Partyfenster an den Schreibtisch.
+  // Der erste weg() (aus neustart) räumt nur auf, das Bild geht erst mit auftaktEnde() (engine.js karte). Ein zweiter weg() (Sprung, Neustart) räumt sofort ganz auf.
+  let auftakt = 0, auftaktT = null;
+  function auftaktEnde() {
+    if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
+  }
   function weg() {
+    if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
+    clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
     aktiv = false; bw.classList.remove('an', 'weg'); laeuft = false; fern.stopp(700);
   }
@@ -10381,6 +10482,7 @@ const Rahmen = (() => {
     ev.stopPropagation();
     if (laeuft) return; laeuft = true;
     knopf.classList.add('gelesen'); knopf.blur(); sog(false);
+    if (knopf === sp && !reduziert && Probe.an('auftakt')) { auftakt = 1; bw.classList.add('auftakt'); plan(start, 1000); return; }
     plan(() => bw.classList.add('weg'), 260);
     plan(() => { weg(); start(); }, 1000);
   };
@@ -10441,7 +10543,7 @@ const Rahmen = (() => {
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
-    weg,
+    weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
     // Spielende: Endkarte → (Testmodus: Stoppuhr) → Gefühlsfrage → Abzeichen mit Nochmal/Beenden
     variante: '',
@@ -10543,7 +10645,7 @@ const Spiel = (() => {
     const f = new Function('V', 'return (' + out + ');'); exprCache[s] = f; return f;
   }
   const wert = s => { try { return ausdruck(s)(V); } catch (e) { console.warn('Ausdruck', s, e); return undefined; } };
-  const ersetze = s => String(s).replace(/\{([\wÄÖÜäöüß]+)\}/g, (a, k) => (k in V ? V[k] : a));
+  const ersetze = s => Probe.wort(String(s).replace(/\{([\wÄÖÜäöüß]+)\}/g, (a, k) => (k in V ? V[k] : a)));   // PROBE texte, live: einzelne Wörter
 
   // ---------------- Parser ----------------
   function parse(src) {
@@ -10896,7 +10998,7 @@ const Spiel = (() => {
     wahlEl.innerHTML = ''; const g = gen;
     return new Promise(res => {
       liste.forEach((o, i) => {
-        const b = document.createElement('button'); b.textContent = o.label; b.style.animationDelay = (i * .07) + 's';
+        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
@@ -10973,7 +11075,7 @@ const Spiel = (() => {
     // Gewicht fürs Fortschrittsbalken: Bild 1, Ton/Video 5 (grob nach Dateigröße)
     const aufg = reihe.map(d => ({ d, w: 1 })), schon = new Set(reihe);
     const dazu = d => { if (d && !schon.has(d)) { schon.add(d); aufg.push({ d, w: 5 }); } };
-    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
+    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(Probe.ton(typeof e === 'string' ? e : e && e.datei || '')); });   // PROBE leicht: dieselbe Datei wie audio.js, sonst lädt sie doppelt
     (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
     LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
     // PROBE schnellstart: erst alles, was bis zum Anfang von Kapitel 2 vorkommt; darauf wartet der Ladebildschirm, der Rest kommt beim Spielen (vorausschau, dringend)
@@ -10982,7 +11084,7 @@ const Spiel = (() => {
   }
   // PROBE schnellstart: Bilder, Gesichter und Töne vom Prolog bis zur ersten Etappe zu Hause (beide Wege), dazu die Töne, die das Handy selbst macht
   function ersteDateien() {
-    const e = new Set(), bis = Math.max(labels.L2 || 0, labels.S2 || 0), ton = k => { const t = typeof TOENE !== 'undefined' && TOENE[k], d = typeof t === 'string' ? t : t && t.datei; if (d) e.add(d); };
+    const e = new Set(), bis = Math.max(labels.L2 || 0, labels.S2 || 0), ton = k => { const t = typeof TOENE !== 'undefined' && TOENE[k], d = Probe.ton(typeof t === 'string' ? t : t && t.datei || ''); if (d) e.add(d); };
     for (let i = 0; i < bis; i++) { const p = prog[i]; if (p.t !== 'cmd') continue; p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const b = eintrag(c); [b.datei, b.imHandy, b.blinzeln && eintrag(b.blinzeln).datei].forEach(d => d && e.add(d)); ovDateien(c).forEach(d => e.add(d)); } else ton(c); }); }
     ['Outro', 'bzzz', 'tipplauf', 'tipp', 'senden', 'empfangen', 'nachricht', 'display_klick', 'klick', 'uhr', 'wind', 'raum_tag', 'tippen_laptop', 'gemurmel', 'flashback', 'anruf', 'M1_party'].forEach(ton);
     (BILDER.K12.fensterLichter || []).forEach(k => e.add('img/' + k + '.webp')); return e;
@@ -11644,6 +11746,7 @@ const Spiel = (() => {
       // Vorspann: der Hauptsong läuft erst eine Weile allein, dann kommt die erste Karte ganz langsam
       Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
     }
+    if (erste) Rahmen.auftaktEnde();   // PROBE auftakt
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
     if (zaehlt) {
       const von = vonWert;
@@ -11685,7 +11788,7 @@ const Spiel = (() => {
       case 'text': { const m = ins.arg.match(/^(\w+)\s*=\s*(.*)$/); if (m) TEXTE[m[1]] = m[2]; break; }
       case 'abzeichenliste': ABZ = ins.arg.split('|').map(s => s.trim()); break;
       case 'gruppe': { const [n, m] = ins.arg.split('|').map(s => s.trim()); Handy.setGruppe(n, m); break; }
-      case 'verlauf': { const [n, tag, z, rest] = ins.arg.split('|').map(s => s.trim()); const m = rest.match(/^([^:]+):\s*(.*)$/); Handy.alt(n, tag, z, m[1].trim(), m[2]); break; }
+      case 'verlauf': { const [n, tag, z, rest] = Probe.wort(ins.arg).split('|').map(s => s.trim()); const m = rest.match(/^([^:]+):\s*(.*)$/); Handy.alt(n, tag, z, m[1].trim(), m[2]); break; }
       case 'kapitel': kapitelZeiten.push({ n: a, t: performance.now() }); break;
       case 'pfad': pfad.push(a); pfadPlus = false; break;
       case 'pfad+': if (pfadPlus) pfad[pfad.length - 1] += ' + ' + a; else pfad.push(a); pfadPlus = true; break;
@@ -12443,17 +12546,21 @@ Spiel.init();
 <script>
 // =====================================================================
 //  PROBE-MENÜ (nur Testversion): jeder Vorschlag und jede Idee mit Schalter und „Ansehen“ (springt direkt zur Stelle).
+//  „Nehmen“/„Weglassen“ schreibt Philips Entscheidung in die Datenbank des Test-Links (entscheidung/<kürzel>, dazu entscheidung/notiz) und aufs Gerät.
+//  Lesen: db_list, Sammlung „entscheidung“; bauen mit PROBE_FEST (docs/PROBE.md).
 // =====================================================================
 (() => {
   if (typeof TESTMODUS === 'undefined' || !TESTMODUS) return;
   const knopf = document.createElement('button'), panel = document.createElement('div');
   knopf.id = 'probeknopf'; knopf.type = 'button'; knopf.textContent = 'Probe'; knopf.title = 'Vorschläge und Ideen an- und ausschalten';
   panel.id = 'probemenue'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Probe');
-  const zeile = x => `<div class="pm-z" data-k="${x.k}"><label class="pm-s"><input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i><span><b>${x.t}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>`;
+  const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
+    <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher.</p>
-    <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}`;
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><p class="pm-stand" role="status"></p>
+    <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}
+    <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
   const halt = e => e.stopPropagation();
   [knopf, panel].forEach(el => ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)));
@@ -12464,8 +12571,38 @@ Spiel.init();
   panel.querySelector('.pm-zu').onclick = zu;
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('an')) zu(); });
   function setze(k, an) { Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
-  alle.onclick = () => { const an = alle.textContent === 'Alles an'; panel.querySelectorAll('.pm-z').forEach(z => { z.querySelector('input').checked = an; setze(z.dataset.k, an); }); };
-  panel.addEventListener('change', e => { const z = e.target.closest('.pm-z'); if (z) setze(z.dataset.k, e.target.checked); });
+  alle.onclick = () => { const an = alle.textContent === 'Alles an'; panel.querySelectorAll('.pm-z:not(.pm-fest)').forEach(z => { z.querySelector('input').checked = an; setze(z.dataset.k, an); }); };
+  panel.addEventListener('change', e => { const z = e.target.matches('input') && e.target.closest('.pm-z'); if (z) setze(z.dataset.k, e.target.checked); });
+  // ---------------- Entscheidungen ----------------
+  const MERK = 'duverpasstwas_entscheidung', stand = panel.querySelector('.pm-stand'), notiz = panel.querySelector('.pm-notiz');
+  let e = {}, db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
+  const merke = () => { try { localStorage.setItem(MERK, JSON.stringify(e)); } catch (x) { } };
+  function zeige(hinweis) {
+    panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
+    if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
+    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
+  }
+  async function schicke() {   // alles, was noch nicht in der Datenbank steht, nacheinander
+    if (laeuft) return; laeuft = true; let ok = true;
+    try {
+      if (!db && window.claude && claude.use) db = await claude.use('db');
+      for (const k of Object.keys(e)) { const x = e[k]; if (x.da) continue; if (!db) { ok = false; break; }
+        const wann = x.wann; await db.doc('entscheidung/' + k).set({ k, titel: (Probe.LISTE.find(y => y.k === k) || { t: 'Notiz' }).t, wahl: x.w, wann }); if (e[k].wann === wann) { e[k].da = true; merke(); } }
+    } catch (x) { ok = false; db = null; }
+    laeuft = false; const offen = Object.values(e).some(x => !x.da);
+    if (ok && offen) return schicke(); zeige(offen ? 'Auf diesem Gerät gemerkt.' : Object.keys(e).length ? 'Gespeichert.' : '');
+  }
+  function entscheide(k, w) { e[k] = { w, wann: Date.now() }; merke(); zeige('Wird gespeichert …'); schicke(); }
+  async function hole() {   // Entscheidungen von einem anderen Gerät: das Neuere gilt
+    try { if (!db && window.claude && claude.use) db = await claude.use('db'); if (!db) return; const s = await db.collection('entscheidung').get();
+      s.docs.forEach(d => { const x = d.data(); if (x && x.k && x.wann > ((e[x.k] || {}).wann || 0)) e[x.k] = { w: x.wahl, wann: x.wann, da: true }; }); merke(); } catch (x) { db = null; }
+    schicke();
+  }
+  let geholt = false; knopf.addEventListener('click', () => { if (!geholt) { geholt = true; hole(); } else if (Object.values(e).some(x => !x.da)) schicke(); }); zeige('');
+  panel.addEventListener('click', ev => { const b = ev.target.closest('.pm-e button'); if (!b) return; const k = b.closest('.pm-z').dataset.k; entscheide(k, (e[k] || {}).w === b.dataset.w ? '' : b.dataset.w); });
+  let tippt = 0; notiz.addEventListener('input', () => { clearTimeout(tippt); tippt = setTimeout(() => entscheide('notiz', notiz.value.trim()), 900); });
+  notiz.addEventListener('blur', () => { if (notiz.value.trim() !== ((e.notiz || {}).w || '')) { clearTimeout(tippt); entscheide('notiz', notiz.value.trim()); } });
+  panel.addEventListener('keydown', ev => { if (ev.key !== 'Escape') ev.stopPropagation(); });   // Leertaste in der Notiz soll das Spiel nicht weiterschalten
   // Vorführungen, für die es keine passende Szene zum Hinspringen gibt
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
@@ -12478,6 +12615,10 @@ Spiel.init();
     fenster: () => Spiel._debug.neustart('PROBE_FENSTER', null, true),
     regen: () => Spiel._debug.neustart('PROBE_REGEN', null, true),
     vorspann: () => { try { sessionStorage.setItem('dvw-vorspann', 1); } catch (e) { } location.reload(); },
+    feed: () => Spiel._debug.neustart('PROBE_FEED', null, true),
+    live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
+    abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
+    auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
     uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; }, true),
     woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },

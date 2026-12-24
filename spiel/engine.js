@@ -64,7 +64,7 @@ const Spiel = (() => {
       const c = js[i];
       if (c === '"' || c === "'") { const e = js.indexOf(c, i + 1); out += js.slice(i, e + 1); i = e + 1; continue; }
       const m = js.slice(i).match(/^[A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*/);
-      if (m) { out += RESERV.has(m[0]) ? m[0] : `V[${JSON.stringify(m[0])}]`; i += m[0].length; continue; }
+      if (m) { out += m[0].startsWith('probe_') ? `Probe.an(${JSON.stringify(m[0].slice(6))})` : RESERV.has(m[0]) ? m[0] : `V[${JSON.stringify(m[0])}]`; i += m[0].length; continue; }
       out += c; i++;
     }
     const f = new Function('V', 'return (' + out + ');'); exprCache[s] = f; return f;

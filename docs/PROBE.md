@@ -24,6 +24,9 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | leicht | sechs Musikdateien mit 128 statt 256 kbit/s, gleich laut, gleich lang (19 → 9,5 MB) | probe.js `Probe.ton`, audio.js `lade`, `proc/v104_leichter.sh`, `dist/ton/l_*.mp3` |
 | uhrzeit | echte Uhrzeit und Spielzeit nach der Bilanz | rahmen.js `echtzeitZeigen` |
 | woanders | zählt App-Wechsel mitten im Spiel, „Und? Was verpasst?“, Zeile am Ende | engine.js (bei `szeneJetzt`), rahmen.js `echtzeitZeigen` |
+| `folgen` | Prolog nach „Alles hängt an Montag.“: zwei Sätze, was beim dritten Durchfallen passiert | story.txt `probe_folgen` |
+| `kreis` | Prüfung, nur wer Deliktsrecht sonntags durchgestrichen hat: drei Gedanken, dass genau das drankommt | story.txt `probe_kreis` |
+| `nachhall` | Drei Echos: Lynn neben ihm bei Tim (nach „Okay. Ich komm mit.“), Sophie kommt heim und „Ich lern.“, „Auf keinem bin ich.“ bei Lenas Fotos | story.txt `probe_nachhall` |
 | `linkbild` | Vorschaubild und Text beim Teilen des Links, Symbol im Browser-Tab (kein An/Aus, nur Nehmen/Weglassen) | build.py `og:`, `proc/v104_linkbild.py`, `dist/app/vorschau.jpg` |
 | `auftakt` | Fahrt vom Partyfenster an den Schreibtisch, solange das Lied am Anfang allein läuft (vorher 5 s leeres Bild) | rahmen.js `auftakt`, `auftaktEnde`, engine.js `karte`, probe.css |
 | hinter | „Hinter der Geschichte“: zwölf Karten (mit Seminartext Elhai 2016), Selbsttest, fünf Fragen zum Weiterreden, Quellen | hinter.js |
@@ -39,6 +42,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 **Bauen, während ein Test läuft:** `DIST=/anderer/ordner python3 build.py` (dort `img`, `ton`, `vid`, `fonts`, `app` verlinken).
 
 **Hinweise**
+- In story.txt fragt `@wenn probe_<kürzel>` einen Schalter ab (engine.js `ausdruck`), auch zusammen mit anderen Bedingungen.
+- Die drei Textideen `folgen`, `kreis`, `nachhall` stammen aus `STORYCHECK_1.md` (H1, H3) und `STORYCHECK_2A.md` (C1, C2, C3, C5) und waren nie entschieden.
 - Neuer Ton in bilder.js? Dann auch in lesen.js `TON` bzw. `SCHLEIFE` eintragen, sonst fehlt er bei „Geräusche als Text“.
 - `EPILOG_LYNN` und `PROBE_…` in story.txt werden nur über das Menü angesprungen, kein Weg im Spiel führt dorthin.
 - „Hinter der Geschichte“: Quellen sind am 24.12. einzeln nachgeprüft (Links im Bericht).
