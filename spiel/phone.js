@@ -414,6 +414,7 @@ const Handy = (() => {
     const arr = Array.from(s);
     while (arr.length) { arr.pop(); eingabe(arr.join(''), true); taste('⌫'); Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
   }
+  const werkzeug = () => ({ warte, tastatur, taste, eingabe, tast, chat: $('[data-app=chat]'), mic: $('.mic'), text: () => $('.c-eingabe .txt').textContent, ton: (n, o) => Ton.spiele(n, o) });   // PROBE selbst
   async function sende() {
     const txt = $('.c-eingabe .txt').textContent; if (!txt) return;
     const mic = $('.mic'); mic.classList.remove('pop'); void mic.offsetWidth; mic.classList.add('pop');
@@ -758,13 +759,14 @@ const Handy = (() => {
       const max = Math.max(0, r.scrollHeight - f.clientHeight);
       this._feedY = Math.min(0, Math.max(-max, this._feedY + dy / sk)); r.style.transform = `translateY(${this._feedY}px)`;
     },
-    async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); return sende(); },
+    // PROBE selbst: der Spieler tippt mit dem eigenen Daumen (selbst.js)
+    async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; if (Selbst.dran()) await Selbst.tippe(text, werkzeug(), true); else await tippe(text); return sende(); },
     tippe, sende, loesche,
     async eintippen(text) { await tippe(text); },
     async abschicken() { await sende(); },
     async tippeUndLoesche(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); await warte(900); await loesche(); await warte(400); tastatur(false); },   // V8.9: tippt, überlegt, löscht alles – nichts wird gesendet
     async wegloeschen() { await loesche(); await warte(400); tastatur(false); },
-    async entwurf(text) { await this.rein(); await tippe(text); await warte(900); await loesche(); await warte(500); tastatur(false); },
+    async entwurf(text) { await this.rein(); if (Selbst.dran()) { await Selbst.tippe(text, werkzeug(), false); await Selbst.loesche(werkzeug()); } else { await tippe(text); await warte(900); await loesche(); } await warte(500); tastatur(false); },
     schreibt,
     haken(h) { setHaken(null, h); },
     // ---- Anruf ----
@@ -972,7 +974,7 @@ const Handy = (() => {
     zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; Sprachi.halt(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();

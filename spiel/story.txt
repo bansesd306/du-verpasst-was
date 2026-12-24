@@ -261,6 +261,8 @@ Der hält es halt nicht lange ohne seine große Liebe aus.
 @nachricht Jonas: alle kommen. echt alle
 @nachricht Jonas: bist du dabei??
 @tipp
+# PROBE selbst: @handy selbst = die nächste Nachricht tippt der Spieler selbst (Freitag die Absage, Samstag der Entwurf an Lynn, Sonntag „lern grad“)
+@handy selbst
 @tippe junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
 @nachricht Jonas: klar
 @nachricht Jonas: so wie die letzten 2 male? 😂
@@ -3588,25 +3590,33 @@ Ich bin auf keinem Foto. !3
 @wenn lynnGeschrieben
   # Oben steht noch seine Nachricht von gestern, blau gelesen, keine Antwort.
   @warte 2
+  @handy selbst
   @entwurf sorry, war ne blöde frage
+  @handy selbst
   @entwurf hey
 @sonst
   # Lynn-Chat: Wer ihr nie geschrieben hat, sucht sie über die Suche, der Chat ist leer.
   @wenn typ=="party" && lynn=="" && ankunft>23:30
     # V8.8 (G28): sie war schon mit Tim weg, als er kam
+    @handy selbst
     @entwurf du warst schon weg, als ich kam
+    @handy selbst
     @entwurf wie war’s noch bei tim?
   @sonst
+    @handy selbst
     @entwurf hey, wie war die party noch?
     @wenn typ=="party"
       # Storycheck 3 (Z11, Patrick 24.11.): nach dem Draufschau-Weg hat sie sich im Flur verabschiedet – nicht „auf einmal weg“
       @wenn lynn==""
+        @handy selbst
         @entwurf du warst auf einmal weg
       @ende
     @sonst
+      @handy selbst
       @entwurf sorry, dass ich nicht da war
     @ende
   @ende
+  @handy selbst
   @entwurf hey
 @ende
 @handy aus
@@ -4023,6 +4033,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.6
 @handy chat Jonas
 @nachricht Jonas: pizza heute? 🍕
+@handy selbst
 @tippe lern grad
 @nachricht Jonas: ok 😔 dann montag
 @warte 1
@@ -4282,6 +4293,7 @@ Ich krieg das hin.
 == SB_JONAS
 @handy chat Jonas
 @nachricht Jonas: pizza heute? 🍕
+@handy selbst
 @tippe lern grad
 @nachricht Jonas: ok 😔 dann montag
 @warte 1
@@ -4320,6 +4332,7 @@ Ich krieg das hin.
 @wenn jonasliegen
   @handy chat Jonas
   @warte 1.4
+  @handy selbst
   @tippe lern grad
   @nachricht Jonas: ok 😔 dann montag
   @warte 1
@@ -6409,6 +6422,50 @@ Bis ich einsetze, klatschen alle.
 @nachricht Jonas: lynn hat nach dir gefragt btw
 @nachricht Jonas: nur so
 @tipp
+@zum_menue
+
+== PROBE_SELBST
+@uhr Fr 21:07
+@bild N02
+@handy chat Jonas
+@nachricht! Jonas: ey, lena feiert doch heute!! 🎉
+@nachricht Jonas: bist du dabei??
+@warte .8
+@handy selbst
+@tippe junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+@warte 1.6
+@handy zu
+@schwarz
+@warte .8
+@uhr Sa 11:20
+@bild K10P
+@warte 1
+@handy chat Lynn
+@warte 1.2
+@handy selbst
+@entwurf sorry, dass ich nicht da war
+@handy selbst
+@entwurf hey
+@warte 1
+@handy zu
+@warte 1.5
+@zum_menue
+
+== PROBE_LICHT
+@uhr Fr 21:07
+@bild N02
+Nur noch eine Lampe an.
+@bild K12 langsam
+Draußen die Stadt.
+@bild N36Z langsam
+Und mittendrin alle anderen.
+@bild N14 langsam
+? „Bleiben.“ -> PROBE_LICHT2
+? „Reingehen.“ -> PROBE_LICHT2
+
+== PROBE_LICHT2
+@bild K10P langsam
+Und am Schreibtisch wieder die Lampe.
 @zum_menue
 
 == PROBE_REAKTION

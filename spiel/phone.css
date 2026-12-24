@@ -185,7 +185,8 @@
 .reihe:first-of-type .k{height:48px;line-height:48px;font-size:22px;background:#2c2c2e}
 .k.pop::after{content:attr(data-k);position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:64px;height:84px;border-radius:14px;background:#555;font:500 42px/84px system-ui;color:#fff;animation:kp .22s ease-out forwards;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .k.leer.pop::after,.k.gross.pop::after{display:none}
-.k.pop{background:#5a5a5e}
+.k.pop{animation:ktaste .24s ease-out}   /* 24.12.: vorher blieb jede gedrückte Taste bis zum nächsten Druck hell */
+@keyframes ktaste{0%,70%{background:#5a5a5e}}
 @keyframes kp{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
 
 /* Anruf */

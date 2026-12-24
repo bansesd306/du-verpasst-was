@@ -160,6 +160,8 @@ html = f'''<!DOCTYPE html>
 {r('atem.js')}
 {r('sprachi.js')}
 {r('band.js')}
+{r('selbst.js')}
+{r('licht.js')}
 {r('hinein.js')}
 {r('handys.js')}
 {r('zugleich.js')}

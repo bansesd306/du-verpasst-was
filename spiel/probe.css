@@ -139,7 +139,7 @@
 .pm-stand{flex:1;margin:0;font-weight:600}.pm-rat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}#probemenue .pm-ja{background:#8fe0a8;border-color:#8fe0a8;color:#0b101c}#probemenue .pm-ja[hidden]{display:none}
 .pm-s em{margin-left:6px;padding:2px 8px;border-radius:9px;background:rgba(143,224,168,.16);color:#8fe0a8;font:600 12px/1.4 system-ui,sans-serif;vertical-align:2px;white-space:nowrap}.pm-bild{display:block;margin-top:10px;width:min(300px,100%);height:auto;border-radius:10px}
 .pm-notiz{display:block;width:100%;box-sizing:border-box;margin:8px 0 24px;padding:12px;border:1px solid #33405e;border-radius:12px;background:#121a2b;color:#e9edf7;font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
-.pm-rund{display:flex;align-items:center;gap:14px;margin-top:12px;color:#a9b5cf}#probemenue .pm-los2{flex:none;background:#ffb469;border-color:#ffb469;color:#1b1006}
+.pm-rund{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;color:#a9b5cf}.pm-rund span{flex:1 1 260px}#probemenue .pm-los2{flex:none;background:#ffb469;border-color:#ffb469;color:#1b1006}
 /* Rundgang (nur Testversion): Karte in der Mitte, während der Vorführung eine schmale Spalte links, dort liegen weder Textkasten noch Handy noch Antworten */
 html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:none!important}
 #rundkarte{position:fixed;inset:0;z-index:101;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,6,13,.9);color:#e9edf7;font:400 16px/1.45 system-ui,sans-serif}
@@ -527,3 +527,28 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.ganzda #topbar button,#buehne.ganzda #uhr{pointer-events:none}
 #vollbildknopf{transition:opacity .35s}
 body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-in}
+
+/* PROBE selbst: der Spieler tippt selbst. Die nächste Taste leuchtet, am Ende der Sendeknopf */
+.selbst .k.dran{background:#e9edef;color:#111b21;box-shadow:0 0 0 3px rgba(33,192,99,.75),0 0 26px rgba(33,192,99,.55)}
+.selbst .k.leer.dran{color:#3b4a42}
+.selbst .k.dran{animation:selbsttaste 1.05s ease-in-out infinite}
+@keyframes selbsttaste{50%{box-shadow:0 0 0 7px rgba(33,192,99,.35),0 0 40px rgba(33,192,99,.7)}}
+.selbst .mic.dran{animation:selbstsenden .8s ease-in-out infinite}
+@keyframes selbstsenden{0%,100%{box-shadow:0 0 0 0 rgba(33,192,99,.6)}50%{transform:scale(1.13);box-shadow:0 0 0 16px rgba(33,192,99,.16)}}
+.selbst .mic.nein{animation:selbstnein .42s ease;background:#3b4246}
+@keyframes selbstnein{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+.selbst-hin{position:absolute;left:50%;bottom:364px;z-index:6;padding:9px 24px 11px;border-radius:40px;background:#21c063;color:#06170d;font:600 25px/1.15 system-ui;white-space:nowrap;opacity:0;transform:translate(-50%,14px);transition:opacity .25s,transform .25s;pointer-events:none}
+.selbst-hin.an{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.selbst .k.dran,.selbst .mic.dran,.selbst .mic.nein{animation:none}}
+
+/* PROBE licht: Rand von Textkasten und Antworten im Licht des Bildes (licht.js setzt die drei Farben) */
+@property --licht1{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+@property --licht2{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+@property --licht3{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+.p-licht #textbox{transition:opacity .35s,transform .35s,left .5s,right .5s,bottom .5s,--licht1 1.4s ease,--licht2 1.4s ease,--licht3 1.4s ease}
+.p-licht #wahl{transition:all .5s,--licht1 1.4s ease,--licht2 1.4s ease,--licht3 1.4s ease}
+.p-licht #textbox:not(.schwarzmodus):not(.rueckblick)::after,.p-licht #wahl button::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:linear-gradient(90deg,var(--licht1),var(--licht2),var(--licht3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:calc(.6 + var(--beat,0)*.4)}
+.p-licht #textbox:not(.schwarzmodus):not(.rueckblick){border-color:transparent;background:radial-gradient(75% 120% at 0% 0%,color-mix(in srgb,var(--licht1) 17%,transparent),transparent 70%),radial-gradient(75% 120% at 100% 0%,color-mix(in srgb,var(--licht3) 17%,transparent),transparent 70%),linear-gradient(180deg,rgba(10,12,22,.66),rgba(6,8,16,.88))}
+.p-licht #wahl button{position:relative;border-color:transparent}
+.p-licht #wahl button::after{opacity:.5}

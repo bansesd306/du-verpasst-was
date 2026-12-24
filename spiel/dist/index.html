@@ -906,7 +906,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .reihe:first-of-type .k{height:48px;line-height:48px;font-size:22px;background:#2c2c2e}
 .k.pop::after{content:attr(data-k);position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:64px;height:84px;border-radius:14px;background:#555;font:500 42px/84px system-ui;color:#fff;animation:kp .22s ease-out forwards;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .k.leer.pop::after,.k.gross.pop::after{display:none}
-.k.pop{background:#5a5a5e}
+.k.pop{animation:ktaste .24s ease-out}   /* 24.12.: vorher blieb jede gedrückte Taste bis zum nächsten Druck hell */
+@keyframes ktaste{0%,70%{background:#5a5a5e}}
 @keyframes kp{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
 
 /* Anruf */
@@ -1831,7 +1832,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .pm-stand{flex:1;margin:0;font-weight:600}.pm-rat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}#probemenue .pm-ja{background:#8fe0a8;border-color:#8fe0a8;color:#0b101c}#probemenue .pm-ja[hidden]{display:none}
 .pm-s em{margin-left:6px;padding:2px 8px;border-radius:9px;background:rgba(143,224,168,.16);color:#8fe0a8;font:600 12px/1.4 system-ui,sans-serif;vertical-align:2px;white-space:nowrap}.pm-bild{display:block;margin-top:10px;width:min(300px,100%);height:auto;border-radius:10px}
 .pm-notiz{display:block;width:100%;box-sizing:border-box;margin:8px 0 24px;padding:12px;border:1px solid #33405e;border-radius:12px;background:#121a2b;color:#e9edf7;font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
-.pm-rund{display:flex;align-items:center;gap:14px;margin-top:12px;color:#a9b5cf}#probemenue .pm-los2{flex:none;background:#ffb469;border-color:#ffb469;color:#1b1006}
+.pm-rund{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px;color:#a9b5cf}.pm-rund span{flex:1 1 260px}#probemenue .pm-los2{flex:none;background:#ffb469;border-color:#ffb469;color:#1b1006}
 /* Rundgang (nur Testversion): Karte in der Mitte, während der Vorführung eine schmale Spalte links, dort liegen weder Textkasten noch Handy noch Antworten */
 html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:none!important}
 #rundkarte{position:fixed;inset:0;z-index:101;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,6,13,.9);color:#e9edf7;font:400 16px/1.45 system-ui,sans-serif}
@@ -2220,6 +2221,31 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #vollbildknopf{transition:opacity .35s}
 body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-in}
 
+/* PROBE selbst: der Spieler tippt selbst. Die nächste Taste leuchtet, am Ende der Sendeknopf */
+.selbst .k.dran{background:#e9edef;color:#111b21;box-shadow:0 0 0 3px rgba(33,192,99,.75),0 0 26px rgba(33,192,99,.55)}
+.selbst .k.leer.dran{color:#3b4a42}
+.selbst .k.dran{animation:selbsttaste 1.05s ease-in-out infinite}
+@keyframes selbsttaste{50%{box-shadow:0 0 0 7px rgba(33,192,99,.35),0 0 40px rgba(33,192,99,.7)}}
+.selbst .mic.dran{animation:selbstsenden .8s ease-in-out infinite}
+@keyframes selbstsenden{0%,100%{box-shadow:0 0 0 0 rgba(33,192,99,.6)}50%{transform:scale(1.13);box-shadow:0 0 0 16px rgba(33,192,99,.16)}}
+.selbst .mic.nein{animation:selbstnein .42s ease;background:#3b4246}
+@keyframes selbstnein{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+.selbst-hin{position:absolute;left:50%;bottom:364px;z-index:6;padding:9px 24px 11px;border-radius:40px;background:#21c063;color:#06170d;font:600 25px/1.15 system-ui;white-space:nowrap;opacity:0;transform:translate(-50%,14px);transition:opacity .25s,transform .25s;pointer-events:none}
+.selbst-hin.an{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.selbst .k.dran,.selbst .mic.dran,.selbst .mic.nein{animation:none}}
+
+/* PROBE licht: Rand von Textkasten und Antworten im Licht des Bildes (licht.js setzt die drei Farben) */
+@property --licht1{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+@property --licht2{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+@property --licht3{syntax:'<color>';inherits:true;initial-value:#7f93b8}
+.p-licht #textbox{transition:opacity .35s,transform .35s,left .5s,right .5s,bottom .5s,--licht1 1.4s ease,--licht2 1.4s ease,--licht3 1.4s ease}
+.p-licht #wahl{transition:all .5s,--licht1 1.4s ease,--licht2 1.4s ease,--licht3 1.4s ease}
+.p-licht #textbox:not(.schwarzmodus):not(.rueckblick)::after,.p-licht #wahl button::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:linear-gradient(90deg,var(--licht1),var(--licht2),var(--licht3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:calc(.6 + var(--beat,0)*.4)}
+.p-licht #textbox:not(.schwarzmodus):not(.rueckblick){border-color:transparent;background:radial-gradient(75% 120% at 0% 0%,color-mix(in srgb,var(--licht1) 17%,transparent),transparent 70%),radial-gradient(75% 120% at 100% 0%,color-mix(in srgb,var(--licht3) 17%,transparent),transparent 70%),linear-gradient(180deg,rgba(10,12,22,.66),rgba(6,8,16,.88))}
+.p-licht #wahl button{position:relative;border-color:transparent}
+.p-licht #wahl button::after{opacity:.5}
+
 </style>
 </head>
 <body>
@@ -2491,6 +2517,8 @@ Der hält es halt nicht lange ohne seine große Liebe aus.
 @nachricht Jonas: alle kommen. echt alle
 @nachricht Jonas: bist du dabei??
 @tipp
+# PROBE selbst: @handy selbst = die nächste Nachricht tippt der Spieler selbst (Freitag die Absage, Samstag der Entwurf an Lynn, Sonntag „lern grad“)
+@handy selbst
 @tippe junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
 @nachricht Jonas: klar
 @nachricht Jonas: so wie die letzten 2 male? 😂
@@ -5818,25 +5846,33 @@ Ich bin auf keinem Foto. !3
 @wenn lynnGeschrieben
   # Oben steht noch seine Nachricht von gestern, blau gelesen, keine Antwort.
   @warte 2
+  @handy selbst
   @entwurf sorry, war ne blöde frage
+  @handy selbst
   @entwurf hey
 @sonst
   # Lynn-Chat: Wer ihr nie geschrieben hat, sucht sie über die Suche, der Chat ist leer.
   @wenn typ=="party" && lynn=="" && ankunft>23:30
     # V8.8 (G28): sie war schon mit Tim weg, als er kam
+    @handy selbst
     @entwurf du warst schon weg, als ich kam
+    @handy selbst
     @entwurf wie war’s noch bei tim?
   @sonst
+    @handy selbst
     @entwurf hey, wie war die party noch?
     @wenn typ=="party"
       # Storycheck 3 (Z11, Patrick 24.11.): nach dem Draufschau-Weg hat sie sich im Flur verabschiedet – nicht „auf einmal weg“
       @wenn lynn==""
+        @handy selbst
         @entwurf du warst auf einmal weg
       @ende
     @sonst
+      @handy selbst
       @entwurf sorry, dass ich nicht da war
     @ende
   @ende
+  @handy selbst
   @entwurf hey
 @ende
 @handy aus
@@ -6253,6 +6289,7 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.6
 @handy chat Jonas
 @nachricht Jonas: pizza heute? 🍕
+@handy selbst
 @tippe lern grad
 @nachricht Jonas: ok 😔 dann montag
 @warte 1
@@ -6512,6 +6549,7 @@ Ich krieg das hin.
 == SB_JONAS
 @handy chat Jonas
 @nachricht Jonas: pizza heute? 🍕
+@handy selbst
 @tippe lern grad
 @nachricht Jonas: ok 😔 dann montag
 @warte 1
@@ -6550,6 +6588,7 @@ Ich krieg das hin.
 @wenn jonasliegen
   @handy chat Jonas
   @warte 1.4
+  @handy selbst
   @tippe lern grad
   @nachricht Jonas: ok 😔 dann montag
   @warte 1
@@ -8641,6 +8680,50 @@ Bis ich einsetze, klatschen alle.
 @tipp
 @zum_menue
 
+== PROBE_SELBST
+@uhr Fr 21:07
+@bild N02
+@handy chat Jonas
+@nachricht! Jonas: ey, lena feiert doch heute!! 🎉
+@nachricht Jonas: bist du dabei??
+@warte .8
+@handy selbst
+@tippe junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+@warte 1.6
+@handy zu
+@schwarz
+@warte .8
+@uhr Sa 11:20
+@bild K10P
+@warte 1
+@handy chat Lynn
+@warte 1.2
+@handy selbst
+@entwurf sorry, dass ich nicht da war
+@handy selbst
+@entwurf hey
+@warte 1
+@handy zu
+@warte 1.5
+@zum_menue
+
+== PROBE_LICHT
+@uhr Fr 21:07
+@bild N02
+Nur noch eine Lampe an.
+@bild K12 langsam
+Draußen die Stadt.
+@bild N36Z langsam
+Und mittendrin alle anderen.
+@bild N14 langsam
+? „Bleiben.“ -> PROBE_LICHT2
+? „Reingehen.“ -> PROBE_LICHT2
+
+== PROBE_LICHT2
+@bild K10P langsam
+Und am Schreibtisch wieder die Lampe.
+@zum_menue
+
 == PROBE_REAKTION
 @uhr Sa 11:20
 @bild K10P
@@ -9437,6 +9520,8 @@ const Probe = (() => {
     { k: 'tiefe', rat: 1, art: 'Idee', t: 'Bilder mit echter Tiefe', i: 'Die gemalten Bilder sind nicht mehr flach: Lynn steht vor dem Geländer, dahinter die Stadt, und jede Ebene bewegt sich für sich. Die Kamera fährt langsam, und wenn du das Handy neigst, schaust du ein Stück um die Figuren herum. Alle 173 Szenenbilder.', los: 'tiefe' },
     { k: 'breit', rat: 1, art: 'Vorschlag', t: 'Das ganze Handy ist Bild', i: 'Keine schwarzen Streifen mehr neben dem Spiel. Die Bilder werden so weit größer, wie alle Köpfe ganz bleiben. Wo das nicht reicht, läuft das Bild an den Seiten weich weiter. Text, Knöpfe und Handy bleiben an ihrem Platz, damit nichts unter der Kamera oder den runden Ecken liegt.', los: 'breit' },
     { k: 'hinein', rat: 1, art: 'Idee', t: 'Vom Foto in die Szene', i: 'Dreimal wird aus einem Bild auf dem Handy eine Szene: bei Lynn ganz am Anfang, bei Lenas Story und bei Tims Wohnzimmer. Das Foto löst sich aus dem Handy, wächst auf und du bist drin, ohne Schnitt.', los: 'hinein' },
+    { k: 'selbst', rat: 1, art: 'Idee', t: 'Du tippst selbst', i: 'Drei Nachrichten schreibst du mit dem eigenen Daumen. Jeder Tipp setzt die nächsten Buchstaben, die nächste Taste leuchtet: freitags deine Absage an Jonas, sonntags „lern grad“. Und samstags die Nachricht an Lynn: Du tippst sie, drückst auf Senden, und sie geht nicht raus. Dann löschst du sie selbst wieder, Tipp für Tipp. Wer nichts tut, dem schreibt es sich von allein.', los: 'selbst' },
+    { k: 'licht', rat: 1, art: 'Idee', t: 'Text im Licht des Bildes', i: 'Der Rand um Textkasten und Antworten nimmt die Farben an, die gerade im Bild sind: am Schreibtisch warm von der Lampe, auf der Party pink und blau, auf dem Balkon wie die Stadt. Wechselt das Bild, wandern die Farben weich mit. Läuft Partymusik, pulsiert der Rand mit dem Bass.', los: 'licht' },
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
     { k: 'textspiel', rat: 1, art: 'Idee', t: 'Text, der mitspielt', i: 'Großgeschriebenes wird laut, laaange Wörter schwingen, Gedanken tauchen auf, statt getippt zu werden. Außerdem springt beim Tippen kein Wort mehr in die nächste Zeile.', los: 'textspiel' },
@@ -10579,6 +10664,7 @@ const Handy = (() => {
     const arr = Array.from(s);
     while (arr.length) { arr.pop(); eingabe(arr.join(''), true); taste('⌫'); Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
   }
+  const werkzeug = () => ({ warte, tastatur, taste, eingabe, tast, chat: $('[data-app=chat]'), mic: $('.mic'), text: () => $('.c-eingabe .txt').textContent, ton: (n, o) => Ton.spiele(n, o) });   // PROBE selbst
   async function sende() {
     const txt = $('.c-eingabe .txt').textContent; if (!txt) return;
     const mic = $('.mic'); mic.classList.remove('pop'); void mic.offsetWidth; mic.classList.add('pop');
@@ -10923,13 +11009,14 @@ const Handy = (() => {
       const max = Math.max(0, r.scrollHeight - f.clientHeight);
       this._feedY = Math.min(0, Math.max(-max, this._feedY + dy / sk)); r.style.transform = `translateY(${this._feedY}px)`;
     },
-    async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); return sende(); },
+    // PROBE selbst: der Spieler tippt mit dem eigenen Daumen (selbst.js)
+    async tippeUndSende(text) { await this.rein(); if (app !== 'chat') return; if (Selbst.dran()) await Selbst.tippe(text, werkzeug(), true); else await tippe(text); return sende(); },
     tippe, sende, loesche,
     async eintippen(text) { await tippe(text); },
     async abschicken() { await sende(); },
     async tippeUndLoesche(text) { await this.rein(); if (app !== 'chat') return; await tippe(text); await warte(900); await loesche(); await warte(400); tastatur(false); },   // V8.9: tippt, überlegt, löscht alles – nichts wird gesendet
     async wegloeschen() { await loesche(); await warte(400); tastatur(false); },
-    async entwurf(text) { await this.rein(); await tippe(text); await warte(900); await loesche(); await warte(500); tastatur(false); },
+    async entwurf(text) { await this.rein(); if (Selbst.dran()) { await Selbst.tippe(text, werkzeug(), false); await Selbst.loesche(werkzeug()); } else { await tippe(text); await warte(900); await loesche(); } await warte(500); tastatur(false); },
     schreibt,
     haken(h) { setHaken(null, h); },
     // ---- Anruf ----
@@ -11137,7 +11224,7 @@ const Handy = (() => {
     zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; Sprachi.halt(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
@@ -11527,6 +11614,88 @@ const Band = (() => {
   function beispiel(codes) { return { band: codes.map((c, i) => [Math.round(1204 + i / (codes.length - 1) * (3 * 1440 + 1080 - 1204)), c]) }; }
   function leeren() { lauf++; if (bilder) bilder.forEach(x => { x[1].width = 0; }); bilder = null; schliessen(); }
   return { merke, leeren, vorbereiten, zurueck, schliessen, beispiel, bereit: () => bilder && bilder.length > 5 };
+})();
+
+// =====================================================================
+//  SELBST (Probe): „Du tippst selbst.“ – @handy selbst vor @tippe oder @entwurf: jeder Tipp irgendwohin setzt die nächsten Buchstaben,
+//  die nächste Taste leuchtet. Beim Entwurf leuchtet am Ende „Senden“: Man drückt, und es wird trotzdem gelöscht, auch das Tipp für Tipp.
+//  Wer nichts tut, dem schreibt es sich nach fünf Sekunden langsam von allein. phone.js gibt sein Handwerkszeug (W) herein.
+// =====================================================================
+const Selbst = (() => {
+  const LANG = 5200, HINWEIS = 1900;
+  let bereit = false, laeuft = false, tipps = 0, gekonnt = false, hin = null;
+  const reihe = t => Array.from(t);
+  function hinweis(W, text) {
+    if (!text) { if (hin) hin.classList.remove('an'); return; }
+    if (!hin) { hin = document.createElement('div'); hin.className = 'selbst-hin'; W.chat.appendChild(hin); void hin.offsetWidth; }
+    if (hin.textContent !== text) hin.textContent = text; hin.classList.add('an');
+  }
+  function leuchte(W, z) {   // die Taste, die als nächste drankommt
+    W.tast.querySelectorAll('.dran').forEach(e => e.classList.remove('dran')); W.mic.classList.remove('dran'); if (!z) return;
+    if (z === 'senden') { W.mic.classList.add('dran'); return; }
+    const k = z.toLowerCase(), e = W.tast.querySelector(`[data-k="${CSS.escape(k)}"]`); if (e) e.classList.add('dran');
+  }
+  // wartet auf einen Tipp; true = getippt, false = Zeit um. schreib = Text des Hinweises, wenn jemand zögert
+  async function aufTipp(W, ms, schreib) {
+    let t = 0; while (!tipps && t < ms) { await W.warte(45); t += 45; if (schreib && !gekonnt && t > (schreib.sofort ? 300 : HINWEIS)) hinweis(W, schreib.t); }
+    if (!tipps) return false; tipps = 0; if (navigator.vibrate) try { navigator.vibrate(7); } catch (e) { /* nicht erlaubt */ } return true;
+  }
+  const anfang = W => { bereit = false; laeuft = true; tipps = 0; W.tastatur(true); W.chat.classList.add('selbst'); };
+  function aus(W) { laeuft = false; tipps = 0; hinweis(W, ''); leuchte(W, ''); W.chat.classList.remove('selbst'); W.mic.classList.remove('nein'); }
+  return {
+    bereit() { bereit = true; }, weg() { bereit = laeuft = false; tipps = 0; if (hin) hin.classList.remove('an'); },
+    dran: () => bereit,
+    // von engine.js bei jedem Tipp: true = der Tipp gehört der Tastatur
+    tipp() { if (!laeuft) return false; tipps++; return true; },
+    async tippe(text, W, senden) {
+      anfang(W);
+      try {
+        await W.warte(450); W.eingabe(''); tipps = 0; const z = reihe(text), je = Math.max(1, Math.round(z.length / 11)); let i = 0, allein = false;
+        while (i < z.length) {
+          leuchte(W, z[i]); const da = await aufTipp(W, allein ? 420 : LANG, { t: 'Tippen zum Schreiben', sofort: !i }); if (da) { allein = false; hinweis(W, ''); } else allein = true;
+          for (let n = 0; n < je && i < z.length; n++) { i++; W.eingabe(z.slice(0, i).join('')); W.taste(z[i - 1]); W.ton('tipp'); await W.warte(tipps ? 14 : 30 + Math.random() * 26); }
+        }
+        gekonnt = true; leuchte(W, 'senden'); await W.warte(260); tipps = 0; const da = await aufTipp(W, senden ? 3200 : 3600); leuchte(W, '');
+        if (!senden && da) { W.mic.classList.remove('nein'); void W.mic.offsetWidth; W.mic.classList.add('nein'); W.ton('tipp', { rate: .6, vol: .5 }); }   // gedrückt, aber es geht nicht raus
+        if (senden) aus(W);
+      } catch (e) { aus(W); throw e; }
+    },
+    async loesche(W) {
+      try {
+        const z = reihe(W.text()), je = Math.max(1, Math.round(z.length / 7)); let allein = false; await W.warte(1000); tipps = 0;
+        while (z.length) {
+          leuchte(W, '⌫'); allein = !(await aufTipp(W, allein ? 150 : 1500));
+          for (let n = 0; n < je && z.length; n++) { z.pop(); W.eingabe(z.join(''), true); W.taste('⌫'); W.ton('tipp', { rate: .8, vol: .55 }); await W.warte(36); }
+        }
+      } finally { aus(W); }
+    },
+  };
+})();
+
+// =====================================================================
+//  LICHT (Probe): Der Textkasten steht im Licht des Bildes. Aus dem unteren Teil jedes Bildes werden drei Farben gelesen (links, Mitte, rechts),
+//  sie laufen weich über den Rand des Textkastens und der Antworten. Im Zimmer warm von der Lampe, auf der Party bunt, auf dem Balkon blau.
+// =====================================================================
+const Licht = (() => {
+  const fach = {}; let flaeche = null;
+  function farbe(r, g, b) {   // Farbton bleibt, Helligkeit wird angeglichen: so ist der Rand in dunklen wie in hellen Bildern gleich gut zu sehen
+    const x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n; let h = 0; if (d) h = x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    const s = x ? d / x : 0; return `hsl(${Math.round(h * 60)} ${Math.round(Math.min(.9, s * 1.35) * 100)}% ${Math.round(58 + Math.min(12, x / 12))}%)`;
+  }
+  function lies(bild) {
+    if (!flaeche) { flaeche = document.createElement('canvas'); flaeche.width = 24; flaeche.height = 14; }
+    const g = flaeche.getContext('2d', { willReadFrequently: true }); g.drawImage(bild, 0, 0, 24, 14); const p = g.getImageData(0, 6, 24, 8).data;
+    return [0, 1, 2].map(t => {   // kräftige und helle Stellen zählen mehr, sonst wird aus Lampe plus Schatten nur Grau
+      let r = 0, gr = 0, b = 0, sum = 0; for (let y = 0; y < 8; y++) for (let x = t * 8; x < t * 8 + 8; x++) { const i = (y * 24 + x) * 4, hi = Math.max(p[i], p[i + 1], p[i + 2]), w = 4 + (hi - Math.min(p[i], p[i + 1], p[i + 2])) * hi / 60; r += p[i] * w; gr += p[i + 1] * w; b += p[i + 2] * w; sum += w; }
+      return farbe(r / sum, gr / sum, b / sum);
+    });
+  }
+  return {
+    nimm(bild) {
+      if (!bild || !Probe.an('licht') || !bild.naturalWidth) return; const k = bild.getAttribute('src');
+      try { const f = fach[k] || (fach[k] = lies(bild)); [document.getElementById('textbox'), document.getElementById('wahl')].forEach(z => f.forEach((x, i) => z.style.setProperty('--licht' + (i + 1), x))); } catch (e) { /* Bild nicht lesbar: Rand bleibt, wie er ist */ }
+    },
+  };
 })();
 
 // =====================================================================
@@ -13117,6 +13286,7 @@ const Spiel = (() => {
     }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
+    if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
     if (tippWarter) tippWarter();
   }
@@ -13493,6 +13663,7 @@ const Spiel = (() => {
     innen.innerHTML = html + overlayHTML(code);
     // Patrick 27.11.: schwarze Zwischenbilder am Handy – erst zeigen, wenn das Bild fertig dekodiert ist (das alte bleibt so lange stehen)
     { const gi = innen.querySelector('img'); if (gi && e.datei && gi.decode && !schnell) { await Promise.race([gi.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]); if (nr !== bildNr) return; } }
+    if (e.datei) Licht.nimm(innen.querySelector('img'));   // PROBE licht: Textkasten im Licht des Bildes
     if (e.datei && !schnell && !e.video && szeneJetzt !== 'MONOLOG') { await Tiefe.lege(innen, e.datei, partyAn && e.stimmung === 'party'); if (nr !== bildNr) return; }   // PROBE tiefe
     if (startGesicht) startGesicht.split(',').forEach(sk => { const se = innen.querySelector(`.ov-v[data-k="${sk}"]`); if (se) { se.style.transition = 'none'; se.classList.add('fest'); se.style.zIndex = ++ovZ; } });
     { const gi = innen.querySelector('img'); if (gi && e.datei && !gi.complete) { innen.classList.add('laedt'); const f = () => innen.classList.remove('laedt'); gi.addEventListener('load', f, { once: true }); gi.addEventListener('error', f, { once: true }); } }   // Patrick 26.11.: nie nur der Mund auf Schwarz
@@ -14012,7 +14183,7 @@ const Spiel = (() => {
   (function takt() {
     // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
     const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
-    if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
+    if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); if (Probe.an('licht')) textbox.style.setProperty('--beat', v); }
     requestAnimationFrame(takt);
   })();
 
@@ -14273,6 +14444,7 @@ const Spiel = (() => {
       case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
       case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
         if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
+      case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
       case 'zoegern': zeigeTextbox(false); await Handy.zoegern(t[1]); break;
@@ -14945,7 +15117,7 @@ const Zurueck = (() => {
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2">Rundgang starten</button><span>Zeigt alles nacheinander. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zehn stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
@@ -15043,6 +15215,8 @@ const Zurueck = (() => {
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
     band: () => Rahmen.bandVor(),
+    licht: () => Spiel._debug.neustart('PROBE_LICHT', null, true),
+    selbst: () => Spiel._debug.neustart('PROBE_SELBST', null, true),
     ganzda: () => Spiel._debug.neustart('PROBE_GANZDA', null, true),
     sprachi: () => Spiel._debug.neustart('PROBE_SPRACHI', null, true),
     reaktion: () => Spiel._debug.neustart('PROBE_REAKTION', null, true),
@@ -15054,7 +15228,7 @@ const Zurueck = (() => {
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });
@@ -15067,7 +15241,7 @@ const Zurueck = (() => {
     const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
     if (!x) {
       const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
-      karte.innerHTML = `<div><h2>Das war alles.</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav><button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zehn stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
     } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
     else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
@@ -15082,11 +15256,13 @@ const Zurueck = (() => {
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function () { if (!rund || !rund.schau) return insMenue.call(Rahmen); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  panel.querySelector('.pm-los2').onclick = () => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
-    const alle = ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit')), offen = alle.filter(x => !(e[x.k] || {}).w);
+  const ZEHN = 'breit uhrwerk hinein selbst zerfall band zugleich spuren sprachi jonashandy'.split(' ');
+  const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
+    const alle = (kurz ? ZEHN.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }
-    rund = { liste: (offen.length ? offen : alle).map(x => x.k), i: 0, schau: false }; panel.classList.remove('an'); rundZeigen(); Spiel._debug.neustart('PROBE_LEER', null, true);
+    rund = { liste: (offen.length ? offen : alle).map(x => x.k), i: 0, schau: false, kurz }; panel.classList.remove('an'); rundZeigen(); Spiel._debug.neustart('PROBE_LEER', null, true);
   };
+  panel.querySelector('.pm-kurz').onclick = () => los(true); panel.querySelector('.pm-lang').onclick = TUN.rest = () => los(false);
   try { rund = JSON.parse(sessionStorage.getItem(RUND)); } catch (x) { } if (rund) rundZeigen();
 })();
 
