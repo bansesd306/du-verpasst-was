@@ -15,7 +15,8 @@
 @font-face{font-family:'Patrick Hand';src:url(fonts/hand.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Patrick Hand';src:url(fonts/hand-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eee;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 24.12.: text-size-adjust – das iPhone vergrößert sonst im Querformat Texte von selbst, Android bei großer Systemschrift */
 /* 24.12.: overscroll – nach unten bzw. seitlich wischen lädt am Handy nicht mehr die Seite neu / blättert zurück; langes Drücken öffnet kein Bildmenü */
 img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 #rahmen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
@@ -11195,6 +11196,8 @@ Spiel.init();
       const fest = { So: 'So 09:00', Mo: /Ende/.test(absName) ? 'Mo 18:30' : /Prüfung/.test(absName) ? 'Mo 11:00' : 'Mo 06:30', Sa: /abend/.test(absName) ? 'Sa 19:00' : 'Sa 10:32' };
       uhr = uhr && !/^(Sa|So|Mo) /.test(uhr) ? tag + ' ' + uhr : fest[tag];
     }
+    // 24.12.: Sonntagnacht und Montagmorgen stehen unter „Sonntag“ → Uhr begann um 9:00 und lief dann 20 s lang bis 1:12 (sah aus wie ein Hänger)
+    if (/^(SONNTAGNACHT|SN_)/.test(label)) uhr = 'So 23:50'; else if (/^(MO_MORGEN|EN2)$/.test(label)) uhr = 'Mo 06:30';
     if (uhrFest) uhr = uhrFest; else if (extra && extra.uhr) uhr = extra.uhr;   // 30.11.: Liste „Neu geändert“ darf die Uhr vorgeben
     if (uhr) { V.uhr = Spiel._debug.zeit(uhr); V.uhr_zeigen = true; }
     Spiel._debug.zeigeUhr();

@@ -112,6 +112,8 @@
       const fest = { So: 'So 09:00', Mo: /Ende/.test(absName) ? 'Mo 18:30' : /Prüfung/.test(absName) ? 'Mo 11:00' : 'Mo 06:30', Sa: /abend/.test(absName) ? 'Sa 19:00' : 'Sa 10:32' };
       uhr = uhr && !/^(Sa|So|Mo) /.test(uhr) ? tag + ' ' + uhr : fest[tag];
     }
+    // 24.12.: Sonntagnacht und Montagmorgen stehen unter „Sonntag“ → Uhr begann um 9:00 und lief dann 20 s lang bis 1:12 (sah aus wie ein Hänger)
+    if (/^(SONNTAGNACHT|SN_)/.test(label)) uhr = 'So 23:50'; else if (/^(MO_MORGEN|EN2)$/.test(label)) uhr = 'Mo 06:30';
     if (uhrFest) uhr = uhrFest; else if (extra && extra.uhr) uhr = extra.uhr;   // 30.11.: Liste „Neu geändert“ darf die Uhr vorgeben
     if (uhr) { V.uhr = Spiel._debug.zeit(uhr); V.uhr_zeigen = true; }
     Spiel._debug.zeigeUhr();
