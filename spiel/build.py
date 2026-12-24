@@ -184,3 +184,8 @@ liste = {f.relative_to(D).as_posix(): hashlib.md5(f.read_bytes()).hexdigest()[:8
 (D / 'sw.js').write_text(r('sw_vorlage.js', ('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':')))), encoding='utf-8')
 (D / 'app.webmanifest').write_text(json.dumps({'name': 'Du verpasst was.', 'short_name': 'Du verpasst was', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'fullscreen', 'orientation': 'landscape', 'background_color': '#0b1121', 'theme_color': '#0b1121', 'icons': [{'src': f'app/icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png', 'purpose': z} for g in (192, 512) for z in ('any', 'maskable')]}, ensure_ascii=False, indent=1), encoding='utf-8')
 print('ok', len(html))
+# PROBE hinter: Zitate auf den Karten müssen im Skript stehen (Textänderungen ziehen sonst nicht nach)
+import re
+_zeilen = re.sub(r'\s+', ' ', ' '.join(l.strip(' ~„“') for l in r('story.txt').splitlines() if l.strip() and not re.match(r'\s*(#|@|…( !|$))', l)))
+for z in re.findall(r"zitat: '„(.*?)“'", r('hinter.js')):
+    if re.sub(r' … ', ' ', z) not in _zeilen and z not in r('story.txt'): print('ACHTUNG: Zitat in hinter.js steht nicht (mehr) im Skript:', z)
