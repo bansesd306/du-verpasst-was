@@ -66,7 +66,7 @@ const Hinter = (() => {
       t.innerHTML = '<div class="hi-klein">Und du?</div><div class="hi-fragen">' + FRAGEN.map((f, i) => `<div class="hi-frage"><span>${f}</span><div>${ANTWORTEN.map((a, j) => `<button type="button" data-f="${i}" data-a="${j}" class="${antw[i] === j ? 'an' : ''}">${a}</button>`).join('')}</div></div>`).join('') + '</div>';
       t.querySelectorAll('[data-f]').forEach(b => b.onclick = ev => { ev.stopPropagation(); antw[+b.dataset.f] = +b.dataset.a; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b)); knoepfe(); });
     } else if (nr === KARTEN.length + 1) t.innerHTML = ergebnis();
-    else if (nr === KARTEN.length + 2) t.innerHTML = '<div class="hi-klein">Zum Weiterreden</div><p class="hi-leise">Zu zweit, in einer Gruppe oder im Seminar.</p><ol class="hi-reden">' + REDEN.map(f => `<li>${f}</li>`).join('') + '</ol>';
+    else if (nr === KARTEN.length + 2) t.innerHTML = '<div class="hi-klein">Zum Weiterreden</div><p class="hi-leise">Zu zweit, in einer Gruppe oder im Seminar.</p><ol class="hi-reden">' + REDEN.map(f => `<li>${f}</li>`).join('') + '</ol>' + (Probe.an('alle') ? '<button class="knopf hi-alle" type="button">Der Freitag von allen</button>' : '');   // PROBE alle
     else t.innerHTML = '<div class="hi-klein">Quellen</div><div class="hi-quellen">' + QUELLEN.map(q => `<p>${q.replace(/ & /g, ' &amp; ')}</p>`).join('') + '</div>';
     t.classList.remove('hi-neu'); void t.offsetWidth; t.classList.add('hi-neu'); knoepfe();
   }

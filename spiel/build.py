@@ -166,6 +166,7 @@ html = f'''<!DOCTYPE html>
 {r('hinein.js')}
 {r('handys.js')}
 {r('zugleich.js')}
+{r('alle.js')}
 </script>
 <script>
 {r('falle.js')}

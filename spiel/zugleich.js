@@ -14,9 +14,9 @@ const Zugleich = (() => {
     { ab: 1355, b: 'N32c', x: 48, t: 'Jonas steht auf dem Tisch. Mia filmt.', am: ['Mia'] },
     { ab: 1365, b: 'N32d', x: 50, t: 'Das Geburtstagslied. Lena weint ein bisschen. Drei Handys filmen mit.', am: ['Jonas', 'Mia', 'Tim'] },
     { ab: 1384, b: 'N32e', x: 50, t: 'Ein Foto, drei Handys. Auf jedem sieht es ein bisschen besser aus als in echt.', am: ['Jonas', 'Lena'] },
-    { ab: 1400, b: 'FEUER', x: 70, t: 'Der Feuerlöscher. Alle filmen, keiner holt einen Lappen.', am: ['Jonas', 'Tim', 'Lena'] },
-    { ab: 1425, b: 'N20', x: 62, t: 'Lynn geht. Im Flur dreht sie sich noch mal um.', am: [] },
-    { ab: 1450, b: 'A1', x: 78, t: 'Voll, aber müde. Wer am Boden sitzt, schaut aufs Handy.', am: ['Jonas', 'Tim'] },
+    { ab: 1417, b: 'FEUER', x: 70, t: 'Der Feuerlöscher. Alle filmen, keiner holt einen Lappen.', am: ['Jonas', 'Tim', 'Lena'] },
+    { ab: 1428, b: 'N20', x: 62, t: 'Lynn geht. Im Flur dreht sie sich noch mal um.', am: [] },
+    { ab: 1450, b: 'A1', x: 78, t: 'Voll, aber müde. Wer am Boden sitzt, schaut aufs Handy.', am: ['Jonas'] },
     { ab: 1496, b: 'MIA_HANDY', x: 56, t: 'Mia ist längst auf der nächsten Party. Und schaut nach, was sie auf dieser verpasst.', am: ['Mia'] },
     { ab: 1522, b: 'N33', x: 60, t: 'Fast alle sind weg. Lena fegt Konfetti.', am: ['Lena'] },
     { ab: 1562, b: 'HAUS_ruhig', x: 50, t: 'Im Haus ist es still.', am: [] },
@@ -62,7 +62,7 @@ const Zugleich = (() => {
     else { setzeBild('r', ich[1], figur); satz('r', ORT[ich[2]], HIER[ich[2]], 1); setzeBild('l', zi.b, zi.x, zi.y, zi.aus); satz('l', ORT.zuhause, zi.t); }
     el.classList.toggle('daheim', daheim);
     const da = new Set(dort.am); if (daten.griff.some(g => Math.abs(g - t) < 3.5)) da.add('Du');
-    if (!daheim && ich[2] !== 'tim' && t > 1425) da.delete('Lynn');
+    if (!daheim && ich[2] !== 'tim' && t > 1428) da.delete('Lynn');
     el.querySelectorAll('.zg-n').forEach(n => n.classList.toggle('an', da.has(n.dataset.n)));
     $('.zg-uhr').textContent = uhr(t); const p = (t - VON) / (BIS - VON) * 100; $('.zg-knopf').style.left = p + '%'; const r = $('input'); r.value = Math.round(t); r.setAttribute('aria-valuetext', uhr(t) + ' Uhr');
     const ziel = daheim ? .58 : .42; if (reduziert) anteil = ziel; el.style.setProperty('--n', (anteil * 100).toFixed(2) + '%');
@@ -82,7 +82,7 @@ const Zugleich = (() => {
       <div class="zg-unten"><button class="knopf zg-zurueck" type="button">Zurück</button><button class="knopf zg-pause" type="button"></button>
       <div class="zg-leiste"><div class="zg-spur"></div><div class="zg-std"></div><i class="zg-knopf"></i><input type="range" min="${VON}" max="${BIS}" step="1" aria-label="Uhrzeit"></div>
       <div class="zg-namen"><small>Am Handy</small>${NAMEN.map(n => `<span class="zg-n" data-n="${n}">${n}</span>`).join('')}</div></div>
-      <div class="zg-ende"><p>Eine Seite hast du gesehen.</p><p>Die andere lief auch ohne dich.</p><div><button class="knopf warm zg-noch" type="button">Noch mal</button><button class="knopf zg-zurueck" type="button">Zurück</button></div></div>`;
+      <div class="zg-ende"><p>Eine Seite hast du gesehen.</p><p>Die andere lief auch ohne dich.</p><div><button class="knopf warm zg-noch" type="button">Noch mal</button><button class="knopf zg-alle" type="button">Und die anderen?</button><button class="knopf zg-zurueck" type="button">Zurück</button></div></div>`;
     const r = $('input'); r.addEventListener('input', () => setze(+r.value)); r.addEventListener('keydown', ev => ev.stopPropagation());
     r.addEventListener('pointerdown', () => { zieht = true; }); ['pointerup', 'pointercancel', 'change'].forEach(x => r.addEventListener(x, () => { zieht = false; }));
     $('.zg-pause').onclick = ev => { ev.stopPropagation(); if (fertig) { wieder(); t = VON; el.classList.remove('halt'); } else el.classList.toggle('halt'); pause(); };

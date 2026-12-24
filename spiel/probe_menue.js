@@ -100,6 +100,7 @@
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
     zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
+    alle: () => { Rahmen.start(false); Rahmen.alleZeigen('vor'); },
     falle: () => Rahmen.falleVor(),
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },

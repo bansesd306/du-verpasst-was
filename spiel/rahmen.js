@@ -226,7 +226,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { Falle.stopp(); Zugleich.schliessen(); Handys.schliessen();
+  function weg() { Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -530,8 +530,14 @@ const Rahmen = (() => {
   function fensterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); bw.querySelector('.fe-zeit').style.display = Probe.an('zugleich') && S().spur ? '' : 'none'; zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api, { abHier })); }
   function zugleichZeigen(vor) {   // PROBE zugleich: vom Haus aus, in der Vorführung mit einem Beispiel
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const z = $('s-zugleich'); Fenster.schliessen(); zeige('s-zugleich'); Zugleich.oeffnen(z, vor ? Zugleich.BEISPIEL : S().spur);
+    const za = z.querySelector('.zg-alle'); za.style.display = Probe.an('alle') ? '' : 'none'; za.onclick = ev => { ev.stopPropagation(); alleZeigen(false, () => zugleichZeigen(vor)); };
     z.querySelectorAll('.zg-zurueck').forEach(b => { b.onclick = ev => { ev.stopPropagation(); Zugleich.schliessen(); vor ? zurueckInsMenue(ev) : fensterZeigen(); }; });
   }
+  function alleZeigen(vor, woher) {   // PROBE alle: der Abend eines ganzen Kurses; zurück geht es dahin, wo man herkam
+    zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const a = $('s-alle'); Zugleich.schliessen(); zeige('s-alle'); Alle.oeffnen(a, vor ? Zugleich.BEISPIEL : S().spur, vor);
+    a.querySelector('.al-raus').onclick = ev => { ev.stopPropagation(); Alle.schliessen(); woher ? woher() : zurueckInsMenue(ev); }; a.querySelectorAll('.al-zurueck').forEach(b => { b.onclick = ev => { ev.stopPropagation(); if (!Alle.zurueck()) a.querySelector('.al-raus').click(); }; });
+  }
+  $('s-hinter').addEventListener('click', ev => { if (ev.target.closest('.hi-alle')) { ev.stopPropagation(); alleZeigen(false, hinterZeigen); } });
   bw.querySelector('.fe-zeit').addEventListener('click', ev => { ev.stopPropagation(); zugleichZeigen(); });
   function abHier(stand) {   // PROBE abhier: vom Haus zurück an einen Kapitelanfang, durchs Schwarz
     if (laeuft) return; laeuft = true; Fenster.schliessen(); const dk = bw.querySelector('.zdeckel'); dk.style.opacity = '1';
@@ -585,7 +591,7 @@ const Rahmen = (() => {
     },
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); if (vonHandys) { vonHandys = false; if (Handys.mehr()) handysZeigen(); } const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
-      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, handysZeigen,
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
     async bandVor() {   // PROBE band: Vorführung

@@ -34,6 +34,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | fenster | „Was du verpasst hast“, Haus mit 24 Fenstern | fenster.js |
 | vorspulen | Gelesenes vorspulen (▶▶) | engine.js `spul…` |
 | abhier | „Noch mal ab der Party“ im Haus: Kapitelstände bleiben einzeln gespeichert | fenster.js `ab`/`haltFuer`, engine.js `haltDa`/`haltName`, rahmen.js `abHier`, Marke `S18` in story.txt |
+| alle | „Der Freitag von allen“: Code aus `S.spur` (`Alle.code`), viele Codes einfügen, elf Uhrzeiten mit einem Punkt je Mensch. Einstieg in „Hinter der Geschichte“ (Seite „Zum Weiterreden“) und am Ende von „Zur selben Zeit“ | alle.js, rahmen.js `alleZeigen`, hinter.js, probe.css |
 | storykarte | „Als Story“, Bild mit den eigenen Zahlen | storykarte.js |
 | lynnhandy | Epilog „Lynns Handy“ | story.txt `EPILOG_LYNN`, phone.js `besitzer` |
 | raumklang | Vibrieren kommt aus der Richtung des Handys | audio.js `raumOrt` |
