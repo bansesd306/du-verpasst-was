@@ -4749,6 +4749,8 @@ Senner: „Noch zehn Minuten.“
     ~ Ich denk an zwei Uhr.
   @ende
 @ende
+# 24.12.: die Stifte hören auf, der Saal bleibt leise hörbar (vorher 8 s gar kein Ton)
+@loop pruefung_raum an
 @loop pruefung aus
 # Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
 @ton PR3_stift aus
@@ -4759,6 +4761,7 @@ Senner: „Die Zeit ist um. Stifte weg.“
 # Rausgehen
 @schwarz langsam
 @loop halle an
+@loop pruefung_raum aus
 @wenn lernstand>=LERN_HOCH
   ~ Ich glaub … das war’s.
   … !2

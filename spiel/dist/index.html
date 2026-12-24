@@ -6439,6 +6439,8 @@ Senner: „Noch zehn Minuten.“
     ~ Ich denk an zwei Uhr.
   @ende
 @ende
+# 24.12.: die Stifte hören auf, der Saal bleibt leise hörbar (vorher 8 s gar kein Ton)
+@loop pruefung_raum an
 @loop pruefung aus
 # Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
 @ton PR3_stift aus
@@ -6449,6 +6451,7 @@ Senner: „Die Zeit ist um. Stifte weg.“
 # Rausgehen
 @schwarz langsam
 @loop halle an
+@loop pruefung_raum aus
 @wenn lernstand>=LERN_HOCH
   ~ Ich glaub … das war’s.
   … !2
@@ -7549,6 +7552,7 @@ const Ton = (() => {
       // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
     halle: [['halle', { vol: .75 }]],
     pruefung: 'pruefung',   // Raumton + Stifte in Schüben (schreiben, Pause, schreiben)
+    pruefung_raum: [['raum_tag', { vol: .22, lp: 2200 }]],   // 24.12.: nur der Saal ohne Stifte – bei „Die Zeit ist um“ waren vorher 8 s völlig tonlos
     klingel: [['anruf', { vol: 1 }]],
     party_fern: [['muffled_party', { vol: .9 }]],   // Startbildschirm: Party hinter dem Fenster, gedämpft (Philips Datei)
     seminar: [['tippen_laptop', { vol: .2 }], ['gemurmel', { vol: .12, lp: 700 }]],   // Patrick 28.11.: Laptop-Tippen viel leiser
@@ -7556,7 +7560,7 @@ const Ton = (() => {
     restaurant: [['restaurant_lofi', { vol: .24, lp: 5200 }], ['gemurmel', { vol: .15, lp: 1500 }]],   // Gemini-Prüfung 26.11.: −5 dB (war lauter als die Party)   // Lynn-Ende
     lampe: 'lampe', rauschen: 'rauschen',
   };
-  const AUSKLANG = { seminar: .6, restaurant: 1.2, party_fern: 1.2, uhr: 1.2, herzschlag: .5, bass_fern: 1.5, halle: .7, wind: .4, gemurmel: .5 };
+  const AUSKLANG = { pruefung_raum: 1, seminar: .6, restaurant: 1.2, party_fern: 1.2, uhr: 1.2, herzschlag: .5, bass_fern: 1.5, halle: .7, wind: .4, gemurmel: .5 };
   let ausklingNr = 0;
   // W08 (Patrick 28.11., „Die Musik ist doppelt die ganze Zeit“): oben, bass_fern und bass_leiser sind alle dasselbe Lied (M1_party).
   // Laufen zwei davon gleichzeitig, hört man es zweimal versetzt. Deshalb: von dieser Gruppe spielt immer nur die lauteste.

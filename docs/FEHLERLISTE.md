@@ -16,6 +16,31 @@ Spielwege: A = Lernweg, B = Prokrastinierweg, C = Party/Lynn-Weg (Bezeichnungen 
 
 ---
 
+# NEU 24.12.2026 – Nachtprüfung (Zweig `verbesserungen`, von g85lg1 = dcf5d71)
+
+Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, Geschmacksfragen nur sammeln. Nichts davon ist veröffentlicht.
+
+| Nr | Fehler | Ursache → Behebung | Beweis |
+|---|---|---|---|
+| N01 | Weg-Film: Schrittgeräusche nicht auf den Schritten | Schleife im 0,6-s-Takt → 9 Schritte einzeln auf die Auftritte gelegt, 3 Schritte auf dem Standbild raus | `audit/schritte_weg/` (max. 36 ms Abweichung) |
+| N02 | Spiel lief weiter, wenn die App im Hintergrund oder das Handy hochkant war | Pause bei verborgenem Tab/Hochformat | `t_mitschnitt.py` |
+| N03 | Menü-Töne (Vibrieren, Abzeichen, Lichtschalter) nie zu hören | `window.Ton` gibt es nicht (`const`) → `typeof Ton` | Mitschnitt |
+| N04 | Treppe, Tasse, Aufräumen, Straße stumm auf Android, iPhone, Tablet, Safari | Sparmodus lädt Dateien > 300 KB nicht vor → kurze Ausschnitte + Nachladen | Regel L01 |
+| N05 | Abzeichen und Enden nach Neuladen weg | zwei Funktionen `lade()` → umbenannt; dazu Zwischenstand je Kapitel („Weiter: Samstag“, abschaltbar: `HALTEPUNKTE = {}`) | `t_weiter.py` |
+| N06 | Stoppuhr im Spiel über 5× Uhr-Tippen erreichbar, auch in der Abgabefassung | nur noch im TESTMODUS | ABGABE=1-Bau |
+| N07 | Pizza-Ende 22 s ohne jeden Ton, Prüfungsende 8 s ohne Ton | Raumton bleibt leise stehen (`pruefung_raum`) | Mitschnitt |
+| N08 | „Check“-Haken und doppeltes Vibrieren übersteuert | −2,5 dB; neues Vibrieren löst das alte ab | Mitschnitt, Motor-Test |
+| N09 | So 09:00: Lampe an, Nachtstück im linken Fenster (⚑ 30.11.) | `proc/v102_so1a.py` | Regel L02 |
+| N10 | Lernmusik zu kurz (⚑ 29.11.) | läuft 22:20 bis zum Vibrieren 23:40 | Regel L03 |
+| N11 | Crashout: Jonas’ „lynn hat nach dir gefragt“ zu kurz (⚑) | 1,2 → 2,3 s | Zeitmessung |
+| N12 | Textkasten bleibt beim Einschlafen stehen (⚑) | `@leer` vorher | Bildfolge |
+| N13 | Partymusik verstummt alle 3 Minuten für rund 9 s, auch der ferne Bass im Zimmer | Lied blendet am Dateiende aus und die Schleife lief über die ganze Datei → Schleifenpunkte im Takt (`MUSIK_PUNKTE`) | `/tmp/w/seam.py`: Schlagabstand über die Naht ±3 ms |
+| N14 | Regen, Stimmengewirr, Wind, Raumton: 50–100 ms Lücke bei jedem Durchlauf; Uhr und Herzschlag stolpern | Ende und Anfang ineinander geblendet (`WEICH`) | Pegel über die Naht ohne Einbruch |
+
+Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`.
+
+---
+
 # NEU 29.11.2026 NACHTS – Philips 4 neue ⚑ + gesprochene Wünsche (Zweig claude/project-thread-2z33yw)
 
 | Nr | Meldung | Behebung | Beweis | Status |

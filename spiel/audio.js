@@ -55,8 +55,9 @@ const Ton = (() => {
   // 24.12.: Schleifen ohne Naht. Vorher lief jede Datei bis ganz zum Ende und sprang dann zum Anfang:
   //  – die Partymusik blendet ab 2:54 aus und schweigt am Ende 4 s → mitten in der Party (und beim fernen Bass im Zimmer) rund 9 s Loch, alle 3 Minuten
   //  – Regen, Stimmengewirr, Raumton: MP3-Rand = 50–100 ms Lücke bei jedem Durchlauf; Uhr und Herzschlag stolperten
+  //  – die Lernmusik blendete bei 2:34 aus und fing ganz von vorn an; jetzt geht sie in ihren eigenen ruhigen Mittelteil über
   // MUSIK_PUNKTE: von/bis im Takt (gemessen: Schlag auf Schlag, 0–2 ms Abweichung). WEICH: Ende und Anfang x Sekunden ineinander geblendet.
-  const MUSIK_PUNKTE = { M1_party: [70.185, 158.683, .025], party_club2: [8.164, 41.32, .02], uhr: [.04, 8.042, .01], herzschlag: [.25, 10.372, .01] };
+  const MUSIK_PUNKTE = { M1_party: [70.185, 158.683, .025], party_club2: [8.164, 41.32, .02], lernflow: [76.85, 153.65, .02], uhr: [.04, 8.042, .01], herzschlag: [.25, 10.372, .01] };
   const WEICH = { gemurmel: 1.2, gemurmel2: 1.2, frauen: 1, halle: 1.5, regen_strasse: 1.5, raum_tag: 1.5, wind: 3, party_fern: 1, voegel: 1.5 };
   function naht(k, b) {
     const p = MUSIK_PUNKTE[k], sr = b.sampleRate; if (!p && !WEICH[k]) return;
@@ -130,6 +131,7 @@ const Ton = (() => {
       // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
     halle: [['halle', { vol: .75 }]],
     pruefung: 'pruefung',   // Raumton + Stifte in Schüben (schreiben, Pause, schreiben)
+    pruefung_raum: [['raum_tag', { vol: .22, lp: 2200 }]],   // 24.12.: nur der Saal ohne Stifte – bei „Die Zeit ist um“ waren vorher 8 s völlig tonlos
     klingel: [['anruf', { vol: 1 }]],
     party_fern: [['muffled_party', { vol: .9 }]],   // Startbildschirm: Party hinter dem Fenster, gedämpft (Philips Datei)
     seminar: [['tippen_laptop', { vol: .2 }], ['gemurmel', { vol: .12, lp: 700 }]],   // Patrick 28.11.: Laptop-Tippen viel leiser
@@ -137,7 +139,7 @@ const Ton = (() => {
     restaurant: [['restaurant_lofi', { vol: .24, lp: 5200 }], ['gemurmel', { vol: .15, lp: 1500 }]],   // Gemini-Prüfung 26.11.: −5 dB (war lauter als die Party)   // Lynn-Ende
     lampe: 'lampe', rauschen: 'rauschen',
   };
-  const AUSKLANG = { seminar: .6, restaurant: 1.2, party_fern: 1.2, uhr: 1.2, herzschlag: .5, bass_fern: 1.5, halle: .7, wind: .4, gemurmel: .5 };
+  const AUSKLANG = { pruefung_raum: 1, seminar: .6, restaurant: 1.2, party_fern: 1.2, uhr: 1.2, herzschlag: .5, bass_fern: 1.5, halle: .7, wind: .4, gemurmel: .5 };
   let ausklingNr = 0;
   // W08 (Patrick 28.11., „Die Musik ist doppelt die ganze Zeit“): oben, bass_fern und bass_leiser sind alle dasselbe Lied (M1_party).
   // Laufen zwei davon gleichzeitig, hört man es zweimal versetzt. Deshalb: von dieser Gruppe spielt immer nur die lauteste.
