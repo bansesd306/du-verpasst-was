@@ -6579,7 +6579,8 @@ Hm? !1
 # Gemini-Prüfung 26.11.: Tür geht auf, bevor Jonas spricht
 @ton tuer_auf leise
 @warte .5
-@raum aus
+# 24.12.: vorher @raum aus – dann war es bis zum Titel 22 s lang völlig tot (kein Rauschen, nichts). Jetzt bleibt der Raumton halb so laut stehen.
+@loop raum_tag laut 0.5 1
 @bild N37
 # Gemini-Prüfung Montag: erst die Pizza sehen
 @warte 1.2
@@ -6862,7 +6863,6 @@ const BILDER = {
   MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand, vor MIA_GEN (Gemini, Philip 28.11., ⚑2)", stimmung: "party", figur: true },
   MIA_GENz: { datei: "img/MIA_GENz.webp", text: "Mia genervt, Augen zu (Blinzeln)", stimmung: "party" },
   MIA_GENn: { datei: "img/MIA_GENn.webp", text: "Mia genervt, Nahaufnahme (kurzer Einschub)", stimmung: "party", figur: true },
-  MIA_GENh: { datei: "img/MIA_GENh.webp", text: "Mia genervt mit Handy in der Hand (Reserve)", stimmung: "party", figur: true },
   MIA_TILT: { datei: "img/MIA_TILT.webp", text: "Mia neigt den Kopf, verspielt", stimmung: "party", figur: true },
   MIA_HAND: { datei: "img/MIA_HAND.webp", text: "Mia hebt die Hand (vor den drei Fingern N35d)", stimmung: "party", figur: true },
   N14w: { datei: "img/N14w2.webp", text: "Lynn winkt ab („Geht schon mal.“), gleiche Position wie N14d (Gemini, Patrick 28.11.)", stimmung: "balkon", figur: true, hell: 1.07 },
@@ -7105,7 +7105,7 @@ const TOENE = {
   lichtschalter:   { datei: "ton/lichtschalter.mp3" },
   stift:           { datei: "ton/stift.mp3", vol: .45 }, // Gemini-Prüfung 26.11.: −9 dB (Spitze)   // Vierfarb-Stift (K16b, Prüfung)
   PR3_stift:       { datei: "ton/PR3_stift.mp3" },         // Stift schreibt
-  haken:           { datei: "ton/haken.mp3", sprite: [[0.02, .55], [1.56, .5], [3.01, .62], [4.31, .62]] },   // „Check“: 4 echte Stift-Haken (check-83184)
+  haken:           { datei: "ton/haken.mp3", vol: .75, sprite: [[0.02, .55], [1.56, .5], [3.01, .62], [4.31, .62]] },   // „Check“: 4 echte Stift-Haken (check-83184); 24.12.: −2,5 dB, übersteuerte (Spitze 1,28 im Mitschnitt)
   blaettern:       { datei: "ton/blaettern.mp3" },
   reissverschluss: { datei: "ton/reissverschluss.mp3", vol: .45 }, // Gemini-Prüfung 26.11.: −7 dB
   tuer_auf:        { datei: "ton/tuer_auf.mp3", vol: .8 },

@@ -4889,7 +4889,8 @@ Hm? !1
 # Gemini-Prüfung 26.11.: Tür geht auf, bevor Jonas spricht
 @ton tuer_auf leise
 @warte .5
-@raum aus
+# 24.12.: vorher @raum aus – dann war es bis zum Titel 22 s lang völlig tot (kein Rauschen, nichts). Jetzt bleibt der Raumton halb so laut stehen.
+@loop raum_tag laut 0.5 1
 @bild N37
 # Gemini-Prüfung Montag: erst die Pizza sehen
 @warte 1.2
