@@ -43,7 +43,7 @@ const Ton = (() => {
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
-    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
+    return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); naht(k, buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
   }
   // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
   const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse|halle)$/;
@@ -52,6 +52,20 @@ const Ton = (() => {
     for (let i = 0; i < z.length; i++) z[i] = (l[i] + r[i]) * .7071;   // Lautstärke wie vorher (Stimmengewirr ist links/rechts verschieden)
     return m;
   }
+  // 24.12.: Schleifen ohne Naht. Vorher lief jede Datei bis ganz zum Ende und sprang dann zum Anfang:
+  //  – die Partymusik blendet ab 2:54 aus und schweigt am Ende 4 s → mitten in der Party (und beim fernen Bass im Zimmer) rund 9 s Loch, alle 3 Minuten
+  //  – Regen, Stimmengewirr, Raumton: MP3-Rand = 50–100 ms Lücke bei jedem Durchlauf; Uhr und Herzschlag stolperten
+  // MUSIK_PUNKTE: von/bis im Takt (gemessen: Schlag auf Schlag, 0–2 ms Abweichung). WEICH: Ende und Anfang x Sekunden ineinander geblendet.
+  const MUSIK_PUNKTE = { M1_party: [70.185, 158.683, .025], party_club2: [8.164, 41.32, .02], uhr: [.04, 8.042, .01], herzschlag: [.25, 10.372, .01] };
+  const WEICH = { gemurmel: 1.2, gemurmel2: 1.2, frauen: 1, halle: 1.5, regen_strasse: 1.5, raum_tag: 1.5, wind: 3, party_fern: 1, voegel: 1.5 };
+  function naht(k, b) {
+    const p = MUSIK_PUNKTE[k], sr = b.sampleRate; if (!p && !WEICH[k]) return;
+    const x = Math.round((p ? p[2] : WEICH[k]) * sr), von = p ? Math.round(p[0] * sr) : Math.round(.1 * sr) + x, bis = p ? Math.round(p[1] * sr) : b.length - Math.round(.02 * sr);
+    if (von - x < 0 || bis > b.length || bis - von < 2 * x) return;   // Datei wurde getauscht → normale Schleife
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < x; i++) { const w = (i + 1) / x * Math.PI / 2; d[bis - x + i] = d[bis - x + i] * Math.cos(w) + d[von - x + i] * Math.sin(w); } }
+    b.naht = [von / sr, bis / sr];
+  }
+  function schleife(s) { s.loop = true; if (s.buffer.naht) { s.loopStart = s.buffer.naht[0]; s.loopEnd = s.buffer.naht[1]; } }
   // Sparmodus: große Stücke nach „zuletzt gebraucht“ freigeben, bis das Budget passt. Was gerade läuft, bleibt (die Quelle hält es ohnehin).
   const zuletzt = {};
   const aktiv = {};   // Name -> Zahl laufender Quellen
@@ -65,7 +79,7 @@ const Ton = (() => {
   const now = () => ctx.currentTime;
   function quelle(k, ziel, o = {}) {
     let b = o.rueckwaerts ? rueck(k) : P[k]; if (!b) return null; zuletzt[k] = performance.now();
-    const s = ctx.createBufferSource(); s.buffer = b; s.loop = !!o.loop;
+    const s = ctx.createBufferSource(); s.buffer = b; if (o.loop) schleife(s);
     aktiv[k] = (aktiv[k] || 0) + 1; s.addEventListener('ended', () => { aktiv[k]--; }, { once: true });
     if (SPAR && GROSSE.length) raeumeTon(k);   // Budget auch dann einhalten, wenn ein Stück nur zu Ende geht/wechselt
     if (o.rate) s.playbackRate.value = o.rate;
@@ -151,7 +165,7 @@ const Ton = (() => {
     bassF.frequency.setTargetAtTime(BASS_LP[ziel], t, .3);
     bassG.gain.setTargetAtTime(BASS_VOL[ziel] * (eintrag('M1_party').vol || 1), t, bassQ ? .6 : .15);
     if (bassQ || bassLaedt) return;
-    const starte = () => { bassLaedt = false; if (bassQ || !P.M1_party) return; const s = ctx.createBufferSource(); s.buffer = P.M1_party; s.loop = true; s.connect(bassF); s.start(0, Math.random() * 3); bassQ = s; };
+    const starte = () => { bassLaedt = false; if (bassQ || !P.M1_party) return; const s = ctx.createBufferSource(); s.buffer = P.M1_party; schleife(s); s.connect(bassF); s.start(0, Math.random() * 3); bassQ = s; };
     if (P.M1_party) starte(); else { bassLaedt = true; lade('M1_party').then(starte); }
   }
   function loopEcht(name, an) {
