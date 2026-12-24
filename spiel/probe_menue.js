@@ -12,7 +12,7 @@
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2">Rundgang starten</button><span>Zeigt alles nacheinander. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
@@ -99,6 +99,8 @@
     woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
+    zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
+    falle: () => Rahmen.falleVor(),
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
     lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
@@ -108,4 +110,40 @@
     const b = e.target.closest('.pm-los'); if (!b) return; const k = b.closest('.pm-z').dataset.k, x = Probe.LISTE.find(y => y.k === k);
     Ton.init(); panel.classList.remove('an'); VOR[x.los]();
   });
+  // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
+  // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben'.split(' '));
+  const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
+  karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
+  document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });
+  let rund = null;   // { liste: Kürzel, i, schau: läuft gerade die Vorführung, war: Schalter vor dem Vergleich (nur solange „Vorher“ läuft) }
+  const rundMerke = () => { try { rund ? sessionStorage.setItem(RUND, JSON.stringify(rund)) : sessionStorage.removeItem(RUND); } catch (x) { } };
+  const ding = () => Probe.LISTE.find(x => x.k === rund.liste[rund.i]);
+  const vergleichEnde = () => { if (rund && rund.war !== undefined) { setze(ding().k, rund.war); const z = panel.querySelector(`.pm-z[data-k="${ding().k}"] input`); if (z) z.checked = rund.war; delete rund.war; } };
+  function rundZeigen() {
+    html.classList.toggle('rundgang', !!rund); karte.classList.toggle('an', !!rund && !rund.schau); spalte.classList.toggle('an', !!rund && rund.schau); rundMerke(); if (!rund) return;
+    const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
+    if (!x) {
+      const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
+      karte.innerHTML = `<div><h2>Das war alles.</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav><button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+    } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
+    else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
+    const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
+  }
+  const schau = () => { Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  function weiter() { vergleichEnde(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
+  const TUN = {
+    schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
+    vorher() { if (rund.war === undefined) { rund.war = Probe.an(ding().k); setze(ding().k, false); } schau(); }, neu() { vergleichEnde(); setze(ding().k, true); schau(); },
+    ende() { vergleichEnde(); rund = null; rundZeigen(); Rahmen.menue(); },
+  };
+  // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
+  const insMenue = Rahmen.menue; Rahmen.menue = function () { if (!rund || !rund.schau) return insMenue.call(Rahmen); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
+  [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
+  panel.querySelector('.pm-los2').onclick = () => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
+    const alle = ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit')), offen = alle.filter(x => !(e[x.k] || {}).w);
+    if (!geholt) { geholt = true; hole(); }
+    rund = { liste: (offen.length ? offen : alle).map(x => x.k), i: 0, schau: false }; panel.classList.remove('an'); rundZeigen(); Spiel._debug.neustart('PROBE_LEER', null, true);
+  };
+  try { rund = JSON.parse(sessionStorage.getItem(RUND)); } catch (x) { } if (rund) rundZeigen();
 })();

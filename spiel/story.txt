@@ -5471,6 +5471,13 @@ Hättest du wohl gern gewusst, oder?
 @zum_menue
 
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
+== PROBE_LEER
+# nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
+@stille
+@schwarz
+@warte 9999
+@zum_menue
+
 == PROBE_NAME
 @stille
 @schwarz

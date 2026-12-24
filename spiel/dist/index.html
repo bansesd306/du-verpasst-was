@@ -1786,6 +1786,26 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .pm-stand{flex:1;margin:0;font-weight:600}.pm-rat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}#probemenue .pm-ja{background:#8fe0a8;border-color:#8fe0a8;color:#0b101c}#probemenue .pm-ja[hidden]{display:none}
 .pm-s em{margin-left:6px;padding:2px 8px;border-radius:9px;background:rgba(143,224,168,.16);color:#8fe0a8;font:600 12px/1.4 system-ui,sans-serif;vertical-align:2px;white-space:nowrap}.pm-bild{display:block;margin-top:10px;width:min(300px,100%);height:auto;border-radius:10px}
 .pm-notiz{display:block;width:100%;box-sizing:border-box;margin:8px 0 24px;padding:12px;border:1px solid #33405e;border-radius:12px;background:#121a2b;color:#e9edf7;font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
+.pm-rund{display:flex;align-items:center;gap:14px;margin-top:12px;color:#a9b5cf}#probemenue .pm-los2{flex:none;background:#ffb469;border-color:#ffb469;color:#1b1006}
+/* Rundgang (nur Testversion): Karte in der Mitte, während der Vorführung eine schmale Spalte links, dort liegen weder Textkasten noch Handy noch Antworten */
+html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:none!important}
+#rundkarte{position:fixed;inset:0;z-index:101;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,6,13,.9);color:#e9edf7;font:400 16px/1.45 system-ui,sans-serif}
+#rundkarte.an{display:flex}
+#rundkarte>div{position:relative;width:min(600px,100%);max-height:100%;overflow-y:auto;padding:20px 24px;border-radius:18px;background:#121a2b;animation:rkrein .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes rkrein{from{opacity:0;transform:translateY(14px)}}
+#rundkarte .rk-n{color:#a9b5cf;font-size:14px}#rundkarte h2{margin:4px 0 8px;font:700 24px/1.2 system-ui,sans-serif}#rundkarte p{margin:0}
+#rundkarte em{padding:2px 9px;border-radius:9px;background:rgba(143,224,168,.16);color:#8fe0a8;font:600 13px/1.4 system-ui,sans-serif;vertical-align:4px;white-space:nowrap}
+#rundkarte img{display:block;width:min(260px,100%);height:auto;margin-top:12px;border-radius:10px}
+#rundkarte nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+:is(#rundkarte,#rundspalte) button{font:600 15px/1 system-ui,sans-serif;color:#e9edf7;background:#1f2a42;border:1px solid #3a4869;border-radius:20px;padding:12px 18px;min-height:42px;cursor:pointer;touch-action:manipulation}
+#rundkarte .haupt{background:#ffb469;border-color:#ffb469;color:#1b1006}#rundkarte .leise,#rundspalte .leise{background:none;border-color:transparent;color:#a9b5cf}
+#rundkarte .rk-zu{position:absolute;top:10px;right:10px;padding:0;width:42px;background:none;border-color:transparent}
+:is(#rundkarte,#rundspalte) :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+#rundspalte{position:fixed;top:calc(50% + 20px);left:max(6px,env(safe-area-inset-left));z-index:98;display:none;flex-direction:column;gap:6px;width:122px;max-height:calc(100% - 56px);overflow-y:auto;transform:translateY(-50%);padding:10px 8px;border-radius:16px;background:rgba(10,14,25,.86);color:#e9edf7;font:400 14px/1.25 system-ui,sans-serif}
+#rundspalte.an{display:flex}#rundspalte>b{padding:0 4px 4px;text-wrap:balance;hyphens:auto}#rundspalte button{padding:0 6px;min-height:38px;font-size:14px;border-radius:19px}
+#rundspalte .ja{background:#8fe0a8;border-color:#8fe0a8;color:#0b101c}
+.rs-v{display:flex;padding:2px;border-radius:19px;background:#1a2336}.rs-v button{flex:1;border:none!important;background:none!important;color:#a9b5cf!important;min-height:34px!important;font-size:13px!important;padding:0 2px!important}.rs-v button[aria-pressed="true"]{background:#e9edf7!important;color:#0b101c!important}
+@media (prefers-reduced-motion:reduce){#rundkarte>div{animation:none}}
 .pm-s{flex:1;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .pm-s input{position:absolute;opacity:0;width:44px;height:26px;margin:0}
 .pm-s i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#33405e;transition:background .15s}
@@ -2017,6 +2037,69 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #z-spuren .s1{top:330px;font:800 230px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;font-variant-numeric:tabular-nums}
 #z-spuren .s2{top:566px}#z-spuren .s3{top:650px;font-weight:600}
 #z-spuren:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}
+
+/* PROBE zugleich: „Zur selben Zeit“ – zwei schräg geteilte Bilder; --n = Lage der Naht, rückt zu der Seite, auf der man nicht war */
+@property --n{syntax:'<percentage>';inherits:true;initial-value:50%}
+#zimmer #z-s-zugleich{left:0;width:1920px;padding:0;transform:none;display:block;z-index:8;background:#05070e;overflow:hidden}
+#buehne.breit #zimmer #z-s-zugleich{left:calc(-1*var(--rx));top:calc(-1*var(--ry));width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
+#z-s-zugleich>div:is(.zg-l,.zg-r){position:absolute;inset:0;touch-action:none;cursor:ew-resize}
+#z-s-zugleich .zg-l{clip-path:polygon(0 0,calc(var(--n) + 3.4%) 0,calc(var(--n) - 3.4%) 100%,0 100%)}
+#z-s-zugleich .zg-r{clip-path:polygon(calc(var(--n) + 3.4%) 0,100% 0,100% 100%,calc(var(--n) - 3.4%) 100%)}
+#z-s-zugleich .zg-b{position:absolute;top:0;bottom:0;pointer-events:none}
+#z-s-zugleich .zg-l .zg-b{left:0;width:calc(var(--n) + 3.4%)}#z-s-zugleich .zg-r .zg-b{right:0;width:calc(103.4% - var(--n))}
+#z-s-zugleich .zg-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+#z-s-zugleich .zg-b img.an{opacity:1}#z-s-zugleich .zg-b img.aus{filter:brightness(.46) saturate(.55) hue-rotate(12deg)}
+#z-s-zugleich>div:is(.zg-l,.zg-r)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,13,.55) 0,transparent 24%,transparent 46%,rgba(4,6,13,.9) 78%,#04060d 100%);transition:background-color .6s}
+#z-s-zugleich.daheim .zg-r::after,#z-s-zugleich:not(.daheim) .zg-l::after{background-color:rgba(4,6,13,.1)}
+#z-s-zugleich .zg-naht{position:absolute;inset:0;pointer-events:none;background:#ffe6c4;clip-path:polygon(calc(var(--n) + 3.3%) 0,calc(var(--n) + 3.5%) 0,calc(var(--n) - 3.3%) 100%,calc(var(--n) - 3.5%) 100%);opacity:.85;-webkit-mask-image:linear-gradient(#000 58%,transparent 76%);mask-image:linear-gradient(#000 58%,transparent 76%)}
+#z-s-zugleich .zg-uhr{position:absolute;left:var(--n);top:44px;margin-left:46px;transform:translateX(-50%);padding:10px 34px 6px;border-radius:26px;background:rgba(5,7,14,.82);color:#fff;font:800 92px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:78%;font-variant-numeric:tabular-nums;pointer-events:none}
+#z-s-zugleich .zg-t{position:absolute;bottom:236px;margin:0;z-index:1;pointer-events:none;font:500 44px/1.24 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);text-wrap:balance}
+#z-s-zugleich .zg-l .zg-t{left:calc(70px + var(--rx,0px));right:calc(100% - var(--n) + 60px)}#z-s-zugleich .zg-r .zg-t{left:calc(var(--n) + 60px);right:calc(70px + var(--rx,0px));text-align:right}
+#z-s-zugleich .zg-t small{display:block;margin-bottom:8px;font-size:32px;font-weight:600;color:#ffc27d}#z-s-zugleich .zg-l .zg-t small{color:#9dc0ff}
+#z-s-zugleich .zg-t .du{color:#c9d2e6}
+#z-s-zugleich .zg-t{animation:none}#z-s-zugleich .zg-t span{animation:zgsatz .5s ease}
+@keyframes zgsatz{from{opacity:0;transform:translateY(10px)}}
+#z-s-zugleich .zg-t span{display:inline-block}
+#z-s-zugleich .zg-unten{position:absolute;left:calc(60px + var(--rx,0px));right:calc(60px + var(--rx,0px));bottom:26px;height:180px;display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:96px 60px;column-gap:26px;row-gap:16px;align-items:center;z-index:2}
+#z-s-zugleich .zg-unten .knopf{font-size:36px;padding:16px 34px}#z-s-zugleich .zg-pause{min-width:104px}
+#z-s-zugleich .zg-leiste{position:relative;height:96px;margin:0 20px}
+#z-s-zugleich .zg-spur{position:absolute;left:0;right:0;top:30px;height:14px;border-radius:7px;background:#2a3350}
+#z-s-zugleich .zg-spur i{position:absolute;top:0;bottom:0;background:#5f8fe6}#z-s-zugleich .zg-spur i.p{background:#ff9d4d}#z-s-zugleich .zg-spur i:first-child{border-radius:7px 0 0 7px}#z-s-zugleich .zg-spur i:last-of-type{border-radius:0 7px 7px 0}
+#z-s-zugleich .zg-spur b{position:absolute;top:-16px;width:8px;height:12px;margin-left:-4px;border-radius:2px;background:#fff}
+#z-s-zugleich .zg-std span{position:absolute;top:60px;transform:translateX(-50%);font:500 28px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#a9b5cf;white-space:nowrap}#z-s-zugleich .zg-std span:first-child{transform:none}
+#z-s-zugleich .zg-knopf{position:absolute;top:37px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 4px 16px rgba(0,0,0,.6);pointer-events:none}
+#z-s-zugleich input{position:absolute;left:-22px;right:-22px;width:calc(100% + 44px);top:-14px;height:104px;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#z-s-zugleich .zg-leiste:focus-within .zg-knopf{outline:5px solid #7fb0ff;outline-offset:6px}
+#z-s-zugleich .zg-namen{grid-column:1/-1;display:flex;align-items:center;gap:16px;font:600 32px/1 "Bricolage Grotesque",system-ui,sans-serif}
+#z-s-zugleich .zg-namen small{margin-right:10px;font-size:30px;font-weight:500;color:#a9b5cf}
+#z-s-zugleich .zg-n{padding:11px 26px 9px;border-radius:30px;background:rgba(42,51,80,.55);color:#7c89a8;transition:background .25s,color .25s,box-shadow .25s}
+#z-s-zugleich .zg-n.an{background:#dfeaff;color:#0b1120;box-shadow:0 0 34px rgba(150,190,255,.6)}
+#z-s-zugleich .zg-ende{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(3,5,11,.93);opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+#z-s-zugleich .zg-ende.an{opacity:1;visibility:visible;transition:opacity 1.2s}
+#z-s-zugleich .zg-ende p{margin:0;font:600 66px/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;opacity:0;text-align:center}#z-s-zugleich .zg-ende.an p{animation:zgsatz .9s ease 1s forwards,zgauf .9s 1s forwards}#z-s-zugleich .zg-ende.an p+p{animation-delay:2.6s,2.6s}
+#z-s-zugleich .zg-ende div{display:flex;gap:26px;margin-top:50px;opacity:0}#z-s-zugleich .zg-ende.an div{animation:zgauf .8s 4s forwards}
+@keyframes zgauf{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#z-s-zugleich .zg-b img,#z-s-zugleich .zg-ende{transition:none}#z-s-zugleich .zg-t span,#z-s-zugleich .zg-ende.an :is(p,div){animation:none!important;opacity:1}}
+#z-s-fenster .fe-unten:has(.fe-ab:not([hidden])) .fe-zeit{display:none}   /* der Hinweis braucht den Platz */
+
+/* PROBE falle: das Angebot im Hauptmenü, das keines ist */
+#z-falle{position:absolute;left:836px;top:86px;z-index:6;width:330px;padding:22px 20px 18px;border:3px solid #ff8f5a;border-radius:20px;background:#3b1230;color:#fff;font-family:"Bricolage Grotesque",system-ui,sans-serif;text-align:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(-26px) rotate(-2deg);transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1),visibility 0s .4s;overflow:hidden;touch-action:manipulation}
+#zimmer.menue-an:not(.ende-an) #z-falle.an{opacity:1;visibility:visible;transform:rotate(-2deg);transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+#z-falle small{display:block;font-size:27px;font-weight:700;line-height:1;color:#ffc27d}
+#z-falle b{display:block;margin:10px 0 12px;font-size:42px;font-weight:800;line-height:1;font-stretch:84%}
+#z-falle .fa-uhr{display:block;font-size:62px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+#z-falle::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:rotate(14deg);animation:faglanz 3.8s ease-in-out infinite}
+@keyframes faglanz{0%,55%{left:-60%}85%,100%{left:130%}}
+#z-falle.eng .fa-uhr{color:#ff8f5a;animation:faengst 1s ease-in-out infinite}@keyframes faengst{50%{transform:scale(1.08)}}
+#z-falle.vorbei{border-color:#39445f;background:#141b2c;color:#c5cde0;cursor:default}#z-falle.vorbei::after{display:none}#z-falle.vorbei small{color:#93a0bd}#z-falle.vorbei .fa-uhr{font-size:29px;font-weight:500;color:#c5cde0}
+#z-falle:focus-visible{outline:5px solid #7fb0ff;outline-offset:6px}
+#zimmer #z-s-falle{left:0;width:1920px;padding:0;transform:none;z-index:8;background:#000}
+#zimmer #z-s-falle.an{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#z-s-falle p{margin:0;font:600 64px/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-align:center;opacity:0;animation:zgauf .9s .7s forwards}#z-s-falle p+p{animation-delay:2.5s}
+#z-s-falle p.fa-klein{margin-top:34px;font-size:46px;font-weight:500;color:#ffb469;animation-delay:4.8s}
+#z-s-falle .knopf{align-self:center;margin-top:56px;opacity:0;animation:zgauf .8s 6.2s forwards}
+#buehne.breit #zimmer #z-s-falle::before{content:"";position:absolute;inset:calc(-1*var(--ry)) calc(-1*var(--rx));background:#000;z-index:-1}#buehne.breit #zimmer #z-s-falle{overflow:visible}
+@media (prefers-reduced-motion:reduce){#z-falle::after,#z-falle.eng .fa-uhr{animation:none}#z-s-falle p,#z-s-falle .knopf{animation-duration:.01s}}
 
 </style>
 </head>
@@ -7499,6 +7582,13 @@ Hättest du wohl gern gewusst, oder?
 @zum_menue
 
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
+== PROBE_LEER
+# nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
+@stille
+@schwarz
+@warte 9999
+@zum_menue
+
 == PROBE_NAME
 @stille
 @schwarz
@@ -8590,9 +8680,10 @@ const ZWISCHEN = {
   <section class="schirm2" id="z-s-fenster">
    <div class="fe-himmel"></div><div class="fe-wand"></div>
    <div class="fe-haus"></div>
-   <div class="fe-unten"><button class="knopf fe-zurueck" type="button">Zurück</button><div class="fe-sag" aria-live="polite"></div><button class="knopf fe-ab" type="button" hidden></button><div class="fe-zahl"></div></div>
+   <div class="fe-unten"><button class="knopf fe-zurueck" type="button">Zurück</button><button class="knopf fe-zeit" type="button">Zur selben Zeit</button><div class="fe-sag" aria-live="polite"></div><button class="knopf fe-ab" type="button" hidden></button><div class="fe-zahl"></div></div>
    <div class="fe-gross"><div class="fe-rahmen"><div class="fe-bild"></div></div><div class="fe-text"></div><div class="fe-knoepfe"><button class="knopf fe-ab" type="button" hidden></button><button class="knopf fe-zu" type="button">Zu</button></div></div>
   </section>
+  <section class="schirm2" id="z-s-zugleich"></section>
   <section class="schirm2" id="z-s-hinter">
    <div class="hi-bild"></div>
    <div class="hi-text"></div>
@@ -8691,6 +8782,7 @@ const Probe = (() => {
     { k: 'vorspulen', rat: 1, art: 'Idee', t: 'Gelesenes vorspulen', i: 'Ab dem zweiten Durchgang: ein Knopf ▶▶ neben dem Handy-Knopf. Er spult nur, was man schon kennt, und hält bei jeder Entscheidung und bei allem Neuen von selbst an.', los: 'vorspulen' },
     { k: 'fenster', rat: 1, art: 'Idee', t: 'Was du verpasst hast', i: 'Neuer Menüpunkt nach dem ersten Ende: ein Haus bei Nacht mit 24 Fenstern. Wo du warst, brennt Licht. Dunkle Fenster geben einen kleinen Hinweis, wie man hinkommt.', los: 'haus' },
     { k: 'abhier', rat: 1, art: 'Idee', t: 'Noch mal ab hier', i: 'Gehört zum Haus darüber: Wer ein dunkles Fenster antippt, kann von dem Kapitel aus weiterspielen, von dem man dort hinkommt, statt noch mal ganz vorne anzufangen. Auf dem Knopf steht klein „geht nur im Spiel“.', los: 'haus' },
+    { k: 'zugleich', rat: 1, art: 'Idee', t: 'Zur selben Zeit', i: 'Im Haus gibt es einen Knopf „Zur selben Zeit“: der Freitagabend als Regler. Auf der einen Seite laufen deine eigenen Bilder, auf der anderen das, was du nicht gesehen hast. Unten leuchtet auf, wer gerade aufs Handy schaut. Beim Geburtstagslied sind es drei.', los: 'zugleich' },
     { k: 'storykarte', rat: 1, art: 'Idee', t: 'Dein Wochenende als Story', i: 'Nach dem Ende gibt es bei den Abzeichen einen Knopf „Als Story“: ein Bild im Story-Format mit den eigenen Zahlen, zum Speichern oder Teilen.', los: 'storykarte' },
     { k: 'lynnhandy', art: 'Idee', t: 'Lynns Handy', i: 'Epilog nach dem Ende „Montagabend“: dieselben Tage auf Lynns Handy. Die Texte sind ein Entwurf.', los: 'lynnhandy' },
     { k: 'raumklang', art: 'Idee', t: 'Vibrieren hat einen Ort', i: 'Das Brummen kommt von da, wo das Handy im Bild liegt: rechts auf dem Tisch, neben dem Kopf im Bett. Mit Kopfhörern hören.', los: 'ort' },
@@ -8701,6 +8793,7 @@ const Probe = (() => {
     { k: 'zuletzt', rat: 1, art: 'Inhalt', t: 'Zuletzt geschaut: gerade eben', i: 'Wer von selbst aufs Handy schaut, sieht unter der Uhrzeit, wann er zuletzt geschaut hat, in Spielzeit gemessen. Wer oft schaut, liest oft „gerade eben“. Das Spiel sagt nichts dazu.', los: 'zuletzt' },
     { k: 'nudeln', rat: 1, art: 'Inhalt', t: 'Sophie hat zu viele Nudeln gemacht', i: 'Sonntag, nur nach „Ich lern.“: Sophie klopft noch mal. Kommst du, sagt sie: „Du hast Freitag gefehlt.“ „Ich hab die Fotos gesehen.“ „Nee. Hier.“ Sagst du „Gleich.“, steht der Teller später kalt vor der Tür. Einmal fehlt nicht dir etwas, sondern du fehlst jemandem.', los: 'nudeln' },
     { k: 'ergebnis', rat: 1, art: 'Inhalt', t: 'Sechs Wochen später', i: 'Wer ein Ende gefunden hat, bekommt im Hauptmenü zwischen den unscharfen Nachrichten eine echte: „Prüfungsamt: Ihr Ergebnis liegt vor.“ Antippen startet eine kurze Szene. Ob er bestanden hat, verrät das Spiel nicht. Dann spürt man es selbst.', los: 'ergebnis' },
+    { k: 'falle', rat: 1, art: 'Inhalt', t: 'Nur noch kurz: Geheime Szene', i: 'Nach dem ersten Ende taucht im Hauptmenü ein Angebot auf: „Geheime Szene“, darunter laufen zehn Minuten rückwärts. Wer tippt, liest: „Es gibt keine geheime Szene. Da stand nur, dass sie gleich weg ist.“ Und wie viele Sekunden er gebraucht hat. Wer es ablaufen lässt, liest: „Du hast nichts verpasst.“ Kommt nur ein einziges Mal.', los: 'falle' },
     { k: 'zuspaet', art: 'Inhalt', t: 'Eine Antwort wartet nicht', i: 'Beim Geburtstagslied in der Küche hast du fünf Sekunden: „Mitsingen.“ oder „Filmen.“ Wer zögert, verpasst es: „Bis ich einsetze, klatschen alle.“ Nur an dieser einen Stelle. Nachteil: Wer langsam liest, fühlt sich vielleicht gehetzt.', los: 'zuspaet' },
     { k: 'erinnerung', art: 'Inhalt', t: 'Heute vor einem Jahr', i: 'Sonntag, endlich Ruhe. Dann holt das Handy ein altes Partyfoto hervor: „Wenn keiner was postet, nimmt es halt was Altes.“ „Sieht aus wie der beste Abend meines Lebens.“ „Ich wollte um elf nach Hause.“ Nachteil: Die Ruhe am Sonntag wird unterbrochen.', los: 'erinnerung' },
   ];
@@ -10549,6 +10642,163 @@ const Fenster = (() => {
 </script>
 <script>
 // =====================================================================
+//  ZUGLEICH (Probe): „Zur selben Zeit“ – der Freitag als Regler, links dein Zimmer, rechts Lenas Party.
+//  Auf der Seite, wo man war, laufen die Bilder des eigenen Durchgangs (V.spur), auf der anderen das, was man nicht gesehen hat.
+//  Unten leuchtet auf, wer gerade aufs Handy schaut. Die Texte sind ein Entwurf, die Uhrzeiten stehen so im Skript.
+// =====================================================================
+const Zugleich = (() => {
+  const VON = 1260, BIS = 1590, DAUER = 44;   // 21:00 bis Sa 02:30, von allein in 44 Sekunden
+  // ab = Uhrzeit, b = Bild, x/y = Ausschnitt in Prozent, am = wer dabei am Handy ist
+  const DORT = [
+    { ab: 1260, b: 'N13', x: 22, t: 'Jonas wettet zehn Euro, dass du nicht kommst.', am: ['Jonas', 'Lynn'] },
+    { ab: 1290, b: 'HB1', x: 34, t: 'Jonas schreibt in die Gruppe: „einer fehlt noch 👀“', am: ['Jonas'] },
+    { ab: 1316, b: 'B07', x: 50, y: 8, t: 'Lena macht ein Selfie. Ganz hinten steht Lynn.', am: ['Lena'] },
+    { ab: 1340, b: 'N32a', x: 60, t: 'Lena ist live. 23 Leute schauen zu, die meisten aus demselben Raum.', am: ['Lena'] },
+    { ab: 1355, b: 'N32c', x: 48, t: 'Jonas steht auf dem Tisch. Mia filmt.', am: ['Mia'] },
+    { ab: 1365, b: 'N32d', x: 50, t: 'Das Geburtstagslied. Lena weint ein bisschen. Drei Handys filmen mit.', am: ['Jonas', 'Mia', 'Tim'] },
+    { ab: 1384, b: 'N32e', x: 50, t: 'Ein Foto, drei Handys. Auf jedem sieht es ein bisschen besser aus als in echt.', am: ['Jonas', 'Lena'] },
+    { ab: 1400, b: 'FEUER', x: 70, t: 'Der Feuerlöscher. Alle filmen, keiner holt einen Lappen.', am: ['Jonas', 'Tim', 'Lena'] },
+    { ab: 1425, b: 'N20', x: 62, t: 'Lynn geht. Im Flur dreht sie sich noch mal um.', am: [] },
+    { ab: 1450, b: 'A1', x: 78, t: 'Voll, aber müde. Wer am Boden sitzt, schaut aufs Handy.', am: ['Jonas', 'Tim'] },
+    { ab: 1496, b: 'MIA_HANDY', x: 56, t: 'Mia ist längst auf der nächsten Party. Und schaut nach, was sie auf dieser verpasst.', am: ['Mia'] },
+    { ab: 1522, b: 'N33', x: 60, t: 'Fast alle sind weg. Lena fegt Konfetti.', am: ['Lena'] },
+    { ab: 1562, b: 'HAUS_ruhig', x: 50, t: 'Im Haus ist es still.', am: [] },
+  ];
+  const ZIMMER = [
+    { ab: 0, b: 'N09', aus: 1, x: 38, t: 'Licht aus. Der Stuhl ist noch warm.' },
+    { ab: 1325, b: 'B05', aus: 1, x: 40, t: '§ 823 liegt aufgeschlagen da. Der läuft nicht weg.' },
+    { ab: 1365, b: 'K12', x: 50, t: 'Vom Fenster aus hört man den Bass. Ganz leise.' },
+    { ab: 1420, b: 'N1L', aus: 1, x: 60, t: 'Dein Bett. Sieben Stunden Schlaf würden jetzt noch passen.' },
+    { ab: 1510, b: 'N09', aus: 1, x: 60, t: 'Sophie kommt heim. Sie hat viel zu erzählen.' },
+  ];
+  const HIER = { zuhause: 'Du bist zu Hause.', weg: 'Du bist unterwegs.', party: 'Du bist bei Lena.', balkon: 'Du bist auf dem Balkon.', tim: 'Du bist bei Tim.' };
+  const ORT = { zuhause: 'Dein Zimmer', party: 'Bei Lena', balkon: 'Bei Lena', weg: 'Draußen', tim: 'Bei Tim' };
+  const NAMEN = ['Du', 'Jonas', 'Lena', 'Lynn', 'Mia', 'Tim'];
+  // Für die Vorführung und für Durchgänge von früher, in denen noch nichts mitgeschrieben wurde
+  const BEISPIEL = { bild: [[1260, 'N31d', 'zuhause'], [1284, 'N08', 'zuhause'], [1288, 'B10', 'weg'], [1294, 'HAUS_WEIT', 'weg'], [1298, 'B16', 'weg'], [1301, 'B09', 'party'], [1306, 'N13', 'party'], [1322, 'N35b', 'party'], [1344, 'N14', 'balkon'], [1365, 'N32d', 'party'], [1380, 'N14b', 'balkon'], [1400, 'N16', 'party'], [1425, 'N17', 'party'], [1428, 'B14', 'weg'], [1437, 'N07', 'zuhause'], [1445, 'N02D', 'zuhause']], griff: [1264, 1268, 1303, 1402, 1441, 1448, 1455, 1470, 1500, 1540] };
+
+  // ---------------- Mitschreiben (engine.js) ----------------
+  const wo = (stimmung, szene) => /^AFTERPARTY/.test(szene || '') ? 'tim' : stimmung === 'strasse' ? 'weg' : stimmung === 'balkon' ? 'balkon' : ['party', 'flur', 'bad'].includes(stimmung) ? 'party' : ['foto', 'traum', 'pruefung'].includes(stimmung) ? null : 'zuhause';
+  const spur = V => V.spur || (V.spur = { bild: [], griff: [] });
+  function merke(V, code, e, szene) {
+    if (!V || !(V.uhr < BIS + 20) || !e || !e.datei) return; const o = wo(e.stimmung, szene); if (!o) return;
+    const b = spur(V).bild, l = b[b.length - 1], m = Math.max(VON, Math.round(V.uhr)); if (l && l[0] >= m) { if (l[0] === m) b[b.length - 1] = [m, code, o]; } else b.push([m, code, o]);   // eins pro Minute genügt
+  }
+  function griff(V) { if (!V || !(V.uhr >= VON && V.uhr < BIS)) return; const g = spur(V).griff, m = Math.round(V.uhr); if (g[g.length - 1] !== m) g.push(m); }
+
+  // ---------------- Die Seite ----------------
+  let el = null, daten = null, t = VON, laeuft = false, vorher = 0, bild = 0, anteil = .5, fertig = false, zieht = false;
+  const $ = s => el.querySelector(s), klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
+  const letzte = (liste, m, f) => { let r = liste[0]; for (const x of liste) { if (f(x) <= m) r = x; else break; } return r; };
+  const uhr = m => { m = Math.round(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const reduziert = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function setzeBild(seite, code, x, y, aus) {
+    const h = $('.zg-' + seite), k = code + (aus ? '-' : ''); if (h.dataset.b === k) return; h.dataset.b = k;
+    const i = new Image(), e = BILDER[code]; i.alt = ''; i.style.objectPosition = `${x}% ${y === undefined ? 50 : y}%`; if (aus) i.className = 'aus'; const g = ++bild; i.dataset.n = g;
+    i.onload = () => { if (h.dataset.b !== k) return; h.querySelector('.zg-b').appendChild(i); void i.offsetWidth; i.classList.add('an'); setTimeout(() => h.querySelectorAll('img').forEach(z => { if (+z.dataset.n < g) z.remove(); }), 700); };
+    i.src = Probe.datei(code, e.datei);
+  }
+  const satz = (seite, wo, text, du) => { const h = $('.zg-' + seite + ' .zg-t'), k = wo + text; if (h.dataset.k === k) return; h.dataset.k = k; h.innerHTML = `<small>${wo}</small><span${du ? ' class="du"' : ''}>${text}</span>`; };
+  function zeichne() {
+    const ich = letzte(daten.bild, t, x => x[0]), daheim = ich[2] === 'zuhause', dort = letzte(DORT, t, x => x.ab), zi = letzte(ZIMMER, t, x => x.ab), figur = (BILDER[ich[1]] || {}).figur ? 56 : 50;
+    if (daheim) { setzeBild('l', ich[1], figur); satz('l', ORT.zuhause, HIER.zuhause, 1); setzeBild('r', dort.b, dort.x, dort.y); satz('r', ORT.party, dort.t); }
+    else { setzeBild('r', ich[1], figur); satz('r', ORT[ich[2]], HIER[ich[2]], 1); setzeBild('l', zi.b, zi.x, zi.y, zi.aus); satz('l', ORT.zuhause, zi.t); }
+    el.classList.toggle('daheim', daheim);
+    const da = new Set(dort.am); if (daten.griff.some(g => Math.abs(g - t) < 3.5)) da.add('Du');
+    if (!daheim && ich[2] !== 'tim' && t > 1425) da.delete('Lynn');
+    el.querySelectorAll('.zg-n').forEach(n => n.classList.toggle('an', da.has(n.dataset.n)));
+    $('.zg-uhr').textContent = uhr(t); const p = (t - VON) / (BIS - VON) * 100; $('.zg-knopf').style.left = p + '%'; const r = $('input'); r.value = Math.round(t); r.setAttribute('aria-valuetext', uhr(t) + ' Uhr');
+    const ziel = daheim ? .58 : .42; if (reduziert) anteil = ziel; el.style.setProperty('--n', (anteil * 100).toFixed(2) + '%');
+    return ziel;
+  }
+  function takt(jetzt) {
+    if (!laeuft) return; const dt = Math.min(.1, (jetzt - vorher) / 1000); vorher = jetzt;
+    if (!zieht && !fertig && !el.classList.contains('halt')) { t += (BIS - VON) / DAUER * dt; if (t >= BIS) { t = BIS; schluss(); } }
+    const ziel = zeichne(); anteil += (ziel - anteil) * Math.min(1, dt * 3.2); requestAnimationFrame(takt);
+  }
+  function schluss() { if (fertig) return; fertig = true; klang('lichtschalter', .4); $('.zg-ende').classList.add('an'); setTimeout(() => { if (fertig) $('.zg-noch').focus({ preventScroll: true }); }, 3000); }
+  const wieder = () => { fertig = false; $('.zg-ende').classList.remove('an'); };
+  function setze(m) { if (fertig) wieder(); t = Math.max(VON, Math.min(BIS, m)); el.classList.add('halt'); pause(); }
+  const pause = () => { const b = $('.zg-pause'), h = el.classList.contains('halt'); b.textContent = h ? '▶' : '❚❚'; b.setAttribute('aria-label', h ? 'Weiterlaufen lassen' : 'Anhalten'); };
+  function baue() {
+    el.innerHTML = `<div class="zg-l"><div class="zg-b"></div><p class="zg-t"></p></div><div class="zg-r"><div class="zg-b"></div><p class="zg-t"></p></div><i class="zg-naht"></i><div class="zg-uhr"></div>
+      <div class="zg-unten"><button class="knopf zg-zurueck" type="button">Zurück</button><button class="knopf zg-pause" type="button"></button>
+      <div class="zg-leiste"><div class="zg-spur"></div><div class="zg-std"></div><i class="zg-knopf"></i><input type="range" min="${VON}" max="${BIS}" step="1" aria-label="Uhrzeit"></div>
+      <div class="zg-namen"><small>Am Handy</small>${NAMEN.map(n => `<span class="zg-n" data-n="${n}">${n}</span>`).join('')}</div></div>
+      <div class="zg-ende"><p>Eine Seite hast du gesehen.</p><p>Die andere lief auch ohne dich.</p><div><button class="knopf warm zg-noch" type="button">Noch mal</button><button class="knopf zg-zurueck" type="button">Zurück</button></div></div>`;
+    const r = $('input'); r.addEventListener('input', () => setze(+r.value)); r.addEventListener('keydown', ev => ev.stopPropagation());
+    r.addEventListener('pointerdown', () => { zieht = true; }); ['pointerup', 'pointercancel', 'change'].forEach(x => r.addEventListener(x, () => { zieht = false; }));
+    $('.zg-pause').onclick = ev => { ev.stopPropagation(); if (fertig) { wieder(); t = VON; el.classList.remove('halt'); } else el.classList.toggle('halt'); pause(); };
+    $('.zg-noch').onclick = ev => { ev.stopPropagation(); wieder(); t = VON; el.classList.remove('halt'); pause(); };
+    // Auch direkt über die Bilder wischen: die halbe Breite sind etwa zwei Stunden
+    let ab = null; const flaeche = [$('.zg-l'), $('.zg-r')];
+    flaeche.forEach(f => { f.addEventListener('pointerdown', ev => { ab = { x: ev.clientX, t, weit: false }; f.setPointerCapture(ev.pointerId); });
+      f.addEventListener('pointermove', ev => { if (!ab) return; const d = ev.clientX - ab.x; if (!ab.weit && Math.abs(d) < 8) return; ab.weit = zieht = true; setze(ab.t + d / innerWidth * 240); });
+      ['pointerup', 'pointercancel'].forEach(x => f.addEventListener(x, () => { if (ab && !ab.weit) { el.classList.toggle('halt'); pause(); } ab = null; zieht = false; })); });
+  }
+  function leiste() {   // Farbe = wo du warst, Punkte = deine Griffe zum Handy
+    const p = m => (Math.max(VON, Math.min(BIS, m)) - VON) / (BIS - VON) * 100, b = daten.bild; let h = '';
+    for (let i = 0; i < b.length; i++) { let j = i; while (j + 1 < b.length && (b[j + 1][2] === 'zuhause') === (b[i][2] === 'zuhause')) j++; const bis = j + 1 < b.length ? b[j + 1][0] : BIS; h += `<i class="${b[i][2] === 'zuhause' ? 'z' : 'p'}" style="left:${i ? p(b[i][0]) : 0}%;right:${100 - p(bis)}%"></i>`; i = j; }
+    $('.zg-spur').innerHTML = h + daten.griff.map(g => `<b style="left:${p(g)}%"></b>`).join('');
+    $('.zg-std').innerHTML = [1260, 1320, 1380, 1440, 1500, 1560].map(m => `<span style="left:${p(m)}%">${Math.floor(m / 60) % 24} Uhr</span>`).join('');
+  }
+  return {
+    merke, griff, BEISPIEL,
+    oeffnen(ziel, spur) {
+      el = ziel; if (!el.dataset.fertig) { el.dataset.fertig = 1; baue(); } daten = spur && spur.bild && spur.bild.length ? { bild: spur.bild.filter(x => BILDER[x[1]] && BILDER[x[1]].datei), griff: spur.griff || [] } : BEISPIEL;
+      el.querySelectorAll('.zg-l,.zg-r').forEach(h => { delete h.dataset.b; h.querySelectorAll('img').forEach(i => i.remove()); }); wieder(); t = VON; anteil = .5; el.classList.toggle('halt', reduziert); pause(); leiste();
+      DORT.concat(ZIMMER).forEach(x => { new Image().src = Probe.datei(x.b, BILDER[x.b].datei); }); laeuft = true; vorher = performance.now(); requestAnimationFrame(takt);
+    },
+    schliessen() { laeuft = false; },
+  };
+})();
+
+</script>
+<script>
+// =====================================================================
+//  FALLE (Probe): „Geheime Szene, nur noch 10 Minuten“ im Hauptmenü. Es gibt keine. Wer tippt, liest, wie lange er widerstanden hat.
+//  Kommt einmal, nach dem ersten gefundenen Ende. Die Zeit läuft echt weiter, auch wenn das Spiel zu ist. Texte sind ein Entwurf.
+// =====================================================================
+const Falle = (() => {
+  const DAUER = 10 * 60000; let bw = null, api = null, knopf = null, seite = null, zeig = null, uhr = null, warte = null;
+  const st = () => api.S().falle, zwei = n => String(n).padStart(2, '0'), ton = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
+  const imMenue = () => bw.classList.contains('menue-an') && !bw.classList.contains('ende-an');
+  function baue() {
+    knopf = document.createElement('button'); knopf.type = 'button'; knopf.id = 'z-falle'; knopf.innerHTML = '<small>Nur noch kurz</small><b>Geheime Szene</b><span class="fa-uhr"></span>'; bw.appendChild(knopf);
+    seite = document.createElement('section'); seite.className = 'schirm2'; seite.id = 'z-s-falle'; bw.appendChild(seite);
+    knopf.addEventListener('click', ev => { ev.stopPropagation(); if (!knopf.classList.contains('vorbei')) getippt(); });
+  }
+  function takt() {
+    const s = st(); if (!s || s.zu) return stopp(); const rest = Math.max(0, s.bis - Date.now()), sek = Math.ceil(rest / 1000);
+    knopf.querySelector('.fa-uhr').textContent = zwei(Math.floor(sek / 60)) + ':' + zwei(sek % 60); knopf.classList.toggle('eng', sek <= 60);
+    if (rest) return; clearInterval(uhr); uhr = null; s.zu = 1; api.sichern();   // abgelaufen, ohne dass jemand getippt hat
+    knopf.classList.add('vorbei'); knopf.classList.remove('eng'); knopf.querySelector('small').textContent = 'Abgelaufen'; knopf.querySelector('b').textContent = 'Da war nichts.'; knopf.querySelector('.fa-uhr').textContent = 'Du hast nichts verpasst.'; setTimeout(() => knopf.classList.remove('an'), 9000);
+  }
+  function getippt() {
+    const s = st(), sek = Math.max(1, Math.round((Date.now() - s.seit) / 1000)); s.zu = 1; api.sichern(); stopp(); knopf.classList.remove('an');
+    const zeit = sek < 100 ? `Du hast ${sek === 1 ? 'eine Sekunde' : sek + ' Sekunden'} gebraucht.` : `${Math.round(sek / 60) === 1 ? 'Eine Minute' : Math.round(sek / 60) + ' Minuten'} lang hast du widerstanden. Dann doch.`;
+    seite.innerHTML = `<p>Es gibt keine geheime Szene.</p><p>Da stand nur, dass sie gleich weg ist.</p><p class="fa-klein">${zeit}</p><button class="knopf" type="button">Zurück</button>`;
+    ton('lichtschalter', .5); zeig('s-falle'); seite.querySelector('button').onclick = ev => { ev.stopPropagation(); zeig(null); };
+  }
+  function stopp() { clearInterval(uhr); clearTimeout(warte); uhr = warte = null; }
+  return {
+    init(b, a, zeige) { bw = b; api = a; zeig = zeige; if (!knopf) baue(); },
+    // rahmen.js ruft das bei jedem Weg ins Hauptmenü auf
+    menue(vor) {
+      if (!knopf) return; stopp(); knopf.classList.remove('an', 'vorbei', 'eng'); const S = api.S(); if (!vor && (!Probe.an('falle') || !S.enden.length || (S.falle && S.falle.zu))) return;
+      knopf.querySelector('small').textContent = 'Nur noch kurz'; knopf.querySelector('b').textContent = 'Geheime Szene';
+      warte = setTimeout(() => {
+        if (!imMenue()) return; if (vor || !S.falle) { S.falle = { seit: Date.now(), bis: Date.now() + DAUER }; api.sichern(); }
+        knopf.classList.add('an'); if (S.falle.bis > Date.now()) ton('ping', .35); takt(); if (!S.falle.zu) uhr = setInterval(takt, 250);
+      }, vor ? 1500 : 6500);
+    },
+    stopp() { if (knopf) { stopp(); knopf.classList.remove('an'); } },
+  };
+})();
+
+</script>
+<script>
+// =====================================================================
 //  PROBE tiefe (24.12.): Standbilder mit echter Tiefe. Zu jedem Szenenbild gibt es eine Tiefenkarte (proc/v105_tiefe.py, app/tiefe.json).
 //  Ein kleines Grafikprogramm verschiebt damit nahe und ferne Bildteile verschieden weit: langsame Kamerafahrt, am Handy zusätzlich beim Neigen, am Laptop mit der Maus.
 //  Die Ebene mit den Gesichtern steht still, darum passen Mund und Augen weiter genau. Ränder bewegen sich nie, es wird nichts vergrößert.
@@ -11234,7 +11484,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() {
+  function weg() { Falle.stopp(); Zugleich.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -11279,7 +11529,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -11530,7 +11780,12 @@ const Rahmen = (() => {
     zeige('s-credits');
   });
   function hinterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); Hinter.oeffnen($('s-hinter'), api); zeige('s-hinter'); }
-  function fensterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api, { abHier })); }
+  function fensterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); bw.querySelector('.fe-zeit').style.display = Probe.an('zugleich') && S().spur ? '' : 'none'; zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api, { abHier })); }
+  function zugleichZeigen(vor) {   // PROBE zugleich: vom Haus aus, in der Vorführung mit einem Beispiel
+    zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const z = $('s-zugleich'); Fenster.schliessen(); zeige('s-zugleich'); Zugleich.oeffnen(z, vor ? Zugleich.BEISPIEL : S().spur);
+    z.querySelectorAll('.zg-zurueck').forEach(b => { b.onclick = ev => { ev.stopPropagation(); Zugleich.schliessen(); vor ? zurueckInsMenue(ev) : fensterZeigen(); }; });
+  }
+  bw.querySelector('.fe-zeit').addEventListener('click', ev => { ev.stopPropagation(); zugleichZeigen(); });
   function abHier(stand) {   // PROBE abhier: vom Haus zurück an einen Kapitelanfang, durchs Schwarz
     if (laeuft) return; laeuft = true; Fenster.schliessen(); const dk = bw.querySelector('.zdeckel'); dk.style.opacity = '1';
     plan(() => { weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); dk.style.opacity = ''; api.abHier(stand); }, 700);
@@ -11538,7 +11793,7 @@ const Rahmen = (() => {
   fk.addEventListener('click', ev => { ev.stopPropagation(); fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); hinterZeigen(); });
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
-  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); };
+  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   lk.addEventListener('click', los(lk, () => api.lynnHandy()));
@@ -11562,7 +11817,7 @@ const Rahmen = (() => {
 
   return {
     init(a) {
-      api = a;
+      api = a; Falle.init(bw, { S, sichern }, id => { bw.classList.toggle('ende-an', !!id); bw.classList.toggle('sammlung', !!id); id ? nachrichtenStopp() : nachrichtenStart(1200); zeige(id); });   // PROBE falle
       bw.querySelectorAll('#z-menue .bl').forEach(b => {
         const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits', Weiter: 'menue_weiter' }[b.dataset.t];
         if (b === wk || b === hk || b === lk) return;   // Text kommt aus weiterKnopf()
@@ -11575,7 +11830,8 @@ const Rahmen = (() => {
     },
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
-      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen,
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen,
+    falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
@@ -11875,7 +12131,7 @@ const Spiel = (() => {
   function blickAuf() {
     // V8.9: „Unruhe-Blick“ = Knopf ist grau (keine rote Zahl), bevor etwas als gelesen markiert wird
     const unruhe = Handy.zahl() === 0;
-    blick.offen = true; blick.zahl++; blick.neu = 0; V.knopf = (V.knopf || 0) + 1;   // V9.1 (E2)
+    blick.offen = true; Zugleich.griff(V); blick.zahl++; blick.neu = 0; V.knopf = (V.knopf || 0) + 1;   // V9.1 (E2)
     // Nur Unruhe-Blicke zählen (Bilanz „obwohl nichts Neues da war“ + Handy-Punkte): jeder zweite = 1 Punkt (höchstens 3).
     // Blicke bei roter Zahl geben nie einen Punkt (Elhai 2016: problematische, nicht häufige Nutzung).
     if (unruhe) { blick.leer++; if (blick.leer % 2 === 0 && blick.leer <= 6) V.punkte = (V.punkte || 0) + 1; }
@@ -12197,7 +12453,7 @@ const Spiel = (() => {
     // V9.3b: Zwischenbild bei Gesichtswechseln (z. B. Lächeln → Lachen), damit es nicht springt
     const zw = (modus === 'gesicht' || modus === 'sanft') && !schnell && aktBild && typeof ZWISCHEN !== 'undefined' && ZWISCHEN[aktBild.code + '>' + code];
     if (zw && BILDER[zw]) { await zeigeBild(zw, 'gesicht'); await warte(.32); }
-    const e = eintrag(code); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
+    const e = eintrag(code); Zugleich.merke(V, code, e, szeneJetzt); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
     if (e.datei) {   // V8.9: Bild und seine Gesichts-Overlays zusammen abwarten
       const ovs = ovDateien(code);
       if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push('img/' + k + '.webp'));
@@ -12937,7 +13193,7 @@ const Spiel = (() => {
       case 'vibrieren': { const n = +a || 4; let d = .7; for (let i = 0; i < n; i++) { bzzz(); if (aktBild && (aktBild.handy || aktBild.fernLicht) && !Handy.offen) effekt('handylicht', 'kurz');   /* V8.9: Leuchten nur, wenn das Handy im Bild liegt */ kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); await warte(d); d *= .7; } break; }
       case 'zettel_aus': break;
       // ---- Handy ----
-      case 'handy': if (teile[0] !== 'story') { letzteStory = ''; storyMin = 0; } await handyBefehl(teile, a); blickEnde = V.uhr; break;
+      case 'handy': if (teile[0] !== 'story') { letzteStory = ''; storyMin = 0; } if (/^(chat|gruppe|storys?|live|post|sperre|feed|insta)$/.test(teile[0])) Zugleich.griff(V); await handyBefehl(teile, a); blickEnde = V.uhr; break;
       case 'benachrichtigung': { const [app, t, x, z] = a.split('|').map(s => s.trim()); Handy.benachrichtigung(app, t, x, z); await warte(.35); break; }
       case 'wohlbefinden': Handy.benachrichtigung('Wohlbefinden', 'Digitales Wohlbefinden', a); bzzz({ leise: true }); await warte(.4); break;
       case 'nachricht': case 'nachricht!': { const m = a.match(/^([^:]+):\s*(.*)$/); const nb = bzzzMs && performance.now() - bzzzMs < 90000;   // Patrick 28.11.: war schon ein Bzzz da, kommt nicht noch ein Nachrichtenton
@@ -13259,7 +13515,7 @@ const Spiel = (() => {
   async function endeSpiel() {
     const p = V.punkte || 0; const ende = V.typ === 'gluecklich' ? 'Montagabend' : p <= V.LEISER_BIS ? 'Leiser' : 'Blaues Licht';   // V8.9 (Storycheck 2B, E1): ein Name pro Schluss – Pizza / Jonas schreibt / Lynn
     kapitelZeiten.push({ n: 'Ende', t: performance.now() });
-    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs
+    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an');
@@ -13660,7 +13916,7 @@ const Zurueck = (() => {
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2">Rundgang starten</button><span>Zeigt alles nacheinander. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
@@ -13747,6 +14003,8 @@ const Zurueck = (() => {
     woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
+    zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
+    falle: () => Rahmen.falleVor(),
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
     lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
@@ -13756,6 +14014,42 @@ const Zurueck = (() => {
     const b = e.target.closest('.pm-los'); if (!b) return; const k = b.closest('.pm-z').dataset.k, x = Probe.LISTE.find(y => y.k === k);
     Ton.init(); panel.classList.remove('an'); VOR[x.los]();
   });
+  // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
+  // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben'.split(' '));
+  const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
+  karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
+  document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });
+  let rund = null;   // { liste: Kürzel, i, schau: läuft gerade die Vorführung, war: Schalter vor dem Vergleich (nur solange „Vorher“ läuft) }
+  const rundMerke = () => { try { rund ? sessionStorage.setItem(RUND, JSON.stringify(rund)) : sessionStorage.removeItem(RUND); } catch (x) { } };
+  const ding = () => Probe.LISTE.find(x => x.k === rund.liste[rund.i]);
+  const vergleichEnde = () => { if (rund && rund.war !== undefined) { setze(ding().k, rund.war); const z = panel.querySelector(`.pm-z[data-k="${ding().k}"] input`); if (z) z.checked = rund.war; delete rund.war; } };
+  function rundZeigen() {
+    html.classList.toggle('rundgang', !!rund); karte.classList.toggle('an', !!rund && !rund.schau); spalte.classList.toggle('an', !!rund && rund.schau); rundMerke(); if (!rund) return;
+    const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
+    if (!x) {
+      const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
+      karte.innerHTML = `<div><h2>Das war alles.</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav><button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+    } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
+    else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
+    const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
+  }
+  const schau = () => { Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  function weiter() { vergleichEnde(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
+  const TUN = {
+    schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
+    vorher() { if (rund.war === undefined) { rund.war = Probe.an(ding().k); setze(ding().k, false); } schau(); }, neu() { vergleichEnde(); setze(ding().k, true); schau(); },
+    ende() { vergleichEnde(); rund = null; rundZeigen(); Rahmen.menue(); },
+  };
+  // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
+  const insMenue = Rahmen.menue; Rahmen.menue = function () { if (!rund || !rund.schau) return insMenue.call(Rahmen); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
+  [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
+  panel.querySelector('.pm-los2').onclick = () => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
+    const alle = ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit')), offen = alle.filter(x => !(e[x.k] || {}).w);
+    if (!geholt) { geholt = true; hole(); }
+    rund = { liste: (offen.length ? offen : alle).map(x => x.k), i: 0, schau: false }; panel.classList.remove('an'); rundZeigen(); Spiel._debug.neustart('PROBE_LEER', null, true);
+  };
+  try { rund = JSON.parse(sessionStorage.getItem(RUND)); } catch (x) { } if (rund) rundZeigen();
 })();
 
 </script>

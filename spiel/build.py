@@ -157,6 +157,12 @@ html = f'''<!DOCTYPE html>
 {r('fenster.js')}
 </script>
 <script>
+{r('zugleich.js')}
+</script>
+<script>
+{r('falle.js')}
+</script>
+<script>
 {r('tiefe.js')}
 </script>
 <script>

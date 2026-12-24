@@ -47,6 +47,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | spuren | am Ende alle Tipps des Durchgangs als Fingerabdrücke auf schwarzem Glas (nur auf dem Gerät gespeichert, `duverpasstwas_spuren`; mit Maus: Klicks) | glas.js, rahmen.js `spurenZeigen` |
 | sog | Raum wird bei Story/Feed/Video langsam dunkel und dumpf | glas.js `sog`, audio.js `raumFilter`, `#sogrand` |
 | glanz | Lichtstreifen über den Abzeichen, folgt Neigung oder Maus | glas.js `glanz`, probe.css |
+| zugleich | Knopf „Zur selben Zeit“ im Haus: Freitag 21:00 bis Sa 02:30 als Regler, eigene Bilder gegen das, was woanders lief (`V.spur`, am Ende `S.spur`) | zugleich.js, engine.js `Zugleich.merke/griff`, rahmen.js `zugleichZeigen`, probe.css |
+| falle | „Geheime Szene, nur noch 10 Minuten“ im Hauptmenü nach dem ersten Ende, einmalig (`S.falle`) | falle.js, rahmen.js `Falle.menue`, probe.css |
 | `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |
 | `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
 | `nudeln` | Inhalt: Sophie kocht (nur nach „Ich lern.“) | story.txt `NUDELN` |
@@ -83,3 +85,6 @@ Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale 
 
 ## Trailer
 `tools/trailer/` (Reihenfolge: `fang.py`, `texte.py`, `ton.py`, `film.py`; hochkant mit `HOCH=1` und `texte.py hoch`). Fertige Videos im Projektordner unter `trailer/`.
+
+## Rundgang im Probe-Menü
+Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGLEICH` in probe_menue.js), nehmen oder weglassen, nächste Karte. Zeigt nur, was noch nicht entschieden ist. Stand in `sessionStorage` (`dvw-rundgang`), weil manche Vorführungen neu laden. Neue Schalter mit sinnvollem Vorher in `VERGLEICH` eintragen.
