@@ -3,6 +3,7 @@
 //   es still. Synthetisch sind nur noch: Lampensummen, Tinnitus, Rauschen.
 // =====================================================================
 const Ton = (() => {
+  let dampf = null;   // PROBE vorspulen
   let motor = null;   // laufendes Vibrieren (siehe vibration)
   let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
   // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
@@ -35,7 +36,7 @@ const Ton = (() => {
     // iPhone: ohne das schweigt Web Audio, wenn der Stumm-Schalter an ist (Safari 16.4+)
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(spitzenschutz());
+    master = ctx.createGain(); master.gain.value = 0.9; dampf = ctx.createGain(); master.connect(dampf); dampf.connect(spitzenschutz());   // PROBE vorspulen: eigener Regler, lautMaster bleibt frei fürs Spiel
     sfx = ctx.createGain(); sfx.connect(master);
     loopsBus = ctx.createGain(); loopsBus.connect(master);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;
@@ -360,6 +361,7 @@ const Ton = (() => {
       [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0.0001, t + sek); });
       setTimeout(() => { if (nr !== ausklingNr) return; bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loop(k, false)); setTimeout(() => { if (nr !== ausklingNr) return; const t2 = now(); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t2); b.gain.setValueAtTime(1, t2); }); }, 2500); }, sek * 1000 + 100);
     },
+    daempfe(v, zeit = .15) { if (!ctx) return; const t = now(); dampf.gain.cancelScheduledValues(t); dampf.gain.setTargetAtTime(v, t, zeit); },   // PROBE vorspulen
     lautMaster(v, zeit = .3) { if (!ctx) return; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v, t, zeit); },
     vibriere,
     // Vibration je nach Ort: tisch (scheppert), bett (nah, voll), tasche (gedämpft), sonst normal

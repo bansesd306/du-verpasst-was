@@ -30,7 +30,7 @@
 #z-echtzeit .e3{color:#fff;font-size:58px;font-weight:600;margin-bottom:0}
 
 /* Menü mit den neuen Punkten: etwas enger, damit alles passt */
-#zimmer.pr-voll #z-menue{top:300px;gap:6px}
+#zimmer.pr-voll #z-menue{top:285px;gap:6px}
 #zimmer.menue-an #z-menue .pr-m{transition-delay:1.8s,1.8s,0s,0s,0s}
 
 /* Hinter der Geschichte */
@@ -101,3 +101,53 @@
 #z-offline:hover{color:#fff}
 #z-offline:focus-visible{outline:4px solid rgba(127,176,255,.7)}
 #z-offline:disabled{text-decoration:none;cursor:default;color:var(--leise)}
+
+/* Was du verpasst hast: das Haus gegenüber */
+#zimmer #z-s-fenster{left:0;width:1920px;padding:0;transform:none;display:block;z-index:8;background:#080d1a;overflow:hidden}
+#z-s-fenster .fe-himmel{position:absolute;inset:0;background:linear-gradient(180deg,#0a1122 0%,#131c34 60%,#1d2440 100%)}
+#z-s-fenster .fe-wand{position:absolute;left:330px;top:70px;right:90px;height:850px;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 26px),linear-gradient(90deg,rgba(0,0,0,.35),transparent 9%,transparent 91%,rgba(0,0,0,.4)),#1b2338;box-shadow:0 0 0 1px #0a0f1d}
+#z-s-fenster .fe-wand::before{content:"";position:absolute;left:-26px;right:-26px;top:-34px;height:40px;background:linear-gradient(180deg,#0c1222,#28314d);border-radius:5px 5px 0 0;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+#z-s-fenster .fe-haus{position:absolute;left:0;top:96px;width:1920px;height:810px;display:flex;flex-direction:column;justify-content:space-between}
+#z-s-fenster .fe-reihe{display:flex;align-items:center;height:190px;padding-left:60px;position:relative}
+#z-s-fenster .fe-reihe::after{content:"";position:absolute;left:330px;right:90px;bottom:-11px;height:7px;background:#2a3350;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+#z-s-fenster .fe-reihe:last-child::after{display:none}
+#z-s-fenster .fe-stock{width:300px;flex:none;font:600 34px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#a9b5cf}
+#z-s-fenster .fe-f{position:relative;flex:none;width:204px;height:154px;margin-left:36px;padding:0;border:9px solid #2d3754;border-radius:3px;background:#0b1120;cursor:pointer;box-shadow:0 10px 0 -3px #303a59,0 14px 14px rgba(0,0,0,.45);transition:border-color .3s,box-shadow .6s;touch-action:manipulation}
+#z-s-fenster .fe-f i{position:absolute;inset:0;background-size:cover;background-position:50% 40%;opacity:0;transition:opacity .35s}
+#z-s-fenster .fe-f::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 30%,rgba(150,175,230,.09) 30% 44%,transparent 44% 52%,rgba(150,175,230,.05) 52% 58%,transparent 58%),linear-gradient(180deg,#101830,#0a0f1e)}
+#z-s-fenster .fe-f::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#2d3754;box-shadow:0 0 5px rgba(0,0,0,.5);z-index:1}
+#z-s-fenster .fe-f.hell{border-color:#4d4a52;box-shadow:0 10px 0 -3px #5b5450,0 0 70px 6px rgba(255,172,92,.34)}
+#z-s-fenster .fe-f.hell i{opacity:1}
+#z-s-fenster .fe-f.hell::after{background:#4d4a52}
+#z-s-fenster .fe-f:hover,#z-s-fenster .fe-f:focus-visible,#z-s-fenster .fe-f.wahl{outline:4px solid #7fb0ff;outline-offset:5px}
+#z-s-fenster .fe-f.hell:hover,#z-s-fenster .fe-f.hell:focus-visible,#z-s-fenster .fe-f.hell.wahl{outline-color:#ffc27d}
+#z-s-fenster .fe-f.fe-wackel{animation:fewackel .3s}
+@keyframes fewackel{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#z-s-fenster .fe-unten{position:absolute;left:60px;right:90px;bottom:8px;height:150px;display:flex;align-items:center;gap:50px}
+#z-s-fenster .knopf{font-size:38px;flex:none;align-self:center}
+#z-s-fenster .fe-sag{flex:1;display:flex;align-items:baseline;gap:22px;padding-top:8px;font:400 38px/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#dfe6f6;min-width:0}
+#z-s-fenster .fe-sag b{color:#fff;font-weight:700;flex:none;max-width:70%}
+#z-s-fenster .fe-leise{color:#93a0bd}
+#z-s-fenster .fe-zahl{flex:none;font:400 38px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#93a0bd}
+#z-s-fenster .fe-zahl b{color:#ffb469;font-weight:800;font-size:58px}
+#z-s-fenster .fe-gross .knopf{align-self:center}
+#z-s-fenster .fe-gross{position:absolute;inset:0;background:rgba(5,8,17,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;z-index:3;cursor:pointer}
+#z-s-fenster .fe-gross.an{opacity:1;visibility:visible;transition:opacity .3s}
+#z-s-fenster .fe-rahmen{position:relative;width:1210px;height:690px;border:22px solid #4d4a52;border-radius:5px;box-shadow:0 0 160px 20px rgba(255,172,92,.3);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#z-s-fenster .fe-gross.an .fe-rahmen{transform:none}
+#z-s-fenster .fe-bild{position:absolute;inset:0;background-size:cover;background-position:50% 50%}
+#z-s-fenster .fe-text{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 34px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#93a0bd;text-align:center}
+#z-s-fenster .fe-text b{font-size:50px;font-weight:700;color:#fff}
+@media (prefers-reduced-motion:reduce){#z-s-fenster .fe-f.fe-wackel{animation:none}#z-s-fenster .fe-rahmen{transition:none}}
+
+/* Gelesenes vorspulen */
+#topbar #spulknopf{display:none}
+#topbar #spulknopf.da{display:flex}
+#spulknopf svg{fill:currentColor;stroke-width:1.2}
+#handyoffen #spulknopf{opacity:.6}
+#spulzeichen{position:absolute;left:50%;top:34px;translate:-50% 0;display:flex;align-items:center;gap:20px;padding:16px 34px;border-radius:44px;background:rgba(8,12,24,.78);color:#fff;font:500 36px/1 "Bricolage Grotesque",system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:32;pointer-events:none}
+#spulzeichen svg{width:46px;height:46px;fill:#ffb469;animation:spulen .7s steps(2) infinite}
+.spult #spulzeichen{opacity:1;visibility:visible;transition:opacity .25s}
+@keyframes spulen{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#spulzeichen svg{animation:none}}

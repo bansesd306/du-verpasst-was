@@ -5075,7 +5075,7 @@ Ich: „…“
 @stille
 @handy besitzer Lynn
 @setze handyweit = 1
-@uhr 20:55
+@uhr 21:05
 @verlauf Schwesterherz | Dienstag | 22:40 | Schwesterherz: wie heißt nochmal der mit dem stift
 @verlauf Schwesterherz | Dienstag | 22:41 | Ich: welcher stift
 @verlauf Schwesterherz | Dienstag | 22:41 | Schwesterherz: LYNN
@@ -5084,13 +5084,17 @@ Ich: „…“
 @verlauf Jonas | Gestern | 19:21 | Jonas: ja
 @schwarz
 @warte 1.2
-@karte Freitag. 20:55.
+@karte Freitag. 21:05.
 @musik party dumpf
 @schwarz
 @warte 1.5
 ~ Lenas Küche. Alle da.
 … !1.2
 ~ Fast alle.
+… !1.5
+~ Jonas steht drei Meter weiter.
+… !1.2
+~ Das frag ich nicht laut.
 @leer
 @handy chat Jonas
 @warte 1.4
@@ -5195,8 +5199,8 @@ Ich: „…“
 @schwarz
 @warte 2
 
-@uhr Mo 08:38
-@karte Montag. 08:38.
+@uhr Mo 08:41
+@karte Montag. 08:41.
 @schwarz
 @warte 1
 @handy chat Moritz

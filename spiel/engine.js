@@ -160,7 +160,31 @@ const Spiel = (() => {
   const sichtWarte = ms => warteUhr(ms, sichtUhr, sichtbar), spielWarte = ms => warteUhr(ms, spielUhr, pause);
   let vz = 0;
   function warte(sek) { vz += sek; const g = gen; return spielWarte(sek * 1000 * (schnell ? .08 : 1)).then(() => pruef(g)); }
+  // PROBE vorspulen: Was man in einem früheren Durchgang schon gesehen hat, darf man überspulen. Hält von selbst an: bei jeder Entscheidung, bei der ersten neuen Stelle, beim Antippen.
+  // Nach einer Entscheidung geht es weiter, solange noch alles bekannt ist. Gemerkt wird je Skript-Zeile ein Bit; ändert sich das Skript, fängt das Merken neu an.
+  const spul = { an: false, bits: null, kennung: '', neu: false, bekannt: false };
+  function spulLaden() {
+    spul.kennung = prog.length + '-' + prog.reduce((h, p) => (h * 31 + (p.t.length + (p.text || p.arg || p.name || '').length)) | 0, 7); spul.bits = new Uint8Array((prog.length >> 3) + 1);
+    if (S.gelesen && S.gelesen.k === spul.kennung) try { const b = atob(S.gelesen.b); for (let i = 0; i < b.length; i++) spul.bits[i] = b.charCodeAt(i); } catch (e) { }
+  }
+  const spulKennt = i => !!(spul.bits[i >> 3] & (1 << (i & 7)));
+  function spulMerke(i) { if (!spulKennt(i)) { spul.bits[i >> 3] |= 1 << (i & 7); spul.neu = true; } }
+  function spulSichern() { if (!spul.neu) return; spul.neu = false; S.gelesen = { k: spul.kennung, b: btoa(String.fromCharCode(...spul.bits)) }; speichere(S); }
+  function spulKnopf() { $('#spulknopf').classList.toggle('da', spul.bekannt && !spul.an && !wahlEl.children.length && Probe.an('vorspulen')); }
+  function spulAn() {
+    if (spul.an || !spul.bekannt || !Probe.an('vorspulen')) return; if (blick.offen) blickZu(); if (rueckPos >= 0) rueckZu();
+    spul.an = schnell = true; B.classList.add('spult'); Ton.daempfe(.04); spulKnopf(); ueberspringen = true; if (tippWarter) tippWarter();
+  }
+  async function spulAus(leise) {
+    if (!spul.an) return; spul.an = schnell = false; B.classList.remove('spult'); Ton.daempfe(1, leise ? .05 : .4); spulKnopf();
+  }
+  function spulSchritt(ins, i) {   // vor jeder Zeile: kennt man sie schon? Dann merken.
+    if (!spul.bits) spulLaden(); if (ins.t === 'label') { spulSichern(); return; }
+    if (ins.t !== 'text' && ins.t !== 'wahl' && !(ins.t === 'cmd' && !['setze', 'uhr', 'leer', 'warte', 'kapitel'].includes(ins.name))) return;
+    spul.bekannt = spulKennt(i); spulMerke(i); if (spul.an && !spul.bekannt) spulAus(); else if (ins.t === 'text') spulKnopf();
+  }
   function tipp() {
+    if (spul.an) { const g = gen; return spielWarte(70).then(() => pruef(g)); }
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
   }
@@ -185,6 +209,7 @@ const Spiel = (() => {
   let feedDruck = null;   // Philip 29.11.: Insta-Feed selbst scrollen
   function aufTippen(e) {
     if (e.target.closest('button,#debug,.schirm,select,input')) return;
+    if (spul.an) { spulAus(); return; }   // PROBE vorspulen: antippen hält an
     // Philip 29.11.: Foto im Chat antippen = groß, nochmal tippen = zurück; im Feed wischen = scrollen (nur Tippen ohne Wischen geht weiter)
     if (Handy.offen && e.target.closest('#handy')) {
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
@@ -1299,7 +1324,7 @@ const Spiel = (() => {
       case 'titel': await titel(a); break;
       case 'endsong': if (a === 'leise') Ton.outroLeise(); else if (a === 'aus') Ton.outroAus(); break;   // 28.11.: leiser Endsong schon im Tagtraum
       case 'laehmung': await laehmung(a.split('|').map(x => x.trim().replace(/^„|“$/g, ''))); break;
-      case 'ende_spiel': await endeSpiel(); return 'stopp';
+      case 'ende_spiel': spulAus(); spulSichern(); await endeSpiel(); return 'stopp';
       case 'zum_menue': Handy.zu(); Rahmen.menue(); return 'stopp';   // PROBE lynnhandy
       default: console.warn('Befehl?', ins.name);
     }
@@ -1492,9 +1517,10 @@ const Spiel = (() => {
       while (pc < prog.length) {
         pruef(g); const ins = prog[pc];
         if (DEBUG) dbgInfo(ins);
+        spulSchritt(ins, pc);   // PROBE vorspulen
         switch (ins.t) {
           case 'label':
-            besuchtL.add(ins.name); if (Hinter.SZENEN.has(ins.name)) (S.szenen || (S.szenen = {}))[ins.name] = 1;   // PROBE hinter: welche Szenen man schon gesehen hat
+            besuchtL.add(ins.name); if (Hinter.SZENEN.has(ins.name) || Fenster.SZENEN.has(ins.name)) (S.szenen || (S.szenen = {}))[ins.name] = 1;   // PROBE hinter: welche Szenen man schon gesehen hat
             standSichern(ins.name); vorausschau(pc);
             if (Ton.vorladen) {
               if (ins.name === 'KAP2_A' || ins.name === 'KAP2_B') Ton.vorladen('M1_party', 'lernflow', 'party_fern');
@@ -1509,7 +1535,7 @@ const Spiel = (() => {
             pc++; break;
           case 'sprung': springe(ins.ziel); break;
           case 'text': await text(ins); pc++; break;
-          case 'wahl': await wahl(ins); break;
+          case 'wahl': { const weiter = spul.an; spulAus(); spul.bekannt = false; spulKnopf(); await wahl(ins); if (weiter) { spul.bekannt = true; spulAn(); } break; }   // PROBE vorspulen: nach der Entscheidung weiter, wenn es vorher lief
           case 'wenn': if (wert(ins.cond)) pc++; else pc = (ins.sonst !== undefined ? ins.sonst : ins.ende) + 1; break;
           case 'sonst': pc = ins.ende + 1; break;
           case 'ende': pc++; break;
@@ -1558,7 +1584,7 @@ const Spiel = (() => {
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
-    spielAb = sichtZeit(); spielVor = 0; Handy.besitzer();
+    spielAb = sichtZeit(); spielVor = 0; Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
     gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
@@ -1608,6 +1634,7 @@ const Spiel = (() => {
     $('#stoppuhr .inhalt').innerHTML = `<table>${rows}<tr><td><b>Gesamt</b></td><td><b>${fmt(ges)}</b></td></tr></table><p style="margin-top:30px">Weg: <b>${pfad.join(' → ')}</b></p><p>Handy-Punkte: <b>${V.punkte}</b> &nbsp;·&nbsp; Ende: <b>${ende}</b></p>`;
   }
   // ---------------- Verlauf, Zurück, Debug ----------------
+  $('#spulknopf').onclick = e => { e.stopPropagation(); spulAn(); };   // PROBE vorspulen
   $('#zurueckknopf').onclick = e => {
     e.stopPropagation(); const b = e.currentTarget;
     const start = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length;
@@ -1763,7 +1790,7 @@ const Spiel = (() => {
   return {
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
+    _debug: { spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
 })();
 
