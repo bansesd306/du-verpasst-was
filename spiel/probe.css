@@ -655,3 +655,29 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #tanzen p{position:absolute;left:62%;width:40%;bottom:42px;margin:0;text-align:center;font:700 44px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);transition:opacity .5s}
 #tanzen p.weg{opacity:0}
 .l-ohneblitz #tanzen .tz-licht{display:none}
+
+/* PROBE zimmer: Das Zimmer im Hauptmenü merkt sich die Enden und ein paar Dinge */
+#zimmer .zi-wand{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;transition:opacity .6s}
+#zimmer.menue-an .zi-wand{opacity:1;transition:opacity 1.4s .5s}
+#zimmer.zi-an #z-falle{left:1352px;top:186px}   /* die Fotos hängen, wo das Angebot sonst steht: dann klebt es am Fenster */
+#zimmer:not(.zi-an) :is(.zi-wand,.zi-karton,.zi-stift,.zi-becher){display:none!important}
+#zimmer.ende-an .zi-wand,#zimmer.sammlung .zi-wand{opacity:0}
+#zimmer .zi-wand figure{position:absolute;margin:0;width:142px;height:172px;padding:9px 9px 0;box-sizing:border-box;background:linear-gradient(175deg,#7d7f86,#5e6068 70%,#6d675e);box-shadow:0 7px 16px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.5);transform:rotate(var(--w))}
+#zimmer .zi-wand figure:nth-child(1){left:806px;top:150px;--w:-4deg}
+#zimmer .zi-wand figure:nth-child(2){left:962px;top:118px;--w:2.5deg}
+#zimmer .zi-wand figure:nth-child(3){left:900px;top:318px;--w:-1.5deg}
+#zimmer .zi-wand figure::before{content:"";position:absolute;left:44px;top:-13px;width:54px;height:23px;background:rgba(196,188,160,.34);transform:rotate(-3deg)}
+#zimmer .zi-wand i{position:relative;display:block;height:118px;background-color:#0b0d13;background-repeat:no-repeat;filter:brightness(0);overflow:hidden}
+#zimmer .zi-wand figcaption{margin-top:3px;text-align:center;white-space:nowrap;font:400 24px/1.35 "Caveat",cursive;color:#17181d;opacity:0}
+#zimmer .zi-wand .da i{filter:brightness(.74) saturate(.88)}
+#zimmer .zi-wand .da figcaption{opacity:.9}
+#zimmer .zi-wand .neu i{transition:filter 5s cubic-bezier(.5,0,.4,1) 1.4s}
+#zimmer .zi-wand .neu figcaption{transition:opacity 1.2s 5.2s}
+#zimmer .zi-karton{position:absolute;left:742px;top:868px;width:236px;filter:brightness(.62)}
+#zimmer .zi-karton svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.6))}
+#zimmer .zi-stift{position:absolute;left:352px;top:70px;width:86px;height:8px;border-radius:4px 2px 2px 4px;transform:rotate(9deg);background:linear-gradient(90deg,#c9c6cf 0 9%,#5b2f86 9% 62%,#c9c6cf 62% 67%,#6a3a99 67% 91%,#b9b4bf 91%);box-shadow:0 3px 3px rgba(0,0,0,.45);filter:brightness(.85)}
+#zimmer .zi-becher{position:absolute;top:409px;width:44px;height:62px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:linear-gradient(180deg,#d9d3d0 0 5%,transparent 5%),linear-gradient(90deg,#4f0f14,#8d1b22 30%,#6d141a 62%,#3b0a0e)}
+#zimmer .zi-becher::after{content:"";position:absolute;left:0;right:0;top:20px;height:22px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 2px,transparent 2px 9px)}
+#zimmer .zi-becher.b1{left:62px}
+#zimmer .zi-becher.b2{left:112px;top:411px}
+@media (prefers-reduced-motion:reduce){#zimmer .zi-wand .neu :is(i,figcaption){transition:none}}

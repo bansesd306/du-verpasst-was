@@ -111,6 +111,7 @@
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
     band: () => Rahmen.bandVor(),
+    zimmer: () => Rahmen.zimmerVor(),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
     akku: () => Spiel._debug.neustart('PROBE_AKKU', null, true),

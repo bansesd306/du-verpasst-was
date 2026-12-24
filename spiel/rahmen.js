@@ -246,7 +246,7 @@ const Rahmen = (() => {
     zeige(null);
     $('toenung').style.background = 'none'; handySetzen(null);
     sp.classList.remove('gelesen'); wk.classList.remove('gelesen');
-    bzzzZaehler = 0; besuch(); uhrzeitSetzen();
+    bzzzZaehler = 0; besuch(); uhrzeitSetzen(); Zimmer.einrichten(S());   // PROBE zimmer
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
     if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
     ton('party_fern');   // beim allerersten Laden: Autoplay-Versuch (Browser blockt evtl. bis zum ersten Tippen)
@@ -273,7 +273,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -596,6 +596,7 @@ const Rahmen = (() => {
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
       if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
