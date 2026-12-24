@@ -1798,6 +1798,12 @@ const Spiel = (() => {
   }
 
   return {
+    zurueck() {   // PROBE zurueck: Zurück-Taste des Handys schließt, was offen ist
+      if ($('#verlauf').classList.contains('an')) { verlaufZu(); return true; }
+      if (!blick.offen) return false;
+      if (Handy.fotoOffen) Handy.fotoGrossZu(); else if (Handy.app === 'chat') Handy.lesenZuListe(); else blickZu();
+      return true;
+    },
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },

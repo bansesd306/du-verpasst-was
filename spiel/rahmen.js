@@ -547,6 +547,12 @@ const Rahmen = (() => {
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
+    zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
+      if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
+      const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === 'Zurück' && x.offsetParent);
+      if (b) { if (!nurFragen) b.click(); return 'zu'; }
+      return bw.classList.contains('ende-an') ? 'spiel' : 'menue';
+    },
     // Spielende: Endkarte → (Testmodus: Stoppuhr) → Gefühlsfrage → Abzeichen mit Nochmal/Beenden
     variante: '',
     async ende(name, neu, nachKarte) {

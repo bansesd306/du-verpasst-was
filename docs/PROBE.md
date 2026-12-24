@@ -16,6 +16,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | zittern | Handy ruckelt beim Vibrieren | probe.css |
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |
 | rascheln | Decke statt Schritte beim Wegnicken | engine.js `wegnicken` |
+| zurueck | Zurück-Taste schließt erst, was offen ist, und fragt vor dem Verlassen nach | zurueck.js, `zurueck()` in engine.js und rahmen.js |
 | schnellstart | Laden wartet nur auf den Anfang | engine.js `ersteDateien` |
 | texte | drei Textstellen aus der Textliste (Schuldrecht BT, 30 Minuten, Punkt bei zwei Auswahltexten) | probe.js `WORTE` |
 | feed | Insta-Feed ohne die sieben selbst gebauten Beiträge | phone.js `feed`, `FREMD` |

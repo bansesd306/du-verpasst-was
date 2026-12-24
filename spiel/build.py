@@ -166,6 +166,9 @@ html = f'''<!DOCTYPE html>
 Spiel.init();
 </script>
 <script>
+{r('zurueck.js')}
+</script>
+<script>
 {r('sprung.js')}
 </script>
 <script>
