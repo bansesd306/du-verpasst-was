@@ -116,6 +116,7 @@
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
+    bescheid: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; V.bescheidDemo = 1; }, true),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),

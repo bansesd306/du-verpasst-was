@@ -367,8 +367,12 @@ const Rahmen = (() => {
     }
     p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
-    plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
-    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
+    plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400));
+    const wahl = Probe.an('bescheid') && (!S().bescheid || api.bescheidVor()) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
+    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!api.bescheidVor()) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
+        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(api.bescheidVor()); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
+        if (knopf.onclick) knopf.onclick(ev); };
+      knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
   }
   // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
@@ -617,6 +621,7 @@ const Rahmen = (() => {
     storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
+    imMenue: () => bw.classList.contains('an') && bw.classList.contains('menue-an') && !bw.classList.contains('ende-an') && !istStill(),   // PROBE bescheid
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
       if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
       if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album

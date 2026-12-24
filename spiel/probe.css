@@ -748,3 +748,12 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 
 /* PROBE herz: Der Bildrand atmet mit dem Herzschlag */
 #herzrand{opacity:0;pointer-events:none;background:radial-gradient(ellipse 74% 78% at 50% 50%,rgba(10,0,8,0) 52%,rgba(24,0,14,.5) 82%,rgba(30,0,16,.86) 100%)}
+
+/* PROBE bescheid: zwei Antworten auf „Was hast du verpasst?“ und die Meldung, wo der Browser keine echte erlaubt */
+#z-bescheidwahl{align-self:flex-start;margin-left:810px;translate:-50% 0;display:flex;gap:26px;opacity:0;pointer-events:none;transition:opacity .8s}
+#z-bescheidwahl.da{opacity:1;pointer-events:auto}
+#z-bescheidwahl .knopf{margin:0;white-space:nowrap}
+#bescheid{position:absolute;left:50%;top:26px;z-index:60;display:flex;align-items:center;gap:28px;width:840px;padding:26px 32px;box-sizing:border-box;border:0;border-radius:44px;background:#262a35;color:#fff;text-align:left;font:400 30px/1.35 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);transform:translate(-50%,-190%);transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .5s;visibility:hidden;cursor:pointer}
+#bescheid.an{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+#bescheid img{border-radius:22px;flex:none}#bescheid span{display:block}#bescheid small{display:block;font-size:24px;color:#aab2c5}#bescheid b{display:block;font-weight:650;font-size:34px}#bescheid i{display:block;font-style:normal;color:#dfe4f0}
+@media (prefers-reduced-motion:reduce){#bescheid{transition:none}}

@@ -2439,6 +2439,18 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @keyframes krzug{0%,70%,100%{opacity:.25}30%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#krafthin.an i{animation:none;opacity:.8}}
 
+/* PROBE herz: Der Bildrand atmet mit dem Herzschlag */
+#herzrand{opacity:0;pointer-events:none;background:radial-gradient(ellipse 74% 78% at 50% 50%,rgba(10,0,8,0) 52%,rgba(24,0,14,.5) 82%,rgba(30,0,16,.86) 100%)}
+
+/* PROBE bescheid: zwei Antworten auf „Was hast du verpasst?“ und die Meldung, wo der Browser keine echte erlaubt */
+#z-bescheidwahl{align-self:flex-start;margin-left:810px;translate:-50% 0;display:flex;gap:26px;opacity:0;pointer-events:none;transition:opacity .8s}
+#z-bescheidwahl.da{opacity:1;pointer-events:auto}
+#z-bescheidwahl .knopf{margin:0;white-space:nowrap}
+#bescheid{position:absolute;left:50%;top:26px;z-index:60;display:flex;align-items:center;gap:28px;width:840px;padding:26px 32px;box-sizing:border-box;border:0;border-radius:44px;background:#262a35;color:#fff;text-align:left;font:400 30px/1.35 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);transform:translate(-50%,-190%);transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .5s;visibility:hidden;cursor:pointer}
+#bescheid.an{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+#bescheid img{border-radius:22px;flex:none}#bescheid span{display:block}#bescheid small{display:block;font-size:24px;color:#aab2c5}#bescheid b{display:block;font-weight:650;font-size:34px}#bescheid i{display:block;font-style:normal;color:#dfe4f0}
+@media (prefers-reduced-motion:reduce){#bescheid{transition:none}}
+
 </style>
 </head>
 <body>
@@ -9083,6 +9095,20 @@ Das Handy liegt da seit Mittag.
 @warte .8
 @zum_menue
 
+== PROBE_HERZ
+@uhr Mo 01:12
+@bild N02D
+@warte 1.4
+@loop herzschlag an
+@warte 6
+@ton bzzz
+@warte 5
+@loop herzschlag aus
+@warte 1
+@schwarz
+@warte .6
+@zum_menue
+
 == PROBE_KRAFT
 @uhr Mo 01:47
 @bild N02D
@@ -9883,6 +9909,7 @@ const ZWISCHEN = {
    <div id="z-echtzeit" style="display:none"><p class="e1"><span></span><b></b></p><p class="e2"></p><p class="e3"></p></div>
    <div id="z-spuren" style="display:none"><canvas></canvas><p class="s1"></p><p class="s2"></p><p class="s3"></p></div>
    <button class="knopf" type="button" id="z-k-bweiter">Weiter</button>
+   <div id="z-bescheidwahl" style="display:none"><button class="knopf" type="button" data-w="nein">Nichts.</button><button class="knopf" type="button" data-w="ja">Sag mir Bescheid.</button></div>
   </section>
   <section class="schirm2" id="z-s-abz">
    <div class="kopf"><h2 class="gross" id="z-a-titel">Abzeichen</h2><span class="zaehler" id="z-zaehler"></span></div>
@@ -10009,6 +10036,7 @@ const Probe = (() => {
     { k: 'tanzen', rat: 1, art: 'Idee', t: 'Mittanzen heißt mittanzen', i: 'Wer bei Mias Lied „Mittanzen.“ wählt, tanzt mit dem Daumen: Ringe laufen im Takt auf einen Punkt zu, und jeder Tipp ist ein Schritt. Triffst du den Takt, wird das Licht jedes Mal kräftiger. Tanzt du daneben, wackelt es. Nach sieben Sekunden kommt der Refrain, und die Lichtshow läuft wie bisher. Wer nicht tippt, verpasst nichts.', los: 'tanzen' },
     { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur auf Android-Handys, am Laptop und iPhone fehlt die Stelle einfach. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
+    { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
     { k: 'album', rat: 1, art: 'Idee', t: 'Die Fotowand', i: 'Alle Szenenbilder hängen als kleine Fotos an Leinen, in der Reihenfolge der Geschichte. Was du gesehen hast, ist zu sehen, alles andere bleibt schwarz: „43 von 82 Bildern. Den Rest hast du verpasst.“ Die Wand lässt sich ziehen, die Fotos schwingen mit. Antippen macht ein Bild groß, ohne Text und Knöpfe davor. Zu finden nach dem ersten Ende bei den Abzeichen und über die Fotos im Zimmer. Das Spiel merkt sich die Bilder ab jetzt, dein alter Stand fängt also schwarz an.', los: 'album' },
     { k: 'licht', rat: 1, art: 'Idee', t: 'Text im Licht des Bildes', i: 'Der Rand um Textkasten und Antworten nimmt die Farben an, die gerade im Bild sind: am Schreibtisch warm von der Lampe, auf der Party pink und blau, auf dem Balkon wie die Stadt. Wechselt das Bild, wandern die Farben weich mit. Läuft Partymusik, pulsiert der Rand mit dem Bass.', los: 'licht' },
@@ -10022,6 +10050,7 @@ const Probe = (() => {
     { k: 'glanz', rat: 1, art: 'Idee', t: 'Abzeichen glänzen', i: 'Neigst du das Handy, läuft ein Lichtstreifen über deine Abzeichen, wie bei einer Glitzerkarte. Am Laptop folgt er der Maus.', los: 'glanz' },
     { k: 'auftakt', rat: 1, art: 'Idee', t: 'Fahrt an den Schreibtisch', i: 'Nach „Spielen“ läuft das Lied fünf Sekunden allein, das Bild ist dabei leer. Hier fährt die Kamera in der Zeit vom Partyfenster weg an deinen Schreibtisch. Genauso lang wie vorher.', los: 'auftakt' },
     { k: 'uhrzeit', rat: 1, art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
+    { k: 'bescheid', rat: 1, art: 'Idee', t: '„Sag mir Bescheid.“', i: 'Nach der echten Uhrzeit fragt das Spiel: „Was hast du verpasst?“ Du antwortest „Nichts.“ oder „Sag mir Bescheid.“ Wer Bescheid will, erlaubt echte Meldungen. Legst du das Spiel dann weg, vibriert nach einer Minute dein Handy: „Du verpasst was.“ Darunter: „Nein. Tust du nicht. Leg wieder weg.“ Das passiert genau einmal, und es wird nichts verschickt. Echt geht es nur auf der öffentlichen Seite, hier und am iPhone kommt die Meldung im Spiel.', los: 'bescheid' },
     { k: 'handyzeit', rat: 1, art: 'Idee', t: 'Wie viel davon am Handy', i: 'Das Spiel misst, wie lange das Handy im Spiel offen war. Nach der echten Uhrzeit steht dann: „Du hast 34 Minuten hier verbracht. Davon 13 an einem Handy, das es nicht gibt.“', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Am Laptop zählt außerdem oben im Tab die Zahl hoch, solange du weg bist: „(3) Du verpasst was.“ Das bleibt auf dem Gerät.', los: 'woanders' },
     { k: 'hinter', rat: 1, art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen an dich und fünf zum Weiterreden.', los: 'hinter' },
@@ -10484,7 +10513,7 @@ const Ton = (() => {
     if (!ctx) return;
     wach();
     if (an && loops[name]) return;
-    if (loops[name]) { loops[name](); delete loops[name]; }
+    if (loops[name]) { loops[name](); delete loops[name]; if (name === 'herzschlag') Herz.aus(); }   // PROBE herz
     if (!an || gesperrt) return;
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
@@ -10499,7 +10528,7 @@ const Ton = (() => {
     }
     else if (def === 'lampe') stops.push(synthLampe(g));
     else if (def === 'rauschen') stops.push(synthRauschen(g));
-    else def.forEach(([k, o]) => { const q = quelle(k, g, Object.assign({ loop: true, ab: Math.random() * 3 }, o)); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (lebt && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) stops.push(() => q2.stop()); } }); });
+    else def.forEach(([k, o]) => { const ab = Math.random() * 3, q = quelle(k, g, Object.assign({ loop: true, ab }, o)); if (q && k === 'herzschlag') Herz.an(ab); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (lebt && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) { stops.push(() => q2.stop()); if (k === 'herzschlag') Herz.an(0); } } }); });
     const tau = AUSKLANG[name] || .15;
     loops[name] = () => { lebt = false; try { g.gain.setTargetAtTime(0, now(), tau); setTimeout(() => { stops.forEach(s => { try { s(); } catch (e) { } }); g.disconnect(); }, tau * 4500 + 200); } catch (e) { } };
   }
@@ -10581,7 +10610,8 @@ const Ton = (() => {
     return { nochNicht: () => now() < start, stop: () => { try { s.stop(); } catch (e) { } } };
   }
 
-  function vibriere(m) { try { if (m.length && navigator.vibrate) navigator.vibrate(m); } catch (e) { } }
+  let vibBis = 0;   // PROBE herz: so lange läuft die letzte Meldung noch
+  function vibriere(m) { try { if (m.length && navigator.vibrate) { navigator.vibrate(m); vibBis = performance.now() + m.reduce((a, x) => a + x, 0) + 150; } } catch (e) { } }
 
   return {
     init,
@@ -10659,6 +10689,7 @@ const Ton = (() => {
     daempfe(v, zeit = .15) { if (!ctx) return; const t = now(); dampf.gain.cancelScheduledValues(t); dampf.gain.setTargetAtTime(v, t, zeit); },   // PROBE vorspulen
     lautMaster(v, zeit = .3) { if (!ctx) return; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v, t, zeit); },
     vibriere,
+    puls(m) { if (performance.now() > vibBis && navigator.vibrate) try { navigator.vibrate(m); } catch (e) { /* nicht erlaubt */ } },   // PROBE herz: überdeckt nie eine Meldung
     // Vibration je nach Ort: tisch (scheppert), bett (nah, voll), tasche (gedämpft), sonst normal
     vibration(ort, o = {}) {
       if (!ctx || gesperrt) return 0;
@@ -12350,6 +12381,7 @@ const Zimmer = (() => {
     return gebaut = { wand, karton, stift, becher };
   }
   return {
+    enden: S => (schau || S).enden.length,   // in der Vorführung zählen die gezeigten Fotos
     vor() { schau = { enden: FOTOS.map(f => f[0]), wand: ['Leiser', 'Blaues Licht'], szenen: { SEMINAR_FLASHBACK: 1, KUECHE: 1, GM_STECKEN: 1 } }; },   // Vorführung: alles da, ein Foto entwickelt sich gerade
     einrichten(S) {
       S = schau || S;
@@ -12465,6 +12497,68 @@ const Kraft = (() => {
       const zeigen = gekonnt ? 1900 : 450; let t = 0;
       takt = setInterval(() => { if (document.hidden || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
       return new Promise(r => { fertig = r; });
+    },
+  };
+})();
+
+// =====================================================================
+//  HERZ (Probe): Läuft der Herzschlag, spürt man ihn in der Hand (Android) und das Bild pocht mit. Es ist derselbe Motor, der sonst Nachrichten meldet.
+//  Kommt eine Nachricht, setzt das Herz kurz aus. audio.js sagt, wann die Schleife an welcher Stelle begonnen hat.
+// =====================================================================
+const Herz = (() => {
+  const ERSTER = .27, ABSTAND = 1.1247, ZWEITER = .36;   // gemessen in ton/herzschlag.mp3, Sekunden; die Schleife (.25 bis 10.372) ist genau neun Schläge lang
+  let t = 0, seit = 0, ab = 0, el = null;
+  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, jetzt = () => performance.now() / 1000;
+  function schlag() {
+    if (!document.hidden && !Rahmen.sichtbar) {
+      Ton.puls([24, Math.round(ZWEITER * 1000) - 24, 13]);
+      if (!el) { el = document.createElement('div'); el.id = 'herzrand'; el.className = 'ov'; document.getElementById('sogrand').after(el); }
+      const a = el.getAnimations()[0]; if (a) a.cancel();
+      el.animate([{ opacity: .1 }, { opacity: .85, offset: .07 }, { opacity: .35, offset: .27 }, { opacity: .7, offset: .37 }, { opacity: 0 }], { duration: 1080, easing: 'ease-out' });
+      if (!RUHIG) document.getElementById('welt').animate([{ scale: 1 }, { scale: 1.014, offset: .09 }, { scale: 1.004, offset: .28 }, { scale: 1.01, offset: .39 }, { scale: 1 }], { duration: 1080, easing: 'ease-out' });   // das Bild klopft mit
+    }
+    naechster();
+  }
+  function naechster() { const p = ab + jetzt() - seit - ERSTER, rest = ABSTAND - ((p % ABSTAND) + ABSTAND) % ABSTAND; t = setTimeout(schlag, (rest < .2 ? rest + ABSTAND : rest) * 1000); }
+  return {
+    an(stelle) { clearTimeout(t); if (!Probe.an('herz') || Spiel.schnell) return; ab = stelle; seit = jetzt(); naechster(); },
+    aus() { clearTimeout(t); },
+  };
+})();
+
+// =====================================================================
+//  BESCHEID (Probe): Nach der echten Uhrzeit fragt das Spiel „Was hast du verpasst?“. Antworten: „Nichts.“ oder „Sag mir Bescheid.“
+//  Wer Bescheid will, erlaubt dem Browser echte Meldungen. Legt man das Spiel danach weg, kommt nach einer Minute genau eine: „Du verpasst was.“ / „Nein. Tust du nicht.“
+//  Es wird nichts verschickt und nichts gespeichert, die Meldung macht das eigene Gerät. Wo das nicht geht (Vorschau, iPhone), erscheint sie im Spiel.
+// =====================================================================
+const Bescheid = (() => {
+  const TITEL = 'Du verpasst was.', TEXT = 'Nein. Tust du nicht. Leg wieder weg.', DRAUSSEN = 45000, INNEN = 24;
+  let offen = false, t = 0, reg = null, el = null, takt = 0;
+  const kann = () => window.isSecureContext && window === window.top && 'Notification' in window && 'serviceWorker' in navigator;
+  async function dienst() {   // eigener kleiner Dienst mit eigenem Bereich, damit er dem Offline-Speicher nicht in die Quere kommt
+    const r = await navigator.serviceWorker.register('melden.js', { scope: './melden/' });
+    for (let i = 0; i < 40 && !r.active; i++) await new Promise(f => setTimeout(f, 100)); return r.active ? r : null;
+  }
+  function draussen() {
+    if (!offen) return; offen = false; const o = { body: TEXT, icon: 'app/icon-192.png', tag: 'dvw', lang: 'de', vibrate: [350, 90, 350] };
+    if (reg) reg.showNotification(TITEL, o).catch(() => { }); else try { new Notification(TITEL, o); } catch (e) { /* nur über den Dienst erlaubt */ }
+  }
+  document.addEventListener('visibilitychange', () => { clearTimeout(t); if (offen && !takt && document.hidden) t = setTimeout(draussen, DRAUSSEN); });
+  function innen() {
+    if (!el) { el = document.createElement('button'); el.type = 'button'; el.id = 'bescheid'; el.innerHTML = '<img src="app/icon-192.png" alt="" width="84" height="84"><span><small>jetzt</small><b></b><i></i></span>'; document.getElementById('zimmer').appendChild(el); el.onclick = e => { e.stopPropagation(); el.classList.remove('an'); }; }
+    el.querySelector('b').textContent = TITEL; el.querySelector('i').textContent = TEXT; void el.offsetWidth; el.classList.add('an'); Ton.vibration('tisch'); setTimeout(() => el.classList.remove('an'), 9000);
+  }
+  // im Spiel: erst, wenn man eine Weile ruhig im Hauptmenü war
+  function warteInnen(sek) { let n = 0; clearInterval(takt); takt = setInterval(() => { if (document.hidden || !Rahmen.imMenue()) return; if (++n >= sek) { clearInterval(takt); takt = 0; offen = false; innen(); } }, 1000); }
+  return {
+    // nach „Sag mir Bescheid.“: gibt den Satz zurück, der dann dasteht
+    async ja(vor) {
+      offen = true; const okay = 'Okay. Ich melde mich.';
+      if (vor) { offen = false; setTimeout(innen, 3600); return okay; }   // Vorführung: gleich, noch auf Schwarz
+      if (!kann()) { warteInnen(INNEN); return okay; }
+      let r = 'denied'; try { r = await Notification.requestPermission(); } catch (e) { /* bleibt beim Nein */ }
+      if (r !== 'granted') { offen = false; return 'Dein Browser lässt mich nicht. Kluger Browser.'; }
+      try { reg = await dienst(); } catch (e) { reg = null; } return okay;
     },
   };
 })();
@@ -13629,7 +13723,7 @@ const Rahmen = (() => {
     if (ersterTipp) { ersterTipp = false; ton('party_fern'); if (api.ersterTipp) await api.ersterTipp(); }
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
-    const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
+    const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', Zimmer.enden(S()));
     en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
@@ -13719,8 +13813,12 @@ const Rahmen = (() => {
     }
     p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
-    plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
-    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
+    plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400));
+    const wahl = Probe.an('bescheid') && (!S().bescheid || api.bescheidVor()) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
+    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!api.bescheidVor()) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
+        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(api.bescheidVor()); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
+        if (knopf.onclick) knopf.onclick(ev); };
+      knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
   }
   // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
@@ -13969,6 +14067,7 @@ const Rahmen = (() => {
     storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
+    imMenue: () => bw.classList.contains('an') && bw.classList.contains('menue-an') && !bw.classList.contains('ende-an') && !istStill(),   // PROBE bescheid
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
       if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
       if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album
@@ -15842,6 +15941,7 @@ const Spiel = (() => {
       band: () => Band.vorbereiten(V, c => eintrag(c).datei),   // PROBE band
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
       minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
+      bescheidVor: () => !!V.bescheidDemo,   // PROBE bescheid: Vorführung fragt immer und meldet sich im Spiel
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
@@ -16190,6 +16290,8 @@ const Zurueck = (() => {
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
+    herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
+    bescheid: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; V.bescheidDemo = 1; }, true),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
