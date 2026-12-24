@@ -13,6 +13,7 @@ const Zimmer = (() => {
     if (gebaut) return gebaut;
     const wand = neu('zi-wand', FOTOS.map(([ende, bild, wann, wo, gross]) => `<figure data-ende="${ende}"><i style="background-image:url(${BILDER[bild].datei});background-position:${wo};background-size:auto ${gross}%"></i><figcaption>${wann}</figcaption></figure>`).join(''));
     zimmer.insertBefore(wand, document.getElementById('z-lichtfall'));
+    if (Probe.an('album')) { wand.classList.add('fuehrt'); wand.addEventListener('click', e => { e.stopPropagation(); if (!schau) Rahmen.fotowand(); }); }   // PROBE album: von den Fotos am Schreibtisch zur ganzen Wand
     const karton = neu('zi-karton', '<svg viewBox="0 0 250 74"><polygon points="26,0 224,0 250,42 0,42" fill="#6f563a"/><polygon points="30,3 220,3 243,39 7,39" fill="#7b6143"/><path d="M96 12 q24 -7 52 1 q12 12 -14 16 q-40 4 -44 -6 z" fill="#5e4629" opacity=".45"/><rect x="0" y="42" width="250" height="28" fill="#4c3a27"/><path d="M0 43.5h250" stroke="#8d714f" stroke-width="2"/><path d="M92 42v11h66v-11" fill="none" stroke="#35281a" stroke-width="2.5"/></svg>');
     const tisch = document.getElementById('z-tisch'); zimmer.insertBefore(karton, tisch); const stift = neu('zi-stift'); tisch.insertBefore(stift, tisch.querySelector('.marker'));
     const f3d = document.getElementById('z-f3d'), becher = [neu('zi-becher b1'), neu('zi-becher b2')]; becher.forEach(b => f3d.appendChild(b));

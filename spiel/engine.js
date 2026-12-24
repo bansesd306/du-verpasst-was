@@ -593,7 +593,7 @@ const Spiel = (() => {
     // V9.3b: Zwischenbild bei Gesichtswechseln (z. B. Lächeln → Lachen), damit es nicht springt
     const zw = (modus === 'gesicht' || modus === 'sanft') && !schnell && aktBild && typeof ZWISCHEN !== 'undefined' && ZWISCHEN[aktBild.code + '>' + code];
     if (zw && BILDER[zw]) { await zeigeBild(zw, 'gesicht'); await warte(.32); }
-    const e = eintrag(code); Zugleich.merke(V, code, e, szeneJetzt); Band.merke(V, code, e); if (e.stimmung !== 'balkon') ganzDa(false); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
+    const e = eintrag(code); Album.merke(S, code); Zugleich.merke(V, code, e, szeneJetzt); Band.merke(V, code, e); if (e.stimmung !== 'balkon') ganzDa(false); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
     if (e.datei) {   // V8.9: Bild und seine Gesichts-Overlays zusammen abwarten
       const ovs = ovDateien(code);
       if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push('img/' + k + '.webp'));

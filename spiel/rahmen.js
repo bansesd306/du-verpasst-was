@@ -231,7 +231,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { still = false; Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -438,6 +438,7 @@ const Rahmen = (() => {
       } else verpasstPlan = null;
     }
     const sk = $('k-story'); sk.textContent = T('story_knopf', 'Als Story'); sk.style.display = Probe.an('storykarte') && modus === 'lauf' && letzter ? '' : 'none';   // PROBE storykarte
+    ['k-fotos1', 'k-fotos2'].forEach(k => { $(k).style.display = Probe.an('album') && S().enden.length ? '' : 'none'; });   // PROBE album
     $('k-nochmal').textContent = T('nochmal_knopf', 'Nochmal');
     $('k-beenden').textContent = T('beenden', 'Beenden');
     const schritt = reduziert ? 0 : 45; let t = 150;
@@ -572,6 +573,7 @@ const Rahmen = (() => {
   }
   $('k-story').addEventListener('click', ev => { ev.stopPropagation(); Storykarte.oeffnen($('storykarte'), storyDaten()); });
   $('storykarte').addEventListener('click', ev => ev.stopPropagation());
+  ['k-fotos1', 'k-fotos2'].forEach(k => $(k).addEventListener('click', ev => { ev.stopPropagation(); Album.oeffnen(S()); }));   // PROBE album
   $('k-nochmal').addEventListener('click', ev => { ev.stopPropagation(); nochmal(); });
   $('k-beenden').addEventListener('click', ev => { ev.stopPropagation(); planStopp(); beenden(1); });
   addEventListener('keydown', ev => {
@@ -602,6 +604,7 @@ const Rahmen = (() => {
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    albumVor() { startZeigen(false); zumMenue(true); nachrichtenStopp(); Album.oeffnen(Album.vor(), () => nachrichtenStart(1200)); }, fotowand() { nachrichtenStopp(); Album.oeffnen(S(), () => nachrichtenStart(1200)); },   // PROBE album
     zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
@@ -616,6 +619,7 @@ const Rahmen = (() => {
     get sichtbar() { return bw.classList.contains('an'); },
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
       if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
+      if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album
       const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === 'Zurück' && x.offsetParent);
       if (b) { if (!nurFragen) b.click(); return 'zu'; }
       return bw.classList.contains('ende-an') ? 'spiel' : 'menue';

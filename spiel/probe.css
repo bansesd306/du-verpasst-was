@@ -703,3 +703,34 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #hinlegen .hl-tel>b::after{content:"";position:absolute;left:22px;top:22px;width:46px;height:46px;border-radius:50%;background:#0c0e14;border:4px solid #4b5162;box-shadow:0 58px 0 -2px #0c0e14,0 58px 0 2px #4b5162}
 @keyframes hldreh{0%,22%{transform:perspective(1100px) rotateX(34deg)}58%,88%{transform:perspective(1100px) rotateX(214deg)}100%{transform:perspective(1100px) rotateX(394deg)}}
 @media (prefers-reduced-motion:reduce){#hinlegen .hl-tel{animation:none!important;transform:perspective(1100px) rotateX(214deg)}#hinlegen .hl-seite.neu>*{animation-duration:.01s;animation-delay:0s!important}}
+
+/* PROBE album: die Fotowand */
+#zimmer .zi-wand.fuehrt figure{cursor:pointer;pointer-events:auto}
+#album{position:absolute;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));z-index:70;visibility:hidden;opacity:0;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#1a2036,#0a0d18 80%);transition:opacity .45s,visibility 0s .45s;user-select:none;-webkit-user-select:none}
+#album.an{visibility:visible;opacity:1;transition:opacity .45s}
+#album .fw-wand{position:absolute;inset:0;touch-action:none;cursor:grab}
+#album .fw-wand:active{cursor:grabbing}
+#album .fw-reihe{position:absolute;left:var(--rx,0px);height:240px;width:1px;transform-origin:0 0;will-change:transform}
+#album .fw-reihe:nth-child(1){top:calc(196px + var(--ry,0px))}#album .fw-reihe:nth-child(2){top:calc(490px + var(--ry,0px))}#album .fw-reihe:nth-child(3){top:calc(784px + var(--ry,0px))}
+#album .fw-reihe svg{position:absolute;left:0;top:0;width:9016px;height:60px;overflow:visible}
+#album .fw-reihe path{fill:none;stroke:#7f88a6;stroke-width:3.5}
+#album .fw-foto{position:absolute;width:288px;height:206px;padding:12px;box-sizing:border-box;border:0;border-radius:2px;background:linear-gradient(170deg,#565a66,#3f434e);box-shadow:0 12px 22px rgba(0,0,0,.45);transform:rotate(var(--w));transform-origin:50% 0;cursor:inherit}
+#album .fw-foto::before{content:"";position:absolute;left:134px;top:-14px;width:18px;height:36px;border-radius:4px;background:linear-gradient(90deg,#b98c57,#8b6337);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+#album .fw-foto i{display:block;width:264px;height:148.5px;background:#0a0c12}
+#album .fw-foto.da{background:linear-gradient(170deg,#eceae4,#cfccc4)}
+#album .fw-foto.da i{background-color:#111;background-image:url(img/album.webp);background-size:1000% auto}
+#album .fw-foto.nein{animation:fwnein .5s ease}@keyframes fwnein{25%{transform:rotate(calc(var(--w) + 4deg))}60%{transform:rotate(calc(var(--w) - 3deg))}}
+#album .fw-foto:focus-visible,#album .fw-gross button:focus-visible{outline:6px solid #7fb0ff;outline-offset:5px}
+#album .fw-kopf{position:absolute;left:calc(150px + var(--rx,0px));right:calc(150px + var(--rx,0px));top:calc(44px + var(--ry,0px));display:flex;align-items:baseline;gap:40px;pointer-events:none;color:#fff;font:400 38px/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+#album .fw-kopf h2{margin:0;font-size:66px;font-weight:700;font-stretch:85%}
+#album .fw-kopf p{margin:0;flex:1;color:#aab6d2}
+#album .fw-zu{pointer-events:auto;align-self:center}
+#album .fw-gross{position:absolute;inset:0;background:rgba(4,6,12,0);visibility:hidden;transition:background .35s,visibility 0s .35s}
+#album.gross .fw-gross{background:rgba(4,6,12,.94);visibility:visible;transition:background .35s}
+#album .fw-bild{position:absolute;left:var(--rx,0px);top:var(--ry,0px);width:1920px;height:1080px;transform-origin:0 0;cursor:zoom-out;overflow:hidden}
+#album .fw-bild img{width:100%;height:100%;object-fit:cover;display:block}
+#album:not(.gross) .fw-bild{visibility:hidden}
+#album .fw-gross button{position:absolute;top:50%;width:110px;height:190px;margin-top:-95px;border:0;border-radius:26px;background:rgba(6,9,18,.46);cursor:pointer}
+#album .fw-gross button::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -12px;border:solid #fff;border-width:8px 0 0 8px;border-radius:4px;transform:rotate(-45deg)}#album .fw-nach::after{margin-left:-26px!important;transform:rotate(135deg)!important}
+#album .fw-vor{left:calc(30px + var(--rx,0px))}#album .fw-nach{right:calc(30px + var(--rx,0px))}
+#album .fw-gross button[hidden]{display:none}
