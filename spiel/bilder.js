@@ -385,7 +385,8 @@ const TOENE = {
   halle:           { datei: "ton/halle.mp3" },             // Crowd talking (138493): Halle nach der Prüfung
   party_fern:      { datei: "ton/party_fern.mp3" },        // muffled party music (Fenster auf)
   lied:            { datei: "ton/lied.mp3", start: 0 },    // Happy Birthday – V8: Ausschnitt 0:13–0:42 der Bar-Aufnahme (dort wird gesungen; vorher 1:58 = nur Gemurmel)
-  muffled_party:   { datei: "ton/muffled_party.mp3", vol: .2 }, // Gemini-Prüfung 26.11.: −8 dB, Übergang ins Menü   // Startbildschirm: gedämpfte Partymusik (mccrunchy, Philip)
+  // 24.12.: vier Töne werden nirgends mehr abgespielt (muffled_party, whoosh_aufbau, aufbau_lang, M3_spaet) → nicht mehr laden, spart 5,5 MB Ladezeit
+  muffled_party:   { datei: "", vol: .2 }, // Gemini-Prüfung 26.11.: −8 dB, Übergang ins Menü   // Startbildschirm: gedämpfte Partymusik (mccrunchy, Philip)
   glas:            { datei: "ton/glas.mp3" },
   johlen:          { datei: "ton/johlen.mp3", vol: .8 },
   gelaechter:      { datei: "ton/gelaechter.mp3", vol: .45 }, // Gemini-Prüfung 26.11.: −7 dB (Ersatz offen)
@@ -403,8 +404,8 @@ const TOENE = {
   tuerklingel:     { datei: "ton/tuerklingel.mp3" },
   // Übergänge, FoMO-Rahmen
   whoosh_kurz:     { datei: "ton/whoosh_kurz.mp3" },       // Zeitraffer
-  whoosh_aufbau:   { datei: "ton/whoosh_aufbau.mp3" },     // vor dem Shutdown
-  aufbau_lang:     { datei: "ton/aufbau_lang.mp3", vol: 1 },
+  whoosh_aufbau:   { datei: "" },     // vor dem Shutdown
+  aufbau_lang:     { datei: "", vol: 1 },
   aufbau_shutdown: { datei: "ton/aufbau_shutdown.mp3", vol: 1 },   // V8.9 (Patrick 24.11.): wie aufbau_lang, Piepen steigt bis zum Woosh, am Ende harter Schnitt in die Stille   // Crashout Weg B: Rauschen baut sich auf, Piepsen, Woosh (8 s, aus Philips Woosh gebaut)
   tippen_laptop:   { datei: "ton/tippen_laptop.mp3", vol: 1 },   // Seminar (freesound_community, Philip)
   lernflow:        { datei: "ton/lernflow.mp3", vol: 1 },   // Freitag Lern-Flow (Patrick 26.11., ersetzt dort das Lofi)
@@ -415,7 +416,7 @@ const TOENE = {
   flashback:       { datei: "ton/flashback.mp3", vol: .8 },
   abzeichen:       { datei: "ton/abzeichen.mp3" },
   // Musik
-  M3_spaet:        { datei: "ton/M3_spaet.mp3" },          // Late Night Breeze
+  M3_spaet:        { datei: "" },          // Late Night Breeze
   tim_party:       { datei: "ton/tim_party.mp3" },         // Tims Afterparty: Club Trance (HumanStudioed, Patrick 24.11.)
   Outro:           { datei: "ton/Outro.mp3", endeAb: 65 }, // Lost in FOMO – Anfang ab 0:00, Ende ab 1:05
   // fehlt noch (bleibt still):
