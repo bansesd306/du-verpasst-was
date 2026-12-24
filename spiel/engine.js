@@ -500,7 +500,7 @@ const Spiel = (() => {
     // Gewicht fürs Fortschrittsbalken: Bild 1, Ton/Video 5 (grob nach Dateigröße)
     const aufg = reihe.map(d => ({ d, w: 1 })), schon = new Set(reihe);
     const dazu = d => { if (d && !schon.has(d)) { schon.add(d); aufg.push({ d, w: 5 }); } };
-    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
+    if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(Probe.ton(typeof e === 'string' ? e : e && e.datei || '')); });   // PROBE leicht: dieselbe Datei wie audio.js, sonst lädt sie doppelt
     (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
     LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
     // PROBE schnellstart: erst alles, was bis zum Anfang von Kapitel 2 vorkommt; darauf wartet der Ladebildschirm, der Rest kommt beim Spielen (vorausschau, dringend)
@@ -509,7 +509,7 @@ const Spiel = (() => {
   }
   // PROBE schnellstart: Bilder, Gesichter und Töne vom Prolog bis zur ersten Etappe zu Hause (beide Wege), dazu die Töne, die das Handy selbst macht
   function ersteDateien() {
-    const e = new Set(), bis = Math.max(labels.L2 || 0, labels.S2 || 0), ton = k => { const t = typeof TOENE !== 'undefined' && TOENE[k], d = typeof t === 'string' ? t : t && t.datei; if (d) e.add(d); };
+    const e = new Set(), bis = Math.max(labels.L2 || 0, labels.S2 || 0), ton = k => { const t = typeof TOENE !== 'undefined' && TOENE[k], d = Probe.ton(typeof t === 'string' ? t : t && t.datei || ''); if (d) e.add(d); };
     for (let i = 0; i < bis; i++) { const p = prog[i]; if (p.t !== 'cmd') continue; p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const b = eintrag(c); [b.datei, b.imHandy, b.blinzeln && eintrag(b.blinzeln).datei].forEach(d => d && e.add(d)); ovDateien(c).forEach(d => e.add(d)); } else ton(c); }); }
     ['Outro', 'bzzz', 'tipplauf', 'tipp', 'senden', 'empfangen', 'nachricht', 'display_klick', 'klick', 'uhr', 'wind', 'raum_tag', 'tippen_laptop', 'gemurmel', 'flashback', 'anruf', 'M1_party'].forEach(ton);
     (BILDER.K12.fensterLichter || []).forEach(k => e.add('img/' + k + '.webp')); return e;
