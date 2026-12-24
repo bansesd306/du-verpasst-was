@@ -20,6 +20,7 @@ const Zimmer = (() => {
     return gebaut = { wand, karton, stift, becher };
   }
   return {
+    enden: S => (schau || S).enden.length,   // in der Vorführung zählen die gezeigten Fotos
     vor() { schau = { enden: FOTOS.map(f => f[0]), wand: ['Leiser', 'Blaues Licht'], szenen: { SEMINAR_FLASHBACK: 1, KUECHE: 1, GM_STECKEN: 1 } }; },   // Vorführung: alles da, ein Foto entwickelt sich gerade
     einrichten(S) {
       S = schau || S;

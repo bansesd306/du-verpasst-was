@@ -277,7 +277,7 @@ const Rahmen = (() => {
     if (ersterTipp) { ersterTipp = false; ton('party_fern'); if (api.ersterTipp) await api.ersterTipp(); }
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
-    const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
+    const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', Zimmer.enden(S()));
     en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
