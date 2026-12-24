@@ -784,20 +784,41 @@ const Spiel = (() => {
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
-    neu.style.transition = 'opacity .8s ease'; welt.appendChild(neu); void neu.offsetWidth; neu.classList.add('an');
-    alt.forEach(a => { a.style.transition = 'opacity .8s ease'; a.classList.remove('an'); setTimeout(() => a.remove(), 900); });
+    const v = neu.querySelector('video');
+    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu);
+    // 24.12.: Das alte Bild bleibt stehen, bis der Film wirklich läuft und fertig eingeblendet ist (wie bei zeigeBild) –
+    // vorher blendeten beide gleichzeitig (kurz dunkler), und ein langsam ladendes Video zeigte solange Schwarz.
+    alt.forEach(a => { a.style.transition = 'none'; a.style.opacity = '1'; a.style.zIndex = 0; });
     aktBild = { code: 'film', stimmung: 'strasse', el: neu };
-    const v = neu.querySelector('video'); try { await v.play(); } catch (e) { }
-    if (name === 'weg') Ton.loop('schritte', true);
-    // Ende weich: die Kamerafahrt bremst in den letzten Sekunden ab, statt hart stehen zu bleiben
-    // 30.11. (Philip): weg.mp4 – ab ~5,7 s ist die Figur weg (löst sich auf), danach fährt nur noch die leere Straße schneller weiter. Deshalb: Schritte enden bei 5,45 s, das Video bei 5,85 s (kein Abbremsen mehr, das wirkte wie „läuft plötzlich schneller“)
-    const WEG_SCHRITTE_AUS = 5.45, WEG_ENDE = 5.85;
-    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; if (name === 'weg') { if (v.currentTime >= WEG_SCHRITTE_AUS && !v._sAus) { v._sAus = 1; Ton.loop('schritte', false); } if (v.currentTime >= WEG_ENDE) { v.pause(); v.onended && v.onended(); return; } } else { const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); } requestAnimationFrame(bremse); };
-    requestAnimationFrame(bremse);
-    if (schnell) { v.pause(); vz += 12; if (name === 'weg') Ton.loop('schritte', false); return; }
     const g = gen;
-    await new Promise(r => { const t = setTimeout(r, 14000); v.onended = () => { clearTimeout(t); r(); }; tippWarter = () => { if (v.currentTime > 1.5) { tippWarter = null; clearTimeout(t); r(); } }; });
-    tippWarter = null; if (name === 'weg') Ton.loop('schritte', false); pruef(g);
+    // Startet das Video nicht (Stromsparmodus am iPhone, Ladefehler, Hänger): nach 5 s ohne Film weiter statt 14 s stehen
+    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); setTimeout(() => r(false), 5000); })]);
+    pruef(g);
+    const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
+    if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
+    if (!laeuft) { neu.remove(); v.pause(); return; }   // aktBild bleibt „film“: das nächste @bild blendet normal über
+    neu.classList.add('an'); altWeg(920);
+    // 24.12. (Philip: „Schritte passen nicht zur Bewegung, die Anzahl stimmt nicht“): Jeder Schritt klingt einzeln, genau wenn der Fuß im Film
+    // aufsetzt (FILM_SCHRITTE: Bild für Bild ausgezählt, siehe tools/schritte_film.py). Geplant wird nach der Film-Uhr, nicht nach der Wanduhr:
+    // ruckelt oder lädt das Video, warten die Schritte mit.
+    const schritte = (typeof FILM_SCHRITTE !== 'undefined' && FILM_SCHRITTE[name]) || []; let nS = 0; const toene = [];
+    const ende = FILM_ENDE[name] || Infinity;
+    await new Promise(r => {
+      let fertig = false; const aus = () => { if (fertig) return; fertig = true; clearTimeout(t); r(); };
+      const t = setTimeout(aus, 14000); v.onended = aus; v.onerror = aus;
+      tippWarter = () => { if (v.currentTime > 1.5) aus(); };
+      const bild = () => {
+        if (fertig) return; if (!v.isConnected || g !== gen) return aus();
+        const z = v.currentTime;
+        while (nS < schritte.length && z >= schritte[nS][0] - .25) { const [zt, vol] = schritte[nS]; const q = v.paused ? null : Ton.filmSchritt(nS, zt - z, vol); if (q) toene.push(q); nS++; }
+        if (z >= ende) { v.pause(); return aus(); }
+        if (ende === Infinity) { const rest = v.duration - z; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); }   // Ende weich: Kamerafahrt bremst ab statt hart zu stehen
+        requestAnimationFrame(bild);
+      };
+      requestAnimationFrame(bild);
+    });
+    tippWarter = null; toene.forEach(q => q.nochNicht() && q.stop());   // weggetippt: geplante Schritte nicht mehr spielen
+    pruef(g);
   }
 
   // ---------------- Analoge Uhr in der Bildmitte ----------------

@@ -114,7 +114,6 @@ const Ton = (() => {
        // V8.9 (Patrick 24.11.): Freitag zu Hause – irgendwo wird gefeiert, kaum hörbar
       // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
     halle: [['halle', { vol: .75 }]],
-    schritte: [['schritte_lauf', { vol: .85 }]],   // Schritte während der Kamerafahrt (Weg)
     pruefung: 'pruefung',   // Raumton + Stifte in Schüben (schreiben, Pause, schreiben)
     klingel: [['anruf', { vol: 1 }]],
     party_fern: [['muffled_party', { vol: .9 }]],   // Startbildschirm: Party hinter dem Fenster, gedämpft (Philips Datei)
@@ -227,6 +226,33 @@ const Ton = (() => {
   }
   function liedStopp() { liedNr++; if (liedNode) { liedNode.stop(1.2); liedNode = null; } }
 
+  // Einzelne Schritte aus der Kies-Schleife (16 Schritte, ein Auftritt alle 0,6 s) für den Film: Der lauteste Punkt jedes Auftritts wird
+  // in der dekodierten Datei gesucht (Browser hängen am MP3-Anfang unterschiedlich viel Stille an) und genau auf „in“ Sekunden gelegt.
+  let schrittPunkte = null;
+  const KLARE_SCHRITTE = [4, 5, 8, 13, 3, 7, 10, 12];   // nur Aufnahmen mit EINEM deutlichen Auftritt (die übrigen knirschen zweimal gleich laut und klängen wie zwei Schritte)
+  function schrittSpitzen(b) {
+    const d = b.getChannelData(0), sr = b.sampleRate, h = Math.round(sr * .005), takt = Math.round(sr * .6), aus = [];
+    for (let k = 0; k * takt + takt * .5 < d.length; k++) {
+      let best = 0, wo = 0;
+      for (let i = k * takt; i < Math.min(d.length, k * takt + takt * .6) - h * 4; i += h) { let e = 0; for (let j = i; j < i + h * 4; j++) e += d[j] * d[j]; if (e > best) { best = e; wo = i + h * 2; } }
+      aus.push({ t: wo / sr, pegel: Math.sqrt(best / (h * 4)) });
+    }
+    return aus;
+  }
+  function filmSchritt(nr, inSek, vol = 1) {
+    if (!ctx || gesperrt || !P.schritte_lauf) return null;
+    if (!schrittPunkte) schrittPunkte = schrittSpitzen(P.schritte_lauf);
+    const p = schrittPunkte[KLARE_SCHRITTE[nr % KLARE_SCHRITTE.length]]; if (!p) return null;
+    const vor = Math.min(.08, p.t), verz = Math.min(.25, ctx.outputLatency || ctx.baseLatency || 0);   // Bluetooth/Android: Ausgabeverzögerung abziehen
+    const wann = now() + inSek - verz - vor, zuSpaet = Math.max(0, now() - wann); if (zuSpaet > .2) return null;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = P.schritte_lauf;
+    const start = Math.max(now(), wann), dauer = .5 - zuSpaet;
+    g.gain.value = 0; g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol * .85 * Math.min(1.5, .16 / (p.pegel || .16)), start + .015);
+    g.gain.setValueAtTime(vol * .85 * Math.min(1.5, .16 / (p.pegel || .16)), start + dauer - .12); g.gain.linearRampToValueAtTime(0, start + dauer);
+    s.connect(g); g.connect(sfx); s.start(start, p.t - vor + zuSpaet, dauer);
+    return { nochNicht: () => now() < start, stop: () => { try { s.stop(); } catch (e) { } } };
+  }
+
   function vibriere(m) { try { if (m.length && navigator.vibrate) navigator.vibrate(m); } catch (e) { } }
 
   return {
@@ -257,7 +283,7 @@ const Ton = (() => {
     },
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
-    loop,
+    loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {

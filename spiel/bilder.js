@@ -458,6 +458,12 @@ const MENUEBILD = 'B15';
 
 // Kurzfilme (stumm, Ton kommt aus dem Spiel)
 const FILME = { weg: 'vid/weg.mp4' };
+// 30.11. (Philip): weg.mp4 – ab ~5,7 s hat sich die Figur aufgelöst, danach fährt nur noch die leere Straße schneller weiter → Film endet bei 5,85 s
+const FILM_ENDE = { weg: 5.85 };
+// 24.12.: Zeitpunkte, an denen im Film ein Fuß aufsetzt [Sekunde, Lautstärke]. Totale (bis 4,0 s): Beine Bild für Bild (24 fps) ausgezählt;
+// Nahaufnahme von hinten (ab 4,0 s): tiefster Punkt des Kopfes je Schritt. Weit weg leiser, nah lauter. Der erste liegt noch in der Einblendung,
+// nach 5,0 s löst sich die Figur auf → kein Schritt mehr. Nachweis: tools/schritte_film.py
+const FILM_SCHRITTE = { weg: [[.27, .3], [.90, .5], [1.54, .55], [2.13, .6], [2.82, .65], [3.47, .7], [3.98, .85], [4.47, 1], [5.00, 1]] };
 
 // V9.3b (Patrick 27.11.): Zwischenbilder – bei einem Gesichtswechsel von A nach B kommt kurz das Zwischenbild
 const ZWISCHEN = {

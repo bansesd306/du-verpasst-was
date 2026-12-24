@@ -3010,7 +3010,7 @@ Okay. Diesmal wirklich.
 # ---- Der Weg (drei Bilder, je Tipp ein Schritt) ----
 == W0
 @setze wo = 0
-@ton schritte 1.8s
+# 24.12.: hier kein Schrittgeräusch mehr – der Film davor endet, die Figur ist weg, auf dem Standbild geht niemand (waren 3 Schritte zu viel)
 @bild W0 langsam
 @warte 1.5
 ? „Nach vorne gehen“ -> W1
@@ -7197,6 +7197,12 @@ const MENUEBILD = 'B15';
 
 // Kurzfilme (stumm, Ton kommt aus dem Spiel)
 const FILME = { weg: 'vid/weg.mp4' };
+// 30.11. (Philip): weg.mp4 – ab ~5,7 s hat sich die Figur aufgelöst, danach fährt nur noch die leere Straße schneller weiter → Film endet bei 5,85 s
+const FILM_ENDE = { weg: 5.85 };
+// 24.12.: Zeitpunkte, an denen im Film ein Fuß aufsetzt [Sekunde, Lautstärke]. Totale (bis 4,0 s): Beine Bild für Bild (24 fps) ausgezählt;
+// Nahaufnahme von hinten (ab 4,0 s): tiefster Punkt des Kopfes je Schritt. Weit weg leiser, nah lauter. Der erste liegt noch in der Einblendung,
+// nach 5,0 s löst sich die Figur auf → kein Schritt mehr. Nachweis: tools/schritte_film.py
+const FILM_SCHRITTE = { weg: [[.27, .3], [.90, .5], [1.54, .55], [2.13, .6], [2.82, .65], [3.47, .7], [3.98, .85], [4.47, 1], [5.00, 1]] };
 
 // V9.3b (Patrick 27.11.): Zwischenbilder – bei einem Gesichtswechsel von A nach B kommt kurz das Zwischenbild
 const ZWISCHEN = {
@@ -7509,7 +7515,6 @@ const Ton = (() => {
        // V8.9 (Patrick 24.11.): Freitag zu Hause – irgendwo wird gefeiert, kaum hörbar
       // Gemini-Prüfung 26.11.: beide +5 dB, Tiefpass höher – war auf Laptops stumm   // ab ca. 23:30 noch leiser
     halle: [['halle', { vol: .75 }]],
-    schritte: [['schritte_lauf', { vol: .85 }]],   // Schritte während der Kamerafahrt (Weg)
     pruefung: 'pruefung',   // Raumton + Stifte in Schüben (schreiben, Pause, schreiben)
     klingel: [['anruf', { vol: 1 }]],
     party_fern: [['muffled_party', { vol: .9 }]],   // Startbildschirm: Party hinter dem Fenster, gedämpft (Philips Datei)
@@ -7622,6 +7627,33 @@ const Ton = (() => {
   }
   function liedStopp() { liedNr++; if (liedNode) { liedNode.stop(1.2); liedNode = null; } }
 
+  // Einzelne Schritte aus der Kies-Schleife (16 Schritte, ein Auftritt alle 0,6 s) für den Film: Der lauteste Punkt jedes Auftritts wird
+  // in der dekodierten Datei gesucht (Browser hängen am MP3-Anfang unterschiedlich viel Stille an) und genau auf „in“ Sekunden gelegt.
+  let schrittPunkte = null;
+  const KLARE_SCHRITTE = [4, 5, 8, 13, 3, 7, 10, 12];   // nur Aufnahmen mit EINEM deutlichen Auftritt (die übrigen knirschen zweimal gleich laut und klängen wie zwei Schritte)
+  function schrittSpitzen(b) {
+    const d = b.getChannelData(0), sr = b.sampleRate, h = Math.round(sr * .005), takt = Math.round(sr * .6), aus = [];
+    for (let k = 0; k * takt + takt * .5 < d.length; k++) {
+      let best = 0, wo = 0;
+      for (let i = k * takt; i < Math.min(d.length, k * takt + takt * .6) - h * 4; i += h) { let e = 0; for (let j = i; j < i + h * 4; j++) e += d[j] * d[j]; if (e > best) { best = e; wo = i + h * 2; } }
+      aus.push({ t: wo / sr, pegel: Math.sqrt(best / (h * 4)) });
+    }
+    return aus;
+  }
+  function filmSchritt(nr, inSek, vol = 1) {
+    if (!ctx || gesperrt || !P.schritte_lauf) return null;
+    if (!schrittPunkte) schrittPunkte = schrittSpitzen(P.schritte_lauf);
+    const p = schrittPunkte[KLARE_SCHRITTE[nr % KLARE_SCHRITTE.length]]; if (!p) return null;
+    const vor = Math.min(.08, p.t), verz = Math.min(.25, ctx.outputLatency || ctx.baseLatency || 0);   // Bluetooth/Android: Ausgabeverzögerung abziehen
+    const wann = now() + inSek - verz - vor, zuSpaet = Math.max(0, now() - wann); if (zuSpaet > .2) return null;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = P.schritte_lauf;
+    const start = Math.max(now(), wann), dauer = .5 - zuSpaet;
+    g.gain.value = 0; g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol * .85 * Math.min(1.5, .16 / (p.pegel || .16)), start + .015);
+    g.gain.setValueAtTime(vol * .85 * Math.min(1.5, .16 / (p.pegel || .16)), start + dauer - .12); g.gain.linearRampToValueAtTime(0, start + dauer);
+    s.connect(g); g.connect(sfx); s.start(start, p.t - vor + zuSpaet, dauer);
+    return { nochNicht: () => now() < start, stop: () => { try { s.stop(); } catch (e) { } } };
+  }
+
   function vibriere(m) { try { if (m.length && navigator.vibrate) navigator.vibrate(m); } catch (e) { } }
 
   return {
@@ -7652,7 +7684,7 @@ const Ton = (() => {
     },
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
-    loop,
+    loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {
@@ -10006,20 +10038,41 @@ const Spiel = (() => {
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
-    neu.style.transition = 'opacity .8s ease'; welt.appendChild(neu); void neu.offsetWidth; neu.classList.add('an');
-    alt.forEach(a => { a.style.transition = 'opacity .8s ease'; a.classList.remove('an'); setTimeout(() => a.remove(), 900); });
+    const v = neu.querySelector('video');
+    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu);
+    // 24.12.: Das alte Bild bleibt stehen, bis der Film wirklich läuft und fertig eingeblendet ist (wie bei zeigeBild) –
+    // vorher blendeten beide gleichzeitig (kurz dunkler), und ein langsam ladendes Video zeigte solange Schwarz.
+    alt.forEach(a => { a.style.transition = 'none'; a.style.opacity = '1'; a.style.zIndex = 0; });
     aktBild = { code: 'film', stimmung: 'strasse', el: neu };
-    const v = neu.querySelector('video'); try { await v.play(); } catch (e) { }
-    if (name === 'weg') Ton.loop('schritte', true);
-    // Ende weich: die Kamerafahrt bremst in den letzten Sekunden ab, statt hart stehen zu bleiben
-    // 30.11. (Philip): weg.mp4 – ab ~5,7 s ist die Figur weg (löst sich auf), danach fährt nur noch die leere Straße schneller weiter. Deshalb: Schritte enden bei 5,45 s, das Video bei 5,85 s (kein Abbremsen mehr, das wirkte wie „läuft plötzlich schneller“)
-    const WEG_SCHRITTE_AUS = 5.45, WEG_ENDE = 5.85;
-    const bremse = () => { if (!v.isConnected || v.ended || v.paused) return; if (name === 'weg') { if (v.currentTime >= WEG_SCHRITTE_AUS && !v._sAus) { v._sAus = 1; Ton.loop('schritte', false); } if (v.currentTime >= WEG_ENDE) { v.pause(); v.onended && v.onended(); return; } } else { const rest = v.duration - v.currentTime; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); } requestAnimationFrame(bremse); };
-    requestAnimationFrame(bremse);
-    if (schnell) { v.pause(); vz += 12; if (name === 'weg') Ton.loop('schritte', false); return; }
     const g = gen;
-    await new Promise(r => { const t = setTimeout(r, 14000); v.onended = () => { clearTimeout(t); r(); }; tippWarter = () => { if (v.currentTime > 1.5) { tippWarter = null; clearTimeout(t); r(); } }; });
-    tippWarter = null; if (name === 'weg') Ton.loop('schritte', false); pruef(g);
+    // Startet das Video nicht (Stromsparmodus am iPhone, Ladefehler, Hänger): nach 5 s ohne Film weiter statt 14 s stehen
+    const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); setTimeout(() => r(false), 5000); })]);
+    pruef(g);
+    const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
+    if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
+    if (!laeuft) { neu.remove(); v.pause(); return; }   // aktBild bleibt „film“: das nächste @bild blendet normal über
+    neu.classList.add('an'); altWeg(920);
+    // 24.12. (Philip: „Schritte passen nicht zur Bewegung, die Anzahl stimmt nicht“): Jeder Schritt klingt einzeln, genau wenn der Fuß im Film
+    // aufsetzt (FILM_SCHRITTE: Bild für Bild ausgezählt, siehe tools/schritte_film.py). Geplant wird nach der Film-Uhr, nicht nach der Wanduhr:
+    // ruckelt oder lädt das Video, warten die Schritte mit.
+    const schritte = (typeof FILM_SCHRITTE !== 'undefined' && FILM_SCHRITTE[name]) || []; let nS = 0; const toene = [];
+    const ende = FILM_ENDE[name] || Infinity;
+    await new Promise(r => {
+      let fertig = false; const aus = () => { if (fertig) return; fertig = true; clearTimeout(t); r(); };
+      const t = setTimeout(aus, 14000); v.onended = aus; v.onerror = aus;
+      tippWarter = () => { if (v.currentTime > 1.5) aus(); };
+      const bild = () => {
+        if (fertig) return; if (!v.isConnected || g !== gen) return aus();
+        const z = v.currentTime;
+        while (nS < schritte.length && z >= schritte[nS][0] - .25) { const [zt, vol] = schritte[nS]; const q = v.paused ? null : Ton.filmSchritt(nS, zt - z, vol); if (q) toene.push(q); nS++; }
+        if (z >= ende) { v.pause(); return aus(); }
+        if (ende === Infinity) { const rest = v.duration - z; if (rest < .6) v.playbackRate = Math.max(.6, rest / .6); }   // Ende weich: Kamerafahrt bremst ab statt hart zu stehen
+        requestAnimationFrame(bild);
+      };
+      requestAnimationFrame(bild);
+    });
+    tippWarter = null; toene.forEach(q => q.nochNicht() && q.stop());   // weggetippt: geplante Schritte nicht mehr spielen
+    pruef(g);
   }
 
   // ---------------- Analoge Uhr in der Bildmitte ----------------

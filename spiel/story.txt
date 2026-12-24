@@ -1321,7 +1321,7 @@ Okay. Diesmal wirklich.
 # ---- Der Weg (drei Bilder, je Tipp ein Schritt) ----
 == W0
 @setze wo = 0
-@ton schritte 1.8s
+# 24.12.: hier kein Schrittgeräusch mehr – der Film davor endet, die Figur ist weg, auf dem Standbild geht niemand (waren 3 Schritte zu viel)
 @bild W0 langsam
 @warte 1.5
 ? „Nach vorne gehen“ -> W1
