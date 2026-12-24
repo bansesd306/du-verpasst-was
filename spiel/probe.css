@@ -55,6 +55,9 @@
 #z-s-hinter .hi-frage button:hover{border-color:rgba(127,176,255,.6)}
 #z-s-hinter .hi-frage button.an{background:#ffb469;border-color:#ffb469;color:#1b1006}
 #z-s-hinter .hi-frage button:focus-visible{outline:4px solid rgba(127,176,255,.7);outline-offset:2px}
+#z-s-hinter .hi-reden{margin:26px 0 0;padding-left:64px;font-size:42px;line-height:1.3}
+#z-s-hinter .hi-reden li{padding:15px 0 15px 14px}
+#z-s-hinter .hi-reden li::marker{color:#ffb469;font-weight:700}
 #z-s-hinter .hi-quellen{columns:2;column-gap:60px;font-size:24px;line-height:1.32;color:#c3cce0;overflow-wrap:anywhere}
 #z-s-hinter .hi-quellen p{margin:0 0 15px;break-inside:avoid}
 #z-s-hinter .hi-leiste{position:absolute;left:150px;right:150px;bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:40px}

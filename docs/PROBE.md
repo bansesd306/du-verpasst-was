@@ -17,10 +17,11 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |
 | rascheln | Decke statt Schritte beim Wegnicken | engine.js `wegnicken` |
 | schnellstart | Laden wartet nur auf den Anfang | engine.js `ersteDateien` |
+| leicht | sechs Musikdateien mit 128 statt 256 kbit/s, gleich laut, gleich lang (19 → 9,5 MB) | probe.js `Probe.ton`, audio.js `lade`, `proc/v104_leichter.sh`, `dist/ton/l_*.mp3` |
 | uhrzeit | echte Uhrzeit und Spielzeit nach der Bilanz | rahmen.js `echtzeitZeigen` |
 | woanders | zählt App-Wechsel mitten im Spiel, „Und? Was verpasst?“, Zeile am Ende | engine.js (bei `szeneJetzt`), rahmen.js `echtzeitZeigen` |
 | (ohne Schalter) | Vorschaubild und Text beim Teilen des Links, Symbol im Browser-Tab | build.py `og:`, `proc/v104_linkbild.py`, `dist/app/vorschau.jpg` |
-| hinter | „Hinter der Geschichte“ | hinter.js |
+| hinter | „Hinter der Geschichte“: zwölf Karten (mit Seminartext Elhai 2016), Selbsttest, fünf Fragen zum Weiterreden, Quellen | hinter.js |
 | fenster | „Was du verpasst hast“, Haus mit 24 Fenstern | fenster.js |
 | vorspulen | Gelesenes vorspulen (▶▶) | engine.js `spul…` |
 | storykarte | „Als Story“, Bild mit den eigenen Zahlen | storykarte.js |
@@ -38,3 +39,10 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 - „Hinter der Geschichte“: Quellen sind am 24.12. einzeln nachgeprüft (Links im Bericht).
 - Vorspulen merkt sich je Skript-Zeile ein Bit (`S.gelesen`). Ändert sich story.txt, fängt das Merken neu an.
 - Vor dem Übernehmen von `offline`: Notausgang steht oben in `sw_vorlage.js`.
+
+## Fassung ohne interne Notizen
+`NOTIZEN=aus ABGABE=1 python3 build.py` baut die öffentliche Fassung ohne Kommentare im Quelltext (`ohne_notizen.py`: Skript, JS, CSS, HTML, Bildbeschreibungen). Programm und Texte bleiben Zeichen für Zeichen gleich, geprüft mit einem JavaScript-Parser. Standard ist: Notizen bleiben drin.
+Mit `DIST=/pfad` baut `build.py` in einen anderen Ordner (dort `img`, `ton`, `vid`, `fonts`, `app` verlinken).
+
+## Test-Link
+Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale Downloads sind in Artefakten gesperrt).

@@ -1,5 +1,5 @@
 // =====================================================================
-//  PROBE „Hinter der Geschichte“ (24.12.): Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen.
+//  PROBE „Hinter der Geschichte“ (24.12.): Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen und fünf zum Weiterreden.
 //  Im Menü zu sehen, sobald man ein Ende gefunden hat. Texte sind ein ENTWURF; Quellen aus docs/video/QUELLEN.md,
 //  am 24.12. noch einmal im Netz nachgeprüft (Milyavskaya nur über Sekundärquellen, die Verlagsseite war nicht lesbar).
 //  szene = Label in story.txt: Wer die Szene nie gespielt hat, sieht das Bild nur im Dunkeln („Diese Szene hast du verpasst.“).
@@ -9,6 +9,8 @@ const Hinter = (() => {
     { szene: 'PROLOG', bild: 'B05', zitat: '„Alles hängt an Montag.“', text: 'Studierende spüren FoMO vor allem spät am Tag, gegen Ende der Woche und wenn sie etwas tun müssen. Lernen zum Beispiel. An einem Freitagabend.', quelle: 'Milyavskaya et al., 2018' },
     { szene: 'K1', bild: 'N26', zitat: '„alle kommen. echt alle“', text: 'Das ist die Definition in vier Wörtern. FoMO heißt: ständig befürchten, dass andere gerade etwas Schönes erleben und man selbst fehlt.', quelle: 'Przybylski et al., 2013' },
     { szene: 'L3_SCHEMA', bild: 'K10P', zitat: '„… Wo war ich?“', text: 'Ein typischer Blick aufs Handy dauert keine 30 Sekunden und gilt einer einzigen App. Er kommt aus Gewohnheit, immer in denselben Momenten. Langeweile reicht.', quelle: 'Oulasvirta et al., 2012' },
+    // Seminartext der Hochschule (docs/video/ELHAI_ABGLEICH.md)
+    { szene: 'B_SCHLUSS', bild: 'N02', zitat: '„Noch fünf Minuten.“', text: 'Oft am Handy heißt nicht automatisch zu viel. Bei 308 befragten Erwachsenen hing FoMO nicht damit zusammen, wie oft jemand das Handy nutzt. Sondern damit, ob es den Alltag stört und man schwer davon loskommt. Es waren übrigens fast drei Stunden.', quelle: 'Elhai et al., 2016' },
     { szene: 'ANRUF_FLOW', bild: 'K10H', zitat: '„Manchmal ist es echt cool, Dinge zu verstehen.“', text: 'Das nennt man Flow: Die Aufgabe ist genau schwer genug, und die Zeit ist weg. Wer sich fähig, frei und verbunden fühlt, berichtet auch von weniger FoMO. Was davon zuerst kommt, weiß man nicht.', quelle: 'Csikszentmihalyi, 1990; Przybylski et al., 2013' },
     { szene: 'BALKON_SCHAUEN', bild: 'N14dw', zitat: '„Nur kurz schauen.“', text: '2013 hieß es: Schon ein Handy, das nur daliegt, macht ein Gespräch weniger nah. 2021 haben Forschende das mit 356 Leuten wiederholt und nichts gefunden. Also umstritten. Lynn ist trotzdem reingegangen.', quelle: 'Przybylski & Weinstein, 2013; Linares & Sellier, 2021' },
     { szene: 'BAD', bild: 'N28', zitat: '„Sieht voller aus.“', text: 'Menschen messen sich an anderen, und auf Social Media sieht man vor allem ihre besten Momente. Wer dort viel unterwegs war, verglich sich öfter nach oben und dachte im Schnitt schlechter über sich.', quelle: 'Festinger, 1954; Vogel et al., 2014' },
@@ -21,10 +23,13 @@ const Hinter = (() => {
   // eigene Sätze, angelehnt an die Skala von Przybylski et al. (2013), nicht übernommen
   const FRAGEN = ['Ich will wissen, was die anderen gerade machen. Auch wenn mein eigener Abend gut ist.', 'Wenn die anderen ohne mich feiern, denke ich länger daran, als ich will.', 'Ich schaue aufs Handy, obwohl es gar nicht geklingelt hat.', 'Ich sage zu, obwohl ich eigentlich etwas anderes tun müsste.'];
   const ANTWORTEN = ['Kenn ich nicht', 'Manchmal', 'Kenn ich'];
+  // Zum Weiterreden: für zwei, für eine Gruppe oder fürs Seminar (nach docs/video/HINWEIS_LYNN_WEG.md, in eigenen Worten)
+  const REDEN = ['Am Ende steht, was du alles verpasst hast. Was hast du da gespürt? Wolltest du sofort noch mal?', 'Wann war dir das Handy im Spiel egal? Und wann ist es dir sonst egal?', 'Im Bad ist er auf der Party und trotzdem nicht dabei. Kennst du das?', 'Auf dem Balkon reicht ein Blick, und Lynn ist weg. Was hat dich so ein Blick schon gekostet?', 'Hingehen oder lernen: Was hättest du ihm geraten? Und warum fühlt sich beides nach Verpassen an?'];
   const QUELLEN = [
     'Baumeister, R. F., & Leary, M. R. (1995). The need to belong. <i>Psychological Bulletin, 117</i>(3), 497–529. doi.org/10.1037/0033-2909.117.3.497',
     'Csikszentmihalyi, M. (1990). <i>Flow: The psychology of optimal experience</i>. Harper & Row.',
     'Drouin, M., Kaiser, D. H., & Miller, D. A. (2012). Phantom vibrations among undergraduates. <i>Computers in Human Behavior, 28</i>(4), 1490–1496. doi.org/10.1016/j.chb.2012.03.013',
+    'Elhai, J. D., Levine, J. C., Dvorak, R. D., & Hall, B. J. (2016). Fear of missing out, need for touch, anxiety and depression are related to problematic smartphone use. <i>Computers in Human Behavior, 63</i>, 509–516. doi.org/10.1016/j.chb.2016.05.079',
     'Festinger, L. (1954). A theory of social comparison processes. <i>Human Relations, 7</i>(2), 117–140. doi.org/10.1177/001872675400700202',
     'Fitz, N., Kushlev, K., Jagannathan, R., Lewis, T., Paliwal, D., & Ariely, D. (2019). Batching smartphone notifications can improve well-being. <i>Computers in Human Behavior, 101</i>, 84–94. doi.org/10.1016/j.chb.2019.07.016',
     'Flores, J. G. S., Ho, V. A. L.-M., Kok, S. A.-L., & Teoh, A. N. (2023). FOMO predicts bedtime procrastination and poorer sleep quality via rumination. <i>American Journal of Health Behavior, 47</i>(6), 1221–1230. doi.org/10.5993/AJHB.47.6.15',
@@ -37,7 +42,7 @@ const Hinter = (() => {
   ];
   const SZENEN = new Set(KARTEN.map(k => k.szene));
   const mal = n => n === 1 ? 'einmal' : n + '-mal';
-  const SEITEN = KARTEN.length + 3;   // Karten, vier Fragen (eine Seite), Ergebnis, Quellen
+  const SEITEN = KARTEN.length + 4;   // Karten, vier Fragen (eine Seite), Ergebnis, Weiterreden, Quellen
   let el = null, api = null, nr = 0, offen = new Set(), antw = [];
 
   function ergebnis() {
@@ -61,6 +66,7 @@ const Hinter = (() => {
       t.innerHTML = '<div class="hi-klein">Und du?</div><div class="hi-fragen">' + FRAGEN.map((f, i) => `<div class="hi-frage"><span>${f}</span><div>${ANTWORTEN.map((a, j) => `<button type="button" data-f="${i}" data-a="${j}" class="${antw[i] === j ? 'an' : ''}">${a}</button>`).join('')}</div></div>`).join('') + '</div>';
       t.querySelectorAll('[data-f]').forEach(b => b.onclick = ev => { ev.stopPropagation(); antw[+b.dataset.f] = +b.dataset.a; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b)); knoepfe(); });
     } else if (nr === KARTEN.length + 1) t.innerHTML = ergebnis();
+    else if (nr === KARTEN.length + 2) t.innerHTML = '<div class="hi-klein">Zum Weiterreden</div><p class="hi-leise">Zu zweit, in einer Gruppe oder im Seminar.</p><ol class="hi-reden">' + REDEN.map(f => `<li>${f}</li>`).join('') + '</ol>';
     else t.innerHTML = '<div class="hi-klein">Quellen</div><div class="hi-quellen">' + QUELLEN.map(q => `<p>${q.replace(/ & /g, ' &amp; ')}</p>`).join('') + '</div>';
     t.classList.remove('hi-neu'); void t.offsetWidth; t.classList.add('hi-neu'); knoepfe();
   }
