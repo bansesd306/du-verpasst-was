@@ -7982,8 +7982,7 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    return Spiel.sichtWarte(ms * (Spiel.schnell ? .15 : 1))
-      .then(() => Spiel.pause())
+    return Spiel.spielWarte(ms * (Spiel.schnell ? .15 : 1))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
@@ -9481,20 +9480,23 @@ const Spiel = (() => {
   const unsichtbar = () => document.hidden || hochkant.matches;
   const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   const sichtbar = async () => { while (unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
-  // Uhr in ms, die stehen bleibt, solange man das Spiel nicht sieht. Vorher galt eine Pause nach dem App-Wechsel als abgelaufen:
-  // ein Text, der 3 s stehen soll, war dann beim Zurückkommen sofort weg.
-  let verdecktSeit = unsichtbar() ? performance.now() : 0, verdecktSumme = 0;
-  const sichtZeit = () => (verdecktSeit || performance.now()) - verdecktSumme;
+  // Zwei Uhren in ms: sichtUhr steht, solange man das Spiel nicht sieht; spielUhr steht außerdem, solange es angehalten ist (Verlauf, Zurück, Handy-Blick).
+  // Vorher galt eine Pause danach als abgelaufen: ein Text, der 3 s stehen soll, war beim Zurückkommen sofort weg.
+  function haltUhr(steht) {
+    let seit = steht() ? performance.now() : 0, summe = 0;
+    return { zeit: () => (seit || performance.now()) - summe, pruefe() { const s = steht(); if (s && !seit) seit = performance.now(); else if (!s && seit) { summe += performance.now() - seit; seit = 0; } } };
+  }
+  const sichtUhr = haltUhr(unsichtbar), spielUhr = haltUhr(() => pausiert || unsichtbar()), sichtZeit = sichtUhr.zeit;
+  function halt(an) { pausiert = an; spielUhr.pruefe(); }
   function sichtWechsel() {
-    const weg = unsichtbar();
-    if (weg && !verdecktSeit) verdecktSeit = performance.now(); else if (!weg && verdecktSeit) { verdecktSumme += performance.now() - verdecktSeit; verdecktSeit = 0; }
-    Ton.schlaf(weg);
+    const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); Ton.schlaf(weg);
     if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
   }
   document.addEventListener('visibilitychange', sichtWechsel); hochkant.addEventListener('change', sichtWechsel);
-  async function sichtWarte(ms) { const bis = sichtZeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await sichtbar(); rest = bis - sichtZeit(); } while (rest > 4); }
+  async function warteUhr(ms, uhr, frei) { const bis = uhr.zeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await frei(); rest = bis - uhr.zeit(); } while (rest > 4); }
+  const sichtWarte = ms => warteUhr(ms, sichtUhr, sichtbar), spielWarte = ms => warteUhr(ms, spielUhr, pause);
   let vz = 0;
-  function warte(sek) { vz += sek; const g = gen; return sichtWarte(sek * 1000 * (schnell ? .08 : 1)).then(pause).then(() => pruef(g)); }
+  function warte(sek) { vz += sek; const g = gen; return spielWarte(sek * 1000 * (schnell ? .08 : 1)).then(() => pruef(g)); }
   function tipp() {
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
@@ -9516,7 +9518,7 @@ const Spiel = (() => {
     if (e.ins.sprecher) { n.textContent = e.ins.sprecher; n.style.background = SPRECHERFARBE[e.ins.sprecher] || '#2d3550'; n.style.display = 'block'; } else n.style.display = 'none';
   }
   let uhrJetzt = null;
-  function rueckZu() { if (uhrJetzt !== null) { $('#uhr').textContent = uhrJetzt; uhrJetzt = null; } rueckPos = -1; pausiert = false; rb.classList.remove('an'); const rbb = $('#rueckbild'); rbb.classList.remove('an', 'handy'); rbb.innerHTML = ''; textbox.style.visibility = ''; }
+  function rueckZu() { if (uhrJetzt !== null) { $('#uhr').textContent = uhrJetzt; uhrJetzt = null; } rueckPos = -1; halt(false); rb.classList.remove('an'); const rbb = $('#rueckbild'); rbb.classList.remove('an', 'handy'); rbb.innerHTML = ''; textbox.style.visibility = ''; }
   let feedDruck = null;   // Philip 29.11.: Insta-Feed selbst scrollen
   function aufTippen(e) {
     if (e.target.closest('button,#debug,.schirm,select,input')) return;
@@ -9553,14 +9555,14 @@ const Spiel = (() => {
     // Nur Unruhe-Blicke zählen (Bilanz „obwohl nichts Neues da war“ + Handy-Punkte): jeder zweite = 1 Punkt (höchstens 3).
     // Blicke bei roter Zahl geben nie einen Punkt (Elhai 2016: problematische, nicht häufige Nutzung).
     if (unruhe) { blick.leer++; if (blick.leer % 2 === 0 && blick.leer <= 6) V.punkte = (V.punkte || 0) + 1; }
-    blickSeit = Date.now(); Ton.spiele('display_klick'); pausiert = true;   // V8.8 (G29): während des Blicks läuft nichts weiter
+    blickSeit = Date.now(); Ton.spiele('display_klick'); halt(true);   // V8.8 (G29): während des Blicks läuft nichts weiter
     haendeTausch('sperr'); Handy.sperr(); Handy.sperrUngelesen();
     if (aktBild && aktBild.stimmung === 'pruefung' && aktBild.code !== 'N25V') Handy.aus();   // Prüfung: Handy ist aus (V8.8 G39: im Flur noch an)
   }
   // V9.3 (Patrick 27.11., Frage 29): Zeit verschwindet am Handy – jeder Blick +2 Min., wer lange drauf bleibt, verliert mehr (+1 je 20 s)
   let blickSeit = 0, blickPlus = 0;
   function blickZeit() { const sek = (Date.now() - blickSeit) / 1000; const n = 2 + Math.min(8, Math.floor(Math.max(0, sek - 10) / 20)); V.uhr += n; blickPlus += n; zeigeUhr(); }
-  function blickZu(still) { if (!blick.offen) return; blick.offen = false; blickZeit(); Handy.meldungenGelesen(); if (rueckPos < 0) pausiert = false; Handy.lesenZu(); Handy.zu(); haendeTausch('zu'); if (!still) Ton.spiele('display_klick', { vol: .5 }); }
+  function blickZu(still) { if (!blick.offen) return; blick.offen = false; blickZeit(); Handy.meldungenGelesen(); if (rueckPos < 0) halt(false); Handy.lesenZu(); Handy.zu(); haendeTausch('zu'); if (!still) Ton.spiele('display_klick', { vol: .5 }); }
   ['pointerdown', 'pointerup', 'touchend', 'mousedown'].forEach(t => blickKnopf.addEventListener(t, e => e.stopPropagation()));
   blickKnopf.addEventListener('click', e => { e.stopPropagation(); if (blick.offen) blickZu(); else if (blickMoeglich()) blickAuf(); });
   // Solange man selbst nachschaut: Tippen aufs Handy blättert zu den Chats, Tippen daneben legt es weg (die Story läuft nicht weiter)
@@ -10860,7 +10862,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; pausiert = false; welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -10923,10 +10925,10 @@ const Spiel = (() => {
     e.stopPropagation(); const b = e.currentTarget;
     const start = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length;
     const pos = rueckPos < 0 ? start : rueckPos;
-    if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; pausiert = true; rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
+    if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); pausiert = true; v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); v.classList.remove('an'); if (rueckPos < 0 && !blick.offen) pausiert = false; }; };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); v.classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }; };
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
   function dbgInfo(ins) {
@@ -11069,9 +11071,9 @@ const Spiel = (() => {
   }
 
   return {
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, leitungFrei, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
+    _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
 })();
 

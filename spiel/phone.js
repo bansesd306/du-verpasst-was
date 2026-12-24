@@ -124,8 +124,7 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    return Spiel.sichtWarte(ms * (Spiel.schnell ? .15 : 1))
-      .then(() => Spiel.pause())
+    return Spiel.spielWarte(ms * (Spiel.schnell ? .15 : 1))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden

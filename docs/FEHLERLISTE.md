@@ -43,6 +43,12 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N19 | „Alter, singt der schief.“ – es sang niemand (Ton fehlte) | schiefer Gesang aus dem Fenster (`ton_neu/schief_elevenlabs.mp3`); Quellenangabe im Abspann ergänzt (Pflicht im Gratis-Tarif, nur nicht-kommerziell) | Pegelmessung W3 |
 | N20 | Haustür: der Knall bricht mitten im Nachhall ab (die Aufnahme ist abgeschnitten), danach Totenstille | klingt jetzt im Hausflur aus (`proc/v103_haustuer.py`, Original `ton_neu/haustuer_original.mp3`) | Pegelverlauf: −20 → −35 → −50 → −65 dB statt −24 → nichts |
 | N21 | „Jonas lacht.“ am Telefon war stumm (Platzhalter „fehlt noch“) | Lachen mit Telefonklang (`ton_neu/jonas_lacht_elevenlabs.mp3`) | Pegel rund 6 dB über der Telefonmusik |
+| N22 | Nach App-Wechsel, Drehen, Verlauf oder Handy-Blick war ein laufender Text (und jede Pause) sofort vorbei | `warte` zählte die Zeit weiter → zwei Uhren in engine.js (`sichtUhr`, `spielUhr`), Rest der Pause läuft danach weiter | 2 s Pause mit 3 s Unterbrechung: 5,0 s in allen drei Fällen; `t_pause.py` |
+| N23 | Hochformat: Musik, Weg-Film, Tippen und Mias Tanzszene liefen hinter „Bitte drehen“ weiter | Ton anhalten (`Ton.schlaf`), Film pausiert und läuft weiter, Tippgeräusch und Buchstaben auf derselben Uhr | `t_pause.py`: 11 Szenen, Ton-Uhr, Bild, Text, Chat und Film bleiben stehen |
+| N24 | Endbildschirm: „Du hast verpasst: …“ lief beim App-Wechsel ungesehen durch | `plan()` in rahmen.js zählt nur sichtbare Zeit | `t_pause_ende.py`: 26 von 26 Unterbrechungen unverändert |
+| N25 | Langsames Netz (1,6 Mbit), „trotzdem starten“ nach 45 s: erste Bilder je 12 s zu spät | Vorladen (90 MB) teilte sich die Leitung mit dem gebrauchten Bild → `dringend` (Vorladen macht Platz), `vorausschau` (nächste Bilder aller möglichen Wege zuerst), Lieder nacheinander, letzte 12 Bilder festhalten | dieselbe Messung vorher/nachher: 12,0 / 12,0 / 12,0 s → 3,8 / 1,9 / unter 0,9 s |
+| N26 | Zweites Spielen ohne Neuladen: allererstes Bild als harter Schnitt | `transition: none` blieb vom Endbildschirm an `#schwarz` stehen → in `grundzustand` gelöscht | `t_zweimal.py` |
+| N27 | Vorbeugend: Wischen nach unten/seitlich (Seite neu laden, zurückblättern), langes Drücken (Bildmenü) | `overscroll-behavior: none`, `contextmenu` auf Touch-Geräten aus | im Browser geprüft, kein echtes Handy |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 
