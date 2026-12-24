@@ -397,6 +397,7 @@ const Rahmen = (() => {
         verpasstPlan = { pv, lynn, tx };
       } else verpasstPlan = null;
     }
+    const sk = $('k-story'); sk.textContent = T('story_knopf', 'Als Story'); sk.style.display = Probe.an('storykarte') && modus === 'lauf' && letzter ? '' : 'none';   // PROBE storykarte
     $('k-nochmal').textContent = T('nochmal_knopf', 'Nochmal');
     $('k-beenden').textContent = T('beenden', 'Beenden');
     const schritt = reduziert ? 0 : 45; let t = 150;
@@ -495,6 +496,13 @@ const Rahmen = (() => {
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   lk.addEventListener('click', los(lk, () => api.lynnHandy()));
+  // PROBE storykarte: Zahlen des letzten Durchgangs als Bild
+  function storyDaten() {
+    const VT = { geburtstag: 'Lenas Party des Jahres', lied: 'Lena heult bei Happy Birthday', feuerloescher: 'Die Feuerlöscher-Eskalation', mia: 'Mias Crashout auf der Tanzfläche', tim: 'Tims Absturz auf Lenas Teppich', afterparty: 'Tims Afterparty bis 3 Uhr' };
+    const bl = S().blicke || { zahl: 0, leer: 0 }, vl = api.verpasst ? api.verpasst() : []; return { ende: letzter ? letzter.ende : 'Blaues Licht', enden: S().enden.length, zahl: bl.zahl, leer: bl.leer, verpasst: vl.filter(k => k !== 'lynn').map(k => T('verpasst_' + k, VT[k])), lynn: vl.includes('lynn') };
+  }
+  $('k-story').addEventListener('click', ev => { ev.stopPropagation(); Storykarte.oeffnen($('storykarte'), storyDaten()); });
+  $('storykarte').addEventListener('click', ev => ev.stopPropagation());
   $('k-nochmal').addEventListener('click', ev => { ev.stopPropagation(); nochmal(); });
   $('k-beenden').addEventListener('click', ev => { ev.stopPropagation(); planStopp(); beenden(1); });
   addEventListener('keydown', ev => {
@@ -521,7 +529,7 @@ const Rahmen = (() => {
     },
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
-      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen,   // PROBE
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg,
     get sichtbar() { return bw.classList.contains('an'); },
     // Spielende: Endkarte → (Testmodus: Stoppuhr) → Gefühlsfrage → Abzeichen mit Nochmal/Beenden

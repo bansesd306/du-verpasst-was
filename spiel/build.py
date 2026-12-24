@@ -114,6 +114,9 @@ html = f'''<!DOCTYPE html>
 {r('offline.js').replace('/*MB*/0', str(round(sum(f.stat().st_size for f in spieldateien()) / 1e6)))}
 </script>
 <script>
+{r('storykarte.js')}
+</script>
+<script>
 {r('fenster.js')}
 </script>
 <script>
