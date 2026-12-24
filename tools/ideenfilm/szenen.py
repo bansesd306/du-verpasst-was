@@ -13,7 +13,7 @@ SZENEN={
  'kraft':dict(titel='Weglegen kostet Kraft',text='Nachts ziehst du das Handy selbst aus dem Bild. Es zieht zurück.',los=N('PROBE_KRAFT'),stuecke=[(4.7,11.9)],tut=[(5.2,'zieh',(416,150),(416,330),1.0,.2),(9.2,'zieh',(416,150),(416,340),1.0,.2)]),
  'hinlegen':dict(titel='Leg deins auch hin',text='Dein echtes Handy, Display nach unten. Es brummt, und du siehst nicht, wer es war.',los=LAGE(0)+';'+N('PROBE_HINLEGEN'),stuecke=[(4.9,8.6),(12.4,18.4)],tut=[(7.6,'js',LAGE(180)),(13.7,'js',LAGE(0))]),
  'tanzen':dict(titel='Mittanzen heißt mittanzen',text='Tippen, im Takt. Je besser du triffst, desto heller wird das Licht.',los=TANZ+N('PROBE_TANZEN'),stuecke=[(13.6,22.6)],tut=[]),
- 'bescheid':dict(titel='„Sag mir Bescheid.“',text='Am Ende die echte Uhrzeit. Und wer will, bekommt eine einzige echte Meldung.',los="Rahmen.echtzeitVor({bescheid:1})",stuecke=[(7,13.4),(15.6,19.2)],tut=[(10.2,'klick','#z-bescheidwahl button[data-w=ja]')]),
+ 'bescheid':dict(titel='„Sag mir Bescheid.“',text='Am Ende die echte Uhrzeit. Und wer will, bekommt eine einzige echte Meldung.',los="Rahmen.echtzeitVor({bescheid:1})",stuecke=[(7,13.4),(15.6,20)],tut=[(10.2,'klick','#z-bescheidwahl button[data-w=ja]')]),
  'band':dict(titel='„Nochmal“ spult zurück',text='Dein Wochenende läuft rückwärts, mit den Bildern, die du gesehen hast.',los="Rahmen.bandVor()",marke='#band.an, .bandlauf',stuecke=[(6,16.5)],tut=[]),
  'zugleich':dict(titel='Zur selben Zeit',text='Was bei den anderen war, während du zu Hause warst.',los="Rahmen.start(false);Rahmen.zugleichZeigen('vor')",stuecke=[(3,10)],tut=[]),
  'spuren':dict(titel='Deine Fingerabdrücke',text='Jeder Tipp deines Durchgangs, sichtbar auf dem Glas.',los="Rahmen.spurenVor()",stuecke=[(1.2,8)],tut=[]),

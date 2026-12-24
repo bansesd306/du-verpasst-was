@@ -1824,6 +1824,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #probemenue button:hover{border-color:#7fb0ff}
 #probemenue :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
 .pm-info{margin:12px 0 4px;color:#a9b5cf}
+.pm-fass{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #1d273b}.pm-fass b{flex:1 0 100%}#probemenue .pm-fass button[aria-pressed="true"]{background:#ff9a3c;border-color:#ff9a3c;color:#1b1006}#probemenue .pm-fass button:disabled{opacity:.42;cursor:default}
 #probemenue h3{margin:20px 0 2px;font:700 15px/1.3 system-ui,sans-serif;color:#ffb469}
 .pm-z{padding:14px 0;border-bottom:1px solid #1d273b}.pm-o{display:flex;align-items:center;gap:14px}
 .pm-e{display:flex;gap:8px;margin:10px 0 0 58px}.pm-fest .pm-e{margin-left:0}
@@ -5447,6 +5448,8 @@ Hm.
   @ende
   @ton treppe 4s
   … !2
+  # 24.12.: Wind schon vor dem Haus, vorher war es dort drei Sekunden völlig still
+  @loop wind an
   @wenn lynn=="gm"
     @bild HAUS_ruhig langsam
   @sonst
@@ -10052,6 +10055,7 @@ const Probe = (() => {
     { k: 'uhrzeit', rat: 1, art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
     { k: 'bescheid', rat: 1, art: 'Idee', t: '„Sag mir Bescheid.“', i: 'Nach der echten Uhrzeit fragt das Spiel: „Was hast du verpasst?“ Du antwortest „Nichts.“ oder „Sag mir Bescheid.“ Wer Bescheid will, erlaubt echte Meldungen. Legst du das Spiel dann weg, vibriert nach einer Minute dein Handy: „Du verpasst was.“ Darunter: „Nein. Tust du nicht. Leg wieder weg.“ Das passiert genau einmal, und es wird nichts verschickt. Echt geht es nur auf der öffentlichen Seite, hier und am iPhone kommt die Meldung im Spiel.', los: 'bescheid' },
     { k: 'handyzeit', rat: 1, art: 'Idee', t: 'Wie viel davon am Handy', i: 'Das Spiel misst, wie lange das Handy im Spiel offen war. Nach der echten Uhrzeit steht dann: „Du hast 34 Minuten hier verbracht. Davon 13 an einem Handy, das es nicht gibt.“', los: 'uhrzeit' },
+    { k: 'strom', rat: 1, art: 'Idee', t: '„Und 9 % von deinem echten Akku.“', i: 'Unter der echten Uhrzeit am Ende steht auch, was der Durchgang dein Handy an Akku gekostet hat. Nur auf Android und in Chrome, nur wenn es nicht am Kabel hing. Die Zahl bleibt auf dem Gerät.', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Am Laptop zählt außerdem oben im Tab die Zahl hoch, solange du weg bist: „(3) Du verpasst was.“ Das bleibt auf dem Gerät.', los: 'woanders' },
     { k: 'hinter', rat: 1, art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen an dich und fünf zum Weiterreden.', los: 'hinter' },
     { k: 'vorspulen', rat: 1, art: 'Idee', t: 'Gelesenes vorspulen', i: 'Ab dem zweiten Durchgang: ein Knopf ▶▶ neben dem Handy-Knopf. Er spult nur, was man schon kennt, und hält bei jeder Entscheidung und bei allem Neuen von selbst an.', los: 'vorspulen' },
@@ -10362,7 +10366,7 @@ const Ton = (() => {
     // v5: leichte Geräusche + Start/Prolog sofort laden; große Musikstücke gezielt nachladen
     const SPAET_MUSIK = /^M\d|^mia$|lofi|lernflow|restaurant|club2|ende_warm|lied|tim_party|party_fern/;
     const namen = Object.keys(TOENE).filter(k => eintrag(k).datei && !SPAET_MUSIK.test(k)).sort((a, b) => (b === 'muffled_party') - (a === 'muffled_party') || (b === 'Outro') - (a === 'Outro'));
-    let i = 0; const naechste = async () => { if (i >= namen.length) return; await Spiel.leitungFrei(); lade(namen[i++], true).then(naechste); };
+    let i = 0; const naechste = async () => { if (i >= namen.length) return; const k = namen[i++]; await Spiel.leitungFrei(); lade(k, true).then(naechste); };   // 24.12.: Namen vor dem Warten nehmen, sonst greifen mehrere Lader hinter das Listenende
     for (let k = 0; k < 3; k++) naechste();
     // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter (24.12.: ausgelöst von engine.js sichtWechsel, auch beim Drehen ins Hochformat) → schlaf()
     // 24.12.: Nach Anruf, Wecker oder Siri steht der Ton am iPhone auf „interrupted“ (nicht „suspended“) und kommt nicht immer von selbst zurück → beim nächsten Tippen wieder an
@@ -11280,6 +11284,7 @@ const Handy = (() => {
     benachrichtigung(appName, titel, text, zeit) {
       // V8.9 (Patrick 24.11.): Meldungen bleiben auf dem Sperrbildschirm stehen, bis man sie liest (Chat öffnen) oder selbst nachschaut
       const wa = appName === 'WhatsApp'; const k = wa ? chatKey(titel) : null; if (k) titel = anzeige(k);
+      if (appName === 'Nebelreich') this.appGeoeffnet(appName);   // PROBE serie: die neue Meldung ersetzt die alte
       const sichtbar = offen && !el.classList.contains('weg');
       if (wa && k && meta[k] && meta[k].stumm) { speichere(k, text || '', zeit); if (!/^\d+ neue Nachrichten$/.test(text || '')) merke(k, text || '', zeit || uhrText(), 1); if (app === 'liste' && offen) renderListe(); return; }   // V8.8 (G2): stummer Chat – kein Banner, keine Karte
       if (sichtbar && ['video', 'anruf', 'story', 'live', 'pdf', 'feed', 'karussell', 'wecker', 'notizen', 'bonus'].includes(app)) {   // V8.8 (G13): kein App-Wechsel, nur Banner oben
@@ -11719,7 +11724,7 @@ const Handy = (() => {
       const d = $('.akkuleer'); d.className = 'akkuleer an'; oeffne(); zeige('sperr'); await warte(1700); Ton.spiele('display_klick', { vol: .5 }); await warte(350); d.classList.add('zeigt'); await warte(2100); d.classList.remove('zeigt'); await warte(900);
     },
     // PROBE serie: Tagesbonus des Handyspiels
-    async bonus(minuten) { oeffne(); Ton.spiele('tipp', { vol: .5 }); Serie.zeige(el, minuten); zeige('bonus'); await warte(500); },
+    async bonus(minuten) { this.appGeoeffnet('Nebelreich'); oeffne(); Ton.spiele('tipp', { vol: .5 }); Serie.zeige(el, minuten); zeige('bonus'); await warte(500); },
     async bonusAuf() { await Serie.auf(el, warte); },
     async aufladen() {
       const d = $('.akkuleer'); if (!d.classList.contains('an')) return; Ton.spiele('klick', { vol: .5 }); d.classList.add('laedt', 'zeigt'); await warte(2600); aktualisiereZeit(); d.classList.remove('an', 'zeigt'); await warte(700); d.classList.remove('laedt');
@@ -12554,12 +12559,25 @@ const Bescheid = (() => {
     // nach „Sag mir Bescheid.“: gibt den Satz zurück, der dann dasteht
     async ja(vor) {
       offen = true; const okay = 'Okay. Ich melde mich.';
-      if (vor) { offen = false; setTimeout(innen, 3600); return okay; }   // Vorführung: gleich, noch auf Schwarz
+      if (vor) { offen = false; const i = setInterval(() => { if (Rahmen.imMenue()) { clearInterval(i); setTimeout(innen, 700); } }, 200); return okay; }   // Vorführung: sobald das Menü da ist
       if (!kann()) { warteInnen(INNEN); return okay; }
       let r = 'denied'; try { r = await Notification.requestPermission(); } catch (e) { /* bleibt beim Nein */ }
       if (r !== 'granted') { offen = false; return 'Dein Browser lässt mich nicht. Kluger Browser.'; }
       try { reg = await dienst(); } catch (e) { reg = null; } return okay;
     },
+  };
+})();
+
+// =====================================================================
+//  STROM (Probe): Was der Durchgang den echten Akku gekostet hat (Android und Chrome). Nur, wenn das Gerät nie am Kabel hing und mindestens 1 % weg ist.
+//  Die Zahl bleibt auf dem Gerät und wird nicht gespeichert.
+// =====================================================================
+const Strom = (() => {
+  let akku = null, anfang = null;
+  const holen = () => akku ? Promise.resolve(akku) : navigator.getBattery ? navigator.getBattery().then(a => { akku = a; a.addEventListener('chargingchange', () => { anfang = null; }); return a; }).catch(() => null) : Promise.resolve(null);
+  return {
+    start() { anfang = null; if (Probe.an('strom')) holen().then(a => { if (a && !a.charging) anfang = a.level; }); },
+    weg: () => akku && anfang !== null && !akku.charging ? Math.max(0, Math.round((anfang - akku.level) * 100)) : 0,
   };
 })();
 
@@ -13678,7 +13696,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { zeitVor = null; still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -13801,23 +13819,27 @@ const Rahmen = (() => {
       sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
   }
   // PROBE uhrzeit: noch auf Schwarz, nach der Bilanz – die echte Uhr, die echte Spielzeit und eine Frage. Die Uhr läuft weiter, solange man hinschaut.
+  let zeitVor = null;   // Vorführung: { minuten, handyMinuten, stromWeg, woanders, bescheid } statt der echten Werte
   function echtzeitZeigen(bil, knopf) {
-    const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(api.minuten()));
+    $('bescheidwahl').style.display = 'none'; $('bescheidwahl').classList.remove('da'); knopf.style.display = '';
+    const wert = n => zeitVor && n in zeitVor ? zeitVor[n] : api[n] ? api[n]() : 0;
+    const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(wert('minuten')));
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
-    const hm = Probe.an('handyzeit') && api.handyMinuten ? Math.round(api.handyMinuten()) : 0;   // PROBE handyzeit
+    const hm = Probe.an('handyzeit') ? Math.round(wert('handyMinuten')) : 0;   // PROBE handyzeit
     if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? 'eine' : Math.min(hm, min)))); }
+    const sw = Probe.an('strom') ? wert('stromWeg') : 0; if (sw) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_strom', 'Und {n} % von deinem echten Akku.').replace('{n}', sw))); }   // PROBE strom
     if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
-      const w = api.woanders(), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
+      const w = wert('woanders'), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
       p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
     }
     p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400));
-    const wahl = Probe.an('bescheid') && (!S().bescheid || api.bescheidVor()) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
-    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!api.bescheidVor()) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
-        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(api.bescheidVor()); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
+    const wahl = Probe.an('bescheid') && (zeitVor ? zeitVor.bescheid : !S().bescheid) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
+    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!zeitVor) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
+        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(!!zeitVor); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
         if (knopf.onclick) knopf.onclick(ev); };
       knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
@@ -14060,6 +14082,10 @@ const Rahmen = (() => {
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
       if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
+    },
+    async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
+      zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
+      await echtzeitZeigen(bil, $('k-bweiter')); zeitVor = null; bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
     },
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
@@ -15754,7 +15780,7 @@ const Spiel = (() => {
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
     spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
-    gen++; Hinlegen.weg(); Kraft.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
+    gen++; Hinlegen.weg(); Kraft.weg(); Strom.start(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
@@ -15941,8 +15967,8 @@ const Spiel = (() => {
       spielen() { Ton.init(); Glas.neu(); neustart(); },
       band: () => Band.vorbereiten(V, c => eintrag(c).datei),   // PROBE band
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
-      minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
-      bescheidVor: () => !!V.bescheidDemo,   // PROBE bescheid: Vorführung fragt immer und meldet sich im Spiel
+      minuten: () => gespielt() / 60000, handyMinuten: () => Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit
+      stromWeg: () => Strom.weg(),   // PROBE strom
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
@@ -16187,31 +16213,38 @@ const Zurueck = (() => {
   const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
-  panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+  panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <div class="pm-fass" role="group" aria-label="So spielt das Spiel gerade"><b>So spielt es gerade:</b><button type="button" data-f="aus">Wie bisher</button><button type="button" data-f="rat">Mit den empfohlenen</button><button type="button" data-f="alles">Mit allem</button><button type="button" data-f="ich">Mit meiner Auswahl</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
   const halt = e => e.stopPropagation();
   [knopf, panel].forEach(el => ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)));
-  const alle = panel.querySelector('.pm-alle'), beschrifte = () => { alle.textContent = Probe.LISTE.some(x => Probe.an(x.k)) ? 'Alles aus' : 'Alles an'; };
+  let e = {};
+  // Vier fertige Fassungen auf einen Tipp. „Mit meiner Auswahl“ ist das Spiel, wie es mit Philips „Nehmen“ gebaut würde.
+  const schaltbar = Probe.LISTE.filter(x => !x.bild), FASSUNG = { aus: () => false, rat: x => x.rat && x.art !== 'Inhalt', alles: () => true, ich: x => (e[x.k] || {}).w === 'ja' };
+  const beschrifte = () => { const meine = schaltbar.some(FASSUNG.ich); let schon = false;   // gleichen sich zwei Fassungen, ist nur eine markiert
+    ['ich', 'aus', 'rat', 'alles'].forEach(f => { const b = panel.querySelector(`[data-f="${f}"]`), jetzt = !schon && (f !== 'ich' || meine) && schaltbar.every(x => Probe.an(x.k) === !!FASSUNG[f](x)); schon = schon || jetzt; b.setAttribute('aria-pressed', String(jetzt)); if (f === 'ich') b.disabled = !meine; }); };
   const zu = () => { panel.classList.remove('an'); knopf.focus({ preventScroll: true }); };
-  beschrifte();
   knopf.onclick = () => panel.classList.toggle('an');
   panel.querySelector('.pm-zu').onclick = zu;
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('an')) zu(); });
   function setze(k, an) { Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
-  alle.onclick = () => { const an = alle.textContent === 'Alles an'; panel.querySelectorAll('.pm-z:not(.pm-fest)').forEach(z => { z.querySelector('input').checked = an; setze(z.dataset.k, an); }); };
+  panel.querySelector('.pm-fass').addEventListener('click', ev => { if (ev.target.dataset.f) fassung(ev.target.dataset.f); });
+  function fassung(f) {
+    schaltbar.forEach(x => { const an = !!FASSUNG[f](x); panel.querySelector(`.pm-z[data-k="${x.k}"] input`).checked = an; if (Probe.an(x.k) !== an) Probe.setze(x.k, an); }); Rahmen.probeKnoepfe(); beschrifte();
+  }
   panel.addEventListener('change', e => { const z = e.target.matches('input') && e.target.closest('.pm-z'); if (z) setze(z.dataset.k, e.target.checked); });
   // ---------------- Entscheidungen ----------------
   const MERK = 'duverpasstwas_entscheidung', stand = panel.querySelector('.pm-stand'), notiz = panel.querySelector('.pm-notiz');
-  let e = {}, db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
+  let db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
   const jaKnopf = panel.querySelector('.pm-ja'); let eben = null;   // eben = gerade gemeinsam genommene Kürzel, solange „Rückgängig“ möglich ist
   const merke = () => { try { localStorage.setItem(MERK, JSON.stringify(e)); } catch (x) { } };
   function zeige(hinweis) {
     panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
     if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
-    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
+    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : ''); beschrifte();
   }
   async function schicke() {   // alles, was noch nicht in der Datenbank steht, nacheinander
     if (laeuft) return; laeuft = true; let ok = true;
@@ -16271,8 +16304,8 @@ const Zurueck = (() => {
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
     abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
     auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
-    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; }, true),
-    woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
+    uhrzeit: () => Rahmen.echtzeitVor(),
+    woanders: () => Rahmen.echtzeitVor({ woanders: 3 }),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
     zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
@@ -16292,7 +16325,7 @@ const Zurueck = (() => {
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
-    bescheid: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; V.bescheidDemo = 1; }, true),
+    bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
@@ -16323,22 +16356,24 @@ const Zurueck = (() => {
     const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
     if (!x) {
       const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
-      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zwölf stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zwölf stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende"${ja ? '' : ' class="haupt"'}>Zurück ins Spiel</button>${ja ? '<button type="button" data-r="meine" class="haupt">Mit meiner Auswahl spielen</button>' : ''}</nav></div>`;
     } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
     else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
   }
-  const schau = () => { Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
-  function weiter() { vergleichEnde(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
+  const gibZurueck = () => { if (rund && rund.geliehen) { setze(rund.geliehen, false); const z = panel.querySelector(`.pm-z[data-k="${rund.geliehen}"] input`); if (z) z.checked = false; delete rund.geliehen; } };   // war der Punkt ausgeschaltet, ist er nur für die Vorführung an
+  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
   const TUN = {
     schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
     vorher() { if (rund.war === undefined) { rund.war = Probe.an(ding().k); setze(ding().k, false); } schau(); }, neu() { vergleichEnde(); setze(ding().k, true); schau(); },
-    ende() { vergleichEnde(); rund = null; rundZeigen(); Rahmen.menue(); },
+    meine() { fassung('ich'); TUN.ende(); },
+    ende() { vergleichEnde(); gibZurueck(); rund = null; rundZeigen(); Rahmen.menue(); },
   };
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen album band zugleich spuren jonashandy freitag'.split(' ');
+  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? ZWOELF.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

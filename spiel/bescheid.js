@@ -26,7 +26,7 @@ const Bescheid = (() => {
     // nach „Sag mir Bescheid.“: gibt den Satz zurück, der dann dasteht
     async ja(vor) {
       offen = true; const okay = 'Okay. Ich melde mich.';
-      if (vor) { offen = false; setTimeout(innen, 3600); return okay; }   // Vorführung: gleich, noch auf Schwarz
+      if (vor) { offen = false; const i = setInterval(() => { if (Rahmen.imMenue()) { clearInterval(i); setTimeout(innen, 700); } }, 200); return okay; }   // Vorführung: sobald das Menü da ist
       if (!kann()) { warteInnen(INNEN); return okay; }
       let r = 'denied'; try { r = await Notification.requestPermission(); } catch (e) { /* bleibt beim Nein */ }
       if (r !== 'granted') { offen = false; return 'Dein Browser lässt mich nicht. Kluger Browser.'; }
