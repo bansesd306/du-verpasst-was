@@ -27,6 +27,7 @@
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),
+    mund: () => Spiel._debug.neustart('PROBE_MUND', null, true),
     zittern: () => Spiel._debug.neustart('PROBE_ZITTERN', null, true),
     schnitt: () => Spiel._debug.neustart('PROBE_SCHNITT', null, true),
     ort: () => Spiel._debug.neustart('PROBE_ORT', null, true),
@@ -34,10 +35,12 @@
     regen: () => Spiel._debug.neustart('PROBE_REGEN', null, true),
     vorspann: () => { try { sessionStorage.setItem('dvw-vorspann', 1); } catch (e) { } location.reload(); },
     uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; }, true),
+    woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
+    lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
     lynnhandy: () => Spiel._debug.neustart('EPILOG_LYNN', null, true),
   };
   panel.addEventListener('click', e => {

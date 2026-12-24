@@ -3,6 +3,7 @@ import rahmen_build
 H = pathlib.Path(__file__).parent
 import os
 D = H / os.environ.get('DIST', 'dist')   # DIST=anderer Ordner: daneben bauen, solange ein Test noch auf dist läuft
+SEITE = 'https://bansesd306.github.io/du-verpasst-was/'   # öffentliche Adresse (Vorschaubild beim Teilen braucht sie vollständig)
 r = lambda n: (H / n).read_text(encoding='utf-8')
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
@@ -32,6 +33,8 @@ buehne = f'''<div id="rahmen"><div id="buehne">
   {rahmen_html}
   <div id="stoppuhr" class="schirm"><h2>Stoppuhr (Testmodus)</h2><div class="inhalt"></div><button>Weiter</button></div>
   <div id="verlauf" class="schirm"></div>
+  <div id="geraeusche" aria-hidden="true"></div>
+  <div id="lesen" role="dialog" aria-modal="true" aria-labelledby="le-h"></div>
 </div></div>
 <button id="vollbildknopf" type="button" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" class="auf"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="zu"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 <div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>
@@ -68,8 +71,12 @@ html = f'''<!DOCTYPE html>
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:,">
+<link rel="icon" href="app/icon-192.png">
 <title>Du verpasst was.</title>
+<!-- PROBE linkbild: was WhatsApp und andere beim Teilen des Links zeigen (Bild: proc/v104_linkbild.py) -->
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="{SEITE}">
+<meta property="og:title" content="Du verpasst was."><meta property="og:description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 20 Minuten."><meta name="description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 20 Minuten.">
+<meta property="og:image" content="{SEITE}app/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 {r('style.css')}
 {r('phone.css')}
@@ -100,6 +107,9 @@ html = f'''<!DOCTYPE html>
 {buehne}
 <script>
 {r('probe.js')}
+</script>
+<script>
+{r('lesen.js')}
 </script>
 <script>
 {r('audio.js')}

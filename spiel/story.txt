@@ -5262,6 +5262,28 @@ Ich: „Ja.“
 @leer
 @zum_menue
 
+== PROBE_MUND
+@stille
+@bild LNSe
+@warte 1
+Lynn: „Und dann stehst du hier. Auf einem Balkon.“
+Ich: „Sieht so aus.“
+@bild LNSl1 gesicht
+Lynn: „Bereust du’s?“
+… !1.5
+@bild LNS gesicht
+Lynn: „Bestanden hab ich trotzdem. Knapp.“
+@bild N14d gesicht
+Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“
+@bild N14w gesicht
+Lynn: „Geht schon mal.“
+@bild N34Ll
+Lynn: „Feigling.“
+@bild N19n
+Lynn: „Du kommst doch noch mit zu Tim, oder?“
+@leer
+@zum_menue
+
 == PROBE_WEGNICKEN
 @stille
 @raum nacht

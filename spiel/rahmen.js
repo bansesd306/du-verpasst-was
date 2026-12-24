@@ -255,7 +255,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Offline.frage();   // PROBE offline
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -335,7 +335,12 @@ const Rahmen = (() => {
     const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(api.minuten()));
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
-    p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute'); p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
+    p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
+    if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
+      const w = api.woanders(), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
+      p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
+    }
+    p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
     return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
@@ -492,6 +497,7 @@ const Rahmen = (() => {
   function fensterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api)); }
   fk.addEventListener('click', ev => { ev.stopPropagation(); fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); hinterZeigen(); });
+  $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
   const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });

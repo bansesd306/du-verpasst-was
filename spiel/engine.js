@@ -155,6 +155,15 @@ const Spiel = (() => {
     const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); Ton.schlaf(weg);
     if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
   }
+  // PROBE woanders: zählt, wie oft man mitten im Spiel etwas anderes aufmacht (oder das Handy weglegt). Hochkant zählt nicht.
+  // V.woanders wird mit dem Zwischenstand gesichert. Zweimal sagt das Spiel etwas dazu, nie in den stillen Szenen.
+  let szeneJetzt = '', wegSeit = 0; const WEG_STILL = /^(PROLOG|SEMINAR|MONOLOG|BAD|BALKON|BW_|GM_|MONTAG|TWIST|ENDE|EPILOG)/;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { wegSeit = szeneJetzt && !$('#zimmer').classList.contains('an') ? Date.now() : 0; return; }
+    const lang = wegSeit ? Date.now() - wegSeit : 0; wegSeit = 0; if (lang < 2500 || !Probe.an('woanders')) return;
+    V.woanders = (V.woanders || 0) + 1; if (V.woanders > 2 || WEG_STILL.test(szeneJetzt)) return;
+    const t = V.woanders === 1 ? TEXTE.weg_1 || 'Und? Was verpasst?' : TEXTE.weg_2 || 'Schon wieder.'; setTimeout(() => { if (!document.hidden) toast(t); }, 700);
+  });
   document.addEventListener('visibilitychange', sichtWechsel); hochkant.addEventListener('change', sichtWechsel);
   async function warteUhr(ms, uhr, frei) { const bis = uhr.zeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await frei(); rest = bis - uhr.zeit(); } while (rest > 4); }
   const sichtWarte = ms => warteUhr(ms, sichtUhr, sichtbar), spielWarte = ms => warteUhr(ms, spielUhr, pause);
@@ -363,7 +372,7 @@ const Spiel = (() => {
     zeigeTextbox(true); textEl.textContent = '';
     verlauf.push({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll); if (verlauf.length > 60) verlauf.shift();
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
-    tippt = true; ueberspringen = false; if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';
+    tippt = true; ueberspringen = Lesen.sofort(); if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';   // PROBE lesen: Text sofort
     const vtIdx = ins.vertipp ? voll.indexOf(ins.vertipp) : -1; let vtFertig = false, zeichenNr = 0;
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
@@ -393,7 +402,7 @@ const Spiel = (() => {
       if (!ueberspringen) { textEl.textContent = s; const ch = t.ch; const nx = teile[i + 1] && teile[i + 1].ch;
         if (klappe && /\p{L}/u.test(ch)) letzteSilbe = performance.now();
         let d = 40; if (ch === '…') d = 460; else if (/\p{L}/u.test(ch) && ch === s.slice(-2, -1)) d = 200; else if ('.?!'.includes(ch) && nx !== '“' && nx !== '.') d = 300; else if (ch === ',' || ch === '–') d = 160; else if (ch === '“' && '.?!'.includes(s.slice(-2, -1))) d = 250;
-        vz += d / 1000; if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
+        vz += d / 1000; d *= Lesen.faktor(); if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
     }
     const endText = vtIdx >= 0 ? voll.slice(0, vtIdx) + voll.slice(vtIdx + ins.vertipp.length) : voll;
     textEl.textContent = endText; tippt = false;
@@ -1520,7 +1529,7 @@ const Spiel = (() => {
         spulSchritt(ins, pc);   // PROBE vorspulen
         switch (ins.t) {
           case 'label':
-            besuchtL.add(ins.name); if (Hinter.SZENEN.has(ins.name) || Fenster.SZENEN.has(ins.name)) (S.szenen || (S.szenen = {}))[ins.name] = 1;   // PROBE hinter: welche Szenen man schon gesehen hat
+            besuchtL.add(ins.name); szeneJetzt = ins.name; if (Hinter.SZENEN.has(ins.name) || Fenster.SZENEN.has(ins.name)) (S.szenen || (S.szenen = {}))[ins.name] = 1;   // PROBE hinter: welche Szenen man schon gesehen hat
             standSichern(ins.name); vorausschau(pc);
             if (Ton.vorladen) {
               if (ins.name === 'KAP2_A' || ins.name === 'KAP2_B') Ton.vorladen('M1_party', 'lernflow', 'party_fern');
@@ -1642,7 +1651,7 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); }; };
   function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
@@ -1770,7 +1779,7 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); neustart(); },
-      minuten: () => gespielt() / 60000, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); },   // PROBE uhrzeit, lynnhandy
+      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
     });
     grundzustand();

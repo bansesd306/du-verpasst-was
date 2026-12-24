@@ -11,11 +11,13 @@ const Probe = (() => {
     { k: 'regen', art: 'Vorschlag', t: 'Sonntagsregen', i: 'Am Sonntag hört man Regen, aber vor dem Fenster schien die Sonne. Jetzt regnet es auch im Bild, mit Tropfen auf der Scheibe.', los: 'regen' },
     { k: 'name', art: 'Vorschlag', t: 'Name mittig im Schwarz', i: 'Spricht jemand im schwarzen Bild, steht der Name über dem Satz in der Mitte statt links.', los: 'name' },
     { k: 'weich', art: 'Vorschlag', t: 'Zwei weiche Schnitte', i: 'Zweimal sprang das Bild hart um, ohne dass etwas passiert: am offenen Fenster und bei Mia auf der Tanzfläche. Beide blenden jetzt kurz über.', los: 'schnitt' },
+    { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In elf Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel bei der Geschichte ihrer Schwester und im Flur. Jetzt ist er auch da leicht offen. Dazu drei Bilder von Mia.', los: 'mund' },
     { k: 'zittern', art: 'Vorschlag', t: 'Handy ruckelt beim Vibrieren', i: 'Das Wackeln war eingebaut, wurde aber von einer anderen Bewegung überdeckt.', los: 'zittern' },
     { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
     { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
     { k: 'schnellstart', art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
     { k: 'uhrzeit', art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
+    { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Das bleibt auf dem Gerät.', los: 'woanders' },
     { k: 'hinter', art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen an dich.', los: 'hinter' },
     { k: 'vorspulen', art: 'Idee', t: 'Gelesenes vorspulen', i: 'Ab dem zweiten Durchgang: ein Knopf ▶▶ neben dem Handy-Knopf. Er spult nur, was man schon kennt, und hält bei jeder Entscheidung und bei allem Neuen von selbst an.', los: 'vorspulen' },
     { k: 'fenster', art: 'Idee', t: 'Was du verpasst hast', i: 'Neuer Menüpunkt nach dem ersten Ende: ein Haus bei Nacht mit 24 Fenstern. Wo du warst, brennt Licht. Dunkle Fenster geben einen kleinen Hinweis, wie man hinkommt.', los: 'haus' },
@@ -23,6 +25,7 @@ const Probe = (() => {
     { k: 'lynnhandy', art: 'Idee', t: 'Lynns Handy', i: 'Epilog nach dem Ende „Montagabend“: dieselben Tage auf Lynns Handy. Die Texte sind ein Entwurf.', los: 'lynnhandy' },
     { k: 'raumklang', art: 'Idee', t: 'Vibrieren hat einen Ort', i: 'Das Brummen kommt von da, wo das Handy im Bild liegt: rechts auf dem Tisch, neben dem Kopf im Bett. Mit Kopfhörern hören.', los: 'ort' },
     { k: 'leben', art: 'Idee', t: 'Leben gegenüber', i: 'Beim Blick aus dem Fenster flackert drüben ein Fernseher, jemand geht am Licht vorbei, der Nebel zieht.', los: 'fenster' },
+    { k: 'lesen', art: 'Idee', t: 'Lesen und Hören', i: 'Wer langsamer liest, schlecht hört oder keine Lichtblitze verträgt, stellt es sich ein: Tempo, Schriftgröße, Geräusche als Text, Blitze aus. Unten im Menü und im Verlauf.', los: 'lesen' },
     { k: 'offline', art: 'Idee', t: 'Ohne Internet spielbar', i: 'Einmal ganz geladen, läuft das Spiel auch ohne Netz und lässt sich wie eine App auf den Startbildschirm legen. Geht nur auf der eigenen Internetseite, nicht hier im Test-Link.', los: null },
   ];
   const KUERZEL = LISTE.map(x => x.k), stand = {};
@@ -34,7 +37,7 @@ const Probe = (() => {
     KUERZEL.forEach(k => { stand[k] = m ? m[1] === 'an' || m[1].split(',').includes(k) : !(gespeichert && gespeichert[k] === false); });
     klassen();
   })();
-  function setze(k, an) { stand[k] = !!an; klassen(); try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { } }
+  function setze(k, an) { stand[k] = !!an; klassen(); mundSetzen(); if (k === 'lesen') Lesen.klassen(); try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { } }
 
   // ---------------- Bilder, die lebendig werden ----------------
   // Koordinaten im Originalbild (1920 breit); die Bühne zeigt es randlos (cover), daher hoehe = Höhe des Bilds
@@ -119,6 +122,34 @@ const Probe = (() => {
     return { x: 0, fern: 0 };
   }
   const WEICH = { L4b: 1, N35be: 1 };   // Bilder, die im Skript hart geschnitten werden, ohne dass etwas passiert
+
+  // ---------------- Mund leicht offen beim Reden ----------------
+  // Kleine Bildstücke aus vorhandenen Bildern derselben Figur (proc/v104_muender.py): img/<Bild>p.webp, box = Lage im Bild
+  const MUND = {
+    N14d: { fig: 'Lynn', box: [0.4359, 0.4618, 0.1286, 0.167] },
+    LNSl1: { fig: 'Lynn', box: [0.4182, 0.4574, 0.1516, 0.1898] },
+    LNS: { fig: 'Lynn', box: [0.4365, 0.4636, 0.1286, 0.1688] },
+    LNSe: { fig: 'Lynn', box: [0.4474, 0.4879, 0.0922, 0.1334] },
+    N14la: { fig: 'Lynn', box: [0.613, 0.347, 0.0734, 0.0793] },
+    N14ru: { fig: 'Lynn', box: [0.6151, 0.3629, 0.0714, 0.0756] },
+    N14zb: { fig: 'Lynn', box: [0.6146, 0.3517, 0.0724, 0.0756] },
+    N14w: { fig: 'Lynn', box: [0.4245, 0.4646, 0.0969, 0.1437] },
+    N34Ll: { fig: 'Lynn', box: [0.5073, 0.4102, 0.113, 0.1491] },
+    N19n: { fig: 'Lynn', box: [0.5526, 0.4037, 0.1193, 0.1491] },
+    N19sk: { fig: 'Lynn', box: [0.5521, 0.4037, 0.1203, 0.1528] },
+    MIA_SM: { fig: 'Mia', box: [0.6094, 0.3444, 0.0911, 0.1361] },
+    MIA_SM2: { fig: 'Mia', box: [0.6, 0.3454, 0.1026, 0.1491] },
+    MIA_GENh: { fig: 'Mia', box: [0.6182, 0.375, 0.063, 0.112] }
+  };
+  function mundSetzen() {
+    if (typeof OVERLAYS === 'undefined' || typeof VARIANTEN === 'undefined') return;
+    Object.keys(MUND).forEach(b => {
+      const { fig, box } = MUND[b], k = b + 'p';
+      if (stand.mund) { OVERLAYS[k] = { basis: b, box }; VARIANTEN[b] = VARIANTEN[b] || {}; VARIANTEN[b].spricht = { [fig]: k }; }
+      else { delete OVERLAYS[k]; if (VARIANTEN[b]) delete VARIANTEN[b].spricht; }
+    });
+  }
+  mundSetzen();
 
   return {
     LISTE, an: k => !!stand[k], setze, stand: () => Object.assign({}, stand), belebe, ort,

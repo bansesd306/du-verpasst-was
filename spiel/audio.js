@@ -166,6 +166,7 @@ const Ton = (() => {
   // Laufen zwei davon gleichzeitig, hört man es zweimal versetzt. Deshalb: von dieser Gruppe spielt immer nur die lauteste.
   const BASS = ['oben', 'bass_fern', 'bass_leiser'], bassAn = new Set();
   function loop(name, an) {
+    Lesen.schleife(name, an);   // PROBE lesen
     if (BASS.includes(name)) {
       if (an) bassAn.add(name); else bassAn.delete(name);
       return bassNeu();
@@ -312,6 +313,7 @@ const Ton = (() => {
     },
     // spielt einen Ton; gibt die Länge in Sekunden zurück (0, wenn es ihn nicht gibt)
     spiele(name, o = {}) {
+      Lesen.ton(name, o);   // PROBE lesen: Geräusche als Text
       if (!ctx || gesperrt) return 0;
       if (name === 'tinnitus') { if (P.tinnitus) { const q = quelle('tinnitus', master, { vol: .45 }); return q ? q.laenge : 4; } tinnitus(); return 4; }   // V8.8 (G36): Datei (7,4 kHz mit Unterton) statt reinem Sinus
       if (name === 'tipp' && P.tipp) { const i = Math.floor(Math.random() * 8); return (quelle('tipp', sfx, Object.assign({ ab: i * .25, dauer: .09 }, o)) || {}).laenge || 0; }
@@ -330,6 +332,7 @@ const Ton = (() => {
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {
+      Lesen.musik(art, opt);   // PROBE lesen
       if (!ctx) return;
       if (art === 'aus') { liedStopp(); return musikStopp(false); }
       if (art === 'lied') { if (opt === 'aus') return liedStopp(); return lied(opt); }
@@ -368,6 +371,7 @@ const Ton = (() => {
     vibration(ort, o = {}) {
       if (!ctx || gesperrt) return 0;
       const leise = o.leise ? .5 : 1; const dumpf = ort === 'tasche' || o.dumpf;
+      Lesen.ton(dumpf ? 'bzzz_dumpf' : ort === 'tisch' ? 'bzzz_tisch' : 'bzzz');   // PROBE lesen
       let d = 0;
       // 24.12.: ein Handy hat nur einen Motor – das neue Vibrieren löst das alte ab (zwei übereinander übersteuerten, Spitze 1,05)
       if (motor) { const alt = motor; alt.gain.setTargetAtTime(0, now(), .015); setTimeout(() => alt.disconnect(), 200); }
