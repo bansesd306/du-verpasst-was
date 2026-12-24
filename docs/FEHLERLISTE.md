@@ -42,6 +42,7 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N18 | „Lena fegt Konfetti zusammen“ klang nach Geschirr (stand als „Datei falsch“ in bilder.js) | Besen auf Holzboden, je zwei Striche (ElevenLabs, gratis erzeugt; Original `ton_neu/besen_elevenlabs.mp3`) | Pegel in der Szene −16 dB, Musik darunter −20 dB |
 | N19 | „Alter, singt der schief.“ – es sang niemand (Ton fehlte) | schiefer Gesang aus dem Fenster (`ton_neu/schief_elevenlabs.mp3`); Quellenangabe im Abspann ergänzt (Pflicht im Gratis-Tarif, nur nicht-kommerziell) | Pegelmessung W3 |
 | N20 | Haustür: der Knall bricht mitten im Nachhall ab (die Aufnahme ist abgeschnitten), danach Totenstille | klingt jetzt im Hausflur aus (`proc/v103_haustuer.py`, Original `ton_neu/haustuer_original.mp3`) | Pegelverlauf: −20 → −35 → −50 → −65 dB statt −24 → nichts |
+| N21 | „Jonas lacht.“ am Telefon war stumm (Platzhalter „fehlt noch“) | Lachen mit Telefonklang (`ton_neu/jonas_lacht_elevenlabs.mp3`) | Pegel rund 6 dB über der Telefonmusik |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 

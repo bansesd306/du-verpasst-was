@@ -422,7 +422,8 @@ const TOENE = {
   Outro:           { datei: "ton/Outro.mp3", endeAb: 65 }, // Lost in FOMO – Anfang ab 0:00, Ende ab 1:05
   // fehlt noch (bleibt still):
   buegel:          { datei: "ton/decke2.mp3", vol: .45 },   // T23/DATEIEN (28.11.): war leer (stumm) – Stoffrascheln beim Shirt-Ausziehen (z1239), Patrick kann es ablehnen
-  jonas_lacht: "", husten: "", stuhl: "",
+  jonas_lacht:     { datei: "ton/jonas_lacht.mp3", vol: .42 },   // 24.12.: Jonas lacht am Telefon („Jonas lacht.“), klingt wie durchs Handy. ElevenLabs, Original ton_neu/jonas_lacht_elevenlabs.mp3
+  husten: "", stuhl: "",
 };
 
 // Testhilfe: Stoppuhr am Ende anzeigen (für die Abgabe auf false stellen)
