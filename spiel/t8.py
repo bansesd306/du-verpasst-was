@@ -1,5 +1,6 @@
 import asyncio, sys, json, random
 from playwright.async_api import async_playwright
+def stelle(w,o): return o.index(w) if w in o else o.index(w+'.') if w+'.' in o else None   # 24.12.: „Umdrehen“ findet auch „Umdrehen.“ (Probe „texte“)
 VERBOTEN=['Umdrehen','Umdrehen.','„Umdrehen.“','„Doch bleiben.“','Doch bleiben.','Löschen.']
 SZ={
  'A1_flow_zuhause':['nee, ich glaub ich bin raus. muss echt noch lernen 😕','Senden.','Nein.','Weiter.','Weiter.','Lynn schreiben.','Löschen.','Lynn schreiben.','Senden.','Schlafen.','Nachschauen.','was war mit dem feuerlöscher?? 😂','Anschauen.','Phänomenal.','Senden.','Liegen lassen.'],
@@ -44,7 +45,7 @@ async def spiel(pg, name, prefs):
             await pg.wait_for_timeout(300)
         elif st['b']:
             opts=st['b']; i=None
-            if prefs and prefs[0] in opts: i=opts.index(prefs.pop(0))
+            if prefs and stelle(prefs[0],opts) is not None: i=stelle(prefs.pop(0),opts)
             if i is None:
                 ok=[k for k,o in enumerate(opts) if o not in VERBOTEN]
                 i=rnd.choice(ok) if ok else 0

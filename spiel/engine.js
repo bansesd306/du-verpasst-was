@@ -70,7 +70,7 @@ const Spiel = (() => {
     const f = new Function('V', 'return (' + out + ');'); exprCache[s] = f; return f;
   }
   const wert = s => { try { return ausdruck(s)(V); } catch (e) { console.warn('Ausdruck', s, e); return undefined; } };
-  const ersetze = s => String(s).replace(/\{([\wÄÖÜäöüß]+)\}/g, (a, k) => (k in V ? V[k] : a));
+  const ersetze = s => Probe.wort(String(s).replace(/\{([\wÄÖÜäöüß]+)\}/g, (a, k) => (k in V ? V[k] : a)));   // PROBE texte, live: einzelne Wörter
 
   // ---------------- Parser ----------------
   function parse(src) {
@@ -423,7 +423,7 @@ const Spiel = (() => {
     wahlEl.innerHTML = ''; const g = gen;
     return new Promise(res => {
       liste.forEach((o, i) => {
-        const b = document.createElement('button'); b.textContent = o.label; b.style.animationDelay = (i * .07) + 's';
+        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
@@ -1212,7 +1212,7 @@ const Spiel = (() => {
       case 'text': { const m = ins.arg.match(/^(\w+)\s*=\s*(.*)$/); if (m) TEXTE[m[1]] = m[2]; break; }
       case 'abzeichenliste': ABZ = ins.arg.split('|').map(s => s.trim()); break;
       case 'gruppe': { const [n, m] = ins.arg.split('|').map(s => s.trim()); Handy.setGruppe(n, m); break; }
-      case 'verlauf': { const [n, tag, z, rest] = ins.arg.split('|').map(s => s.trim()); const m = rest.match(/^([^:]+):\s*(.*)$/); Handy.alt(n, tag, z, m[1].trim(), m[2]); break; }
+      case 'verlauf': { const [n, tag, z, rest] = Probe.wort(ins.arg).split('|').map(s => s.trim()); const m = rest.match(/^([^:]+):\s*(.*)$/); Handy.alt(n, tag, z, m[1].trim(), m[2]); break; }
       case 'kapitel': kapitelZeiten.push({ n: a, t: performance.now() }); break;
       case 'pfad': pfad.push(a); pfadPlus = false; break;
       case 'pfad+': if (pfadPlus) pfad[pfad.length - 1] += ' + ' + a; else pfad.push(a); pfadPlus = true; break;

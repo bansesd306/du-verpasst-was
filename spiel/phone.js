@@ -858,11 +858,12 @@ const Handy = (() => {
       const storys = [...mitStory, ...['lena.xo', 'x.mia.x', 'tim_k97', 'jonas.k', 'nightcrew', 'ben.r'].filter(n => !mitStory.includes(n))];
       this._storyLeiste = mitStory;
       const zeitText = t => { const d = Math.max(1, jetzt - t); return d < 60 ? d + ' Min.' : Math.round(d / 60) + ' Std.'; };
+      const FREMD = Probe.an('feed') ? IG_ZUFALL.filter(z => !z[3].includes('class="zp ')) : IG_ZUFALL;   // PROBE feed: ohne die sieben selbst gebauten Beiträge
       let h = `<div class="ig-storys"><div class="ig-st ich"><span class="ig-av gross"><b>Du</b></span><small>Deine Story</small></div>${storys.map(n => mitStory.includes(n) ? `<div class="ig-st" data-n="${n}">${av(n, 'gross ring' + (storyGesehen.has(n) ? ' gesehen' : ''))}<small>${n}</small></div>` : `<div class="ig-st">${av(n, 'gross')}<small>${n}</small></div>`).join('')}</div>`;
       // Philip 29.11.: nach jedem zweiten Freundes-Post ein fremder Beitrag; Startpunkt wechselt mit der Uhrzeit, damit es nicht immer dieselben sind
-      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % IG_ZUFALL.length;
+      let zi = (jetzt * 7 + (this._feedNr = (this._feedNr || 0) + 1) * 3) % FREMD.length;
       if (this._feedNr === 1) zi = 0;   // Philip: der Fisch (erster Eintrag) kommt beim ersten Mal sicher, danach reihum
-      let zn = 0; const zufall = () => { const z = IG_ZUFALL[zi]; zi = (zi + 1) % IG_ZUFALL.length; zn++;
+      let zn = 0; const zufall = () => { const z = FREMD[zi]; zi = (zi + 1) % FREMD.length; zn++;
         return `<div class="ig-post"><div class="ig-pk"><span class="ig-av ring" style="--c:${z[1]}"><b>${z[0][0]}</b></span><div class="ig-pn"><b>${z[0]}</b>${z[2] ? '<small>Gesponsert</small>' : ''}</div>${IG.punkte}</div><div class="ig-bild"${z[6] ? ` style="aspect-ratio:${z[6]}"` : ''}>${z[3]}</div>
         <div class="ig-ak"><span>${IG.herz}${IG.sprech}${IG.senden}</span>${IG.merken}</div><div class="ig-tx"><b>Gefällt ${z[5].toLocaleString('de-DE')} Mal</b></div><div class="ig-tx"><b>${z[0]}</b> ${esc(z[4])}</div></div>`; };
       if (posts.length < 2) h += zufall();
@@ -872,7 +873,7 @@ const Handy = (() => {
         if (i % 2 === 1) h += zufall(); });
       h += zufall() + zufall();
       // Philip 29.11.: länger scrollen, ohne dass sich etwas wiederholt – alle fremden Beiträge kommen einmal dran; Tempo pro Beitrag wie bisher (~0,9 s)
-      while (zn < IG_ZUFALL.length) h += zufall();
+      while (zn < FREMD.length) h += zufall();
       r.innerHTML = h + h.replace(/<div class="ig-storys">.*?<\/div>(?=<div class="ig-post">)/s, ''); /* 30.11.: zweite Hälfte ohne Story-Leiste */ this._feedY = null; r.style.transform = '';
       r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
@@ -950,7 +951,7 @@ const Handy = (() => {
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
-      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = '<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'; this.fotozoomWeg(); this._feedNr = 0; this.zu();
+      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
     },
   };
 })();

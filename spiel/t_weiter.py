@@ -4,7 +4,7 @@
 import asyncio, sys, json, random, pathlib, time
 from playwright.async_api import async_playwright
 WEG = sys.argv[1] if len(sys.argv) > 1 else 'B1_bleiben_senden'; PORT = sys.argv[2] if len(sys.argv) > 2 else '8765'; NUR = sys.argv[3] if len(sys.argv) > 3 else ''
-H = pathlib.Path(__file__).parent; ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ, VERBOTEN = ns['SZ'], ns['VERBOTEN']
+H = pathlib.Path(__file__).parent; ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ, VERBOTEN, stelle = ns['SZ'], ns['VERBOTEN'], ns['stelle']
 async def start(pg, knopf):
     await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(500); await pg.mouse.click(416, 190); await pg.wait_for_timeout(500)
     sicht = await pg.evaluate("()=>{const w=document.querySelector('#z-menue .weiter'); return getComputedStyle(w).display!=='none' ? w.querySelector('.mt').textContent : ''}")
@@ -17,7 +17,7 @@ async def spiele(pg, prefs, fertig, nur='', sek=240):
         if 'z-s-abz' in st['s']: return 'ende'
         if st['s']: await pg.evaluate("()=>{const s=document.querySelector('.schirm.an button.da, #zimmer.an .schirm2.an button, .schirm.an button'); if(s) s.click();}")
         elif st['b']:
-            o = st['b']; i = o.index(prefs.pop(0)) if prefs and prefs[0] in o else None
+            o = st['b']; i = stelle(prefs.pop(0), o) if prefs and stelle(prefs[0], o) is not None else None
             if i is None: ok = [k for k, x in enumerate(o) if x not in VERBOTEN]; i = rnd.choice(ok) if ok else 0
             await pg.evaluate(f"document.querySelectorAll('#wahl button')[{i}]?.click()")
         else: await pg.evaluate("Spiel._debug.tippen()")

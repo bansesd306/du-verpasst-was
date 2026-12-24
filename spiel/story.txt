@@ -5391,3 +5391,33 @@ Auf der Matratze, ganz rechts.
 @warte 6
 @loop regen aus
 @zum_menue
+
+== PROBE_FEED
+@stille
+@raum nacht
+@uhr mind Sa 01:30
+@bild N02D langsam
+@effekt handylicht an
+@warte 1.2
+@handy feed
+@warte 16
+@handy zu
+@effekt handylicht aus
+@warte .8
+@zum_menue
+
+== PROBE_LIVE
+@stille
+@raum nacht
+@uhr mind 22:20
+@bild N02 langsam
+@warte 1.2
+@ton bzzz
+@warte .9
+@handy sperr
+@benachrichtigung System | Datennutzung | 90 % deines Datenvolumens verbraucht
+@warte .8
+@benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
+@warte 5
+@handy zu
+@zum_menue

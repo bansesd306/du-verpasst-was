@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 import importlib.util
 spec=importlib.util.spec_from_file_location('t8','t8.py')
 src=open('t8.py').read().split('async def spiel')[0]
-ns={}; exec(src,ns); SZ=ns['SZ']; VERBOTEN=ns['VERBOTEN']
+ns={}; exec(src,ns); SZ=ns['SZ']; VERBOTEN=ns['VERBOTEN']; stelle = ns['stelle']
 async def main(name):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--autoplay-policy=no-user-gesture-required'])
@@ -20,7 +20,7 @@ async def main(name):
                 await pg.evaluate("()=>{const s=document.querySelector('.schirm.an button, #zimmer.an .schirm2.an button'); if(s) s.click();}")
             elif st['b']:
                 await pg.wait_for_timeout(2500); opts=st['b']; i=None
-                if prefs and prefs[0] in opts: i=opts.index(prefs.pop(0))
+                if prefs and stelle(prefs[0],opts) is not None: i=stelle(prefs.pop(0),opts)
                 if i is None:
                     ok=[k for k,o in enumerate(opts) if o not in VERBOTEN]; i=rnd.choice(ok) if ok else 0
                 await pg.evaluate(f"document.querySelectorAll('#wahl button')[{i}]?.click()")

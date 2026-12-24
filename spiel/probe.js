@@ -17,6 +17,10 @@ const Probe = (() => {
     { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
     { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
     { k: 'schnellstart', art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
+    { k: 'texte', art: 'Vorschlag', t: 'Drei Textstellen', i: '„Schuldrecht AT“ heißt „Schuldrecht BT“ (gelernt wird Delikt und Bereicherung), „ca. 20 Minuten“ heißt „ca. 30 Minuten“ (gemessen 24 bis 39), „Nach vorne gehen“ und „Umdrehen“ bekommen einen Punkt.', los: 'vorspann' },
+    { k: 'feed', art: 'Vorschlag', t: 'Nur echte Posts im Feed', i: 'Sieben Beiträge im Insta-Feed sind selbst gebaut. Ohne sie bleiben deine elf Screenshots und Videos und die Bilder von der Party.', los: 'feed' },
+    { k: 'live', art: 'Vorschlag', t: 'Erfundener Name im Livestream', i: '„drachenlordofficial“ ist eine echte Person, die gemobbt wurde. Hier heißt der Kanal „marv.zockt.nachts“.', los: 'live' },
+    { k: 'abspann', art: 'Vorschlag', t: 'Perchance aus dem Abspann', i: 'Im Spiel ist kein Bild in dem Format, das Perchance ausgibt. Solche Bilder gibt es nur bei den frühen Figurenbögen.', los: 'abspann' },
     { k: 'leicht', art: 'Vorschlag', t: 'Musik halb so groß', i: 'Sechs Musikstücke sind als 128-kbit-Dateien gespeichert statt als 256: 9,5 statt 18,9 MB, gleich laut, gleiche Schleifen. Hilft allen, die unterwegs mit mobilen Daten spielen.', los: null },
     { k: 'uhrzeit', art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Das bleibt auf dem Gerät.', los: 'woanders' },
@@ -148,6 +152,11 @@ const Probe = (() => {
   };
   // leicht: diese Töne gibt es auch als ton/l_<Name>.mp3 (proc/v104_leichter.sh)
   const LEICHT = /^ton\/(lernflow|lofi_melancholy|restaurant_lofi|ende_warm|party_club2|crowd_cheers)\.mp3$/;
+  // texte, live, abspann: einzelne Wörter, die überall gleich getauscht werden (Skript, Handy, Menü)
+  const WORTE = [
+    ['texte', /Schuldrecht AT/g, 'Schuldrecht BT'], ['texte', /ca\. 20 Minuten/, 'ca. 30 Minuten'], ['texte', /^(Nach vorne gehen|Umdrehen)$/, '$1.'],
+    ['live', /drachenlordofficial/g, 'marv.zockt.nachts'], ['abspann', '(Gemini, Perchance)', '(Gemini)'],
+  ];
   const MUNDBILD = { LP7: 'img/LP7b.webp' };   // hier stand der Mund immer offen, auch während er redet: Grundbild mit Mund zu
   // Augen zu, für Bilder, in denen bisher nie jemand geblinzelt hat: img/<Bild>pz.webp
   const AUGEN = { N35f: [0.3901, 0.3315, 0.2208, 0.1454], N35s: [0.5839, 0.2388, 0.1281, 0.0849], N35d: [0.5828, 0.238, 0.1286, 0.0796], N35be: [0.5833, 0.2389, 0.1281, 0.0806], MIA_SM: [0.6125, 0.2194, 0.1234, 0.112], MIA_SM2: [0.5818, 0.2361, 0.126, 0.088], N34Ll: [0.4807, 0.2694, 0.1651, 0.1019], N14e: [0.5568, 0.2369, 0.1984, 0.1157], N14w: [0.3771, 0.3041, 0.1932, 0.1138], N14la: [0.5844, 0.2257, 0.137, 0.0858], N14zb: [0.5849, 0.2257, 0.1365, 0.0868], N19sk: [0.5406, 0.2556, 0.1698, 0.1028] };
@@ -169,6 +178,7 @@ const Probe = (() => {
   return {
     LISTE, an: k => !!stand[k], setze, stand: () => Object.assign({}, stand), belebe, ort,
     datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : stand.mund && MUNDBILD[code] ? MUNDBILD[code] : datei,
+    wort: s => WORTE.reduce((t, [k, von, nach]) => stand[k] ? t.replace(von, nach) : t, s),
     ton: datei => stand.leicht ? datei.replace(LEICHT, 'ton/l_$1.mp3') : datei,
     modus: (code, modus) => stand.weich && modus === 'schnitt' && WEICH[code] ? 'weich' : modus,
   };

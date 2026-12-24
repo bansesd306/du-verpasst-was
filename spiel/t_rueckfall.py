@@ -16,7 +16,7 @@ PORT = int(opt('--port', '8765')); K = int(opt('--k', '3')); AUS = opt('--aus', 
 SRC = pathlib.Path(opt('--src', str(H)))
 UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'   # GERAET=android: Sparmodus an (Ton/Bilder werden dort anders geladen, 24.12.)
 GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' else {}
-ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']
+ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']; stelle = ns['stelle']
 # H30: Stellen, die t8 nie spielt (dort verboten): Live-Kommentar löschen, nachts „Augen zu.“ (SN_UMDREHEN)
 _z = (SRC / 'story.txt').read_text(encoding='utf-8').splitlines(); LIVE_L = next((i + 1 for i, l in enumerate(_z) if '-> S4_LIVE_LOESCHEN' in l), 890)   # 24.12.: Zeile suchen statt fest (Skript war länger geworden → Regel H30 fälschlich rot)
 IMMER = {'X1_live_loeschen': [('Löschen.', LIVE_L - 15, LIVE_L + 10)],   # nur beim Live-Kommentar (sonst löscht er jeden Chat-Entwurf → Endlosschleife)
@@ -182,7 +182,7 @@ async def spiel(pg, prefs, immer=()):
             await pg.evaluate("()=>{const s=document.querySelector('.schirm.an button, #zimmer.an .schirm2.an button'); if(s) s.click();}"); await pg.wait_for_timeout(300)
         elif st['b']:
             o = st['b']; zl = st['nr'] + 1; i = next((o.index(x if isinstance(x, str) else x[0]) for x in immer if (x if isinstance(x, str) else x[0]) in o and (isinstance(x, str) or x[1] <= zl <= x[2])), None)
-            if i is None: i = o.index(prefs.pop(0)) if prefs and prefs[0] in o else None
+            if i is None: i = stelle(prefs.pop(0), o) if prefs and stelle(prefs[0], o) is not None else None
             if i is None: ok = [k for k, x in enumerate(o) if x not in VERBOTEN]; i = rnd.choice(ok) if ok else 0
             weg = await pg.evaluate(f"(()=>{{const b=document.querySelectorAll('#wahl button')[{i}]; if(!b) return true; b.click(); return false}})()")   # 29.11.: Knopf kann zwischen Lesen und Klicken verschwinden (Zeitwahl)
             if not weg: log.append(o[i])

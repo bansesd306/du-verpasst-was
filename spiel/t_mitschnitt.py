@@ -10,7 +10,7 @@ def opt(n, d, k=1):
 PORT = opt('--port', '8765'); AUS = opt('--aus', '/tmp/ms'); START = opt('--start', None, 2); MAX = float(opt('--max', '2400')); BILDER = float(opt('--bilder', '1'))
 UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'   # GERAET=android: Sparmodus an (Ton/Bilder werden dort anders geladen, 24.12.)
 GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' else {}
-ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ, VERBOTEN = ns['SZ'], ns['VERBOTEN']
+ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ, VERBOTEN, stelle = ns['SZ'], ns['VERBOTEN'], ns['stelle']
 async def main(weg):
     ziel = pathlib.Path(AUS) / weg; os.makedirs(ziel / 'b', exist_ok=True)
     async with async_playwright() as p:
@@ -36,7 +36,7 @@ async def main(weg):
             elif st['b']:
                 seit = seit or time.time()
                 if time.time() - seit > 2:
-                    o = st['b']; i = o.index(prefs.pop(0)) if prefs and prefs[0] in o else None
+                    o = st['b']; i = stelle(prefs.pop(0), o) if prefs and stelle(prefs[0], o) is not None else None
                     if i is None: ok = [k for k, x in enumerate(o) if x not in VERBOTEN]; i = rnd.choice(ok) if ok else 0
                     await pg.evaluate(f"document.querySelectorAll('#wahl button')[{i}]?.click()"); seit = None
             elif st['w']:
