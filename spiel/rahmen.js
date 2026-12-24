@@ -259,10 +259,12 @@ const Rahmen = (() => {
   function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel); }
   // PROBE hinter, lynnhandy: erst nach einem gefundenen Ende bzw. nach dem Lynn-Ende
   const fk = bw.querySelector('#z-menue [data-t="Fenster"]'), hk = bw.querySelector('#z-menue [data-t="Hinter"]'), lk = bw.querySelector('#z-menue [data-t="Lynn"]');
+  const nurZeit = () => !Probe.an('fenster') && Probe.an('zugleich') && !!S().spur, nurAlle = () => !Probe.an('hinter') && !nurZeit() && !(Probe.an('fenster') && Probe.an('zugleich')) && Probe.an('alle');
   function probeKnoepfe() {
-    hk.style.display = Probe.an('hinter') && S().enden.length ? '' : 'none'; hk.querySelector('.mt').textContent = T('menue_hinter', 'Hinter der Geschichte');
+    // „Zur selben Zeit“ und „Der Freitag von allen“ liegen sonst auf den Seiten „Was du verpasst hast“ und „Hinter der Geschichte“; ohne die Seiten stehen sie selbst im Menü
+    hk.style.display = (Probe.an('hinter') || nurAlle()) && S().enden.length ? '' : 'none'; hk.querySelector('.mt').textContent = Probe.an('hinter') ? T('menue_hinter', 'Hinter der Geschichte') : 'Der Freitag von allen';
     lk.style.display = Handys.punkt(S()) ? '' : 'none'; lk.querySelector('.mt').textContent = Handys.mehr() ? T('menue_handys', 'Andere Handys') : T('menue_lynn', 'Lynns Handy');
-    fk.style.display = Probe.an('fenster') && S().enden.length ? '' : 'none'; fk.querySelector('.mt').textContent = T('menue_fenster', 'Was du verpasst hast');
+    fk.style.display = (Probe.an('fenster') || nurZeit()) && S().enden.length ? '' : 'none'; fk.querySelector('.mt').textContent = Probe.an('fenster') ? T('menue_fenster', 'Was du verpasst hast') : 'Zur selben Zeit';
     bw.classList.toggle('pr-voll', [hk, lk, fk].some(k => k.style.display === ''));
   }
   async function zumMenue(leise) {
@@ -531,7 +533,7 @@ const Rahmen = (() => {
   function zugleichZeigen(vor) {   // PROBE zugleich: vom Haus aus, in der Vorführung mit einem Beispiel
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const z = $('s-zugleich'); Fenster.schliessen(); zeige('s-zugleich'); Zugleich.oeffnen(z, vor ? Zugleich.BEISPIEL : S().spur);
     const za = z.querySelector('.zg-alle'); za.style.display = Probe.an('alle') ? '' : 'none'; za.onclick = ev => { ev.stopPropagation(); alleZeigen(false, () => zugleichZeigen(vor)); };
-    z.querySelectorAll('.zg-zurueck').forEach(b => { b.onclick = ev => { ev.stopPropagation(); Zugleich.schliessen(); vor ? zurueckInsMenue(ev) : fensterZeigen(); }; });
+    z.querySelectorAll('.zg-zurueck').forEach(b => { b.onclick = ev => { ev.stopPropagation(); Zugleich.schliessen(); vor || nurZeit() ? zurueckInsMenue(ev) : fensterZeigen(); }; });
   }
   function alleZeigen(vor, woher) {   // PROBE alle: der Abend eines ganzen Kurses; zurück geht es dahin, wo man herkam
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const a = $('s-alle'); Zugleich.schliessen(); zeige('s-alle'); Alle.oeffnen(a, vor ? Zugleich.BEISPIEL : S().spur, vor);
@@ -543,8 +545,8 @@ const Rahmen = (() => {
     if (laeuft) return; laeuft = true; Fenster.schliessen(); const dk = bw.querySelector('.zdeckel'); dk.style.opacity = '1';
     plan(() => { weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); dk.style.opacity = ''; api.abHier(stand); }, 700);
   }
-  fk.addEventListener('click', ev => { ev.stopPropagation(); fensterZeigen(); });
-  hk.addEventListener('click', ev => { ev.stopPropagation(); hinterZeigen(); });
+  fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
+  hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
   const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);

@@ -637,3 +637,21 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #z-s-alle .al-knoepfe{display:flex;gap:22px;margin-top:30px}#z-s-alle .al-knoepfe .knopf{white-space:nowrap;font-size:36px}#z-s-hinter .hi-alle{margin-top:16px}
 #z-s-alle .al-ein small{grid-column:1/-1;margin-top:46px;font-size:30px;color:#93a0bd}
 @media (prefers-reduced-motion:reduce){#z-s-alle :is(p,b,div){animation:none!important}#z-s-alle .al-ende :is(p,div){opacity:1}}
+/* PROBE tanzen: ein Punkt, auf den im Takt Ringe zulaufen; das Licht wird mit jedem Treffer kräftiger (nie weiß, höchstens drei pro zwei Sekunden) */
+#tanzen{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;--farbe:#ff3fa4;--kraft:0}
+#tanzen.an{opacity:1;visibility:visible;transition:opacity .5s}
+#tanzen .tz-licht{position:absolute;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));opacity:0;background:radial-gradient(75% 90% at 50% 108%,var(--farbe),transparent 72%),linear-gradient(90deg,var(--farbe),transparent 22%,transparent 78%,var(--farbe))}
+#tanzen .tz-licht.an{animation:tzlicht .62s ease-out}
+@keyframes tzlicht{0%{opacity:calc(.22 + var(--kraft)*.42)}100%{opacity:0}}
+#tanzen .tz-ziel{position:absolute;left:82%;bottom:150px;width:140px;height:140px;margin-left:-70px}   /* rechts am Daumen, nicht vor Mia */
+#tanzen .tz-ziel>i{position:absolute;inset:0;border-radius:50%;border:7px solid rgba(255,255,255,.9);background:rgba(8,6,20,.45);box-shadow:0 0 34px rgba(0,0,0,.6),inset 0 0 22px rgba(255,255,255,.12)}
+#tanzen .tz-ziel>b{position:absolute;inset:38px;border-radius:50%;background:#fff;opacity:.9}
+#tanzen .tz-ring{position:absolute;inset:0;border-radius:50%;border:8px solid #fff;opacity:0;box-shadow:0 0 22px rgba(0,0,0,.35)}
+#tanzen .gut>i{animation:tzgut .42s cubic-bezier(.2,1.5,.4,1)}#tanzen .gut>b{animation:tzkern .42s ease-out}
+#tanzen .daneben>i{animation:tzdaneben .34s ease}#tanzen .daneben>b{opacity:.35}
+@keyframes tzgut{0%{transform:scale(1.34);border-color:var(--farbe);box-shadow:0 0 90px 24px var(--farbe)}}
+@keyframes tzkern{0%{transform:scale(2.5);background:var(--farbe)}}
+@keyframes tzdaneben{25%{transform:translateX(-13px) rotate(-5deg)}60%{transform:translateX(9px) rotate(3deg)}}
+#tanzen p{position:absolute;left:62%;width:40%;bottom:42px;margin:0;text-align:center;font:700 44px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);transition:opacity .5s}
+#tanzen p.weg{opacity:0}
+.l-ohneblitz #tanzen .tz-licht{display:none}

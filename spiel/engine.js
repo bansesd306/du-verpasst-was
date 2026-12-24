@@ -159,8 +159,10 @@ const Spiel = (() => {
   // PROBE woanders: zählt, wie oft man mitten im Spiel etwas anderes aufmacht (oder das Handy weglegt). Hochkant zählt nicht.
   // V.woanders wird mit dem Zwischenstand gesichert. Zweimal sagt das Spiel etwas dazu, nie in den stillen Szenen.
   let szeneJetzt = '', wegSeit = 0; const WEG_STILL = /^(PROLOG|SEMINAR|MONOLOG|BAD|BALKON|BW_|GM_|MONTAG|TWIST|ENDE|EPILOG)/;
+  let tabTakt = 0; const tabName = document.title;   // solange man weg ist, zählt oben im Tab die Zahl hoch wie bei neuen Nachrichten: „(3) Du verpasst was.“
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { wegSeit = szeneJetzt && !$('#zimmer').classList.contains('an') ? Date.now() : 0; return; }
+    clearInterval(tabTakt); if (document.title !== tabName) document.title = tabName;
+    if (document.hidden) { wegSeit = szeneJetzt && !$('#zimmer').classList.contains('an') ? Date.now() : 0; if (wegSeit && Probe.an('woanders')) { let n = 0; tabTakt = setInterval(() => { document.title = `(${++n}) ${tabName}`; if (n >= 9) clearInterval(tabTakt); }, 15000); } return; }
     const lang = wegSeit ? Date.now() - wegSeit : 0; wegSeit = 0; if (lang < 2500 || !Probe.an('woanders')) return;
     V.woanders = (V.woanders || 0) + 1; if (V.woanders > 2 || WEG_STILL.test(szeneJetzt)) return;
     const t = V.woanders === 1 ? TEXTE.weg_1 || 'Und? Was verpasst?' : TEXTE.weg_2 || 'Schon wieder.'; setTimeout(() => { if (!document.hidden) toast(t); }, 700);
@@ -236,6 +238,7 @@ const Spiel = (() => {
     }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
+    if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
     if (tippWarter) tippWarter();
@@ -1033,11 +1036,15 @@ const Spiel = (() => {
       await zeigeBild(DK[0], 'schnitt');
       kamera.style.transition = 'transform .65s ease'; kamera.style.transform = 'scale(1.02)';
       let f = 1;
+      if (V.mittanzen && Probe.an('tanzen') && !spul.an) { const s = []; for (let t = 29.9; t < MIA_BEATS[0] - .35; t += .675) s.push(t);   // PROBE tanzen
+        Tanz.start(s, MIA_BEATS[0] - .3, gut => { if (g !== gen) return; zeigeBild(DK[++f % DK.length], 'schnitt'); const x = (f % 2 ? 1 : -1) * (gut ? 1.1 : 2.4);
+          kamera.style.transition = 'none'; kamera.style.transform = `scale(${(1.07 + Tanz.treffer * .012 + (gut ? .035 : 0)).toFixed(3)}) translateX(${x}%) rotate(${(x * (gut ? .5 : 1.1)).toFixed(2)}deg)`; void kamera.offsetWidth;
+          kamera.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; kamera.style.transform = `scale(${(1.05 + Tanz.treffer * .012).toFixed(3)}) translateX(${x * .4}%)`; }); }
       for (let t = 29.9; t < MIA_BEATS[0] - .35; t += .675) {
         if (Ton.miaPos() >= 0 && Ton.miaPos() > t + .25) continue;
         while (Ton.miaPos() >= 0 && Ton.miaPos() < t - .02) { await new Promise(r => setTimeout(r, 12)); pruef(g); }
         if (Ton.miaPos() < 0) break;
-        pruef(g);
+        pruef(g); if (Tanz.eben()) continue;
         const fortschritt = Math.max(0, Math.min(1, (t - 29.2) / (MIA_BEATS[0] - 29.2)));
         await zeigeBild(DK[f % DK.length], 'weich');
         kamera.style.transition = 'transform .62s ease';

@@ -89,6 +89,9 @@ buehne = f'''<div id="rahmen"><div id="buehne">
 </div></div>
 '''
 
+# Manche Ideen zeigen sich nur mit einer anderen zusammen: beim festen Einbauen darauf hinweisen
+for k, mit in (('handyzeit', 'uhrzeit'), ('abhier', 'fenster')):
+    if PROBE_FEST is not None and k in PROBE_FEST.split(',') and mit not in PROBE_FEST.split(','): print(f'ACHTUNG: „{k}“ ist ohne „{mit}“ nicht zu sehen')
 # PROBE linkbild (ohne Schalter): Vorschau beim Teilen und Symbol im Browser-Tab
 LINKBILD = '' if PROBE_FEST is not None and 'linkbild' not in PROBE_FEST.split(',') else f'''<link rel="icon" href="app/icon-192.png">
 <!-- PROBE linkbild: was WhatsApp und andere beim Teilen des Links zeigen (Bild: proc/v104_linkbild.py) -->
@@ -162,6 +165,7 @@ html = f'''<!DOCTYPE html>
 {r('sprachi.js')}
 {r('band.js')}
 {r('selbst.js')}
+{r('tanzen.js')}
 {r('licht.js')}
 {r('hinein.js')}
 {r('handys.js')}

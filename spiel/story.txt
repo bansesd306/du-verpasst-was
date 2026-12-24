@@ -6601,6 +6601,29 @@ Egal.
 @ende
 @zum_menue
 
+== PROBE_TANZEN
+@uhr Fr 22:35
+@party an
+@bild N32b
+Mia!: „TIM! DAS IST MEIN LIED!“
+@musik aus
+@warte .4
+@musik mia 3
+@bild MM01 ruck
+@warte 2.2
+@musik mia dumpf
+@schwarz langsam
+@warte 1.5
+@setze mittanzen
+Ich tanze. Schlecht. Egal.
+@montage
+@musik mia leise langsam
+@schwarz
+@warte 1.5
+@musik aus
+@party aus
+@zum_menue
+
 == PROBE_REAKTION
 @uhr Sa 11:20
 @bild K10P
