@@ -110,6 +110,8 @@
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
     band: () => Rahmen.bandVor(),
+    serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
+    akku: () => Spiel._debug.neustart('PROBE_AKKU', null, true),
     licht: () => Spiel._debug.neustart('PROBE_LICHT', null, true),
     selbst: () => Spiel._debug.neustart('PROBE_SELBST', null, true),
     ganzda: () => Spiel._debug.neustart('PROBE_GANZDA', null, true),
@@ -151,7 +153,7 @@
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function () { if (!rund || !rund.schau) return insMenue.call(Rahmen); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZEHN = 'breit uhrwerk hinein selbst zerfall band zugleich spuren sprachi jonashandy'.split(' ');
+  const ZEHN = 'breit uhrwerk hinein selbst zerfall band zugleich spuren akku jonashandy'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? ZEHN.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

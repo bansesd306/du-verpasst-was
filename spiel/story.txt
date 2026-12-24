@@ -3256,6 +3256,10 @@ Ich schlafe nicht. Ich warte.
 @bild N02D langsam
 @ton decke1
 @warte 2.2
+# PROBE akku: Inhaltsvorschlag 24.12., Entwurf von Claude. Löst „Akku geht so.“ (AUFBRUCH) ein: Wer bei Lynn geblieben ist, hat nicht gemerkt, dass das Handy aus war
+@wenn probe_akku && typ=="gluecklich"
+  @rufe AKKU_LEER
+@ende
 @handy gruppe
 @foto N32c Mia
 @warte 1.2
@@ -3293,6 +3297,31 @@ Ich bin auf keinem Foto. !3
 @ende
 ? „Weiterscrollen.“ -> NP_SCROLL +handy
 ? „Handy weglegen.“ -> NP_WEG
+
+# PROBE akku (Entwurf)
+== AKKU_LEER
+@handy leer
+~ Leer.
+… !1.5
+~ Seit wann?
+… !2.4
+~ Keine Ahnung.
+… !2.4
+~ Hat keiner gemerkt. Ich auch nicht.
+… !2.6
+@leer
+@handy laden
+@warte .8
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Foto
+@warte .3
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
+@warte .3
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 📷 Foto
+@warte 1.2
+~ Und dann kommt alles auf einmal.
+… !2
+@leer
+@zurueck
 
 == NP_SCROLL
 # V8.8 (A5/J1-12): dazwischen Tims Feier (Tim filmt, Mias Selfies)
@@ -4365,6 +4394,10 @@ Ich krieg das hin.
 @warte 2.2
 @handy zu
 @warte 1.5
+# PROBE serie: Inhaltsvorschlag 24.12., Entwurf von Claude. Greift „bist du immer noch jede nacht in dem game drin“ (Donnerstag) wieder auf (Storycheck M8)
+@wenn probe_serie
+  @rufe SERIE
+@ende
 # V8.8 (L, Philip 17:42): Lena, locker
 @warte 1
 @ton bzzz
@@ -4417,6 +4450,60 @@ Ich krieg das hin.
 ?? „fickt euch einfach“ -> SN_FICK wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
 ? „Aufmachen.“ -> SN_AUF +handy
 ? „Gruppe stummschalten.“ -> SN_STUMM
+
+# PROBE serie (Entwurf): Das Spiel ist erfunden. „das ist 2 monate her“ (Jonas) = 60 Tage
+== SERIE
+@ton bzzz
+@warte .9
+~ Na endlich.
+@handy sperr
+@benachrichtigung Nebelreich | 🔥 60 Tage in Folge | Deine Serie endet in 1 Std. 19 Min.
+… !2
+~ Das Spiel.
+… !1.5
+~ Ich zock ja gar nicht mehr.
+… !1.4
+~ Ich log mich nur ein.
+? „Nur kurz einloggen.“ -> SERIE_REIN +handy
+? „Reißen lassen.“ -> SERIE_RISS
+
+== SERIE_REIN
+@handy bonus
+@warte 1
+@handy bonusauf
+@warte 1.2
+~ Fünfzig Münzen.
+… !1.5
+~ Keine Ahnung, wofür die sind.
+… !2
+~ Einundsechzig Tage. So lang hab ich noch nie was durchgezogen.
+… !2
+@leer
+@handy zu
+@uhr +4
+@warte 1.5
+@zurueck
+
+== SERIE_RISS
+@setze serieRiss = 1
+~ Sechzig Tage.
+… !1.8
+~ Einfach so.
+… !2
+@leer
+@handy zu
+@warte 1.5
+@zurueck
+
+== SERIE_NACHT
+@benachrichtigung Nebelreich | 💔 Serie gerissen | 60 Tage wiederherstellen für 2,99 €
+… !2
+~ Zwei Euro neunundneunzig.
+… !1.6
+~ So viel waren die also wert.
+… !2
+@leer
+@zurueck
 
 # gesendet: keiner antwortet, Stille, er schaltet selbst stumm
 == SN_FICK
@@ -4488,6 +4575,9 @@ Ich krieg das hin.
   @bild N02D
   @warte 1
   @handy sperr
+  @wenn serieRiss
+    @rufe SERIE_NACHT
+  @ende
   Wecker auf 6:30.
   @handy zu
   … !3
@@ -4515,6 +4605,10 @@ Ich krieg das hin.
 @warte 1
 @handy sperr
 @ton display_klick
+# PROBE serie
+@wenn serieRiss
+  @rufe SERIE_NACHT
+@ende
 # Philip 29.11.: nur ein Wecker (6:30), den er morgens zweimal auf Schlummern stellt
 Wecker auf 6:30.
 …
@@ -5675,6 +5769,7 @@ Mia: „Klar.“ !1.5
 @entwurf hast du heut schon was gegessen
 @tippe so wie die letzten 2 male? 😂
 @warte 1.2
+@handy selbst
 @entwurf ich mach mir sorgen um dich
 @warte .8
 ~ So reden wir nicht.
@@ -5715,6 +5810,7 @@ Mia: „Klar.“ !1.5
   ~ Oben brennt Licht.
   … !2
   @leer
+  @handy selbst
   @entwurf bin unten. mach auf 🍕
   @warte 1
   @handy zu
@@ -5740,6 +5836,7 @@ Mia: „Klar.“ !1.5
   @schreibt Anwalt 1.6
   @nachricht Anwalt: lern grad
   @warte 1.6
+  @handy selbst
   @entwurf bin unten. mach auf 🍕
   @warte .8
   @tippe ok 😔 dann montag
@@ -6466,6 +6563,42 @@ Und mittendrin alle anderen.
 == PROBE_LICHT2
 @bild K10P langsam
 Und am Schreibtisch wieder die Lampe.
+@zum_menue
+
+== PROBE_AKKU
+@uhr Sa 02:20
+@gruppe Lenas Geburtstag 🎂 | Jonas, Lena, Tim, Lynn, Ben, Sophie, Max, Leo, Mia
+@raum nacht
+@bild N02D
+@warte 1.5
+@rufe AKKU_LEER
+@handy gruppe
+@foto N32c Mia
+@warte 1
+@foto N32d Lena
+@warte 1.6
+Ich bin auf keinem Foto. !3
+… !2
+Egal.
+… !2
+@zum_menue
+
+== PROBE_SERIE
+@uhr So 22:41
+@raum nacht
+@bild K10P
+@warte 1.4
+@rufe SERIE
+@wenn serieRiss
+  @schwarz
+  @warte 1
+  @uhr Mo 01:12
+  @bild N02D langsam
+  @warte 1
+  @handy sperr
+  @rufe SERIE_NACHT
+  @handy zu
+@ende
 @zum_menue
 
 == PROBE_REAKTION

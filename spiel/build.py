@@ -145,6 +145,7 @@ html = f'''<!DOCTYPE html>
 {r('vorspann.js')}
 </script>
 <script>
+{r('serie.js')}
 {r('phone.js')}
 </script>
 <script>

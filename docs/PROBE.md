@@ -58,6 +58,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
 | selbst | `@handy selbst` vor `@tippe`/`@entwurf`: die nächste Nachricht tippt der Spieler selbst (K1 Absage an Jonas, M4B alle Entwürfe an Lynn, dreimal „lern grad“). Ohne Tippen schreibt es sich nach 5 s von allein | selbst.js, phone.js `tippeUndSende`/`entwurf`, engine.js `aufTippen` |
 | licht | Rand von Textkasten und Antworten in den Farben des Bildes (drei Farben aus dem unteren Bildteil, `--licht1…3`) | licht.js, engine.js `zeigeBild`, probe.css |
+| akku | Nacht nach „Gar nicht gemerkt“: Handy ist leer (`@handy leer`, `@handy laden`), löst „Akku geht so.“ ein | story.txt `AKKU_LEER` in `NACHT_PARTY`, phone.js `leer`/`aufladen`, engine.js `akku()` |
+| serie | Sonntag 22:41: das Handyspiel vom Donnerstag meldet sich (`@handy bonus`, `@handy bonusauf`), Nachspiel nachts, wenn man die Serie reißen lässt (`serieRiss`) | serie.js, story.txt `SERIE…` in `SONNTAGNACHT` und `SN_BETT` |
 | jonashandy | Epilog „Jonas’ Handy“: gesendet wird wörtlich, was man im Spiel bekommt, dazu gelöschte Entwürfe. Frei nach dem Ende „Leiser“. `S.jonaslag` = Sonntag bis 22:31 liegen gelassen (eigene Fassung) | story.txt `EPILOG_JONAS`, handys.js, phone.js `BESITZER.Jonas` |
 | miahandy | Epilog „Mias Handy“, frei, sobald man `TANZ` gesehen hat | story.txt `EPILOG_MIA`, sonst wie lenahandy |
 | `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |

@@ -38,6 +38,7 @@ const Spiel = (() => {
   function uhrText(m = V.uhr) { m = ((Math.round(m) % 1440) + 1440) % 1440; return zwei(Math.floor(m / 60)) + ':' + zwei(m % 60); }
   // V9.1 (Patrick 26.11., A16): Akku – Freitagabend 34 % beim Losgehen, nachts immer leerer, morgens (nach dem Laden) fast voll, über den Tag weniger
   function akku(m = V.uhr) { m = m || 0; const d = Math.floor(m / 1440), t = m % 1440; let p;
+    if (V.akkuAb !== undefined && d === 1 && t < 540) return Math.max(2, Math.min(98, 2 + Math.round((m - V.akkuAb) / 3)));   // PROBE akku: war leer, hängt seitdem am Kabel
     if (d === 0 || (d === 1 && t < 540)) p = 41 - (m - 1204) / 17; else if (d >= 3 && t >= 360) p = 100 - Math.max(0, t - 400) / 14;   // W10 (Patrick 28.11.): Sonntagnacht am Ladekabel → Mo 06:40 voll, danach sinkt er
     else if (t >= 540) p = 98 - (t - 540) / 14; else p = 98 - (t + 900) / 14;
     return Math.max(3, Math.min(100, Math.round(p))); }
@@ -1393,6 +1394,10 @@ const Spiel = (() => {
       case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
       case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
         if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
+      case 'bonus': zeigeTextbox(false); await Handy.bonus(1440 - V.uhr % 1440); break;   // PROBE serie
+      case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
+      case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku
+      case 'laden': V.akkuAb = V.uhr; zeigeTextbox(false); await Handy.aufladen(); break;
       case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
