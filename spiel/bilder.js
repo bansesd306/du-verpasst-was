@@ -52,6 +52,7 @@ const BILDER = {
   B07: { datei: "img/B07.webp", text: "Lenas Story: Selfie mit Konfetti, Lynn klein hinten", stimmung: "foto" },
   N27:  { datei: "img/N27.webp", text: "Handyfoto Gruppe auf dem Sofa, Lynn als Letzte, daneben ein Platz frei (V8)", stimmung: "foto", story: "ganz" },
   N28: { datei: "img/N28.webp", text: "Handyfoto: Tims Wohnzimmer voller Leute", stimmung: "foto" },
+  N28j: { datei: "img/N28j.webp", text: "Altes Handyfoto: Sofa, hinten an der Tür steht er (PROBE erinnerung)", stimmung: "foto" },
   N29:  { datei: "img/N29.webp", text: "Lynns Story: zwei Becher auf dem Balkongeländer, Lichterkette (V8)", stimmung: "balkon" },
   APS: { datei: "img/APS.webp", text: "Afterparty-Story bei Tim", stimmung: "foto" },
 

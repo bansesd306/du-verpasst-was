@@ -1746,7 +1746,24 @@ Jonas: „Der ist so dicht, der kann nix dafür.“
   @musik lied
   … !3
   @bild N32dC gesicht
+  # PROBE zuspaet: Inhaltsvorschlag 24.12., Entwurf von Claude
+  @wenn probe_zuspaet
+    @wahlzeit 5 LIED_VORBEI
+    ? „Mitsingen.“ -> LIED_SINGEN
+    ? „Filmen.“ -> LIED_FILMEN +handy
+  @ende
+  == LIED_SINGEN
   Ich singe mit.
+  -> LIED_WEITER
+  == LIED_FILMEN
+  Ich filme. Elf Sekunden.
+  … !1.5
+  Auf dem Video singen alle. Außer mir.
+  -> LIED_WEITER
+  == LIED_VORBEI
+  @warte .6
+  Bis ich einsetze, klatschen alle.
+  == LIED_WEITER
   # V9.0: Mama kommt nur noch einmal, vor dem Haus (W4); hier nur, falls sie noch nicht kam
   @wenn !mama
     @setze mama
@@ -3461,6 +3478,10 @@ Ich bin auf keinem Foto. !3
 @nachricht Jonas: LEGENDÄR 😭😭
 @nachricht Ben: tim wir haben alles
 @tipp
+# PROBE keiner: Inhaltsvorschlag 24.12., Entwurf von Claude
+@wenn probe_keiner
+  @rufe KEINER
+@ende
 @wenn typ=="zuhause"
   # Patrick 26.11. (D3, sein Text): wer gut gelernt hat, ist nicht neidisch
   @wenn lernstand>=LERN_HOCH
@@ -3986,6 +4007,10 @@ Ich leg das Handy weg. Zwei Tage noch.
 @ton ausatmen
 … !3
 ~ Ruhe.
+# PROBE erinnerung: Inhaltsvorschlag 24.12., Entwurf von Claude
+@wenn probe_erinnerung && typ=="zuhause"
+  @rufe ERINNERUNG
+@ende
 # V9.1 (E1): nur über den Handy-Knopf zu sehen
 @handy meldung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
 @leer
@@ -4247,6 +4272,15 @@ Ich krieg das hin.
 @loop uhr an
 @warte 1.2
 @bild K10P sehrlangsam
+# PROBE nudeln: Inhaltsvorschlag 24.12., Entwurf von Claude
+@wenn probe_nudeln && sophieGefragt
+  @uhr laufen So 19:10
+  @warte 1.5
+  @loop uhr aus
+  @rufe NUDELN
+  @bild K10P langsam
+  @loop uhr an
+@ende
 @uhr laufen So 22:31
 @warte 2.5
 @loop uhr aus
@@ -5286,6 +5320,156 @@ Lynn: „Und?“ !2.5
 @warte 2.5
 @zum_menue
 
+# =====================================================================
+#   PROBE: Inhaltsvorschläge vom 24.12. (Entwürfe von Claude, jeder mit eigenem Schalter)
+# =====================================================================
+== KEINER
+@nachricht Mia: es gab TORTE??
+@nachricht Lena: hat das lied jemand gefilmt? hab nur geheult
+@warte .8
+@nachricht Ben: war da kurz draußen
+@nachricht Tim: was war nach 1
+@nachricht Jonas: du. auf dem sofa
+@warte .8
+@tipp
+~ Alle waren da.
+… !1.5
+~ Und keiner war überall.
+… !1.5
+@zurueck
+
+== ERINNERUNG
+@leer
+@warte 1.6
+@ton bzzz
+@warte .8
+@handy sperr
+@benachrichtigung Galerie | Rückblick | Heute vor einem Jahr ✨
+@warte 1.8
+~ Wenn keiner was postet, nimmt es halt was Altes.
+@handy story Rückblick N28j | | Heute vor einem Jahr
+@warte 3
+~ Der hinten an der Tür bin ich.
+… !1.5
+~ Sieht aus wie der beste Abend meines Lebens.
+… !2
+~ Ich wollte um elf nach Hause.
+… !1.5
+@handy zu
+@zurueck
+
+== NUDELN
+@ton klopfen
+@warte 1
+Sophie: „Lebst du noch?“
+Ich: „Ja.“
+Sophie: „Es gibt Nudeln. Ich hab zu viele gemacht.“
+? „Ich komm.“ -> NUDELN_JA
+? „Gleich.“ -> NUDELN_GLEICH
+
+== NUDELN_GLEICH
+Sophie: „Aha.“
+@leer
+@ton schritte_holz leise
+@warte 2.5
+@uhr So 21:40
+Um zwanzig vor zehn steht ein Teller vor meiner Tür.
+… !1
+Kalt. Mit einem zweiten Teller drauf.
+@leer
+@warte 1
+@zurueck
+
+== NUDELN_JA
+@leer
+@schwarz langsam
+@ton tuer_auf
+@warte 1.4
+@ton geschirr leise
+@warte 1.6
+Sophie sitzt schon. Zwei Teller.
+… !1
+Sophie: „Du hast Freitag gefehlt.“
+Ich: „Ich weiß. Ich hab die Fotos gesehen.“
+Sophie: „Nee. Hier.“
+… !1.5
+Sophie: „Ich komm nachts heim und hab so viel zu erzählen. Und bei dir ist das Licht aus.“
+… !2
+Ich: „Dann erzähl jetzt.“
+@leer
+@warte 2.5
+@uhr So 20:30
+Mein Handy liegt drüben.
+@leer
+@warte 1.2
+@zurueck
+
+# Sechs Wochen nach der Prüfung (Start über eine Nachricht im Hauptmenü, sobald man ein Ende gefunden hat)
+== ERGEBNIS
+@stille
+@setze handyweit = 1
+@setze datum = "Mo., 25. Februar"
+@uhr Mo 11:58
+@schwarz
+@warte 1.5
+Sechs Wochen später. !1
+@leer
+@raum tag
+@bild TAG1 langsam
+@warte 2
+@ton bzzz
+@effekt handylicht kurz
+@warte 1.8
+@handy sperr
+@benachrichtigung Outlook | Prüfungsamt | Ihr Ergebnis liegt vor.
+@warte 1.6
+@ton bzzz
+@benachrichtigung WhatsApp | Jonas | ES IST DA
+@warte .9
+@ton bzzz
+@benachrichtigung WhatsApp | Jonas | und????
+@warte .8
+? „Nachschauen.“ -> ERGEBNIS_SCHAUEN
+? „Noch nicht.“ -> ERGEBNIS_NICHT
+
+== ERGEBNIS_SCHAUEN
+@handy zu
+Anmelden. Passwort.
+… !1.5
+Falsches Passwort.
+… !1
+Noch mal.
+@leer
+@warte 2.5
+„Das Portal ist überlastet. Versuchen Sie es später noch einmal.“
+… !1.5
+~ Alle schauen gerade.
+-> ERGEBNIS_ENDE
+
+== ERGEBNIS_NICHT
+@handy zu
+Ich dreh das Handy um.
+… !2
+~ Es steht ja schon fest.
+… !2
+~ Es läuft mir nicht weg.
+-> ERGEBNIS_ENDE
+
+== ERGEBNIS_ENDE
+@leer
+@warte 2
+@ton bzzz
+@effekt handylicht kurz
+@warte 2
+@schwarz langsam
+@warte 2.5
+Und? Bestanden?
+… !2
+Hättest du wohl gern gewusst, oder?
+@leer
+@warte 1.5
+@zum_menue
+
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
 == PROBE_NAME
 @stille
@@ -5623,4 +5807,97 @@ Mia!: „DAS IST MEIN LIED!“
 ~ Du musst nur kurz schauen. Nur ganz kurz.
 @bild N14 langsam
 Lynn: „Sooo schlimm war es jetzt auch nicht.“
+@zum_menue
+
+== PROBE_KEINER
+@stille
+@raum tag
+@setze typ = "zuhause"
+@uhr Sa 10:40
+@bild SO_ICH langsam
+@handy gruppe
+@nachricht Jonas: leute gestern 😭😭
+@foto TIM_SCHLAEFT Jonas
+@nachricht Ben: tim wir haben alles
+@tipp
+@wenn probe_keiner
+  @rufe KEINER
+@ende
+@handy zu
+@zum_menue
+
+== PROBE_ZULETZT
+@stille
+@uhr 22:20
+@bild K10P langsam
+Drück oben links aufs Handy.
+Und jetzt noch mal.
+Und noch mal.
+@zum_menue
+
+== PROBE_ZUSPAET
+@stille
+@party an
+@setze typ = "party"
+@uhr 22:45
+@bild N32d funken
+@musik lied
+… !3
+@bild N32dC gesicht
+@wenn probe_zuspaet
+  @wahlzeit 5 PZ_VORBEI
+  ? „Mitsingen.“ -> PZ_SINGEN
+  ? „Filmen.“ -> PZ_FILMEN
+@ende
+== PZ_SINGEN
+Ich singe mit.
+-> PZ_ENDE
+== PZ_FILMEN
+Ich filme. Elf Sekunden.
+… !1.5
+Auf dem Video singen alle. Außer mir.
+-> PZ_ENDE
+== PZ_VORBEI
+@warte .6
+Bis ich einsetze, klatschen alle.
+== PZ_ENDE
+@musik lied aus
+@bild N32dP gesicht
+@warte .8
+@ton! kerze
+@bild N32dA gesicht
+@ton johlen
+@warte 2
+@zum_menue
+
+== PROBE_ERINNERUNG
+@stille
+@raum tag
+@loop regen an
+@setze typ = "zuhause"
+@uhr So 12:55
+@bild SO1b langsam
+~ Keiner postet was.
+~ Alle liegen im Bett und bereuen.
+… !2
+~ Ruhe.
+@wenn probe_erinnerung
+  @rufe ERINNERUNG
+@ende
+@zum_menue
+
+== PROBE_NUDELN
+@stille
+@raum tag
+@loop regen an
+@setze typ = "zuhause"
+@uhr So 19:10
+@bild K10P langsam
+…
+@wenn probe_nudeln
+  @rufe NUDELN
+@ende
+@bild SO1d langsam
+@uhr So 22:31
+… Ich krieg das hin.
 @zum_menue

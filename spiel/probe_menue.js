@@ -13,7 +13,7 @@
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
     <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
-    <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}
+    <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
   const halt = e => e.stopPropagation();
@@ -35,7 +35,7 @@
   function zeige(hinweis) {
     panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
     if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
-    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
+    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
   }
   async function schicke() {   // alles, was noch nicht in der Datenbank steht, nacheinander
     if (laeuft) return; laeuft = true; let ok = true;
@@ -56,7 +56,7 @@
   let geholt = false; knopf.addEventListener('click', () => { if (!geholt) { geholt = true; hole(); } else if (Object.values(e).some(x => !x.da)) schicke(); }); zeige('');
   panel.addEventListener('click', ev => { const b = ev.target.closest('.pm-e button'); if (!b) return; const k = b.closest('.pm-z').dataset.k; entscheide(k, (e[k] || {}).w === b.dataset.w ? '' : b.dataset.w); });
   jaKnopf.addEventListener('click', () => {   // nimmt nur, wozu noch nichts entschieden ist
-    const wann = Date.now(), alle = eben || Probe.LISTE.filter(x => x.rat && !(e[x.k] || {}).w).map(x => x.k), w = eben ? '' : 'ja'; eben = eben ? null : alle;
+    const wann = Date.now(), alle = eben || Probe.LISTE.filter(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w).map(x => x.k), w = eben ? '' : 'ja'; eben = eben ? null : alle;
     alle.forEach(k => { e[k] = { w, wann }; }); merke(); zeige('Wird gespeichert …'); schicke();
   });
   let tippt = 0; notiz.addEventListener('input', () => { clearTimeout(tippt); tippt = setTimeout(() => entscheide('notiz', notiz.value.trim()), 900); });
@@ -75,6 +75,12 @@
     regen: () => Spiel._debug.neustart('PROBE_REGEN', null, true),
     vorspann: () => { try { sessionStorage.setItem('dvw-vorspann', 1); } catch (e) { } location.reload(); },
     tiefe: () => Spiel._debug.neustart('PROBE_TIEFE', null, true),
+    keiner: () => Spiel._debug.neustart('PROBE_KEINER', null, true),
+    zuletzt: () => Spiel._debug.neustart('PROBE_ZULETZT', null, true),
+    nudeln: () => Spiel._debug.neustart('PROBE_NUDELN', null, true),
+    ergebnis: () => Spiel._debug.neustart('ERGEBNIS', null, true),
+    zuspaet: () => Spiel._debug.neustart('PROBE_ZUSPAET', null, true),
+    erinnerung: () => Spiel._debug.neustart('PROBE_ERINNERUNG', null, true),
     breit: () => Spiel._debug.neustart('PROBE_BREIT', null, true),
     uhrwerk: () => Spiel._debug.neustart('PROBE_UHRWERK', null, true),
     zerfall: () => Spiel._debug.neustart('PROBE_ZERFALL', null, true),

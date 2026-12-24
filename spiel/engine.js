@@ -41,7 +41,7 @@ const Spiel = (() => {
     if (d === 0 || (d === 1 && t < 540)) p = 41 - (m - 1204) / 17; else if (d >= 3 && t >= 360) p = 100 - Math.max(0, t - 400) / 14;   // W10 (Patrick 28.11.): Sonntagnacht am Ladekabel → Mo 06:40 voll, danach sinkt er
     else if (t >= 540) p = 98 - (t - 540) / 14; else p = 98 - (t + 900) / 14;
     return Math.max(3, Math.min(100, Math.round(p))); }
-  function datumText() { return DATUM[Math.max(0, Math.min(3, Math.floor((V.uhr || 0) / 1440)))]; }
+  function datumText() { return V.datum || DATUM[Math.max(0, Math.min(3, Math.floor((V.uhr || 0) / 1440)))]; }
   let uhrAnim = 0;
   function zeigeUhr() {
     uhrEl.textContent = uhrText();
@@ -260,13 +260,13 @@ const Spiel = (() => {
     // Blicke bei roter Zahl geben nie einen Punkt (Elhai 2016: problematische, nicht häufige Nutzung).
     if (unruhe) { blick.leer++; if (blick.leer % 2 === 0 && blick.leer <= 6) V.punkte = (V.punkte || 0) + 1; }
     blickSeit = Date.now(); Ton.spiele('display_klick'); halt(true);   // V8.8 (G29): während des Blicks läuft nichts weiter
-    haendeTausch('sperr'); Handy.sperr(); Handy.sperrUngelesen();
+    haendeTausch('sperr'); Handy.sperr(); Handy.sperrUngelesen(); Handy.zuletzt(Probe.an('zuletzt') && blickEnde !== null ? Math.max(0, V.uhr - blickEnde) : null);   // PROBE zuletzt
     if (aktBild && aktBild.stimmung === 'pruefung' && aktBild.code !== 'N25V') Handy.aus();   // Prüfung: Handy ist aus (V8.8 G39: im Flur noch an)
   }
   // V9.3 (Patrick 27.11., Frage 29): Zeit verschwindet am Handy – jeder Blick +2 Min., wer lange drauf bleibt, verliert mehr (+1 je 20 s)
-  let blickSeit = 0, blickPlus = 0;
+  let blickSeit = 0, blickPlus = 0, blickEnde = null;   // blickEnde: Spielzeit, zu der das Handy zuletzt offen war
   function blickZeit() { const sek = (Date.now() - blickSeit) / 1000; const n = 2 + Math.min(8, Math.floor(Math.max(0, sek - 10) / 20)); V.uhr += n; blickPlus += n; zeigeUhr(); }
-  function blickZu(still) { if (!blick.offen) return; blick.offen = false; blickZeit(); Handy.meldungenGelesen(); if (rueckPos < 0) halt(false); Handy.lesenZu(); Handy.zu(); haendeTausch('zu'); if (!still) Ton.spiele('display_klick', { vol: .5 }); }
+  function blickZu(still) { if (!blick.offen) return; blick.offen = false; Handy.zuletzt(null); blickZeit(); blickEnde = V.uhr; Handy.meldungenGelesen(); if (rueckPos < 0) halt(false); Handy.lesenZu(); Handy.zu(); haendeTausch('zu'); if (!still) Ton.spiele('display_klick', { vol: .5 }); }
   ['pointerdown', 'pointerup', 'touchend', 'mousedown'].forEach(t => blickKnopf.addEventListener(t, e => e.stopPropagation()));
   blickKnopf.addEventListener('click', e => { e.stopPropagation(); if (blick.offen) blickZu(); else if (blickMoeglich()) blickAuf(); });
   // Solange man selbst nachschaut: Tippen aufs Handy blättert zu den Chats, Tippen daneben legt es weg (die Story läuft nicht weiter)
@@ -420,9 +420,11 @@ const Spiel = (() => {
   const KLAPPMUND = null;   // ⚑7: bei wem der Mund in Sprechpausen zugeht; null = bei allen (Philip 29.11.: Jonas und allgemein)
 
   // ---------------- Wahl ----------------
+  let wahlFrist = null;   // PROBE zuspaet: { sek, ziel } – so lange steht die nächste Wahl da
   function knoepfe(liste) {
-    wahlEl.innerHTML = ''; const g = gen;
+    wahlEl.innerHTML = ''; const g = gen, frist = !schnell && wahlFrist; wahlFrist = null; wahlEl.classList.remove('vergeht');
     return new Promise(res => {
+      if (frist) { wahlEl.style.setProperty('--frist', frist.sek + 's'); wahlEl.classList.add('vergeht'); let vorbei = false; spielWarte(frist.sek * 1000).then(() => { if (vorbei || g !== gen || !wahlEl.firstChild) return; Bewegung.zerfall([...wahlEl.children], null, true); wahlEl.innerHTML = ''; r1({ label: '(gezögert)', ziel: frist.ziel }); }); const r1 = o => { vorbei = true; wahlEl.classList.remove('vergeht'); r0(o); }, r0 = res; res = r1; }
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
@@ -1271,6 +1273,7 @@ const Spiel = (() => {
       case 'fenster_aus': await fensterAus(zeit(a)); break;
       case 'grossuhr': { const g = $('#grossuhr'); if (a === 'aus') g.classList.remove('an'); else { V.uhr = zeit(a); g.textContent = uhrText(); g.classList.add('an'); Ton.spiele('klick'); } break; }
       case 'leer': zeigeTextbox(false); break;  // V8.7: Textbox ausblenden (stille Momente ohne Text)
+      case 'wahlzeit': { const [sek, ziel] = a.split(/\s+/); wahlFrist = { sek: +sek, ziel }; break; }   // PROBE zuspaet
       case 'warte': { let w = +a || 1; if (storyMin) { w = Math.max(w, storyMin); storyMin = 0; } await warte(w); break; }
       case 'analoguhr': await analoguhr(a); break;
       case 'film': await film(a); break;
@@ -1314,7 +1317,7 @@ const Spiel = (() => {
       case 'vibrieren': { const n = +a || 4; let d = .7; for (let i = 0; i < n; i++) { bzzz(); if (aktBild && (aktBild.handy || aktBild.fernLicht) && !Handy.offen) effekt('handylicht', 'kurz');   /* V8.9: Leuchten nur, wenn das Handy im Bild liegt */ kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); await warte(d); d *= .7; } break; }
       case 'zettel_aus': break;
       // ---- Handy ----
-      case 'handy': if (teile[0] !== 'story') { letzteStory = ''; storyMin = 0; } await handyBefehl(teile, a); break;
+      case 'handy': if (teile[0] !== 'story') { letzteStory = ''; storyMin = 0; } await handyBefehl(teile, a); blickEnde = V.uhr; break;
       case 'benachrichtigung': { const [app, t, x, z] = a.split('|').map(s => s.trim()); Handy.benachrichtigung(app, t, x, z); await warte(.35); break; }
       case 'wohlbefinden': Handy.benachrichtigung('Wohlbefinden', 'Digitales Wohlbefinden', a); bzzz({ leise: true }); await warte(.4); break;
       case 'nachricht': case 'nachricht!': { const m = a.match(/^([^:]+):\s*(.*)$/); const nb = bzzzMs && performance.now() - bzzzMs < 90000;   // Patrick 28.11.: war schon ein Bzzz da, kommt nicht noch ein Nachrichtenton
@@ -1593,7 +1596,7 @@ const Spiel = (() => {
   function grundzustand() {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
-    blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
+    blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
     welt.innerHTML = ''; aktBild = null; party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
@@ -1792,7 +1795,7 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); neustart(); },
-      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); },   // PROBE uhrzeit, lynnhandy
+      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });

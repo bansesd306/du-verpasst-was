@@ -268,6 +268,9 @@
 /* PROBE breit: Bild bis an den Rand des Handys; --rx/--ry = wie viel neben bzw. über der Bühne frei ist (in Bühnen-Pixeln) */
 #buehne.breit{overflow:visible;outline:none}
 #buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
+#buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
+#buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
 #buehne.breit>#schwarz{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))}
 #buehne.breit #partikel{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
 canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
@@ -285,3 +288,23 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.breit #zimmer #z-s-fenster::before,#buehne.breit #zimmer #z-s-hinter::before,#buehne.breit #zimmer #z-storykarte::before{content:"";position:absolute;inset:calc(-1*var(--ry)) calc(-1*var(--rx));background:#0a0f1d;z-index:-1}
 #buehne.breit #z-s-fenster .fe-himmel,#buehne.breit #z-s-fenster .fe-gross{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
 #buehne.breit #z-s-hinter .hi-bild{left:calc(-1*var(--rx));width:calc(860px + var(--rx));top:calc(-1*var(--ry));height:calc(1080px + 2*var(--ry))}
+
+/* PROBE zuletzt */
+.sp-zuletzt{height:0;opacity:0;font:400 25px system-ui;color:#ffb469;transition:opacity .4s}
+.sp-zuletzt.an{height:auto;margin-top:16px;opacity:1}
+/* PROBE zuspaet: die Wahl verblasst, während man zögert */
+#wahl.vergeht button{animation:rein .5s both,wahlVergeht var(--frist) linear forwards}
+@keyframes wahlVergeht{0%,25%{opacity:1;filter:none}100%{opacity:.4;filter:saturate(.3)}}
+#wahl.vergeht::after{content:'';width:620px;height:5px;border-radius:3px;background:#ffb469;transform-origin:50% 50%;animation:wahlUhr var(--frist) linear forwards}
+@keyframes wahlUhr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* PROBE ergebnis: die eine echte Nachricht im Menü */
+#zimmer .nk.echt{position:absolute;left:1220px;bottom:372px;width:auto;border:1px solid rgba(255,180,105,.6);font-family:inherit;text-align:left;cursor:pointer;pointer-events:auto;animation:echtRein .6s cubic-bezier(.2,.9,.3,1.1)}
+#zimmer .nk.echt .satzt{font-size:27px;color:#dfe6f6;margin-top:4px}
+#zimmer .nk.echt .ic{background:#0f6cbd}
+#zimmer.ende-an .nk.echt,#zimmer:not(.menue-an) .nk.echt{display:none}
+@keyframes echtRein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* PROBE erinnerung: Rückblick der Fotos-App */
+.rueck .st-fuss,.rueck .st-musik,.rueck .st-kopf .av,.rueck .st-zeit,.rueck .st-dots{display:none}
+.rueck .st-kopf b{font-weight:500;opacity:.9}
+.rueck .st-bild{bottom:0}
+.rueck .st-text-story{left:34px;right:34px;bottom:120px;margin:0;width:auto;max-width:none;padding:0;background:none;text-align:left;font:600 58px/1.1 system-ui;text-shadow:0 2px 18px rgba(0,0,0,.8)}

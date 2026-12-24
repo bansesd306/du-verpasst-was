@@ -45,8 +45,8 @@ const Bewegung = (() => {
   };
 
   // ---------------- Entscheidungen ----------------
-  function zerfall(knoepfe, gewaehlt) {
-    if (!an('zerfall') || knoepfe.length < 2) return; const buehne = document.getElementById('buehne'), br = buehne.getBoundingClientRect(), m = br.width / 1920; if (!m) return;
+  function zerfall(knoepfe, gewaehlt, immer) {
+    if (RUHIG || !immer && (!Probe.an('zerfall') || knoepfe.length < 2)) return; const buehne = document.getElementById('buehne'), br = buehne.getBoundingClientRect(), m = br.width / 1920; if (!m) return;
     const geist = document.createElement('div'); geist.id = 'wahlgeist'; geist.setAttribute('aria-hidden', 'true'); let zeichen = 0; knoepfe.forEach(b => { if (b !== gewaehlt) zeichen += b.textContent.length; });
     knoepfe.forEach(b => {
       const r = b.getBoundingClientRect(), s = getComputedStyle(b), d = document.createElement('div'), genommen = b === gewaehlt;
@@ -59,6 +59,7 @@ const Bewegung = (() => {
         if (/^\s*$/.test(w)) { satz.append(' '); return; } const e = document.createElement('span'); e.className = 'wg-wort'; satz.appendChild(e);
         (zeichen > 110 ? [w] : [...w]).forEach(z => { const i = document.createElement('i'); i.textContent = z; e.appendChild(i); });
       });
+      if (!genommen) d.style.opacity = s.opacity;
       geist.appendChild(d);
       if (genommen) { d.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.035)', opacity: 1, offset: .3 }, { transform: 'scale(1.05)', opacity: 0 }], { duration: 620, easing: 'ease-out', fill: 'forwards' }); return; }
       kasten.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });

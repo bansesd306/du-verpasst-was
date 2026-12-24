@@ -6,7 +6,7 @@
 // =====================================================================
 const Tiefe = (() => {
   const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, SPAR = typeof SPARMODUS !== 'undefined' && SPARMODUS;
-  const TAKT = SPAR ? 33 : 24, BREITE = SPAR ? 1440 : 1920;
+  const TAKT = SPAR ? 33 : 24; let BREITE = SPAR ? 1440 : 1920;
   let karten = null, laeuft = false, tot = false, da = [], neigX = 0, neigY = 0, zielX = 0, zielY = 0, letzte = 0;
   const lampen = [], vorrat = [];   // höchstens drei Grafikflächen, reihum wiederverwendet (altes und neues Bild beim Überblenden + eine frei)
   const an = () => !tot && !RUHIG && Probe.an('tiefe');
@@ -75,7 +75,7 @@ const Tiefe = (() => {
       x.benutzt = true; bereit.delete(datei); x.b.close(); if (o.karteBild) o.karteBild.close(); o.karteBild = x.t; o.lampe = null;
     } catch (e) { o.belegt = false; return; }
     o.c.className = 'tiefe ' + img.className; o.c.style.cssText = img.style.cssText; img.after(o.c); o.innen = innen; if (party) { anknipsen(o); if (o.lampe) o.lampe.party = true; } o.mit = null; o.belegt = false; if (!da.includes(o)) da.push(o);
-    o.jung = performance.now(); male(o, performance.now()); if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
+    fensterAb = 0; o.jung = performance.now(); male(o, performance.now()); if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
   }
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
   function mitlaufen(o) {
@@ -109,9 +109,18 @@ const Tiefe = (() => {
     if (o.lampe && o.lampe.c.parentNode === o.innen) lichter(o.lampe, t); gl.uniform3f(o.k, kam[0], kam[1], kam[2]); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (o.mit) o.mit.forEach(([e, k, x, y]) => { e.style.translate = `${((kam[0] + x * kam[2]) * k * 1920).toFixed(1)}px ${((kam[1] + y * kam[2]) * k * 1080).toFixed(1)}px`; });
   }
+  // Kommt das Gerät nicht mit (unter 22 Bilder je Sekunde, zweimal 3 s lang), rechnet es erst gröber; reicht das nicht, läuft die Fahrt aus und das normale Bild bleibt stehen
+  let fensterAb = 0, fensterN = 0, schlecht = 0, stufe = 0, aus = 0, immer = false; document.addEventListener('visibilitychange', () => { fensterAb = 0; });
+  function tempo(t) {
+    if (immer || fest) return; if (aus) { kraft = Math.max(0, 1 - (t - aus) / 1200); if (!kraft) tot = true; return; }
+    if (!fensterAb) { fensterAb = t; fensterN = 0; return; } fensterN++; if (t - fensterAb < 3000) return;
+    schlecht = fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
+    if (!stufe++) { BREITE = 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
+  }
+  let verdecktAb = 0; const verdeckt = t => { if (!document.getElementById('schwarz').classList.contains('an')) { verdecktAb = 0; return false; } verdecktAb = verdecktAb || t; return t - verdecktAb > 3600; };   // hinter Schwarz nichts rechnen
   function takt(t) {
     da = da.filter(o => !o.weg && o.c.isConnected || t - o.jung < 1500 && !o.weg); if (!da.length) { laeuft = false; return; }
-    requestAnimationFrame(takt); if (t - letzte < TAKT - 4 || document.hidden) return; letzte = t;
+    requestAnimationFrame(takt); if (t - letzte < TAKT - 4 || document.hidden) return; letzte = t; if (verdeckt(t)) { fensterAb = 0; return; } tempo(t);
     neigX += (zielX - neigX) * .07; neigY += (zielY - neigY) * .07;
     if (!an()) { da.forEach(o => { if (o.mit) o.mit.forEach(([e]) => { e.style.translate = ''; }); o.c.remove(); if (o.lampe) o.lampe.c.remove(); }); da = []; return; }
     if (document.getElementById('buehne').classList.contains('einfrieren')) return;   // Verlauf/Handy-Blick: alles steht
@@ -125,5 +134,5 @@ const Tiefe = (() => {
     ruheB += (a - ruheB) * .006; ruheG += (b - ruheG) * .006; zielX = grenze((a - ruheB) / 14); zielY = grenze((b - ruheG) / 14);
   });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { zielX = -(e.clientX / innerWidth - .5) * 1.6; zielY = -(e.clientY / innerHeight - .5) * 1.6; } }, { passive: true });
-  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
+  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
 })();

@@ -171,7 +171,15 @@ const Rahmen = (() => {
   const stapel = $('stapel'), kopf = $('stapelkopf'), anz = $('anzahl');
   let nIdx = 0, hIdx = 0, nStart = null, nTimer = null;
   function zaehlerText() { const n = S().nachr || 0; anz.textContent = n + (n === 1 ? ' neue Nachricht' : ' neue Nachrichten'); }
+  // PROBE ergebnis: eine einzige Nachricht im Menü ist echt. Sie kommt, sobald man ein Ende gefunden hat, und bleibt liegen.
+  let echt = null;
+  function echteNachricht() {
+    if (echt && echt.isConnected || !bw.classList.contains('menue-an') || !Probe.an('ergebnis') || !S().enden.length) return false;
+    echt = document.createElement('button'); echt.type = 'button'; echt.className = 'nk echt'; echt.innerHTML = '<div class="ic"><i></i></div><div class="tx"><div class="wer">Prüfungsamt</div><div class="satzt">Ihr Ergebnis liegt vor.</div></div>';
+    echt.addEventListener('click', los(echt, () => api.ergebnis())); stapel.after(echt); ton('bzzz'); return true;
+  }
   function neu() {
+    if (nIdx > 0 && echteNachricht()) return;
     const m = nachr[nIdx % nachr.length]; nIdx++; S().nachr = (S().nachr || 0) + 1;
     const k = document.createElement('div'); k.className = 'nk';
     k.innerHTML = '<div class="ic"><i></i></div><div class="tx"><div class="wer"></div><div class="was"></div></div>';
