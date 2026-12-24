@@ -34,10 +34,12 @@ const Probe = (() => {
     { k: 'lesen', art: 'Idee', t: 'Lesen und Hören', i: 'Wer langsamer liest, schlecht hört oder keine Lichtblitze verträgt, stellt es sich ein: Tempo, Schriftgröße, Geräusche als Text, Blitze aus. Unten im Menü und im Verlauf.', los: 'lesen' },
     { k: 'offline', art: 'Idee', t: 'Ohne Internet spielbar', i: 'Einmal ganz geladen, läuft das Spiel auch ohne Netz und lässt sich wie eine App auf den Startbildschirm legen. Geht nur auf der eigenen Internetseite, nicht hier im Test-Link.', los: null },
   ];
+  const FEST = null;   // build.py setzt hier für die öffentliche Fassung die Liste der übernommenen Kürzel ein (PROBE_FEST=regen,name …); dann zählen Adresse und Speicher nicht mehr
   const KUERZEL = LISTE.map(x => x.k), stand = {};
   const html = document.documentElement;
   const klassen = () => KUERZEL.forEach(k => html.classList.toggle('p-' + k, stand[k]));
   (() => {
+    if (FEST) { KUERZEL.forEach(k => { stand[k] = FEST.includes(k); }); klassen(); return; }
     let gespeichert = null; try { gespeichert = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { }
     const m = location.search.match(/[?&]probe=([\w,]*)/);
     KUERZEL.forEach(k => { stand[k] = m ? m[1] === 'an' || m[1].split(',').includes(k) : !(gespeichert && gespeichert[k] === false); });

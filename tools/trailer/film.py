@@ -1,4 +1,4 @@
-# Trailer: 1920x1080, 25 B/s, aus den Spielbildern. Musik „Dance Until Dark“ (M1_party), Schlag 0,48413 s, Drop bei 8,345 s der Datei.
+# Trailer: 1920x1080, 25 B/s, aus den Spielbildern. Musik „Dance Until Dark“ (M1_party), Schlag 0,48413 s, Drop bei 8,375 s der Datei.
 import sys,os,subprocess,numpy as np,cv2
 from PIL import Image
 cv2.setNumThreads(1)

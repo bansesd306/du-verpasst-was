@@ -6,10 +6,19 @@ import os
 D = H / os.environ.get('DIST', 'dist')   # DIST=anderer Ordner: daneben bauen, solange ein Test noch auf dist läuft
 SEITE = 'https://bansesd306.github.io/du-verpasst-was/'   # öffentliche Adresse (Vorschaubild beim Teilen braucht sie vollständig)
 NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Kommentare bauen (für die öffentliche Fassung, siehe ohne_notizen.py)
+# PROBE_FEST=regen,name: nur diese Vorschläge sind fest an, ohne Schalter („linkbild“ = Vorschau beim Teilen). Die öffentliche Fassung ohne Angabe: alles aus, nichts Unentschiedenes kommt mit.
+import json
+PROBE_FEST = os.environ.get('PROBE_FEST', '' if os.environ.get('ABGABE') == '1' else None)
 def r(n, ersetze=None):
     t = (H / n).read_text(encoding='utf-8')
     if ersetze: assert ersetze[0] in t; t = t.replace(*ersetze)
     return t if NOTIZEN else ohne_notizen.datei(n, t)
+
+def probe_js():
+    if PROBE_FEST is None: return r('probe.js')
+    fest = [k for k in PROBE_FEST.split(',') if k]; import re
+    unbekannt = set(fest) - {'linkbild'} - set(re.findall(r"\{ k: '(\w+)'", (H / 'probe.js').read_text(encoding='utf-8'))); assert not unbekannt, f'Kürzel gibt es nicht: {unbekannt}'
+    return r('probe.js', ('const FEST = null;', f'const FEST = {json.dumps(fest)};'))
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
 QUELLEN = ''.join(p.read_text(encoding='utf-8') for p in H.iterdir() if p.suffix in ('.js', '.css', '.html') and not p.name.startswith('t_')) + (H / 'build.py').read_text(encoding='utf-8')
@@ -72,6 +81,13 @@ buehne = f'''<div id="rahmen"><div id="buehne">
 </div></div>
 '''
 
+# PROBE linkbild (ohne Schalter): Vorschau beim Teilen und Symbol im Browser-Tab
+LINKBILD = '' if PROBE_FEST is not None and 'linkbild' not in PROBE_FEST.split(',') else f'''<link rel="icon" href="app/icon-192.png">
+<!-- PROBE linkbild: was WhatsApp und andere beim Teilen des Links zeigen (Bild: proc/v104_linkbild.py) -->
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="{SEITE}">
+<meta property="og:title" content="Du verpasst was."><meta property="og:description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten."><meta name="description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten.">
+<meta property="og:image" content="{SEITE}app/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+'''
 html = f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -79,13 +95,8 @@ html = f'''<!DOCTYPE html>
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="app/icon-192.png">
 <title>Du verpasst was.</title>
-<!-- PROBE linkbild: was WhatsApp und andere beim Teilen des Links zeigen (Bild: proc/v104_linkbild.py) -->
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="{SEITE}">
-<meta property="og:title" content="Du verpasst was."><meta property="og:description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten."><meta name="description" content="Montag ist die Klausur. Heute ist die Party. Eine Geschichte zum Selberspielen, etwa 30 Minuten.">
-<meta property="og:image" content="{SEITE}app/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<style>
+{LINKBILD}<style>
 {r('style.css')}
 {r('phone.css')}
 {rahmen_build.css(r('rahmen_src.css'))}
@@ -114,7 +125,7 @@ html = f'''<!DOCTYPE html>
      ===================================================================== -->
 {buehne}
 <script>
-{r('probe.js')}
+{probe_js()}
 </script>
 <script>
 {r('lesen.js')}

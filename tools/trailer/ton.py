@@ -9,11 +9,11 @@ def dazu(x,t,v,ein=.005,aus=.02,ab=0,bis=None):
 uhr=l('uhr'); dazu(np.concatenate([uhr[int(.04*SR):int(8.042*SR)]]*2),.4,-3,.3,1.0,0,7.6)
 dazu(l('PR3_stift'),3.9,-9,.2,.4,0,4.2)
 # Party hinter dem Fenster: derselbe Song, dumpf, wird beim Heranfahren etwas offener; auf dem letzten Halbschlag kurz weg, dann der Drop
-M='M1_party'; ab=8.345-(D-4.6); d1=l(M,'lowpass=f=230,lowpass=f=230'); d2=l(M,'lowpass=f=520,lowpass=f=520')
+M='M1_party'; ab=8.375-(D-4.6); d1=l(M,'lowpass=f=230,lowpass=f=230'); d2=l(M,'lowpass=f=520,lowpass=f=520')
 k=int(D*SR)-int(4.6*SR); w=np.clip((np.arange(k)/SR-3.6)/3.6,0,1)[:,None]; a=int(ab*SR); f=(d1[a:a+k]*np.sqrt(1-w)*db(-3)+d2[a:a+k]*np.sqrt(w)*db(-3)).astype(np.float32)
 f*=np.interp(np.arange(k)/SR,[0,2.5,k/SR-.24,k/SR-.2,k/SR],[0,.7,1,0,0])[:,None].astype(np.float32); dazu(f,4.6,0)
 dazu(l('whoosh_kurz'),D-.62,-4)
-dazu(l(M),D,0,.002,.004,8.345,8.345+24*S)
+dazu(l(M),D,0,.002,.004,8.375,8.375+24*S)
 dazu(l('johlen'),D,-10,.02,1.5,0,4.2); dazu(l('crowd_cheers'),D+6*S,-15,.05,.8,0,2.2); dazu(l('gelaechter'),D+14*S,-16,.1,.6,0,2.6)
 # Zuhause: Party weit weg, das Handy vibriert auf der Decke
 dazu(l('muffled_party_start','lowpass=f=260'),E0+.02,-17,.6,1.2,0,7.6)

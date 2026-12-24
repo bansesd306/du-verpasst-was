@@ -17,6 +17,10 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |
 | rascheln | Decke statt Schritte beim Wegnicken | engine.js `wegnicken` |
 | schnellstart | Laden wartet nur auf den Anfang | engine.js `ersteDateien` |
+| texte | drei Textstellen aus der Textliste (Schuldrecht BT, 30 Minuten, Punkt bei zwei Auswahltexten) | probe.js `WORTE` |
+| feed | Insta-Feed ohne die sieben selbst gebauten Beiträge | phone.js `feed`, `FREMD` |
+| live | „marv.zockt.nachts“ statt „drachenlordofficial“ | probe.js `WORTE` |
+| abspann | Abspann ohne „Perchance“ | probe.js `WORTE` |
 | leicht | sechs Musikdateien mit 128 statt 256 kbit/s, gleich laut, gleich lang (19 → 9,5 MB) | probe.js `Probe.ton`, audio.js `lade`, `proc/v104_leichter.sh`, `dist/ton/l_*.mp3` |
 | uhrzeit | echte Uhrzeit und Spielzeit nach der Bilanz | rahmen.js `echtzeitZeigen` |
 | woanders | zählt App-Wechsel mitten im Spiel, „Und? Was verpasst?“, Zeile am Ende | engine.js (bei `szeneJetzt`), rahmen.js `echtzeitZeigen` |
@@ -40,9 +44,17 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 - Vorspulen merkt sich je Skript-Zeile ein Bit (`S.gelesen`). Ändert sich story.txt, fängt das Merken neu an.
 - Vor dem Übernehmen von `offline`: Notausgang steht oben in `sw_vorlage.js`.
 
+## Philip hat abgehakt: so kommt es ins Spiel
+`PROBE_FEST=regen,name,linkbild ABGABE=1 NOTIZEN=aus python3 build.py` baut eine Fassung, in der genau diese Vorschläge fest an sind. Knopf, Adresse und Speicher zählen dann nicht mehr. `linkbild` ist die Vorschau beim Teilen.
+Ohne `PROBE_FEST` ist in der öffentlichen Fassung (`ABGABE=1`) alles aus: Unentschiedenes kommt nie aus Versehen mit.
+Geprüft wird danach wie immer mit `t_rueckfall.py`, dazu `t_netz.py PORT` (Downloadgröße, nichts doppelt).
+
 ## Fassung ohne interne Notizen
 `NOTIZEN=aus ABGABE=1 python3 build.py` baut die öffentliche Fassung ohne Kommentare im Quelltext (`ohne_notizen.py`: Skript, JS, CSS, HTML, Bildbeschreibungen). Programm und Texte bleiben Zeichen für Zeichen gleich, geprüft mit einem JavaScript-Parser. Standard ist: Notizen bleiben drin.
 Mit `DIST=/pfad` baut `build.py` in einen anderen Ordner (dort `img`, `ton`, `vid`, `fonts`, `app` verlinken).
 
 ## Test-Link
 Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale Downloads sind in Artefakten gesperrt).
+
+## Trailer
+`tools/trailer/` (Reihenfolge: `fang.py`, `texte.py`, `ton.py`, `film.py`; hochkant mit `HOCH=1` und `texte.py hoch`). Fertige Videos im Projektordner unter `trailer/`.
