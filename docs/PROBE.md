@@ -44,6 +44,9 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | uhrwerk | Uhr rollt auf den Kapitelkarten, Wochenend-Leiste | bewegung.js, engine.js `karte` |
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
+| spuren | am Ende alle Tipps des Durchgangs als Fingerabdrücke auf schwarzem Glas (nur auf dem Gerät gespeichert, `duverpasstwas_spuren`; mit Maus: Klicks) | glas.js, rahmen.js `spurenZeigen` |
+| sog | Raum wird bei Story/Feed/Video langsam dunkel und dumpf | glas.js `sog`, audio.js `raumFilter`, `#sogrand` |
+| glanz | Lichtstreifen über den Abzeichen, folgt Neigung oder Maus | glas.js `glanz`, probe.css |
 | `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |
 | `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
 | `nudeln` | Inhalt: Sophie kocht (nur nach „Ich lern.“) | story.txt `NUDELN` |

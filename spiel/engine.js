@@ -1794,7 +1794,7 @@ const Spiel = (() => {
         Ton.init();
         await vollbildAn();
       },
-      spielen() { Ton.init(); neustart(); },
+      spielen() { Ton.init(); Glas.neu(); neustart(); },
       minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier

@@ -1849,7 +1849,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #topbar #spulknopf{display:none}
 #topbar #spulknopf.da{display:flex}
 #spulknopf svg{fill:currentColor;stroke-width:1.2}
-#handyoffen #spulknopf{opacity:.6}
+.handyoffen #spulknopf{opacity:.6}
 #spulzeichen{position:absolute;left:50%;top:34px;translate:-50% 0;display:flex;align-items:center;gap:20px;padding:16px 34px;border-radius:44px;background:rgba(8,12,24,.78);color:#fff;font:500 36px/1 "Bricolage Grotesque",system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;z-index:32;pointer-events:none}
 #spulzeichen svg{width:46px;height:46px;fill:#ffb469;animation:spulen .7s steps(2) infinite}
 .spult #spulzeichen{opacity:1;visibility:visible;transition:opacity .25s}
@@ -1982,7 +1982,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.breit #z-s-hinter .hi-bild{left:calc(-1*var(--rx));width:calc(860px + var(--rx));top:calc(-1*var(--ry));height:calc(1080px + 2*var(--ry))}
 
 /* PROBE zuletzt */
-.sp-zuletzt{height:0;opacity:0;font:400 25px system-ui;color:#ffb469;transition:opacity .4s}
+.sp-zuletzt{height:0;opacity:0;font:400 29px system-ui;color:#ffb469;transition:opacity .4s}
 .sp-zuletzt.an{height:auto;margin-top:16px;opacity:1}
 /* PROBE zuspaet: die Wahl verblasst, während man zögert */
 #wahl.vergeht button{animation:rein .5s both,wahlVergeht var(--frist) linear forwards}
@@ -2000,6 +2000,23 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 .rueck .st-kopf b{font-weight:500;opacity:.9}
 .rueck .st-bild{bottom:0}
 .rueck .st-text-story{left:34px;right:34px;bottom:120px;margin:0;width:auto;max-width:none;padding:0;background:none;text-align:left;font:600 58px/1.1 system-ui;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+
+/* PROBE sog: Raum um das Handy wird dunkel, solange eine Story läuft */
+#sogrand{opacity:0;transition:opacity .7s ease-out;background:radial-gradient(ellipse 58% 104% at 50% 50%,rgba(0,0,6,0) 34%,rgba(0,0,6,.72) 66%,rgba(0,0,6,.96) 100%)}
+#buehne.sogt #sogrand{opacity:1;transition:opacity 9s 1s cubic-bezier(.4,0,.7,1)}
+/* PROBE glanz: Lichtstreifen über Abzeichen, folgt der Neigung */
+#z-raster.glanz .ab:not(.zu) .medaille{transform:perspective(420px) rotateY(calc(var(--nx,0)*22deg)) rotateX(calc(var(--ny,0)*-18deg))}
+#z-raster.glanz .ab:not(.zu){position:relative;overflow:hidden}
+#z-raster.glanz .ab:not(.zu)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(112deg,transparent 38%,rgba(255,120,190,.20) 45%,rgba(255,255,255,.34) 50%,rgba(120,200,255,.22) 55%,transparent 62%) calc(50% + var(--nx,0)*95%) 0/260% 100% no-repeat}
+/* PROBE spuren: Fingerabdrücke auf dem ausgeschalteten Display */
+#z-spuren{position:absolute;inset:0;pointer-events:none}
+#z-spuren canvas{position:absolute;left:calc(-150px - var(--rx,0px));top:calc(-1*var(--ry,0px));width:calc(1920px + 2*var(--rx,0px));height:calc(1080px + 2*var(--ry,0px));opacity:0;transition:opacity 1s;-webkit-mask-image:radial-gradient(ellipse 62% 78% at var(--lx,50%) var(--ly,50%),#000 0,rgba(0,0,0,.62) 34%,rgba(0,0,0,.16) 100%);mask-image:radial-gradient(ellipse 62% 78% at var(--lx,50%) var(--ly,50%),#000 0,rgba(0,0,0,.62) 34%,rgba(0,0,0,.16) 100%)}
+#z-spuren canvas.da{opacity:1;transition:opacity 3.2s}
+#z-spuren p{position:absolute;left:-150px;width:1920px;margin:0;text-align:center;opacity:0;transition:opacity 1.2s;font:400 48px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 0 30px #000,0 0 12px #000}
+#z-spuren p.da{opacity:1}
+#z-spuren .s1{top:330px;font:800 230px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;font-variant-numeric:tabular-nums}
+#z-spuren .s2{top:566px}#z-spuren .s3{top:650px;font-weight:600}
+#z-spuren:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}
 
 </style>
 </head>
@@ -7396,7 +7413,7 @@ Kalt. Mit einem zweiten Teller drauf.
 @schwarz langsam
 @ton tuer_auf
 @warte 1.4
-@ton geschirr leise
+@ton tasse leise
 @warte 1.6
 Sophie sitzt schon. Zwei Teller.
 … !1
@@ -7913,6 +7930,19 @@ Bis ich einsetze, klatschen alle.
 … Ich krieg das hin.
 @zum_menue
 
+== PROBE_SOG
+@stille
+@setze typ = "zuhause"
+@uhr 22:40
+@bild K10P langsam
+@loop regen an
+@warte 2
+@handy story tim_k97 N28
+@warte 11
+@handy zu
+@warte 3
+@zum_menue
+
 </script>
 
 <!-- =====================================================================
@@ -8412,6 +8442,7 @@ const ZWISCHEN = {
   <div id="zettel"></div><div id="klausur"><img class="kl-s s0" src="img/kl0.webp" alt=""><img class="kl-s s1" src="img/kl1.webp" alt=""><img class="kl-s s2" src="img/kl2.webp" alt=""><img class="kl-s s3" src="img/kl3.webp" alt=""><img class="kl-s s4" src="img/kl4.webp" alt=""></div><div id="karteikarten"></div><div id="lernplan"><h3>Sonntag</h3><ul><li>Schuldrecht AT</li><li>BGB AT</li><li>Deliktsrecht</li><li>Bereicherungsrecht</li><li>Fälle 1–5</li></ul></div><div id="schema"><h3>§ 823 I BGB</h3><ol><li>Rechtsgut verletzt</li><li>Handlung</li><li>Kausalität</li><li>Rechtswidrigkeit</li><li>Verschulden</li></ol><div class="th">tippen</div></div><div id="tasche"><b>23</b></div>
   <div id="schwarz" class="ov an"></div><div id="grossuhr"></div><div id="analoguhr"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="rgba(255,255,255,.03)" stroke="#e8e8e8" stroke-width="5"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(0 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(6 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(12 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(18 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(24 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(30 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(36 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(42 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(48 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(54 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(60 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(66 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(72 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(78 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(84 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(90 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(96 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(102 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(108 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(114 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(120 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(126 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(132 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(138 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(144 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(150 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(156 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(162 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(168 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(174 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(180 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(186 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(192 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(198 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(204 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(210 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(216 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(222 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(228 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(234 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(240 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(246 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(252 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(258 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(264 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(270 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(276 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(282 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(288 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(294 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(300 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(306 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(312 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(318 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(324 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="48" transform="rotate(330 200 200)" stroke="#ddd" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(336 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(342 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(348 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="30" x2="200" y2="48" transform="rotate(354 200 200)" stroke="#ddd" stroke-width="2" stroke-linecap="round"/><g class="zg zh"><line x1="200" y1="200" x2="200" y2="105" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g><g class="zg zm"><line x1="200" y1="215" x2="200" y2="52" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><circle cx="200" cy="200" r="10" fill="#fff"/></svg><div class="ad"></div></div>
   <div id="banner"></div><div id="anrufmini"></div>
+  <div id="sogrand" class="ov"></div>
   <div id="handy"></div>
   <div id="tunnel" class="ov"></div>
   <div id="lider" class="ov"><div id="lider-o"></div><div id="lider-u"></div></div>
@@ -8529,6 +8560,7 @@ const ZWISCHEN = {
   </section>
   <section class="schirm2" id="z-s-bilanz">
    <div id="z-echtzeit" style="display:none"><p class="e1"><span></span><b></b></p><p class="e2"></p><p class="e3"></p></div>
+   <div id="z-spuren" style="display:none"><canvas></canvas><p class="s1"></p><p class="s2"></p><p class="s3"></p></div>
    <button class="knopf" type="button" id="z-k-bweiter">Weiter</button>
   </section>
   <section class="schirm2" id="z-s-abz">
@@ -8649,6 +8681,9 @@ const Probe = (() => {
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
     { k: 'textspiel', rat: 1, art: 'Idee', t: 'Text, der mitspielt', i: 'Großgeschriebenes wird laut, laaange Wörter schwingen, Gedanken tauchen auf, statt getippt zu werden. Außerdem springt beim Tippen kein Wort mehr in die nächste Zeile.', los: 'textspiel' },
+    { k: 'spuren', rat: 1, art: 'Idee', t: 'Deine Fingerabdrücke', i: 'Ganz am Ende geht das Display aus. Ein Licht wandert darüber, und auf dem schwarzen Glas liegen alle deine Fingerabdrücke, genau dort, wo du im Spiel getippt hast. „412 Fingerabdrücke. Alle von dir.“ Bleibt auf deinem Gerät, nichts wird verschickt.', los: 'spuren' },
+    { k: 'sog', rat: 1, art: 'Idee', t: 'Das Handy zieht dich rein', i: 'Je länger eine Story oder der Feed offen ist, desto dunkler und dumpfer wird der Raum um das Handy. Legst du es weg, ist sofort alles wieder da: Licht, Regen, Stimmen.', los: 'sog' },
+    { k: 'glanz', rat: 1, art: 'Idee', t: 'Abzeichen glänzen', i: 'Neigst du das Handy, läuft ein Lichtstreifen über deine Abzeichen, wie bei einer Glitzerkarte. Am Laptop folgt er der Maus.', los: 'glanz' },
     { k: 'auftakt', rat: 1, art: 'Idee', t: 'Fahrt an den Schreibtisch', i: 'Nach „Spielen“ läuft das Lied fünf Sekunden allein, das Bild ist dabei leer. Hier fährt die Kamera in der Zeit vom Partyfenster weg an deinen Schreibtisch. Genauso lang wie vorher.', los: 'auftakt' },
     { k: 'uhrzeit', rat: 1, art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Das bleibt auf dem Gerät.', los: 'woanders' },
@@ -8906,7 +8941,7 @@ const Lesen = (() => {
 const Ton = (() => {
   let dampf = null;   // PROBE vorspulen
   let motor = null;   // laufendes Vibrieren (siehe vibration)
-  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
+  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus, raumFilter, raumLaut;
   // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
   // Bis .85 geht der Ton unverändert durch, darüber wird er weich abgerundet statt abgeschnitten. Die Kurve deckt −2 … 2 ab, darum erst halbieren, dann verdoppeln.
   function spitzenschutz() {
@@ -8939,10 +8974,12 @@ const Ton = (() => {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     master = ctx.createGain(); master.gain.value = 0.9; dampf = ctx.createGain(); master.connect(dampf); dampf.connect(spitzenschutz());   // PROBE vorspulen: eigener Regler, lautMaster bleibt frei fürs Spiel
     sfx = ctx.createGain(); sfx.connect(master);
-    loopsBus = ctx.createGain(); loopsBus.connect(master);
+    raumFilter = ctx.createBiquadFilter(); raumFilter.type = 'lowpass'; raumFilter.Q.value = .5; raumFilter.frequency.value = 20000; raumLaut = ctx.createGain(); if (Probe.an('sog')) { raumFilter.connect(raumLaut); raumLaut.connect(master); }   // PROBE sog
+    const raum = Probe.an('sog') ? raumFilter : master;
+    loopsBus = ctx.createGain(); loopsBus.connect(raum);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;
     musikGain = ctx.createGain(); musikGain.gain.value = 0;
-    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(master);
+    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(raum);
     analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .55; musikGain.connect(analyser); fftDaten = new Uint8Array(analyser.frequencyBinCount);
     // v5: leichte Geräusche + Start/Prolog sofort laden; große Musikstücke gezielt nachladen
     const SPAET_MUSIK = /^M\d|^mia$|lofi|lernflow|restaurant|club2|ende_warm|lied|tim_party|party_fern/;
@@ -9259,6 +9296,10 @@ const Ton = (() => {
     },
     stille() { if (!ctx) return; stilleNr++; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
+    sog(an) {   // PROBE sog: der Raum wird langsam dumpf und leise, beim Weglegen schnell wieder klar
+      if (!ctx || !raumFilter) return; const t = now(), f = raumFilter.frequency, g = raumLaut.gain; [f, g].forEach(p => { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); });
+      if (an) { f.setValueAtTime(f.value, t + 1.2); f.exponentialRampToValueAtTime(700, t + 10); g.setValueAtTime(g.value, t + 1.2); g.linearRampToValueAtTime(.55, t + 10); } else { f.exponentialRampToValueAtTime(20000, t + .7); g.linearRampToValueAtTime(1, t + .7); }
+    },
     klangZurueck() { gesperrt = false; if (!ctx) return; wach(); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
     ausklingen(sek = 5) {
@@ -9616,7 +9657,7 @@ const Handy = (() => {
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
-    aktualisiereZeit(); displayFarbe();
+    aktualisiereZeit(); displayFarbe(); Glas.sog(offen && app);   // PROBE sog
     return dauer;
   }
   // V8.9 (Patrick 24.11., Animation 2): das Handylicht im Raum nimmt die Farbe dessen an, was gerade auf dem Display ist
@@ -9800,14 +9841,14 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
-      offen = false; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');
       this.klingelAus(); $('.stummtoast').classList.remove('an'); this.fotozoomWeg();
       uebergang.forEach(clearTimeout); uebergang = []; el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter'));
     },
-    weg() { el.classList.add('weg'); document.getElementById('buehne').classList.remove('handyoffen'); },
-    her() { el.classList.remove('weg'); if (offen) document.getElementById('buehne').classList.add('handyoffen'); },
+    weg() { Glas.sog(null); el.classList.add('weg'); document.getElementById('buehne').classList.remove('handyoffen'); },
+    her() { if (offen) Glas.sog(app); el.classList.remove('weg'); if (offen) document.getElementById('buehne').classList.add('handyoffen'); },
     sperr() { oeffne(); zeige('sperr'); this.sperrUngelesen(); },
     merkeNachricht(titel, text, zeit) { const k = chatKey(titel); if (k) speichere(k, text, zeit); return k; },
     benachrichtigung(appName, titel, text, zeit) {
@@ -10735,6 +10776,82 @@ const Bewegung = (() => {
   return { uhrwerk, zerfall, satz };
 })();
 
+// =====================================================================
+//  PROBE spuren, glanz, sog (24.12.): alles, was mit dem Glas des Handys zu tun hat.
+//  spuren = am Ende die eigenen Fingerabdrücke (jeder Tipp dieses Durchgangs, genau dort, wo er war)
+//  glanz  = Abzeichen schimmern beim Neigen bzw. unter der Maus
+//  sog    = je länger eine Story offen ist, desto dunkler und dumpfer wird der Raum um das Handy
+// =====================================================================
+const Glas = (() => {
+  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, FACH = 'duverpasstwas_spuren', MEHR = 900;
+  const $ = id => document.getElementById(id);
+
+  // ---------------- Neigung (Handy) oder Maus, weich nachgezogen; ohne beides wandert das Licht von selbst ----------------
+  let ziel = null, x = 0, y = 0, hoerer = null, bild = 0, ruhe = null;
+  const grenze = v => Math.max(-1, Math.min(1, v));
+  function lage(e) {
+    if (e.beta == null) return; const w = (screen.orientation && screen.orientation.angle) || window.orientation || 0, q = w === 90 ? 1 : w === 270 || w === -90 ? -1 : 0;
+    const a = q ? e.beta * q : e.gamma, b = q ? -e.gamma * q : e.beta; ruhe = ruhe || [a, b]; ziel = [grenze((a - ruhe[0]) / 18), grenze((b - ruhe[1]) / 18)];
+  }
+  const maus = e => { if (e.pointerType === 'mouse') ziel = [grenze(e.clientX / innerWidth * 2 - 1), grenze(e.clientY / innerHeight * 2 - 1)]; };
+  function folge(fn) {   // fn(x, y) je Bild, x und y von -1 bis 1; Rückgabe = aufhören
+    halt(); ziel = ruhe = null; hoerer = true; addEventListener('deviceorientation', lage); addEventListener('pointermove', maus, { passive: true });
+    const lauf = t => { bild = requestAnimationFrame(lauf); if (document.hidden) return; const z = ziel || [Math.sin(t / 2100) * .8, Math.sin(t / 3300) * .5]; x += (z[0] - x) * .08; y += (z[1] - y) * .08; fn(x, y); };
+    if (RUHIG) fn(0, 0); else bild = requestAnimationFrame(lauf); return halt;
+  }
+  function halt() { if (!hoerer) return; hoerer = null; cancelAnimationFrame(bild); removeEventListener('deviceorientation', lage); removeEventListener('pointermove', maus); }
+
+  // ---------------- Fingerabdrücke sammeln ----------------
+  let tipps = [], finger = 0; try { const s = JSON.parse(localStorage.getItem(FACH) || 'null'); if (s) { tipps = s.t || []; finger = s.f || 0; } } catch (e) { }
+  const merke = () => { try { localStorage.setItem(FACH, JSON.stringify({ t: tipps, f: finger })); } catch (e) { } };
+  addEventListener('pagehide', merke); document.addEventListener('visibilitychange', () => { if (document.hidden) merke(); });
+  addEventListener('pointerdown', e => {
+    if (!e.isTrusted || !Probe.an('spuren')) return; const zimmer = $('zimmer'), b = $('buehne'); if (!b || !zimmer || zimmer.classList.contains('an') || e.target.closest && e.target.closest('#probemenue,#probeknopf')) return;
+    const r = b.getBoundingClientRect(), m = r.width / 1920; if (!m) return; tipps.push([Math.round((e.clientX - r.left) / m), Math.round((e.clientY - r.top) / m)]); if (tipps.length > MEHR) tipps.shift(); if (e.pointerType !== 'mouse') finger++;
+  }, { capture: true, passive: true });
+  const neu = () => { tipps = []; finger = 0; merke(); };
+
+  // ---------------- Fingerabdrücke zeichnen: drei gezeichnete Muster, je Tipp gedreht und leicht anders groß ----------------
+  const wuerfel = n => { let s = n * 7919 + 13; return () => (s = (s * 48271) % 2147483647) / 2147483647; };
+  function muster(nr) {
+    const c = document.createElement('canvas'); c.width = 150; c.height = 200; const g = c.getContext('2d'), z = wuerfel(nr + 1); g.translate(75, 100); g.lineWidth = 3.1; g.lineCap = 'round'; g.strokeStyle = '#cfdcff';
+    const vx = (z() - .5) * 16, vy = 14 + z() * 12, schief = (z() - .5) * .5;
+    for (let r = 5; r < 100; r += 6.4) {   // Bögen um einen Wirbel, nach unten hin offen, mit kleinen Lücken
+      g.beginPath(); let an = false;
+      for (let w = -Math.PI * 1.12; w <= Math.PI * .12 + (r < 26 ? 3 : 0); w += .09) {
+        const u = 1 + .05 * Math.sin(w * 3 + r * .11 + nr), px = vx + Math.cos(w + schief) * r * .74 * u, py = vy + Math.sin(w + schief) * r * 1.02 * u;
+        if (z() < .05) { an = false; continue; } if (an) g.lineTo(px, py); else { g.moveTo(px, py); an = true; }
+      } g.stroke();
+      if (r > 26) { g.beginPath(); g.moveTo(vx - r * .74, vy + 8 + r * .1); g.quadraticCurveTo(vx, vy + 26 + r * .62, vx + r * .74, vy + 8 + r * .1); g.stroke(); }
+    }
+    g.globalCompositeOperation = 'destination-in'; const v = g.createRadialGradient(0, 0, 30, 0, 0, 92); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(.62, 'rgba(0,0,0,.8)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.scale(.78, 1); g.fillStyle = v; g.fillRect(-120, -120, 240, 240);
+    g.globalCompositeOperation = 'destination-over'; g.fillStyle = (() => { const h = g.createRadialGradient(0, 0, 10, 0, 0, 90); h.addColorStop(0, 'rgba(150,170,220,.09)'); h.addColorStop(1, 'rgba(150,170,220,0)'); return h; })(); g.fillRect(-120, -120, 240, 240);
+    return c;
+  }
+  function male(c) {
+    const b = $('buehne'), s = getComputedStyle(b), rx = parseFloat(s.getPropertyValue('--rx')) || 0, ry = parseFloat(s.getPropertyValue('--ry')) || 0, m = b.getBoundingClientRect().width / 1920 || .5;
+    const f = Math.min(1, m * Math.min(2, devicePixelRatio || 1)); c.width = Math.round((1920 + 2 * rx) * f); c.height = Math.round((1080 + 2 * ry) * f); const g = c.getContext('2d'); g.scale(f, f); g.translate(rx, ry);
+    const wisch = document.createElement('canvas'); wisch.width = 75; wisch.height = 100; { const w = wisch.getContext('2d'); w.scale(.75, 1); const v = w.createRadialGradient(50, 50, 20, 50, 50, 50); v.addColorStop(0, '#000'); v.addColorStop(1, 'rgba(0,0,0,0)'); w.fillStyle = v; w.fillRect(0, 0, 100, 100); }
+    const hoch = Math.min(170, Math.max(96, 46 / m)), bilder = finger > tipps.length / 2 ? [0, 1, 2].map(muster) : null, z = wuerfel(4);   // ein Fingertipp ist rund 46 Bildschirm-Punkte hoch
+    tipps.forEach(([px, py], i) => {
+      const a = .3 + z() * z() * .6; g.save(); g.translate(px, py);
+      if (bilder) { const h = hoch * (.86 + z() * .28); g.rotate((px < 960 ? .35 : -.35) + (z() - .5) * .5); const kasten = [-h * .375, -h * .5, h * .75, h];
+        g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .7; g.drawImage(wisch, ...kasten); g.globalCompositeOperation = 'source-over'; g.globalAlpha = a; g.drawImage(bilder[i % 3], ...kasten); }   // der neueste Abdruck verwischt die darunter
+      else { g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; const v = g.createRadialGradient(0, 0, 2, 0, 0, 34); v.addColorStop(0, 'rgba(207,220,255,.9)'); v.addColorStop(.25, 'rgba(207,220,255,.25)'); v.addColorStop(1, 'rgba(207,220,255,0)'); g.fillStyle = v; g.fillRect(-34, -34, 68, 68); }
+      g.restore();
+    });
+  }
+
+  // ---------------- Abzeichen ----------------
+  function glanz(raster) { if (!Probe.an('glanz')) { raster.classList.remove('glanz'); return; } raster.classList.add('glanz'); const seite = raster.closest('.schirm2'), ab = performance.now(); folge((a, b) => { raster.style.setProperty('--nx', a.toFixed(3)); raster.style.setProperty('--ny', b.toFixed(3)); if (performance.now() - ab > 1500 && !(raster.offsetParent && seite.classList.contains('an'))) halt(); }); }
+
+  // ---------------- Sog: nur wenn wirklich eine Story, der Feed oder ein Video offen ist ----------------
+  let sogAn = false;
+  function sog(app) { const soll = !!app && /^(story|feed|video)$/.test(app) && !Spiel.schnell && Probe.an('sog'); if (soll === sogAn) return; sogAn = soll; $('buehne').classList.toggle('sogt', soll); if (typeof Ton !== 'undefined' && Ton.sog) Ton.sog(soll); }
+
+  return { neu, male, folge, halt, glanz, sog, zahl: () => tipps.length, mitFinger: () => finger > tipps.length / 2, _setze: (t, f) => { tipps = t; finger = f === undefined ? t.length : f; } };
+})();
+
 </script>
 <script>
 const BREIT_KOEPFE = {"img/A1.webp":[0.3,0.8],"img/A1W.webp":[0.17,0.6],"img/AO4.webp":[0.3,0.8],"img/B05.webp":[0.25,1],"img/B09.webp":[0.2,0.6],"img/B12.webp":[0.07,0.66],"img/B12A.webp":[0.06,0.5],"img/B12A_h.webp":[0.06,0.5],"img/B12Ag.webp":[0.06,0.5],"img/B12Az.webp":[0.06,0.5],"img/B12B.webp":[0.06,0.5],"img/B12L.webp":[0.07,0.66],"img/B12T.webp":[0.2,0.6],"img/B12g.webp":[0.07,0.66],"img/B12s.webp":[0.07,0.66],"img/B12z.webp":[0.07,0.66],"img/BALKON_AUSSEN.webp":[0.4,0.8],"img/BALKON_GRUPPE.webp":[0.2,0.45],"img/BALKON_GRUPPE_h.webp":[0.2,0.45],"img/BALKON_LEER.webp":[0.4,0.8],"img/BR.webp":[0.4,0.8],"img/FEUER.webp":[0.3,0.8],"img/FEUER_h.webp":[0.3,0.8],"img/FL1.webp":[0.2,0.6],"img/FL2.webp":[0.2,0.6],"img/FL3.webp":[0.2,0.6],"img/H36a.webp":[0.3,0.8],"img/H36a_h.webp":[0.3,0.8],"img/H36b.webp":[0.3,0.8],"img/H36b_h.webp":[0.3,0.8],"img/HB1.webp":[0.3,0.8],"img/HW_TUER.webp":[0.3,0.8],"img/K10H.webp":[0.3,1],"img/K10O.webp":[0.3,1],"img/K10P.webp":[0.3,1],"img/L4.webp":[0.25,1],"img/L7.webp":[0.3,1],"img/LD1.webp":[0.05,0.6],"img/LENA_FEGT.webp":[0.1,0.6],"img/LENA_FEGT_h.webp":[0.1,0.6],"img/LENA_NAH.webp":[0.08,0.6],"img/LENA_NAH_l.webp":[0.08,0.6],"img/LENA_NAH_s.webp":[0.08,0.6],"img/LENA_NAH_z.webp":[0.08,0.6],"img/LNA3.webp":[0.03,0.6],"img/LNA4.webp":[0.03,0.6],"img/LNL.webp":[0.03,0.6],"img/LNL2.webp":[0.03,0.6],"img/LNL2z.webp":[0.03,0.6],"img/LNLz.webp":[0.03,0.6],"img/LNN.webp":[0.03,0.6],"img/LNN2.webp":[0.03,0.6],"img/LNN2s.webp":[0.03,0.6],"img/LNN2z.webp":[0.03,0.6],"img/LNS.webp":[0.03,0.6],"img/LNSe.webp":[0.03,0.6],"img/LNSep.webp":[0.03,0.6],"img/LNSez.webp":[0.03,0.6],"img/LNSl1.webp":[0.03,0.6],"img/LNSl1p.webp":[0.03,0.6],"img/LNSl1zz.webp":[0.03,0.6],"img/LNSl2.webp":[0.03,0.6],"img/LNSn.webp":[0.03,0.6],"img/LNSns.webp":[0.03,0.6],"img/LNSnzz.webp":[0.03,0.6],"img/LNSp.webp":[0.03,0.6],"img/LNSt.webp":[0.03,0.6],"img/LNSts.webp":[0.03,0.6],"img/LNStzz.webp":[0.03,0.6],"img/LNSzz.webp":[0.03,0.6],"img/LNU.webp":[0.03,0.6],"img/LP10.webp":[0.03,0.6],"img/LP11.webp":[0.03,0.6],"img/LP2.webp":[0.03,0.6],"img/LP3.webp":[0.03,0.6],"img/LP3z.webp":[0.03,0.6],"img/LP4.webp":[0.03,0.6],"img/LP5.webp":[0.03,0.6],"img/LP6.webp":[0,1],"img/LP7.webp":[0.03,0.6],"img/LP7b.webp":[0.03,0.6],"img/LP7p.webp":[0.03,0.6],"img/LP8.webp":[0.03,0.6],"img/LP9.webp":[0.03,0.6],"img/LP9p.webp":[0.03,0.6],"img/MD1.webp":[0.03,0.57],"img/MD2.webp":[0.03,0.57],"img/MD3.webp":[0.03,0.57],"img/MD4.webp":[0.03,0.57],"img/MIA_GEN.webp":[0.03,0.57],"img/MIA_GENh.webp":[0.03,0.57],"img/MIA_GENhp.webp":[0.03,0.57],"img/MIA_GENn.webp":[0,0.74],"img/MIA_GENz.webp":[0.03,0.57],"img/MIA_GR.webp":[0.03,0.57],"img/MIA_GRINST.webp":[0.03,0.57],"img/MIA_GRINST_b.webp":[0.03,0.57],"img/MIA_GRINST_c.webp":[0.03,0.57],"img/MIA_GRINST_cs.webp":[0.03,0.57],"img/MIA_HAND.webp":[0.03,0.57],"img/MIA_HANDY.webp":[0.03,0.57],"img/MIA_HANDY_LEER.webp":[0.03,0.57],"img/MIA_LEER.webp":[0.03,0.57],"img/MIA_LEER_TASCHE.webp":[0.03,0.57],"img/MIA_SELFIE.webp":[0.17,0.7],"img/MIA_SELFIE_h.webp":[0.17,0.7],"img/MIA_SM.webp":[0.03,0.57],"img/MIA_SM2.webp":[0.03,0.57],"img/MIA_SM2p.webp":[0.03,0.57],"img/MIA_SM2pz.webp":[0.03,0.57],"img/MIA_SMIRK.webp":[0.03,0.57],"img/MIA_SMp.webp":[0.03,0.57],"img/MIA_SMpz.webp":[0.03,0.57],"img/MIA_STORY.webp":[0.03,0.57],"img/MIA_TILT.webp":[0.03,0.57],"img/MK1.webp":[0.03,0.57],"img/MK2.webp":[0.03,0.57],"img/MK3.webp":[0.03,0.57],"img/MM01.webp":[0.03,0.57],"img/MM02.webp":[0.03,0.57],"img/MM03.webp":[0.03,0.57],"img/MM04.webp":[0.03,0.57],"img/MM05.webp":[0.03,0.57],"img/MM06.webp":[0.03,0.57],"img/MM07.webp":[0.03,0.57],"img/MM08.webp":[0.03,0.57],"img/MM09.webp":[0.03,0.57],"img/MO_KAFFEE.webp":[0.25,1],"img/N02.webp":[0.35,1],"img/N02D.webp":[0.35,1],"img/N03.webp":[0.25,1],"img/N04.webp":[0.25,1],"img/N07.webp":[0.35,1],"img/N09.webp":[0.25,0.95],"img/N13.webp":[0.17,0.55],"img/N13L.webp":[0.17,0.55],"img/N13L_h.webp":[0.17,0.55],"img/N13Ls.webp":[0.17,0.55],"img/N13Lz1.webp":[0.17,0.55],"img/N13Lz2.webp":[0.17,0.55],"img/N13_h.webp":[0.17,0.55],"img/N14.webp":[0.03,0.6],"img/N14b.webp":[0.03,0.6],"img/N14be.webp":[0.03,0.6],"img/N14bez.webp":[0.03,0.6],"img/N14dp.webp":[0.03,0.6],"img/N14dw.webp":[0.03,0.6],"img/N14epz.webp":[0.03,0.6],"img/N14g.webp":[0.03,0.6],"img/N14g0.webp":[0.03,0.6],"img/N14g2.webp":[0.03,0.6],"img/N14g3.webp":[0.03,0.6],"img/N14gr.webp":[0.03,0.6],"img/N14h.webp":[0.03,0.6],"img/N14hh.webp":[0.03,0.6],"img/N14hs.webp":[0.03,0.6],"img/N14k.webp":[0.03,0.6],"img/N14ks.webp":[0.03,0.6],"img/N14la.webp":[0.03,0.6],"img/N14lap.webp":[0.03,0.6],"img/N14lapz.webp":[0.03,0.6],"img/N14lb.webp":[0.03,0.6],"img/N14m.webp":[0.03,0.6],"img/N14ms.webp":[0.03,0.6],"img/N14r.webp":[0.03,0.6],"img/N14ru.webp":[0.03,0.6],"img/N14rup.webp":[0.03,0.6],"img/N14rz.webp":[0.03,0.6],"img/N14s.webp":[0.03,0.6],"img/N14ss.webp":[0.03,0.6],"img/N14t.webp":[0.03,0.6],"img/N14w.webp":[0.03,0.6],"img/N14w2.webp":[0.03,0.6],"img/N14wp.webp":[0.03,0.6],"img/N14wpz.webp":[0.03,0.6],"img/N14wz.webp":[0.03,0.6],"img/N14z.webp":[0.03,0.6],"img/N14zb.webp":[0.03,0.6],"img/N14zbp.webp":[0.03,0.6],"img/N14zbpz.webp":[0.03,0.6],"img/N14zg.webp":[0.03,0.6],"img/N14zo.webp":[0.03,0.6],"img/N14zs.webp":[0.03,0.6],"img/N15.webp":[0.03,0.6],"img/N17.webp":[0.2,0.6],"img/N18.webp":[0.2,0.6],"img/N19.webp":[0.03,0.6],"img/N19l.webp":[0.03,0.6],"img/N19n.webp":[0.03,0.6],"img/N19nl.webp":[0.03,0.6],"img/N19np.webp":[0.03,0.6],"img/N19nz.webp":[0.03,0.6],"img/N19s.webp":[0.03,0.6],"img/N19sk.webp":[0.03,0.6],"img/N19skp.webp":[0.03,0.6],"img/N19skpz.webp":[0.03,0.6],"img/N19t.webp":[0.03,0.6],"img/N19z.webp":[0.03,0.6],"img/N20.webp":[0.2,0.6],"img/N20g.webp":[0.2,0.6],"img/N21.webp":[0.2,0.6],"img/N25.webp":[0.17,0.95],"img/N25B.webp":[0.1,0.97],"img/N25L.webp":[0.17,0.95],"img/N25LS.webp":[0.17,0.95],"img/N25S.webp":[0.17,0.95],"img/N25Sa.webp":[0.17,0.95],"img/N25V.webp":[0.17,0.95],"img/N26.webp":[0.17,0.55],"img/N26s.webp":[0.17,0.55],"img/N27.webp":[0.2,0.45],"img/N28.webp":[0.3,0.65],"img/N29b.webp":[0.4,0.8],"img/N29n.webp":[0.35,0.95],"img/N30.webp":[0.25,1],"img/N31a.webp":[0.25,0.95],"img/N31b.webp":[0.25,0.95],"img/N31c.webp":[0.25,0.95],"img/N31d.webp":[0.25,0.95],"img/N32b.webp":[0.03,0.57],"img/N32b_h.webp":[0.03,0.57],"img/N32c.webp":[0.1,0.9],"img/N32c_h.webp":[0.1,0.9],"img/N32d.webp":[0.19,0.57],"img/N32dA.webp":[0.19,0.57],"img/N32dA_h.webp":[0.19,0.57],"img/N32dC.webp":[0.19,0.57],"img/N32dP.webp":[0.19,0.57],"img/N32d_h.webp":[0.19,0.57],"img/N32e.webp":[0.19,0.57],"img/N32e_h.webp":[0.19,0.57],"img/N33.webp":[0.3,0.8],"img/N33_h.webp":[0.3,0.8],"img/N34.webp":[0.4,0.8],"img/N34L.webp":[0.03,0.6],"img/N34Ll.webp":[0.03,0.6],"img/N34Ll2.webp":[0.03,0.6],"img/N34Llp.webp":[0.03,0.6],"img/N34Llpz.webp":[0.03,0.6],"img/N34Llz.webp":[0.03,0.6],"img/N34Lm.webp":[0.03,0.6],"img/N34Ls.webp":[0.03,0.6],"img/N34Lt.webp":[0.03,0.6],"img/N34S1.webp":[0.4,0.8],"img/N34S1b.webp":[0.4,0.8],"img/N34S1c.webp":[0.4,0.8],"img/N34S2.webp":[0.4,0.8],"img/N34S3.webp":[0.4,0.8],"img/N34S4.webp":[0.4,0.8],"img/N34S5.webp":[0.15,0.55],"img/N34Z2.webp":[0.4,0.8],"img/N34Z3.webp":[0.4,0.8],"img/N34Z3a.webp":[0.4,0.8],"img/N34Z4.webp":[0.4,0.8],"img/N34Z5.webp":[0.4,0.8],"img/N34ZA.webp":[0.4,0.8],"img/N34ZB.webp":[0.4,0.8],"img/N34a1.webp":[0.4,0.8],"img/N34a2.webp":[0.4,0.8],"img/N34b.webp":[0.4,0.8],"img/N34bB.webp":[0.4,0.8],"img/N35M1.webp":[0.03,0.57],"img/N35M1_h.webp":[0.03,0.57],"img/N35M2.webp":[0.03,0.57],"img/N35b.webp":[0.03,0.57],"img/N35be.webp":[0.03,0.57],"img/N35bepz.webp":[0.03,0.57],"img/N35bes.webp":[0.03,0.57],"img/N35bg.webp":[0.03,0.57],"img/N35bs.webp":[0.03,0.57],"img/N35c.webp":[0.03,0.57],"img/N35cL.webp":[0.03,0.57],"img/N35ck.webp":[0.03,0.57],"img/N35cs.webp":[0.03,0.57],"img/N35cz.webp":[0.03,0.57],"img/N35d.webp":[0.03,0.57],"img/N35dpz.webp":[0.03,0.57],"img/N35f.webp":[0,0.74],"img/N35fg.webp":[0.03,0.57],"img/N35fgz.webp":[0.03,0.57],"img/N35fl.webp":[0.03,0.57],"img/N35fla.webp":[0.03,0.57],"img/N35flm.webp":[0.03,0.57],"img/N35fpz.webp":[0.03,0.57],"img/N35fz.webp":[0,0.74],"img/N35n.webp":[0.03,0.57],"img/N35ns.webp":[0.03,0.57],"img/N35nz.webp":[0.03,0.57],"img/N35s.webp":[0.03,0.57],"img/N35sn.webp":[0.03,0.57],"img/N35spz.webp":[0.03,0.57],"img/N35ss.webp":[0.03,0.57],"img/N35t.webp":[0.03,0.57],"img/N35ts.webp":[0.03,0.57],"img/N35w.webp":[0.03,0.57],"img/N35w_h.webp":[0.03,0.57],"img/N35z.webp":[0.03,0.57],"img/N36.webp":[0.3,0.8],"img/N36L.webp":[0.3,0.8],"img/N36Z.webp":[0.03,0.6],"img/N37.webp":[0.05,0.95],"img/N37b.webp":[0.05,0.95],"img/N37s.webp":[0.05,0.95],"img/N37z.webp":[0.05,0.95],"img/N38.webp":[0.03,0.6],"img/N38a.webp":[0,1],"img/N38b.webp":[0.03,0.6],"img/N38bl.webp":[0.03,0.6],"img/N38bz.webp":[0.03,0.6],"img/N38c.webp":[0,1],"img/N38n.webp":[0.03,0.6],"img/N38p.webp":[0.03,0.6],"img/N38z.webp":[0.03,0.6],"img/SO1a.webp":[0.25,0.95],"img/SO1a_regen.webp":[0.25,0.95],"img/SO1b.webp":[0.25,0.95],"img/SO1b_regen.webp":[0.25,0.95],"img/SO1c.webp":[0.25,0.95],"img/SO1d.webp":[0.25,0.95],"img/SP1.webp":[0.2,0.6],"img/TAG1.webp":[0.3,1],"img/TIM2.webp":[0.12,0.76],"img/TIM2_h.webp":[0.12,0.76],"img/TIM_FEIER_1.webp":[0.07,0.5],"img/TIM_FEIER_1_h.webp":[0.07,0.5],"img/TIM_FEIER_2.webp":[0.12,0.76],"img/TIM_FEIER_2_h.webp":[0.12,0.76],"img/TIM_FEIER_3.webp":[0.06,0.66],"img/TIM_FEIER_3_h.webp":[0.06,0.66],"img/TIM_FEIER_4.webp":[0.07,0.61],"img/TIM_FEIER_4_h.webp":[0.07,0.61],"img/TIM_SCHLAEFT.webp":[0.02,0.6],"img/TIM_SCHLAEFT_h.webp":[0.02,0.6],"img/TORTE.webp":[0.25,1],"img/TORTE_h.webp":[0.25,1],"img/TV0.webp":[0.03,0.57],"img/TV1.webp":[0.03,0.57],"img/TV2.webp":[0.03,0.57],"img/TV3.webp":[0.03,0.57],"img/TVn.webp":[0.05,0.73]};
@@ -11229,9 +11346,9 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf);   // PROBE uhrzeit
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
-      const fertig = () => { if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
+      const fertig = () => { bil.style.display = bil.style.opacity = bil.style.transition = ''; if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
         r(); if (dk) { void dk.offsetWidth; dk.style.transition = 'opacity 1.4s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1500); } };
       if (reduziert) return fertig();
@@ -11251,14 +11368,24 @@ const Rahmen = (() => {
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
     return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
-      plan(() => { e.style.display = 'none'; bil.style.display = bil.style.opacity = bil.style.transition = ''; r(); }, z(900)); }; }, z(9200)));
+      plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
+  }
+  // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
+  function spurenZeigen(bil, knopf) {
+    const e = $('spuren'), c = e.querySelector('canvas'), [p1, p2, p3] = e.querySelectorAll('p'), z = ms => reduziert ? 0 : ms;
+    p1.textContent = Glas.zahl(); p2.textContent = Glas.mitFinger() ? T('spuren_1', 'Fingerabdrücke.') : T('spuren_1m', 'Klicks.'); p3.textContent = T('spuren_2', 'Alle von dir.');
+    [c, p1, p2, p3].forEach(x => x.classList.remove('da')); knopf.classList.remove('da'); bil.style.display = 'none'; e.style.display = ''; Glas.male(c);
+    const ende = Glas.folge((x, y) => { c.style.setProperty('--lx', (50 + x * 46).toFixed(1) + '%'); c.style.setProperty('--ly', (50 + y * 46).toFixed(1) + '%'); });
+    plan(() => { ton('lichtschalter'); c.classList.add('da'); }, z(900)); plan(() => { p1.classList.add('da'); p2.classList.add('da'); }, z(4600)); plan(() => p3.classList.add('da'), z(7000)); plan(() => knopf.classList.add('da'), z(9000));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; [c, p1, p2, p3].forEach(x => x.classList.remove('da')); knopf.classList.remove('da');
+      plan(() => { ende(); e.style.display = 'none'; r(); }, z(1100)); }; }, z(9000)));
   }
   function abzeichen(modus, nurText) {
     if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(p => { p.aus = true; }); plaene = pl; return; }
-    const sek = $('s-abz'); sek.classList.toggle('sammlung', modus === 'sammlung');
+    const sek = $('s-abz'); sek.classList.toggle('sammlung', modus !== 'lauf');
     $('a-titel').textContent = T('menue_abzeichen', 'Abzeichen');
     const r = $('raster'); r.innerHTML = '';
-    const alle = ABZ(), hat = S().abz, neuDa = (modus === 'lauf' && letzter) ? letzter.neu.filter(n => alle.some(a => a[0] === n)) : [];
+    const alle = ABZ(), hat = modus === 'vor' ? alle.slice(0, 12).map(a => a[0]) : S().abz, neuDa = (modus === 'lauf' && letzter) ? letzter.neu.filter(n => alle.some(a => a[0] === n)) : [];
     const basis = hat.filter(n => alle.some(a => a[0] === n)).length - neuDa.length, z = $('zaehler');
     z.textContent = basis + ' von ' + alle.length; z.classList.remove('hoch');
     const normal = [], frische = [], zu = [];
@@ -11330,6 +11457,7 @@ const Rahmen = (() => {
         if (lynn) { plan(() => pv.classList.add('weg'), u); plan(() => { pv.classList.remove('weg'); pv.innerHTML = '<span class="vl">… und <b>' + tx('lynn') + '</b>.</span>'; void pv.offsetWidth; pv.querySelector('.vl').classList.add('da'); }, u + 1500); }
       } }
     if (!reduziert && laeufe() > 0) zu.forEach((k, j) => plan(() => { k.classList.add('blick'); plan(() => k.classList.remove('blick'), 520); }, t + 500 + j * 190));
+    Glas.glanz(r);   // PROBE glanz
   }
 
   // ---------------- Beenden in drei Stufen: „Nein“ wird größer, „Ja“ kleiner ----------------
@@ -11447,7 +11575,13 @@ const Rahmen = (() => {
     },
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
-      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen,
+    glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    async spurenVor() {
+      if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
+      zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await spurenZeigen(bil, $('k-bweiter')); bil.style.display = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
+    },
+    storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
@@ -13280,7 +13414,7 @@ const Spiel = (() => {
         Ton.init();
         await vollbildAn();
       },
-      spielen() { Ton.init(); neustart(); },
+      spielen() { Ton.init(); Glas.neu(); neustart(); },
       minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
@@ -13589,6 +13723,9 @@ const Zurueck = (() => {
     regen: () => Spiel._debug.neustart('PROBE_REGEN', null, true),
     vorspann: () => { try { sessionStorage.setItem('dvw-vorspann', 1); } catch (e) { } location.reload(); },
     tiefe: () => Spiel._debug.neustart('PROBE_TIEFE', null, true),
+    spuren: () => Rahmen.spurenVor(),
+    glanz: () => Rahmen.glanzVor(),
+    sog: () => Spiel._debug.neustart('PROBE_SOG', null, true),
     keiner: () => Spiel._debug.neustart('PROBE_KEINER', null, true),
     zuletzt: () => Spiel._debug.neustart('PROBE_ZULETZT', null, true),
     nudeln: () => Spiel._debug.neustart('PROBE_NUDELN', null, true),

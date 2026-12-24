@@ -5385,7 +5385,7 @@ Kalt. Mit einem zweiten Teller drauf.
 @schwarz langsam
 @ton tuer_auf
 @warte 1.4
-@ton geschirr leise
+@ton tasse leise
 @warte 1.6
 Sophie sitzt schon. Zwei Teller.
 … !1
@@ -5900,4 +5900,17 @@ Bis ich einsetze, klatschen alle.
 @bild SO1d langsam
 @uhr So 22:31
 … Ich krieg das hin.
+@zum_menue
+
+== PROBE_SOG
+@stille
+@setze typ = "zuhause"
+@uhr 22:40
+@bild K10P langsam
+@loop regen an
+@warte 2
+@handy story tim_k97 N28
+@warte 11
+@handy zu
+@warte 3
 @zum_menue

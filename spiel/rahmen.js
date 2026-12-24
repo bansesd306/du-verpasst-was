@@ -338,9 +338,9 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf);   // PROBE uhrzeit
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
-      const fertig = () => { if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
+      const fertig = () => { bil.style.display = bil.style.opacity = bil.style.transition = ''; if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
         r(); if (dk) { void dk.offsetWidth; dk.style.transition = 'opacity 1.4s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1500); } };
       if (reduziert) return fertig();
@@ -360,14 +360,24 @@ const Rahmen = (() => {
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
     return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
-      plan(() => { e.style.display = 'none'; bil.style.display = bil.style.opacity = bil.style.transition = ''; r(); }, z(900)); }; }, z(9200)));
+      plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
+  }
+  // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
+  function spurenZeigen(bil, knopf) {
+    const e = $('spuren'), c = e.querySelector('canvas'), [p1, p2, p3] = e.querySelectorAll('p'), z = ms => reduziert ? 0 : ms;
+    p1.textContent = Glas.zahl(); p2.textContent = Glas.mitFinger() ? T('spuren_1', 'Fingerabdrücke.') : T('spuren_1m', 'Klicks.'); p3.textContent = T('spuren_2', 'Alle von dir.');
+    [c, p1, p2, p3].forEach(x => x.classList.remove('da')); knopf.classList.remove('da'); bil.style.display = 'none'; e.style.display = ''; Glas.male(c);
+    const ende = Glas.folge((x, y) => { c.style.setProperty('--lx', (50 + x * 46).toFixed(1) + '%'); c.style.setProperty('--ly', (50 + y * 46).toFixed(1) + '%'); });
+    plan(() => { ton('lichtschalter'); c.classList.add('da'); }, z(900)); plan(() => { p1.classList.add('da'); p2.classList.add('da'); }, z(4600)); plan(() => p3.classList.add('da'), z(7000)); plan(() => knopf.classList.add('da'), z(9000));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; [c, p1, p2, p3].forEach(x => x.classList.remove('da')); knopf.classList.remove('da');
+      plan(() => { ende(); e.style.display = 'none'; r(); }, z(1100)); }; }, z(9000)));
   }
   function abzeichen(modus, nurText) {
     if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(p => { p.aus = true; }); plaene = pl; return; }
-    const sek = $('s-abz'); sek.classList.toggle('sammlung', modus === 'sammlung');
+    const sek = $('s-abz'); sek.classList.toggle('sammlung', modus !== 'lauf');
     $('a-titel').textContent = T('menue_abzeichen', 'Abzeichen');
     const r = $('raster'); r.innerHTML = '';
-    const alle = ABZ(), hat = S().abz, neuDa = (modus === 'lauf' && letzter) ? letzter.neu.filter(n => alle.some(a => a[0] === n)) : [];
+    const alle = ABZ(), hat = modus === 'vor' ? alle.slice(0, 12).map(a => a[0]) : S().abz, neuDa = (modus === 'lauf' && letzter) ? letzter.neu.filter(n => alle.some(a => a[0] === n)) : [];
     const basis = hat.filter(n => alle.some(a => a[0] === n)).length - neuDa.length, z = $('zaehler');
     z.textContent = basis + ' von ' + alle.length; z.classList.remove('hoch');
     const normal = [], frische = [], zu = [];
@@ -439,6 +449,7 @@ const Rahmen = (() => {
         if (lynn) { plan(() => pv.classList.add('weg'), u); plan(() => { pv.classList.remove('weg'); pv.innerHTML = '<span class="vl">… und <b>' + tx('lynn') + '</b>.</span>'; void pv.offsetWidth; pv.querySelector('.vl').classList.add('da'); }, u + 1500); }
       } }
     if (!reduziert && laeufe() > 0) zu.forEach((k, j) => plan(() => { k.classList.add('blick'); plan(() => k.classList.remove('blick'), 520); }, t + 500 + j * 190));
+    Glas.glanz(r);   // PROBE glanz
   }
 
   // ---------------- Beenden in drei Stufen: „Nein“ wird größer, „Ja“ kleiner ----------------
@@ -556,7 +567,13 @@ const Rahmen = (() => {
     },
     start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
       startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
-      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen,
+    glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    async spurenVor() {
+      if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
+      zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await spurenZeigen(bil, $('k-bweiter')); bil.style.display = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
+    },
+    storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg, auftaktEnde,
     get sichtbar() { return bw.classList.contains('an'); },
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin

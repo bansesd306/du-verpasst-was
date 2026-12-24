@@ -5,7 +5,7 @@
 const Ton = (() => {
   let dampf = null;   // PROBE vorspulen
   let motor = null;   // laufendes Vibrieren (siehe vibration)
-  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
+  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus, raumFilter, raumLaut;
   // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
   // Bis .85 geht der Ton unverändert durch, darüber wird er weich abgerundet statt abgeschnitten. Die Kurve deckt −2 … 2 ab, darum erst halbieren, dann verdoppeln.
   function spitzenschutz() {
@@ -38,10 +38,12 @@ const Ton = (() => {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     master = ctx.createGain(); master.gain.value = 0.9; dampf = ctx.createGain(); master.connect(dampf); dampf.connect(spitzenschutz());   // PROBE vorspulen: eigener Regler, lautMaster bleibt frei fürs Spiel
     sfx = ctx.createGain(); sfx.connect(master);
-    loopsBus = ctx.createGain(); loopsBus.connect(master);
+    raumFilter = ctx.createBiquadFilter(); raumFilter.type = 'lowpass'; raumFilter.Q.value = .5; raumFilter.frequency.value = 20000; raumLaut = ctx.createGain(); if (Probe.an('sog')) { raumFilter.connect(raumLaut); raumLaut.connect(master); }   // PROBE sog
+    const raum = Probe.an('sog') ? raumFilter : master;
+    loopsBus = ctx.createGain(); loopsBus.connect(raum);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;
     musikGain = ctx.createGain(); musikGain.gain.value = 0;
-    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(master);
+    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(raum);
     analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .55; musikGain.connect(analyser); fftDaten = new Uint8Array(analyser.frequencyBinCount);
     // v5: leichte Geräusche + Start/Prolog sofort laden; große Musikstücke gezielt nachladen
     const SPAET_MUSIK = /^M\d|^mia$|lofi|lernflow|restaurant|club2|ende_warm|lied|tim_party|party_fern/;
@@ -358,6 +360,10 @@ const Ton = (() => {
     },
     stille() { if (!ctx) return; stilleNr++; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
+    sog(an) {   // PROBE sog: der Raum wird langsam dumpf und leise, beim Weglegen schnell wieder klar
+      if (!ctx || !raumFilter) return; const t = now(), f = raumFilter.frequency, g = raumLaut.gain; [f, g].forEach(p => { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); });
+      if (an) { f.setValueAtTime(f.value, t + 1.2); f.exponentialRampToValueAtTime(700, t + 10); g.setValueAtTime(g.value, t + 1.2); g.linearRampToValueAtTime(.55, t + 10); } else { f.exponentialRampToValueAtTime(20000, t + .7); g.linearRampToValueAtTime(1, t + .7); }
+    },
     klangZurueck() { gesperrt = false; if (!ctx) return; wach(); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
     ausklingen(sek = 5) {
