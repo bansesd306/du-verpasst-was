@@ -2865,7 +2865,7 @@ Lena: „… Okay. Den schon.“
 
 # ---- Nacht zu Hause: unten auf der Straße (Szene 6) ----
 == NACHT_STRASSE
-@ton strasse fenster lp800 ab17 13s aus5
+@ton strasse fenster lp800 ab0.2 13s aus5
 @warte 7
 ~ Von Lena?
 @wenn heimgedreht && wo>=3

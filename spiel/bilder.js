@@ -337,10 +337,12 @@ const TOENE = {
   feuerloescher:   { datei: "ton/feuerloescher.mp3", vol: .45 }, // Gemini-Prüfung 26.11.: −7 dB (klang wie im selben Raum)  // Bad, durch die Tür (V8.7, Hörprobe von Philip abgenommen)
   stempel:         { datei: "ton/stempel.mp3", vol: 1 },                 // Patrick 27.11.: dumpfer Stempel statt Türklopfen
   klopfen:         { datei: "ton/klopfen.mp3", vol: .9 },               // Sophie klopft (Pixabay, Philip)
-  treppe:          { datei: "ton/treppenhaus_runter.mp3", vol: 1.4 }, // Gemini-Prüfung 26.11.: +5 dB     // Schritte im Treppenhaus
-  strasse:         { datei: "ton/strasse_betrunken.mp3", vol: .4 }, // Gemini-Prüfung 26.11.: −8 dB + Tiefpass 800 im Skript       // Leute unten auf der Straße
-  tasse:           { datei: "ton/teller_abstellen.mp3", sprite: [[2.76, .9], [31.95, .9]], vol: 1.5 }, // Gemini-Prüfung 26.11.: +4 dB
-  aufraeumen:      { datei: "ton/teller_abstellen.mp3", sprite: [[5.25, 1.4], [10.03, 1.4], [16.65, 1.4], [24.59, 1.4]], vol: 1.4 }, // Gemini-Prüfung 26.11.: +6 dB (Datei falsch: Geschirr statt Fegen, Ersatz offen)
+  // 24.12.: treppe/strasse/tasse/aufraeumen waren auf ALLEN Handys, Tablets und in Safari stumm: Der Sparmodus lädt Dateien über 300 KB nicht vor,
+  // und @ton spielte dann nichts. Jetzt kurze Ausschnitte (Originale in ton_neu/), dazu lädt Ton.spiele Fehlendes nach. Regel L01 in t_rueckfall.py.
+  treppe:          { datei: "ton/treppe_kurz.mp3", vol: 1.4 }, // Gemini-Prüfung 26.11.: +5 dB     // Schritte im Treppenhaus
+  strasse:         { datei: "ton/strasse_fenster.mp3", vol: .4 },   // = strasse_betrunken ab 16,8 s, 13,7 s lang // Gemini-Prüfung 26.11.: −8 dB + Tiefpass 800 im Skript       // Leute unten auf der Straße
+  tasse:           { datei: "ton/geschirr.mp3", sprite: [[.08, .9], [1.14, .9]], vol: 1.5 }, // Gemini-Prüfung 26.11.: +4 dB
+  aufraeumen:      { datei: "ton/geschirr.mp3", sprite: [[2.2, 1.4], [3.76, 1.4], [5.32, 1.4], [6.88, 1.4]], vol: 1.4 }, // Gemini-Prüfung 26.11.: +6 dB (Datei falsch: Geschirr statt Fegen, Ersatz offen)
   regen_strasse:   { datei: "ton/regen_strasse.mp3" },
   mia:             { datei: "ton/mia_lied.mp3", vol: .84 },  // Gemini-Prüfung 26.11.: −1,5 dB                // Mias Lied (KI-Song von Philip)
   jubel:           { datei: "ton/crowd_cheers.mp3", vol: .3 }, // Gemini-Prüfung 26.11.: −8,5 dB (Stadion-Jubel war lauter als die Party)

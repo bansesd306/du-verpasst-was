@@ -14,6 +14,8 @@ def opt(n, d):
     return d
 PORT = int(opt('--port', '8765')); K = int(opt('--k', '3')); AUS = opt('--aus', str(H.parent / 'audit' / 'rueckfall' / time.strftime('%Y%m%d_%H%M')))
 SRC = pathlib.Path(opt('--src', str(H)))
+UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'   # GERAET=android: Sparmodus an (Ton/Bilder werden dort anders geladen, 24.12.)
+GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' else {}
 ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']
 # H30: Stellen, die t8 nie spielt (dort verboten): Live-Kommentar löschen, nachts „Augen zu.“ (SN_UMDREHEN)
 IMMER = {'X1_live_loeschen': [('Löschen.', 870, 900)],   # nur beim Live-Kommentar (sonst löscht er jeden Chat-Entwurf → Endlosschleife)
@@ -38,6 +40,7 @@ REGELN = {
  'W11': 'Sonntag 09:00 (Weg B/Afterparty): er sitzt am Schreibtisch (Bild mit tisch), nicht Blick aufs Bett',
  'W12': 'Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle',
  'G01': 'Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm',
+ 'L01': 'Handy, Tablet und Safari (Sparmodus): jeder Ton, den das Skript oder der Code mit spiele() abspielt, ist höchstens 300 KB groß – größere lädt der Sparmodus nicht vor, sie bleiben dort stumm (24.12.: Treppe, Teller, Aufräumen, Straße)',
  'DATEIEN': 'Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)',
  'H26': 'Die Uhr läuft nie rückwärts (23:51 → 23:50)',
  'H30': 'Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler',
@@ -93,6 +96,12 @@ def statisch():
             elif not (dist / toene[k]).exists(): probleme.append(f'z{z} Tondatei {toene[k]} fehlt')
         m = re.match(r'@loop\s+(\S+)', l)
         if m and m.group(1) not in loops: probleme.append(f'z{z} Schleife {m.group(1)} fehlt in audio.js')
+    # L01 (24.12.): im Sparmodus nur Dateien bis 300 KB vorgeladen (audio.js lade(k, nurKlein)) → größere Einzeltöne wären auf dem Handy stumm
+    gespielt = set(re.findall(r'^\s*@ton!?\s+(\S+)', st, re.M))
+    for f in ('engine.js', 'phone.js', 'rahmen.js', 'sprung.js'):
+        if (SRC / f).exists(): gespielt |= set(re.findall(r"Ton\.spiele\('(\w+)'", (SRC / f).read_text(encoding='utf-8')))
+    gross = sorted((k, (dist / toene[k]).stat().st_size // 1000) for k in gespielt if toene.get(k) and (dist / toene[k]).exists() and (dist / toene[k]).stat().st_size > 300000)
+    r['L01'] = (not gross, f'{len(gespielt)} Einzeltöne geprüft' + (', zu groß: ' + ', '.join(f'{k} {g} KB' for k, g in gross) if gross else ', alle ≤ 300 KB'))
     # G01 (Gemini-Prüfung 29.11., Philip: gleiche Fehler überall automatisch finden)
     import subprocess
     def tonlaenge(k):
@@ -166,7 +175,7 @@ async def spiel(pg, prefs, immer=()):
 
 async def lauf(b, namen, out, rec):
     for n in namen:
-        ctx = await b.new_context(viewport={'width': W, 'height': Hh}, device_scale_factor=1)
+        ctx = await b.new_context(viewport={'width': W, 'height': Hh}, device_scale_factor=1, **GERAET)
         await ctx.add_init_script(rec)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(f'PAGEERROR: {e}'))

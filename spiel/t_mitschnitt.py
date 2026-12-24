@@ -8,12 +8,14 @@ def opt(n, d, k=1):
     if n in args: i = args.index(n); v = args[i + 1:i + 1 + k]; del args[i:i + 1 + k]; return v[0] if k == 1 else v
     return d
 PORT = opt('--port', '8765'); AUS = opt('--aus', '/tmp/ms'); START = opt('--start', None, 2); MAX = float(opt('--max', '2400')); BILDER = float(opt('--bilder', '1'))
+UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'   # GERAET=android: Sparmodus an (Ton/Bilder werden dort anders geladen, 24.12.)
+GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' else {}
 ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ, VERBOTEN = ns['SZ'], ns['VERBOTEN']
 async def main(weg):
     ziel = pathlib.Path(AUS) / weg; os.makedirs(ziel / 'b', exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
-        c = await b.new_context(viewport={'width': 833, 'height': 385}, device_scale_factor=1); await c.add_init_script((H / 't_mitschnitt.js').read_text(encoding='utf-8'))
+        c = await b.new_context(viewport={'width': 833, 'height': 385}, device_scale_factor=1, **GERAET); await c.add_init_script((H / 't_mitschnitt.js').read_text(encoding='utf-8'))
         pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(600); await pg.mouse.click(416, 190); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1500)

@@ -38,14 +38,14 @@ const Ton = (() => {
     document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); });
   }
   function eintrag(k) { const e = TOENE[k]; return typeof e === 'string' ? { datei: e } : (e || {}); }
-  const ladend = {};
+  const ladend = {}; let stilleNr = 0; const nachholen = {};
   function lade(k, nurKlein) {
     if (P[k]) return Promise.resolve(P[k]);
     if (ladend[k]) return ladend[k];
     return ladend[k] = fetch(eintrag(k).datei).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { if (SPAR && nurKlein && b.byteLength > 300000) { const e = new Error('iOS: spaeter'); e.spaeter = true; throw e; } return new Promise((ok, f) => ctx.decodeAudioData(b, ok, f)); }).then(buf => { if (SPAR && buf.numberOfChannels === 2 && MONO.test(k)) buf = mono(buf); P[k] = buf; if (SPAR && buf.length * buf.numberOfChannels * 4 > 8e6) { GROSSE.push(k); raeumeTon(k); } return buf; }).catch(() => { delete ladend[k]; return null; });
   }
   // Sparmodus: Hintergrund-Geräusche (Stimmengewirr, Wind, Regen, Raum) als Mono – halber Speicher, unter der Musik nicht zu hören
-  const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse_betrunken|halle)$/;
+  const MONO = /^(gemurmel|gemurmel2|frauen|wind|regen_strasse|raum_tag|voegel|strasse|halle)$/;
   function mono(b) {
     const m = ctx.createBuffer(1, b.length, b.sampleRate), z = m.getChannelData(0), l = b.getChannelData(0), r = b.getChannelData(1);
     for (let i = 0; i < z.length; i++) z[i] = (l[i] + r[i]) * .7071;   // Lautstärke wie vorher (Stimmengewirr ist links/rechts verschieden)
@@ -164,7 +164,8 @@ const Ton = (() => {
     loopGain[name] = g;
     let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
     if (def === 'pruefung') {
-      const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop());
+      const raum = () => { const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop()); return r; };
+      if (!raum()) lade('raum_tag').then(() => { if (lebt) raum(); });   // 24.12.: im Sparmodus evtl. noch nicht (oder nicht mehr) geladen → sonst fehlte der Raumton in der Prüfung
       let aktiv = true, q = null, t = null;
       const schub = () => { if (!aktiv) return; const d = .5 + Math.random() * 2.4; q = quelle('PR3_stift', g, { ab: Math.random() * 3.2, dauer: d, vol: .05 + Math.random() * .03, lp: 1500 }); t = setTimeout(() => { t = setTimeout(schub, 1500 + Math.random() * (Math.random() < .4 ? 6000 : 3000)); }, d * 1000); };   // Philip 29.11. nachts: die anderen schreiben nur noch leise und weit weg – sonst klingt es, als schreibe er selbst
       schub(); stops.push(() => { aktiv = false; clearTimeout(t); try { q && q.stop(); } catch (e) { } });
@@ -277,6 +278,8 @@ const Ton = (() => {
       if (name === 'tipp' && P.tipp) { const i = Math.floor(Math.random() * 8); return (quelle('tipp', sfx, Object.assign({ ab: i * .25, dauer: .09 }, o)) || {}).laenge || 0; }
       const sp = eintrag(name).sprite; if (sp && P[name]) { const [ab, d] = sp[Math.floor(Math.random() * sp.length)]; return (quelle(name, sfx, Object.assign({ ab, dauer: d }, o)) || {}).laenge || 0; }
       if (name === 'bzzz') vibriere(o.dumpf ? [] : [300, 120, 300]);
+      // 24.12.: noch nicht geladen (langsames Netz, Sparmodus) → nachladen und nachholen, wenn es höchstens 1,2 s dauert; sonst bleibt der Ton weg statt zu spät zu kommen
+      if (!P[name] && eintrag(name).datei && !o.nachgeholt) { const t0 = performance.now(), nr = stilleNr, mein = nachholen[name] = {}; lade(name).then(b => { if (b && nr === stilleNr && nachholen[name] === mein && performance.now() - t0 < 1200) this.spiele(name, Object.assign({}, o, { nachgeholt: true })); }); return 0; }
       const q = quelle(name, o.ziel === 'master' ? master : sfx, o);
       if (q && o.merke) gemerkt[name] = q;
       return q ? q.laenge : 0;
@@ -309,7 +312,7 @@ const Ton = (() => {
       musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(musikGain.gain.value, t); musikGain.gain.linearRampToValueAtTime(p[0] * .7, t + dauer);
       musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(musikFilter.frequency.value, t); musikFilter.frequency.exponentialRampToValueAtTime(p[1], t + dauer);
     },
-    stille() { if (!ctx) return; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
+    stille() { if (!ctx) return; stilleNr++; const t = now(); bassAn.clear(); bassNeu(true); Object.keys(loops).forEach(k => loopEcht(k, false)); musikStopp(true); liedStopp(); musikGain.gain.cancelScheduledValues(t); musikGain.gain.setValueAtTime(0, t); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setValueAtTime(18000, t); },
     sperre(an) { gesperrt = an; if (an && ctx) this.stille(); },
     klangZurueck() { gesperrt = false; if (!ctx) return; if (ctx.state === 'suspended') ctx.resume().catch(() => { }); ausklingNr++; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(.9, t); [loopsBus, sfx].forEach(b => { b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(1, t); }); },
     // V8.9 (Patrick 24.11.): am Ende Raumton, Vögel & Co. langsam ausblenden, bis alles weg ist (Musik bleibt Sache von outro/outroAus)
