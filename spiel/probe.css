@@ -225,3 +225,63 @@
 /* PROBE zurueck: Hinweis nach dem ersten Zurück, über allem, auch über Menü und Endkarten */
 #zurueckhinweis{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,16px);max-width:88vw;padding:11px 22px;border-radius:24px;background:rgba(20,22,30,.96);color:#fff;font:500 16px/1.3 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 26px rgba(0,0,0,.5)}
 #zurueckhinweis.an{opacity:1;transform:translate(-50%,0)}
+
+/* PROBE tiefe: liegt genau über dem Standbild, unter Mund, Augen, Lichtern */
+.ebene canvas.tiefe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.94) contrast(1.03)}
+.ebene canvas.tiefenlicht{position:absolute;inset:0;width:100%;height:100%;z-index:9000;mix-blend-mode:color-dodge;pointer-events:none}
+
+/* PROBE uhrwerk: rollende Ziffern und das schrumpfende Wochenende auf der Kapitelkarte */
+#karte .k-uhr span.kw{display:inline-block;height:1em;overflow:hidden;opacity:1;filter:none;transform:none;animation:none;vertical-align:top;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#karte .k-uhr .kw i{display:block;font-style:normal;will-change:transform}
+#karte .k-uhr .kw u{display:block;height:1em;line-height:1;text-decoration:none;min-width:.5em;text-align:center}
+#karte .k-uhr b{font-weight:800;display:inline-block;vertical-align:top;line-height:.92}
+#karte .k-leiste{position:relative;width:1120px;max-width:none;height:70px;margin:52px auto 0}
+#karte .k-leiste[hidden]{display:none}
+#karte .k-leiste .kl-bahn,#karte .k-leiste .kl-weg{position:absolute;top:0;height:8px;border-radius:4px;max-width:none}
+#karte .k-leiste .kl-bahn{left:0;right:0;background:linear-gradient(90deg,#ffb45e,#ff7a3c)}
+#karte .k-leiste .kl-weg{left:0;width:var(--weg);background:#26304a;border-radius:4px 0 0 4px}
+#karte .k-leiste .kl-weg::after{content:'';position:absolute;top:0;bottom:0;right:0;left:min(100%,calc(var(--alt)/max(.0001%,var(--weg))*100%));border-radius:4px}
+#karte .k-leiste .kl-punkt{position:absolute;left:var(--weg);top:4px;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff3df;box-shadow:0 0 0 7px rgba(255,170,90,.28),0 0 44px 10px rgba(255,150,60,.65)}
+#karte .k-leiste i{position:absolute;top:-6px;width:3px;height:20px;margin-left:-1.5px;background:#0b1121}
+#karte .k-leiste span{position:absolute;top:28px;transform:translateX(-50%);font:600 26px/1 'Bricolage Grotesque',system-ui;letter-spacing:3px;color:#7f8cab}
+/* PROBE zerfall */
+#wahlgeist{position:absolute;inset:0;z-index:30;pointer-events:none}
+#wahlgeist>div{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#wahlgeist .wg-kasten{position:absolute;inset:0;box-sizing:border-box}
+#wahlgeist .wg-ja .wg-kasten{border-color:rgba(255,190,120,.9)!important;box-shadow:0 0 50px rgba(255,170,90,.35)}
+#wahlgeist .wg-kasten+div{position:relative}
+#wahlgeist .wg-wort{display:inline-block;white-space:nowrap}
+#wahlgeist i{display:inline-block;font-style:normal}
+/* PROBE textspiel */
+.ts i{font-style:inherit;visibility:hidden}
+.ts i.da{visibility:visible}
+.ts-w{display:inline-block;white-space:nowrap}
+.ts-laut.fertig{animation:tsLaut .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tsLaut{0%{transform:scale(1)}35%{transform:scale(1.2) rotate(-1.2deg)}100%{transform:none}}
+.ts-lang i{display:inline-block}
+.ts-lang.fertig i{animation:tsWelle .9s ease-in-out calc(var(--i)*.05s)}
+@keyframes tsWelle{0%,100%{transform:none}35%{transform:translateY(-.16em)}70%{transform:translateY(.05em)}}
+.ts-denk i.da{animation:tsDenk .55s ease-out}
+.ts-denk.ts-alle i.da{animation-duration:.3s}
+@keyframes tsDenk{0%{opacity:0}100%{opacity:1}}
+
+/* PROBE breit: Bild bis an den Rand des Handys; --rx/--ry = wie viel neben bzw. über der Bühne frei ist (in Bühnen-Pixeln) */
+#buehne.breit{overflow:visible;outline:none}
+#buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit>#schwarz{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))}
+#buehne.breit #partikel{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
+canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
+.ebene canvas.rand{max-width:none}
+/* breit im Menü: Wand, Boden und Licht gehen seitlich weiter; Fenster, Tisch und Texte bleiben stehen */
+#buehne.breit #zimmer{overflow:visible}
+#buehne.breit #zimmer .raum,#buehne.breit #zimmer .zdeckel,#buehne.breit #zimmer .zov,#buehne.breit #z-toenung,#buehne.breit #z-scrim,#buehne.breit #z-nacht{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit #zimmer .raum{background:radial-gradient(ellipse 760px 620px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,150,60,.20),transparent 70%),radial-gradient(ellipse 1100px 520px at 0% 108%,rgba(70,120,255,.20),transparent 70%),linear-gradient(180deg,#121a2e 0,#0b1121 60%,#080c18 100%)}
+#buehne.breit #zimmer .raum::after{background:radial-gradient(ellipse 900px 420px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,170,90,.10),transparent 70%)}
+#buehne.breit #z-boden{left:calc(-1*var(--rx));right:calc(-1*var(--rx));bottom:calc(-1*var(--ry))}
+#buehne.breit #zimmer #z-korn{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))}
+#buehne.breit #z-scrim{background:linear-gradient(90deg,rgba(6,9,18,.9) 0,rgba(6,9,18,.9) var(--rx),rgba(6,9,18,.72) calc(864px + var(--rx)),rgba(6,9,18,.15) calc(1190px + var(--rx)),transparent calc(1440px + var(--rx)))}
+#buehne.breit #z-nacht{background:radial-gradient(ellipse 330px 300px at calc(1510px + var(--rx)) calc(345px + var(--ry)),rgba(0,0,0,0) 75%,#000 100%)}
+#buehne.breit #zimmer #z-s-fenster{overflow:visible}
+#buehne.breit #zimmer #z-s-fenster::before,#buehne.breit #zimmer #z-s-hinter::before,#buehne.breit #zimmer #z-storykarte::before{content:"";position:absolute;inset:calc(-1*var(--ry)) calc(-1*var(--rx));background:#0a0f1d;z-index:-1}
+#buehne.breit #z-s-fenster .fe-himmel,#buehne.breit #z-s-fenster .fe-gross{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit #z-s-hinter .hi-bild{left:calc(-1*var(--rx));width:calc(860px + var(--rx));top:calc(-1*var(--ry));height:calc(1080px + 2*var(--ry))}

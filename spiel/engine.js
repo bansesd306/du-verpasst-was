@@ -205,7 +205,7 @@ const Spiel = (() => {
     // Handy war offen: das Bild von damals dahinter, etwas dunkler (das Handy selbst lässt sich nicht nachstellen)
     rbb.classList.toggle('handy', !!e.handy && !!e.bild);
     if (e.schwarz || !e.bild) { rbb.innerHTML = ''; rbb.classList.toggle('an', !!e.schwarz || !!e.handy); }
-    else { const k = e.gesicht && typeof OVERLAYS !== 'undefined' && OVERLAYS[e.gesicht]; rbb.innerHTML = bildHTML(e.bild) + (k ? `<img src="img/${e.gesicht}.webp" alt="" style="position:absolute;left:${k.box[0] * 100}%;top:${k.box[1] * 100}%;width:${k.box[2] * 100}%;height:${k.box[3] * 100}%">` : ''); rbb.classList.add('an'); }
+    else { const k = e.gesicht && typeof OVERLAYS !== 'undefined' && OVERLAYS[e.gesicht]; rbb.innerHTML = bildHTML(e.bild) + (k ? `<img src="img/${e.gesicht}.webp" alt="" style="position:absolute;left:${k.box[0] * 100}%;top:${k.box[1] * 100}%;width:${k.box[2] * 100}%;height:${k.box[3] * 100}%">` : ''); rbb.classList.add('an'); const ri = rbb.querySelector('img'); if (ri && Breit.an()) ri.decode().catch(() => { }).then(() => ri.isConnected && Breit.lege(rbb, eintrag(e.bild).datei)); }
     // V8.6: im Rückblick die Uhrzeit von damals zeigen (sonst stand z. B. „09:00“ über einem Nachtbild)
     const uhrEl = $('#uhr'); if (uhrJetzt === null) uhrJetzt = uhrEl.textContent; if (e.uhr != null) uhrEl.textContent = e.uhr;
     textbox.style.visibility = 'hidden';
@@ -378,6 +378,7 @@ const Spiel = (() => {
     const spEl = vSp && ins.sprecher && vSp[ins.sprecher] && !gesichtFest ? ovEl(vSp[ins.sprecher]) : null;
     // ⚑7 (Philip 28.11.): Mund geht beim Reden auf und zu statt nur offen zu bleiben; an Satzzeichen/Pausen zu
     let mundT = 0, letzteSilbe = 0;
+    const spiel = vtIdx < 0 && !schnell ? Bewegung.satz(textEl, voll, ins.stil === 'gedanke') : null;   // PROBE textspiel
     const klappe = spEl && (!KLAPPMUND || KLAPPMUND.includes(ins.sprecher)) && !schnell ? setInterval(() => {
       if (!spEl.isConnected) { clearInterval(klappe); return; }
       if (!tippt || ueberspringen) return;
@@ -399,13 +400,13 @@ const Spiel = (() => {
         else { s = s.slice(0, -ins.vertipp.length); if (schnell) vz += .9 + ins.vertipp.length * .11; }
         continue;
       }
-      if (!ueberspringen) { textEl.textContent = s; const ch = t.ch; const nx = teile[i + 1] && teile[i + 1].ch;
+      if (!ueberspringen) { if (spiel) spiel.zeige(zeichenNr); else textEl.textContent = s; const ch = t.ch; const nx = teile[i + 1] && teile[i + 1].ch;
         if (klappe && /\p{L}/u.test(ch)) letzteSilbe = performance.now();
         let d = 40; if (ch === '…') d = 460; else if (/\p{L}/u.test(ch) && ch === s.slice(-2, -1)) d = 200; else if ('.?!'.includes(ch) && nx !== '“' && nx !== '.') d = 300; else if (ch === ',' || ch === '–') d = 160; else if (ch === '“' && '.?!'.includes(s.slice(-2, -1))) d = 250;
         vz += d / 1000; d *= Lesen.faktor(); if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
     }
     const endText = vtIdx >= 0 ? voll.slice(0, vtIdx) + voll.slice(vtIdx + ins.vertipp.length) : voll;
-    textEl.textContent = endText; tippt = false;
+    if (spiel) spiel.alles(); else textEl.textContent = endText; tippt = false;
     if (vtIdx >= 0) { const r = rueck[rueck.length - 1]; if (r) r.voll = endText; verlauf[verlauf.length - 1].t = endText; }
     if (klappe) { clearInterval(klappe); setTimeout(() => spEl.classList.remove('klapp'), 600); }
     if (spEl) setTimeout(() => { spEl.classList.add('kurz'); spEl.classList.remove('spricht'); setTimeout(() => spEl.classList.remove('kurz'), 300); }, 220);
@@ -424,7 +425,7 @@ const Spiel = (() => {
     return new Promise(res => {
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
-        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
+        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
     }).then(o => { pruef(g); return o; });
@@ -597,6 +598,7 @@ const Spiel = (() => {
     innen.innerHTML = html + overlayHTML(code);
     // Patrick 27.11.: schwarze Zwischenbilder am Handy – erst zeigen, wenn das Bild fertig dekodiert ist (das alte bleibt so lange stehen)
     { const gi = innen.querySelector('img'); if (gi && e.datei && gi.decode && !schnell) { await Promise.race([gi.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]); if (nr !== bildNr) return; } }
+    if (e.datei && !schnell && !e.video && szeneJetzt !== 'MONOLOG') { await Tiefe.lege(innen, e.datei, partyAn && e.stimmung === 'party'); if (nr !== bildNr) return; }   // PROBE tiefe
     if (startGesicht) startGesicht.split(',').forEach(sk => { const se = innen.querySelector(`.ov-v[data-k="${sk}"]`); if (se) { se.style.transition = 'none'; se.classList.add('fest'); se.style.zIndex = ++ovZ; } });
     { const gi = innen.querySelector('img'); if (gi && e.datei && !gi.complete) { innen.classList.add('laedt'); const f = () => innen.classList.remove('laedt'); gi.addEventListener('load', f, { once: true }); gi.addEventListener('error', f, { once: true }); } }   // Patrick 26.11.: nie nur der Mund auf Schwarz
     { const v = innen.querySelector('video.bv'); if (v && e.videoKasten) v.addEventListener('loadedmetadata', () => { try { v.currentTime = ((performance.now() - t0) / 1000) % v.duration; } catch (_) {} }, { once: true }); }   // Schleife läuft beim Posenwechsel weiter
@@ -611,8 +613,8 @@ const Spiel = (() => {
     if (partyAn && e.stimmung === 'party' && !e.figur) huelle.classList.add('schwenk');
     // V9.0 (Patrick 25.11.): langsame Kamerafahrt über ein Standbild (Bildfolge auf dem Balkon); Zielpunkt aus bilder.js „fahrtZiel“
     if (/^fahrt-(rein|raus|links|rechts)$/.test(modus)) { huelle.classList.add(modus); if (e.fahrtZiel) huelle.style.transformOrigin = e.fahrtZiel[0] * 100 + '% ' + e.fahrtZiel[1] * 100 + '%'; }   // V8.8 (G49): kein Schwenk auf Nahaufnahmen
-    if (modus === 'dunkel') innen.querySelectorAll('img,.ph').forEach(x => x.classList.add(e.fensterLichter ? 'f-nachtaus' : 'f-dunkel'));   // V8.9: Fensterblick nachts heller, Lichter gegenüber aus
-    huelle.appendChild(innen); neu.appendChild(huelle);
+    if (modus === 'dunkel') innen.querySelectorAll('img,.ph,canvas.tiefe').forEach(x => x.classList.add(e.fensterLichter ? 'f-nachtaus' : 'f-dunkel'));   // V8.9: Fensterblick nachts heller, Lichter gegenüber aus
+    huelle.appendChild(innen); neu.appendChild(huelle); if (e.datei) Breit.lege(neu, e.datei);   // PROBE breit
     // (Gemini-Prüfung 28.11. Punkt 4 – Schnitt statt Überblenden Totale↔Nahaufnahme – auf Philips Wunsch wieder zurück: Überblenden ist ihm lieber)
     const dauer = modus === 'schnitt' || modus === 'zoom' || modus === 'schock' ? 0 : modus === 'ruck' ? .12 : modus === 'ran' ? .55 : modus === 'langsam' ? 2 : modus === 'sehrlangsam' ? 8 : modus === 'sanft' ? 1.25 : modus === 'gesicht' ? (aktBild && aktBild.stimmung === 'balkon' && BILDER[code] && BILDER[code].stimmung === 'balkon' ? .55 : .45) : modus === 'weich' ? .3 : modus === 'pose' ? .5 : modus === 'geste' ? .55 : modus === 'pool' ? .35 : modus === 'halb' ? 1.6 : /^fahrt/.test(modus) ? 1.8 : .7;
     neu.style.transition = `opacity ${dauer}s ease`;
@@ -823,7 +825,7 @@ const Spiel = (() => {
       case 'tasche': { const t = $('#tasche'); if (arg === 'aus') t.classList.remove('an'); else { t.querySelector('b').textContent = arg; t.classList.add('an'); } break; }
       case 'handylicht': {
         // weiches Display-Licht: leuchtet auf, flackert wie wechselnde Inhalte, klingt ab
-        const h = $('#handylicht'); h.classList.toggle('fern', arg === 'fern');
+        const h = $('#handylicht'); h.classList.toggle('fern', arg === 'fern'); Tiefe.leuchten(arg, aktBild);   // PROBE tiefe
         if (arg === 'aus') { h.classList.remove('an', 'kurz'); break; }
         if (arg === 'kurz' || arg === 'fern') { h.classList.remove('kurz'); void h.offsetWidth; h.classList.add('kurz'); clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove('kurz'), 2100); }
         else h.classList.add('an');
@@ -889,7 +891,7 @@ const Spiel = (() => {
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
     const v = neu.querySelector('video');
-    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu);
+    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu); Breit.lege(neu, src);
     // 24.12.: Das alte Bild bleibt stehen, bis der Film wirklich läuft und fertig eingeblendet ist (wie bei zeigeBild) –
     // vorher blendeten beide gleichzeitig (kurz dunkler), und ein langsam ladendes Video zeigte solange Schwarz.
     alt.forEach(a => { a.style.transition = 'none'; a.style.opacity = '1'; a.style.zIndex = 0; });
@@ -1094,7 +1096,7 @@ const Spiel = (() => {
     // Autolicht automatisch aus (Patrick 24.11.: ergibt im Bild keinen Sinn)
   }
   function pSchritt() {
-    const W = 960, H = 540; pctx.clearRect(0, 0, W, H);
+    const W = partikel.width, H = partikel.height; pctx.clearRect(0, 0, W, H);
     if (!pModus) { pTeile = []; pLauf = false; return; }
     if (Handy.offen && pModus !== 'regen') { pTeile = []; requestAnimationFrame(pSchritt); return; }   // V8.8 (G20): Schleife läuft weiter
     const ziel = pModus === 'regen' ? 90 : pModus === 'staub' ? 26 : pModus === 'konfetti' ? 70 : 0;
@@ -1149,8 +1151,9 @@ const Spiel = (() => {
     return null;
   }
   function naechstesBild() { for (let i = pc + 1; i < prog.length; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') return p.arg.split(/\s+/)[0]; if (p.t === 'cmd' && p.name === 'zeitraffer') return p.arg.split(/\s+/)[0]; if (p.t === 'wahl') return null; } return null; }
+  let karteUhr = null;
   async function karte(arg) {
-    let t = arg; const kurz = arg.startsWith('kurz '); if (kurz) t = arg = arg.slice(5);   // Philip 29.11.: Uhrzeit nur kurz, ohne Tippen
+    let t = arg; const vorher = V.uhr, kurz = arg.startsWith('kurz '); if (kurz) t = arg = arg.slice(5);   // Philip 29.11.: Uhrzeit nur kurz, ohne Tippen
     if (arg.startsWith('auto')) { const z = zeit(arg.slice(4).trim()); V.uhr = Math.max(V.uhr, z); const d = Math.floor(V.uhr / 1440); t = `${TAGE[d]}. ${uhrText()}. Noch ${Math.floor((PRUEFUNG - V.uhr) / 60)} Stunden.`; zeigeUhr(); }
     zeigeTextbox(false); Handy.zu();
     verlauf.push({ n: '', t, g: false });
@@ -1164,6 +1167,10 @@ const Spiel = (() => {
     const zaehlt = zahl !== null && !schnell && letzterCountdown;
     const vonWert = zaehlt ? (letzterCountdown.e === einheit ? letzterCountdown.z : zahl + (einheit.startsWith('Minute') ? 7 : 3)) : zahl;
     noch.textContent = zahl !== null ? `Noch ${vonWert} ${einheit}` : '';
+    // PROBE uhrwerk: die Uhr rollt vom letzten Zeitpunkt zum neuen
+    const tagNr = m ? TAGE.findIndex(x => m[1].startsWith(x)) : -1, nach = zahl !== null && tagNr >= 0 ? tagNr * 1440 + zeit(m[2]) : null, rollt = nach !== null && !schnell && Bewegung.uhrwerk.an();
+    let von = 0; if (rollt) { von = Math.max(vorher < nach ? vorher : -1, karteUhr !== null && karteUhr < nach ? karteUhr : -1); if (von < 0) von = ersteKarte ? nach : nach - 180; Bewegung.uhrwerk.stelle(k, uhr, noch, von, tagNr); } else Bewegung.uhrwerk.weg(k);
+    if (nach !== null) karteUhr = nach;
     const erste = ersteKarte && pc < labels['K1']; ersteKarte = false;   // V8.8 (G5): Vorspann nur am echten Anfang, nicht nach einem Sprung
     k.classList.remove('an', 'langsam'); void k.offsetWidth;
     if (erste && schnell) vz += 5.5;
@@ -1173,7 +1180,8 @@ const Spiel = (() => {
     }
     if (erste) Rahmen.auftaktEnde();   // PROBE auftakt
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
-    if (zaehlt) {
+    if (rollt) { if (nach > von) { const g = gen; await Bewegung.uhrwerk.rolle(k, uhr, noch, von, nach, () => Ton.spiele('uhr', { dauer: .12, vol: .25 }), () => g === gen); pruef(g); await warte(.3); } }
+    else if (zaehlt) {
       const von = vonWert;
       const schritte = Math.max(1, Math.min(12, von - zahl));
       for (let i = 1; i <= schritte; i++) { noch.textContent = `Noch ${Math.round(von - (von - zahl) * i / schritte)} ${einheit}`; noch.classList.remove('tick'); void noch.offsetWidth; noch.classList.add('tick'); Ton.spiele('uhr', { dauer: .12, vol: .25 }); await warte(.09 + i * .012); }
@@ -1591,7 +1599,7 @@ const Spiel = (() => {
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
-    $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; pModus = '';
+    $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
@@ -1712,7 +1720,7 @@ const Spiel = (() => {
   // ---------------- Bühne skalieren, Start ----------------
   function passe() {
     const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
-    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
+    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; Breit.passe(B, w, h, s);   // PROBE breit
   }
   addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
   window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();
@@ -1811,7 +1819,7 @@ const Spiel = (() => {
     },
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
+    _debug: { effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
 })();
 

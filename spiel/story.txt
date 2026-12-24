@@ -5535,3 +5535,92 @@ Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
   … !2
 @ende
 @zum_menue
+
+== PROBE_TIEFE
+@stille
+@raum nacht
+@wenn probe_tiefe
+  Neig das Handy mal ein bisschen.
+@sonst
+  So sieht es bisher aus.
+@ende
+@setze typ = "party"
+@musik party tuer
+@bild N14 langsam
+@leer
+@warte 9
+@party an
+@musik party laut
+@bild B12 langsam
+@warte 9
+@bild N35b langsam
+@warte 8
+@party aus
+@musik aus
+@bild N02 dunkel
+@warte 1.5
+@ton bzzz
+@effekt handylicht kurz
+@warte 2.6
+@ton bzzz
+@effekt handylicht kurz
+@warte 3
+@zum_menue
+
+== PROBE_BREIT
+@stille
+@setze typ = "party"
+@musik party tuer
+@bild N14 langsam
+@wenn probe_breit
+  Lynn: „So, bis an den Rand.“
+@sonst
+  Lynn: „So sieht es bisher aus.“
+@ende
+@bild N36 langsam
+Ganze Köpfe, keine Streifen.
+@bild B12 langsam
+Jonas: „Und wenn einer ganz nah kommt?“
+@bild N35f langsam
+Mia: „Dann läuft nur der Hintergrund weiter.“
+@bild K10P langsam
+@leer
+@warte 3
+@musik aus
+@zum_menue
+
+== PROBE_UHRWERK
+@stille
+@karte Freitag, 11. Januar. 20:04. Noch 60 Stunden.
+@karte Samstag. 10:32. Noch 46 Stunden.
+@karte Sonntag. 22:40. Noch 10 Stunden.
+@karte Montag. 08:40. Noch 20 Minuten.
+@zum_menue
+
+== PROBE_ZERFALL
+@stille
+@bild N09 langsam
+Freitagabend.
+? „Zur Party gehen.“ -> PROBE_ZERFALL_2
+? „Lernen, wie du dir vorgenommen hast.“ -> PROBE_ZERFALL_2
+? „Nur kurz aufs Handy schauen.“ -> PROBE_ZERFALL_2
+== PROBE_ZERFALL_2
+Und noch mal.
+? „Ja.“ -> PROBE_ZERFALL_3
+? „Vielleicht später.“ -> PROBE_ZERFALL_3
+== PROBE_ZERFALL_3
+@warte 2
+@zum_menue
+
+== PROBE_TEXT
+@stille
+@bild B12 langsam
+Jonas: „DU BIST DA!“
+Jonas: „Du hast ALLES verpasst.“
+@bild N35b langsam
+Mia!: „DAS IST MEIN LIED!“
+@bild K10P langsam
+~ Du musst nur kurz schauen. Nur ganz kurz.
+@bild N14 langsam
+Lynn: „Sooo schlimm war es jetzt auch nicht.“
+@zum_menue

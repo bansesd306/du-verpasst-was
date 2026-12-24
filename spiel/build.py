@@ -156,6 +156,16 @@ html = f'''<!DOCTYPE html>
 {r('fenster.js')}
 </script>
 <script>
+{r('tiefe.js')}
+</script>
+<script>
+{r('bewegung.js')}
+</script>
+<script>
+const BREIT_KOEPFE = {(H / 'breit_koepfe.json').read_text(encoding='utf-8')};
+{r('breit.js')}
+</script>
+<script>
 {r('hinter.js')}
 </script>
 <script>
