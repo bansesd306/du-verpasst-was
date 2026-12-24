@@ -61,6 +61,7 @@ html = f'''<!DOCTYPE html>
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
 <title>Du verpasst was.</title>
 <style>
 {r('style.css')}

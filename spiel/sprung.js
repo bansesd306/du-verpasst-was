@@ -90,7 +90,7 @@
 
   function springen(label, kapId, absName, uhrFest, extra) {
     const w = WEGE[wegWahl], z = zeileVon[label];
-    if (window.Ton) Ton.init();
+    Ton.init();
     // V8.8 (G61): Weg-Variablen setzen, BEVOR das Skript losläuft (sonst nimmt es an der Sprungstelle falsche Zweige)
     Spiel._debug.neustart(label, V => {
     const setze = o => Object.entries(o).forEach(([k, v]) => V[k] = (typeof v === 'string' && /\d:\d\d$/.test(v)) ? Spiel._debug.zeit(v) : v);
@@ -145,7 +145,7 @@
   panel.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('zu')) panel.classList.remove('an');
-    else if (b.classList.contains('neu')) { if (window.Ton) Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
+    else if (b.classList.contains('neu')) { Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
     else if (b.dataset.tab) { tabNr = +b.dataset.tab; try { localStorage.setItem('dvw-sprung-tab', tabNr); } catch (x) { } tabsZeigen(); }
     else if (b.dataset.neu) { const [t, l, w, x] = NEU[+b.dataset.neu]; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (e) { } wegeZeigen(); const k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', null, x); }
     else if (b.dataset.start) { const w = b.dataset.start; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (x) { } wegeZeigen(); const l = WEGE[w].start, k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', WEGE[w].uhr); }

@@ -107,6 +107,9 @@ const Rahmen = (() => {
   // übernimmt der Web-Audio-Loop „party_fern“ (wie bis V8.1) und das Element wird ausgeblendet.
   const fern = (() => {
     const START_VOL = .4;   // Gemini-Prüfung 26.11.: Startbildschirm −8 dB, damit die Titelmusik nicht leiser wirkt
+    // 24.12.: Die Übernahme durch Web Audio lief nie (geprüft wurde window.Ton, das es nicht gibt). Bewusst aus gelassen: das Element ist
+    // schon richtig gemischt (−23 LUFS wie die Web-Audio-Fassung) und spart auf dem iPhone rund 39 MB entpackten Ton.
+    const WEB_UEBERNAHME = false;
     let el = null, soll = false, fadeT = null, web = false, webT = null;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     const mach = () => { if (!el) { el = new Audio('ton/muffled_party_start.mp3'); el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); } return el; };
@@ -115,7 +118,7 @@ const Rahmen = (() => {
       fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { e.volume = v0 + (ziel - v0) * k; } catch (x) { } if (k >= 1) { clearInterval(fadeT); fertig && fertig(); } }, 40);
     }
     function webAn() {
-      if (web || !window.Ton || !Ton.bereit) return;
+      if (web || !WEB_UEBERNAHME || !Ton.bereit) return;
       web = true; Ton.loop('party_fern', true);
       clearInterval(webT);
       webT = setInterval(() => {
@@ -127,7 +130,7 @@ const Rahmen = (() => {
       vorladen() { try { mach().load(); } catch (e) { } },
       start() {
         soll = true;
-        if (window.Ton && Ton.bereit) { webAn(); if (web && Ton.hat('muffled_party')) return; }
+        if (WEB_UEBERNAHME && Ton.bereit) { webAn(); if (web && Ton.hat('muffled_party')) return; }
         const e = mach();
         if (!e.paused) { blende(START_VOL, 600); return; }
         try { e.volume = 0; } catch (x) { }
@@ -136,25 +139,28 @@ const Rahmen = (() => {
       },
       stopp(ms = 900) {
         soll = false; clearInterval(webT);
-        if (web) { web = false; if (window.Ton) Ton.loop('party_fern', false); }
+        if (web) { web = false; Ton.loop('party_fern', false); }
         if (!el || el.paused) return; blende(0, ms, () => { if (!soll) el.pause(); });
       },
+      sicht(da) { if (!el || web) return; if (!da) { clearInterval(fadeT); el.pause(); } else if (soll) this.start(); },
       get laeuft() { return web || (!!el && !el.paused); },
       get web() { return web; },
     };
   })();
   fern.vorladen();
+  // 24.12.: App-Wechsel oder Bildschirm aus im Menü → Partymusik anhalten (ein Audio-Element spielt am Handy sonst im Hintergrund weiter), danach weiter
+  document.addEventListener('visibilitychange', () => fern.sicht(!document.hidden));
   // Erstes Berühren irgendwo (auch vor dem eigentlichen Klick): Musik sofort an, solange Start/Menü zu sehen sind
   const erstesBeruehren = () => {
     if (!bw.classList.contains('an') || bw.classList.contains('ende-an')) return;
-    if (window.Ton) Ton.init();   // Web Audio im Tipp freischalten (iPhone), lädt die Töne
+    if (typeof Ton !== 'undefined') Ton.init();   // Web Audio im Tipp freischalten (iPhone), lädt die Töne
     if (!fern.laeuft || !fern.web) fern.start();
   };
   ['pointerdown', 'touchend', 'pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, erstesBeruehren, true));
   let bzzzZaehler = 0;
   function ton(name) {
     if (name === 'party_fern') { fern.start(); return; }
-    if (!api || !window.Ton || !Ton.bereit) return;
+    if (!api || typeof Ton === 'undefined' || !Ton.bereit) return;   // 24.12.: stand hier als window.Ton – das gibt es nicht (const), deshalb waren Vibrieren, Abzeichen-Ton und Lichtschalter im Rahmen immer stumm
     if (name === 'bzzz') { if (bzzzZaehler++ < 3) Ton.spiele('bzzz', { vol: .5 }); return; }  // nur die ersten paar, sonst nervt es
     Ton.spiele(name);
   }
@@ -253,7 +259,7 @@ const Rahmen = (() => {
   function aufleuchten(mitTon) {
     const h = $('handy'), g = $('handyglow');
     h.classList.remove('blip'); g.classList.remove('blip'); void h.offsetWidth; h.classList.add('blip'); g.classList.add('blip');
-    if (mitTon && window.Ton && Ton.bereit) Ton.spiele('bzzz', { vol: .35 });
+    if (mitTon && typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele('bzzz', { vol: .35 });
   }
   function handyStopp() { clearTimeout(hTimer); hTimer = null; }
 

@@ -136,7 +136,11 @@ const Spiel = (() => {
   // ---------------- Warten / Tippen ----------------
   const pruef = g => { if (g !== gen) throw ABBRUCH; };
   let pausiert = false;
-  const pause = async () => { while (pausiert) await new Promise(r => setTimeout(r, 120)); };
+  // 24.12.: Man sieht das Spiel gerade nicht (andere App/Bildschirm aus, oder das Handy ist hochkant und der Dreh-Hinweis liegt darüber)
+  // → Ablauf anhalten. Vorher lief er weiter, und man verpasste Nachrichten und Texte, die von selbst weitergehen.
+  const hochkant = matchMedia('(orientation:portrait)');
+  const unsichtbar = () => document.hidden || hochkant.matches;
+  const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   let vz = 0;
   function warte(sek) { vz += sek; const g = gen; return new Promise(r => setTimeout(r, sek * 1000 * (schnell ? .08 : 1))).then(pause).then(() => pruef(g)); }
   function tipp() {
@@ -177,7 +181,7 @@ const Spiel = (() => {
   }
   B.addEventListener('pointerdown', aufTippen);
   // V8.8 (G66): am Laptop mit Leertaste/Enter weitertippen
-  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !(window.Rahmen && Rahmen.sichtbar) && !e.target.closest('input,textarea,select,button')) { e.preventDefault(); aufTippen({ target: B }); } });
+  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !Rahmen.sichtbar && !e.target.closest('input,textarea,select,button')) { e.preventDefault(); aufTippen({ target: B }); } });
 
   // ---------------- Handy-Knopf (V8.4): selbst aufs Handy schauen, das Bild bleibt ----------------
   // Zählt, wie oft man von sich aus nachschaut und wie oft nichts Neues da war (Bilanz am Ende).
@@ -186,7 +190,7 @@ const Spiel = (() => {
   const blickKnopf = $('#handyknopf');
   function blickMoeglich() {
     // V8.5: nur, wenn das Handy griffbereit ist (Skript setzt `handyweit`, wenn es weg/aus ist)
-    return !V.handyweit && !(window.Rahmen && Rahmen.sichtbar) && !Handy.offen && rueckPos < 0 && !wahlEl.querySelector('button')
+    return !V.handyweit && !Rahmen.sichtbar && !Handy.offen && rueckPos < 0 && !wahlEl.querySelector('button')
       && !B.classList.contains('traum') && aktBild && aktBild.code !== 'film'
       && !$('#schwarz').classList.contains('an') && !$('#karte').classList.contains('an');
   }

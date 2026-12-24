@@ -5,6 +5,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
 <title>Du verpasst was.</title>
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -7927,7 +7928,7 @@ const Handy = (() => {
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
     return new Promise(r => setTimeout(r, ms * (Spiel.schnell ? .15 : 1)))
       .then(() => Spiel.pause())
-      .then(() => { if (g !== hGen && window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
+      .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
   const TAKT = [.33, .26, .23, .15, .19, .10, .18, .35, .18, .16, .11, .18, .22, .18, .14, .10, .13, .13, .15, .17, .14, .24, .22, .22, .14, .16, .12, .14, .16, .20, .27];
@@ -8181,7 +8182,7 @@ const Handy = (() => {
       // Abschnitte der echten Aufnahme: jeder Anschlag = ein Zeichen, Pausen kommen aus der Aufnahme
       const g = hGen; let i = 0;
       while (i < zeichen.length) {
-        if (g !== hGen && window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH;
+        if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH;
         const k = Math.floor(Math.random() * (A.length - 8)); const n = Math.min(zeichen.length - i, A.length - k);
         const ab = Math.max(0, A[k] - .03); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
         tippKnoten = Ton.tippLauf(ab, A[k + n - 1] - ab + .16);
@@ -8189,7 +8190,7 @@ const Handy = (() => {
         for (let j = 0; j < n; j++) {
           const soll = (A[k + j] - ab) * 1000; const ist = performance.now() - t0;
           if (soll > ist) await new Promise(r => setTimeout(r, soll - ist));
-          if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
+          if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
           s += zeichen[i + j]; taste(zeichen[i + j]); eingabe(s);
         }
         i += n; if (i < zeichen.length) await warte(200);
@@ -8847,6 +8848,9 @@ const Rahmen = (() => {
   // übernimmt der Web-Audio-Loop „party_fern“ (wie bis V8.1) und das Element wird ausgeblendet.
   const fern = (() => {
     const START_VOL = .4;   // Gemini-Prüfung 26.11.: Startbildschirm −8 dB, damit die Titelmusik nicht leiser wirkt
+    // 24.12.: Die Übernahme durch Web Audio lief nie (geprüft wurde window.Ton, das es nicht gibt). Bewusst aus gelassen: das Element ist
+    // schon richtig gemischt (−23 LUFS wie die Web-Audio-Fassung) und spart auf dem iPhone rund 39 MB entpackten Ton.
+    const WEB_UEBERNAHME = false;
     let el = null, soll = false, fadeT = null, web = false, webT = null;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     const mach = () => { if (!el) { el = new Audio('ton/muffled_party_start.mp3'); el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); } return el; };
@@ -8855,7 +8859,7 @@ const Rahmen = (() => {
       fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { e.volume = v0 + (ziel - v0) * k; } catch (x) { } if (k >= 1) { clearInterval(fadeT); fertig && fertig(); } }, 40);
     }
     function webAn() {
-      if (web || !window.Ton || !Ton.bereit) return;
+      if (web || !WEB_UEBERNAHME || !Ton.bereit) return;
       web = true; Ton.loop('party_fern', true);
       clearInterval(webT);
       webT = setInterval(() => {
@@ -8867,7 +8871,7 @@ const Rahmen = (() => {
       vorladen() { try { mach().load(); } catch (e) { } },
       start() {
         soll = true;
-        if (window.Ton && Ton.bereit) { webAn(); if (web && Ton.hat('muffled_party')) return; }
+        if (WEB_UEBERNAHME && Ton.bereit) { webAn(); if (web && Ton.hat('muffled_party')) return; }
         const e = mach();
         if (!e.paused) { blende(START_VOL, 600); return; }
         try { e.volume = 0; } catch (x) { }
@@ -8876,25 +8880,28 @@ const Rahmen = (() => {
       },
       stopp(ms = 900) {
         soll = false; clearInterval(webT);
-        if (web) { web = false; if (window.Ton) Ton.loop('party_fern', false); }
+        if (web) { web = false; Ton.loop('party_fern', false); }
         if (!el || el.paused) return; blende(0, ms, () => { if (!soll) el.pause(); });
       },
+      sicht(da) { if (!el || web) return; if (!da) { clearInterval(fadeT); el.pause(); } else if (soll) this.start(); },
       get laeuft() { return web || (!!el && !el.paused); },
       get web() { return web; },
     };
   })();
   fern.vorladen();
+  // 24.12.: App-Wechsel oder Bildschirm aus im Menü → Partymusik anhalten (ein Audio-Element spielt am Handy sonst im Hintergrund weiter), danach weiter
+  document.addEventListener('visibilitychange', () => fern.sicht(!document.hidden));
   // Erstes Berühren irgendwo (auch vor dem eigentlichen Klick): Musik sofort an, solange Start/Menü zu sehen sind
   const erstesBeruehren = () => {
     if (!bw.classList.contains('an') || bw.classList.contains('ende-an')) return;
-    if (window.Ton) Ton.init();   // Web Audio im Tipp freischalten (iPhone), lädt die Töne
+    if (typeof Ton !== 'undefined') Ton.init();   // Web Audio im Tipp freischalten (iPhone), lädt die Töne
     if (!fern.laeuft || !fern.web) fern.start();
   };
   ['pointerdown', 'touchend', 'pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, erstesBeruehren, true));
   let bzzzZaehler = 0;
   function ton(name) {
     if (name === 'party_fern') { fern.start(); return; }
-    if (!api || !window.Ton || !Ton.bereit) return;
+    if (!api || typeof Ton === 'undefined' || !Ton.bereit) return;   // 24.12.: stand hier als window.Ton – das gibt es nicht (const), deshalb waren Vibrieren, Abzeichen-Ton und Lichtschalter im Rahmen immer stumm
     if (name === 'bzzz') { if (bzzzZaehler++ < 3) Ton.spiele('bzzz', { vol: .5 }); return; }  // nur die ersten paar, sonst nervt es
     Ton.spiele(name);
   }
@@ -8993,7 +9000,7 @@ const Rahmen = (() => {
   function aufleuchten(mitTon) {
     const h = $('handy'), g = $('handyglow');
     h.classList.remove('blip'); g.classList.remove('blip'); void h.offsetWidth; h.classList.add('blip'); g.classList.add('blip');
-    if (mitTon && window.Ton && Ton.bereit) Ton.spiele('bzzz', { vol: .35 });
+    if (mitTon && typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele('bzzz', { vol: .35 });
   }
   function handyStopp() { clearTimeout(hTimer); hTimer = null; }
 
@@ -9390,7 +9397,11 @@ const Spiel = (() => {
   // ---------------- Warten / Tippen ----------------
   const pruef = g => { if (g !== gen) throw ABBRUCH; };
   let pausiert = false;
-  const pause = async () => { while (pausiert) await new Promise(r => setTimeout(r, 120)); };
+  // 24.12.: Man sieht das Spiel gerade nicht (andere App/Bildschirm aus, oder das Handy ist hochkant und der Dreh-Hinweis liegt darüber)
+  // → Ablauf anhalten. Vorher lief er weiter, und man verpasste Nachrichten und Texte, die von selbst weitergehen.
+  const hochkant = matchMedia('(orientation:portrait)');
+  const unsichtbar = () => document.hidden || hochkant.matches;
+  const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   let vz = 0;
   function warte(sek) { vz += sek; const g = gen; return new Promise(r => setTimeout(r, sek * 1000 * (schnell ? .08 : 1))).then(pause).then(() => pruef(g)); }
   function tipp() {
@@ -9431,7 +9442,7 @@ const Spiel = (() => {
   }
   B.addEventListener('pointerdown', aufTippen);
   // V8.8 (G66): am Laptop mit Leertaste/Enter weitertippen
-  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !(window.Rahmen && Rahmen.sichtbar) && !e.target.closest('input,textarea,select,button')) { e.preventDefault(); aufTippen({ target: B }); } });
+  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !Rahmen.sichtbar && !e.target.closest('input,textarea,select,button')) { e.preventDefault(); aufTippen({ target: B }); } });
 
   // ---------------- Handy-Knopf (V8.4): selbst aufs Handy schauen, das Bild bleibt ----------------
   // Zählt, wie oft man von sich aus nachschaut und wie oft nichts Neues da war (Bilanz am Ende).
@@ -9440,7 +9451,7 @@ const Spiel = (() => {
   const blickKnopf = $('#handyknopf');
   function blickMoeglich() {
     // V8.5: nur, wenn das Handy griffbereit ist (Skript setzt `handyweit`, wenn es weg/aus ist)
-    return !V.handyweit && !(window.Rahmen && Rahmen.sichtbar) && !Handy.offen && rueckPos < 0 && !wahlEl.querySelector('button')
+    return !V.handyweit && !Rahmen.sichtbar && !Handy.offen && rueckPos < 0 && !wahlEl.querySelector('button')
       && !B.classList.contains('traum') && aktBild && aktBild.code !== 'film'
       && !$('#schwarz').classList.contains('an') && !$('#karte').classList.contains('an');
   }
@@ -11001,7 +11012,7 @@ Spiel.init();
 
   function springen(label, kapId, absName, uhrFest, extra) {
     const w = WEGE[wegWahl], z = zeileVon[label];
-    if (window.Ton) Ton.init();
+    Ton.init();
     // V8.8 (G61): Weg-Variablen setzen, BEVOR das Skript losläuft (sonst nimmt es an der Sprungstelle falsche Zweige)
     Spiel._debug.neustart(label, V => {
     const setze = o => Object.entries(o).forEach(([k, v]) => V[k] = (typeof v === 'string' && /\d:\d\d$/.test(v)) ? Spiel._debug.zeit(v) : v);
@@ -11056,7 +11067,7 @@ Spiel.init();
   panel.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('zu')) panel.classList.remove('an');
-    else if (b.classList.contains('neu')) { if (window.Ton) Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
+    else if (b.classList.contains('neu')) { Ton.init(); Spiel._debug.szeneNeu(); panel.classList.remove('an'); }
     else if (b.dataset.tab) { tabNr = +b.dataset.tab; try { localStorage.setItem('dvw-sprung-tab', tabNr); } catch (x) { } tabsZeigen(); }
     else if (b.dataset.neu) { const [t, l, w, x] = NEU[+b.dataset.neu]; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (e) { } wegeZeigen(); const k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', null, x); }
     else if (b.dataset.start) { const w = b.dataset.start; wegWahl = w; try { localStorage.setItem('dvw-sprung-weg', w); } catch (x) { } wegeZeigen(); const l = WEGE[w].start, k = kapitel.find(k => k.abs.some(a => a.szenen.includes(l))), a = k && k.abs.find(a => a.szenen.includes(l)); springen(l, k ? k.id : '', a ? a.name : '', WEGE[w].uhr); }

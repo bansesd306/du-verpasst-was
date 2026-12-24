@@ -126,7 +126,7 @@ const Handy = (() => {
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
     return new Promise(r => setTimeout(r, ms * (Spiel.schnell ? .15 : 1)))
       .then(() => Spiel.pause())
-      .then(() => { if (g !== hGen && window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
+      .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
   const TAKT = [.33, .26, .23, .15, .19, .10, .18, .35, .18, .16, .11, .18, .22, .18, .14, .10, .13, .13, .15, .17, .14, .24, .22, .22, .14, .16, .12, .14, .16, .20, .27];
@@ -380,7 +380,7 @@ const Handy = (() => {
       // Abschnitte der echten Aufnahme: jeder Anschlag = ein Zeichen, Pausen kommen aus der Aufnahme
       const g = hGen; let i = 0;
       while (i < zeichen.length) {
-        if (g !== hGen && window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH;
+        if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH;
         const k = Math.floor(Math.random() * (A.length - 8)); const n = Math.min(zeichen.length - i, A.length - k);
         const ab = Math.max(0, A[k] - .03); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
         tippKnoten = Ton.tippLauf(ab, A[k + n - 1] - ab + .16);
@@ -388,7 +388,7 @@ const Handy = (() => {
         for (let j = 0; j < n; j++) {
           const soll = (A[k + j] - ab) * 1000; const ist = performance.now() - t0;
           if (soll > ist) await new Promise(r => setTimeout(r, soll - ist));
-          if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (window.Spiel && Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
+          if (g !== hGen) { if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; } if (Spiel.ABBRUCH) throw Spiel.ABBRUCH; return; }
           s += zeichen[i + j]; taste(zeichen[i + j]); eingabe(s);
         }
         i += n; if (i < zeichen.length) await warte(200);
