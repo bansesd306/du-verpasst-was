@@ -19,9 +19,10 @@ GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' els
 ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']; stelle = ns['stelle']
 # H30: Stellen, die t8 nie spielt (dort verboten): Live-Kommentar löschen, nachts „Augen zu.“ (SN_UMDREHEN)
 _z = (SRC / 'story.txt').read_text(encoding='utf-8').splitlines(); LIVE_L = next((i + 1 for i, l in enumerate(_z) if '-> S4_LIVE_LOESCHEN' in l), 890)   # 24.12.: Zeile suchen statt fest (Skript war länger geworden → Regel H30 fälschlich rot)
+JONAS_L = next((i + 1 for i, l in enumerate(_z) if '-> SB_JONAS' in l), 3827)
 IMMER = {'X1_live_loeschen': [('Löschen.', LIVE_L - 15, LIVE_L + 10)],   # nur beim Live-Kommentar (sonst löscht er jeden Chat-Entwurf → Endlosschleife)
          'X2_augen_zu': ['Augen zu.'], 'X3_umdrehen_hin': ['Umdrehen', 'Doch hin.'],
-         'X4_selten_b': ['Handy mitnehmen.', 'Nichts tun.', ('Nachschauen.', 3815, 3840)], 'X5_selten_c': ['Eine Stunde. EINE.']}   # 28.11.: Stellen, die t8 nie besucht (PROLOG_MIT, S2_PIZZA_NEIN, SB_JONAS, A_NAGUT)
+         'X4_selten_b': ['Handy mitnehmen.', 'Nichts tun.', ('Nachschauen.', JONAS_L - 12, JONAS_L + 13)], 'X5_selten_c': ['Eine Stunde. EINE.']}   # 28.11.: Stellen, die t8 nie besucht (PROLOG_MIT, S2_PIZZA_NEIN, SB_JONAS, A_NAGUT)
 SZ['X4_selten_b'] = SZ['B3_bleiben_spaeter']; SZ['X5_selten_c'] = SZ['C2_gluecklich']; SZ['X1_live_loeschen'] = SZ['B1_bleiben_senden']; SZ['X3_umdrehen_hin'] = SZ['B4_frueh_hin']; SZ['X2_augen_zu'] = SZ['B3_bleiben_spaeter']
 WEGE = args or list(SZ)
 H32_ERLAUBT = set()   # Zeilen, die absichtlich mehrfach kommen (Unterprogramme, Schleifen) – nach Prüfung eintragen

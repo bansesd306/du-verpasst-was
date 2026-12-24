@@ -39,6 +39,17 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | raumklang | Vibrieren kommt aus der Richtung des Handys | audio.js `raumOrt` |
 | leben | Fernseher, Schatten, Nebel im Fenster gegenüber | probe.js |
 | lesen | „Lesen und Hören“: Tempo, Schrift, Geräusche als Text, Blitze aus | lesen.js, Hooks in audio.js (`Lesen.ton/schleife/musik`) und engine.js (`Lesen.faktor/sofort`) |
+| tiefe | Bilder mit Tiefe: Kamerafahrt, Neigen, wanderndes Partylicht. Rechnet hinter Schwarz nicht, wird auf langsamen Geräten gröber und schaltet sich dann ab | tiefe.js, `proc/v105_tiefe.py`, `dist/app/tiefe.json` (Depth Anything V2 Small, Apache 2.0) |
+| breit | Bild füllt das ganze Handy, Köpfe bleiben ganz (Philip 24.12.: „keine abgeschnittenen Köpfe“), sonst weicher Rand | breit.js, `breit_koepfe.json`, `proc/v106_breit.py` (Kopfmessung mit MediaPipe, HAND-Liste überstimmt sie), probe.css |
+| uhrwerk | Uhr rollt auf den Kapitelkarten, Wochenend-Leiste | bewegung.js, engine.js `karte` |
+| zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
+| textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
+| `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |
+| `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
+| `nudeln` | Inhalt: Sophie kocht (nur nach „Ich lern.“) | story.txt `NUDELN` |
+| `ergebnis` | Inhalt: „Sechs Wochen später“, Nachricht im Menü ab dem ersten Ende | story.txt `ERGEBNIS`, rahmen.js `echteNachricht`, engine.js `V.datum` |
+| `zuspaet` | Inhalt: Wahl mit Frist beim Geburtstagslied (`@wahlzeit SEK ZIEL`, im Schnelldurchlauf ohne Frist) | story.txt `LIED_…`, engine.js `wahlFrist` |
+| `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 
 **Bauen, während ein Test läuft:** `DIST=/anderer/ordner python3 build.py` (dort `img`, `ton`, `vid`, `fonts`, `app` verlinken).
@@ -53,7 +64,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 - Vor dem Übernehmen von `offline`: Notausgang steht oben in `sw_vorlage.js`.
 
 ## Philip hat abgehakt: so kommt es ins Spiel
-Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. „Alle empfohlenen nehmen“ gilt für Zeilen mit `rat: 1` in probe.js. Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
+Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. „Alle empfohlenen nehmen“ gilt für Zeilen mit `rat: 1` in probe.js, außer `art: 'Inhalt'` (neue Szenen nimmt er einzeln). Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
 `PROBE_FEST=regen,name,linkbild ABGABE=1 NOTIZEN=aus python3 build.py` baut eine Fassung, in der genau diese Vorschläge fest an sind. Knopf, Adresse und Speicher zählen dann nicht mehr. `linkbild` ist die Vorschau beim Teilen.
 Mit `ABGABE=1` fehlen im Quelltext auch das Probe-Menü, seine Begründungen und die Vorführszenen; übernommene Namen (`live`, `abspann`) stehen gleich fest im Skript.
 Alle Empfehlungen auf einmal: `PROBE_FEST=$(python3 -c "import re;print(','.join(re.findall(r\"\{ k: '(\w+)', rat: 1\",open('probe.js').read())))") ABGABE=1 NOTIZEN=aus python3 build.py`
