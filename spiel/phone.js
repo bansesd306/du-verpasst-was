@@ -475,6 +475,7 @@ const Handy = (() => {
     benachrichtigung(appName, titel, text, zeit) {
       // V8.9 (Patrick 24.11.): Meldungen bleiben auf dem Sperrbildschirm stehen, bis man sie liest (Chat öffnen) oder selbst nachschaut
       const wa = appName === 'WhatsApp'; const k = wa ? chatKey(titel) : null; if (k) titel = anzeige(k);
+      if (appName === 'Nebelreich') this.appGeoeffnet(appName);   // PROBE serie: die neue Meldung ersetzt die alte
       const sichtbar = offen && !el.classList.contains('weg');
       if (wa && k && meta[k] && meta[k].stumm) { speichere(k, text || '', zeit); if (!/^\d+ neue Nachrichten$/.test(text || '')) merke(k, text || '', zeit || uhrText(), 1); if (app === 'liste' && offen) renderListe(); return; }   // V8.8 (G2): stummer Chat – kein Banner, keine Karte
       if (sichtbar && ['video', 'anruf', 'story', 'live', 'pdf', 'feed', 'karussell', 'wecker', 'notizen', 'bonus'].includes(app)) {   // V8.8 (G13): kein App-Wechsel, nur Banner oben
@@ -914,7 +915,7 @@ const Handy = (() => {
       const d = $('.akkuleer'); d.className = 'akkuleer an'; oeffne(); zeige('sperr'); await warte(1700); Ton.spiele('display_klick', { vol: .5 }); await warte(350); d.classList.add('zeigt'); await warte(2100); d.classList.remove('zeigt'); await warte(900);
     },
     // PROBE serie: Tagesbonus des Handyspiels
-    async bonus(minuten) { oeffne(); Ton.spiele('tipp', { vol: .5 }); Serie.zeige(el, minuten); zeige('bonus'); await warte(500); },
+    async bonus(minuten) { this.appGeoeffnet('Nebelreich'); oeffne(); Ton.spiele('tipp', { vol: .5 }); Serie.zeige(el, minuten); zeige('bonus'); await warte(500); },
     async bonusAuf() { await Serie.auf(el, warte); },
     async aufladen() {
       const d = $('.akkuleer'); if (!d.classList.contains('an')) return; Ton.spiele('klick', { vol: .5 }); d.classList.add('laedt', 'zeigt'); await warte(2600); aktualisiereZeit(); d.classList.remove('an', 'zeigt'); await warte(700); d.classList.remove('laedt');
