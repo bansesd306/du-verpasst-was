@@ -170,7 +170,7 @@
         const sichtbar = el => { if (!el) return false; const op = +getComputedStyle(el).opacity; if (op < .02) return false; let p = el; while (p && p !== document.body) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .02) return false; p = p.parentElement; } return true; };
         const men = chat.querySelector('.c-menue'), dia = chat.querySelector('.c-dialog');
         // beim echten Stummschalten (Handy.gruppeStumm) blendet das Menü/der Dialog nach dem Schließen 0,2 s aus – das ist kein Aufblitzen
-        const jetzt = performance.now(); if (chat.classList.contains('menue')) RF.menueBis = jetzt + 450; if (chat.classList.contains('dialog')) RF.dialogBis = jetzt + 450;
+        const jetzt = performance.now(); for (const k of ['menue', 'dialog']) { const an = chat.classList.contains(k); if (an || RF[k + 'War']) RF[k + 'Bis'] = jetzt + 450; RF[k + 'War'] = an; }   // 24.12.: Frist zählt ab dem ersten Bild NACH dem Schließen – bei einem Ruckler über 450 ms wurde sonst das normale Ausblenden gemeldet
         if (!chat.classList.contains('menue') && !(jetzt < (RF.menueBis || 0)) && sichtbar(men)) verstoss('W01', 'Stumm-Menü (.c-menue) sichtbar ohne Stummschalten', 'menue');
         if (!chat.classList.contains('dialog') && !(jetzt < (RF.dialogBis || 0)) && sichtbar(dia)) verstoss('W01', 'Stumm-Dialog (.c-dialog) sichtbar ohne Stummschalten', 'dialog');
       }

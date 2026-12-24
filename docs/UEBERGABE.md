@@ -6,7 +6,7 @@
 - Fertig vorbereitet, aber aus: Sonntagsbilder mit Regen (`proc/v103_sonntagsregen.py` → `bilder_neu/v103_regen/`; einschalten = beide Dateien nach `dist/img/` kopieren, Regel L02 danach neu prüfen).
 - Fallen: `Ton`, `Handy`, `Spiel`, `Rahmen` liegen nicht auf `window`. Handys laufen im Sparmodus, deshalb Tests auch mit `GERAET=android`. Wird eine Musikdatei getauscht, `MUSIK_PUNKTE`/`WEICH` in `audio.js` anpassen und `t_naht.py` laufen lassen.
 - Warten im Spiel nie mit nacktem `setTimeout`, sondern `Spiel.spielWarte` (steht auch bei Verlauf, Zurück und Handy-Blick) oder `Spiel.sichtWarte` (steht bei App-Wechsel und Hochformat). Prüfen: `t_pause.py`, `t_pause_ende.py`.
-- Weitere Prüfwerkzeuge von heute: `t_zweimal.py` (zweiter Durchgang = frische Seite?), `t_affe.py` (wildes Tippen), `t_weiter.py` (Neuladen), `t_mitschnitt.py` + `_aus.py` (Echtzeit mit Pegel), `t_chats.py`, `t_naht.py`, `t_anim.py` (eingebaute Bewegungen, die von anderen verdeckt werden), `t_verschluckt.py` (Fehler, die in try/catch verschwinden).
+- Weitere Prüfwerkzeuge von heute: `t_zweimal.py` (zweiter Durchgang = frische Seite?), `t_affe.py` (wildes Tippen), `t_weiter.py` (Neuladen), `t_mitschnitt.py` + `_aus.py` (Echtzeit mit Pegel), `t_chats.py`, `t_naht.py`, `t_anim.py` (eingebaute Bewegungen, die von anderen verdeckt werden), `t_passt.py` (Texte, die aus Bild oder Kasten ragen), `t_verschluckt.py` (Fehler, die in try/catch verschwinden).
 
 ---
 
