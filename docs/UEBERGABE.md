@@ -1,10 +1,12 @@
 # STAND 24.12.2026 (Nachtprüfung) – das hier zuerst
 - Zweig `verbesserungen` (von `claude/project-thread-g85lg1` = dcf5d71 = Abgabestand). **Nichts** davon ist auf main, gh-pages oder g85lg1; die Abgabe-Seite https://bansesd306.github.io/du-verpasst-was/ bleibt, wie sie ist.
-- Was behoben ist: `docs/FEHLERLISTE.md`, Abschnitt „NEU 24.12.2026“ (N01–N21), jeweils mit Ursache und Beweis.
+- Was behoben ist: `docs/FEHLERLISTE.md`, Abschnitt „NEU 24.12.2026“ (N01–N27), jeweils mit Ursache und Beweis.
 - Bericht für Philip mit Textliste, „würde ich ändern / lasse ich“ und Ideen: https://claude.ai/artifact/QabuRDdx6mjd5k1VdaBtGZ. Nichts aus diesen Listen einbauen, bevor Philip es angekreuzt hat.
 - Privater Test-Link: https://claude.ai/artifact/6Y9goB1Fy4CK6xmFc9CYCH (Slug `2cd71a6a-e2f5-4b81-8b9a-7a7a887c6582`, `db` an). Zum Aktualisieren nur die geänderten Dateien aus `spiel/dist/` nachladen, nie `testversion.html`.
 - Fertig vorbereitet, aber aus: Sonntagsbilder mit Regen (`proc/v103_sonntagsregen.py` → `bilder_neu/v103_regen/`; einschalten = beide Dateien nach `dist/img/` kopieren, Regel L02 danach neu prüfen).
 - Fallen: `Ton`, `Handy`, `Spiel`, `Rahmen` liegen nicht auf `window`. Handys laufen im Sparmodus, deshalb Tests auch mit `GERAET=android`. Wird eine Musikdatei getauscht, `MUSIK_PUNKTE`/`WEICH` in `audio.js` anpassen und `t_naht.py` laufen lassen.
+- Warten im Spiel nie mit nacktem `setTimeout`, sondern `Spiel.spielWarte` (steht auch bei Verlauf, Zurück und Handy-Blick) oder `Spiel.sichtWarte` (steht bei App-Wechsel und Hochformat). Prüfen: `t_pause.py`, `t_pause_ende.py`.
+- Weitere Prüfwerkzeuge von heute: `t_zweimal.py` (zweiter Durchgang = frische Seite?), `t_affe.py` (wildes Tippen), `t_weiter.py` (Neuladen), `t_mitschnitt.py` + `_aus.py` (Echtzeit mit Pegel), `t_chats.py`, `t_naht.py`.
 
 ---
 
