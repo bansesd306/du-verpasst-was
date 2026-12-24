@@ -520,6 +520,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 #buehne.tanzflaeche #welt::after{content:'';position:absolute;inset:-20%;pointer-events:none;background:conic-gradient(from 200deg at 30% -10%,transparent 0 8deg,rgba(255,80,190,.16) 12deg,transparent 18deg 40deg,rgba(120,110,255,.14) 46deg,transparent 52deg),conic-gradient(from 140deg at 75% -10%,transparent 0 10deg,rgba(80,210,255,.13) 14deg,transparent 21deg);animation:kegel 7s ease-in-out infinite alternate;opacity:calc(.55 + var(--beat,0) * .9)}
 @keyframes kegel{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 #buehne.tanzflaeche #kamera{animation:wippen .66s ease-in-out infinite}
+/* N30: der Ruck (z. B. „kurzer Ruck“, Mia genervt; Einsatz ihres Lieds) war auf der Tanzfläche nie zu sehen, das Wippen hat ihn überschrieben. Beides zusammen geht: kruck nutzt transform, wippen translate */
+#buehne.tanzflaeche #kamera.ruck{animation:kruck .45s cubic-bezier(.2,.9,.3,1),wippen .66s ease-in-out infinite}
 @keyframes wippen{0%,100%{translate:0 0}50%{translate:0 4px}}
 #buehne.tanzflaeche #welt::before{content:'';position:absolute;z-index:3;left:-30%;bottom:-25%;width:30%;height:95%;border-radius:45% 45% 10% 10%;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,12,.92),rgba(5,5,12,.6) 55%,transparent 72%);filter:blur(18px);animation:gestalt 11s linear infinite;pointer-events:none}
 #buehne.tanzflaeche.tanznah #welt::before{display:none}

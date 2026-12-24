@@ -51,6 +51,7 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N27 | Vorbeugend: Wischen nach unten/seitlich (Seite neu laden, zurückblättern), langes Drücken (Bildmenü) | `overscroll-behavior: none`, `contextmenu` auf Touch-Geräten aus | im Browser geprüft, kein echtes Handy |
 | N28 | Ton übersteuert kurz (Spitzen 1,05–1,28), wenn Herzschlag, Umarmung, Vibrieren oder zwei Lern-Haken auf Musik treffen | Summe lief ungebremst in den Ausgang → `spitzenschutz()` in audio.js: bis 0,85 unverändert, darüber weich begrenzt | Kennlinie nachgerechnet (Abweichung unter 0,85: 0; Höchstwert 0,9998), Mitschnitte KUECHE/ABSCHIED_A/ABSCHIED_O/HUB_BEN |
 | N29 | Herzschlag in der Küche/beim Hinschauen und Vögel am Samstagmorgen etwa doppelt so laut wie im Skript eingetragen | `vol.4`, `vol.45`, `vol.55` ohne Null davor wurden von `@ton` nicht erkannt und still übergangen → Muster in engine.js erweitert | neue Regel L04 in `t_rueckfall.py` (jede Angabe hinter `@ton` muss verstanden werden), Mitschnitt HUB_BEN: 0,41/0,36 statt 0,9 |
+| N30 | „Kurzer Ruck“ (Patrick 27.11., Mia genervt), „Wieso Sorgen?“ und Einsatz von Mias Lied: Ruck nie zu sehen | `#buehne.tanzflaeche #kamera{animation:wippen}` hat `#kamera.ruck` überschrieben → eigene Regel mit beiden Bewegungen | `t_anim.py` (neu: findet verdeckte Bewegungen), im Browser gemessen: 14 px Ausschlag, Wippen läuft weiter |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 
