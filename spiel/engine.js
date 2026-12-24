@@ -1562,16 +1562,20 @@ const Spiel = (() => {
   // Jetzt merkt sich das Spiel jeden Kapitelanfang; im Menü steht dann „Weiter: Samstag“. Am Ende eines Durchgangs wird der Stand gelöscht.
   // Abschalten: HALTEPUNKTE = {} (dann erscheint der Knopf nie).
   const HALTEPUNKTE = { KAP2_A: 'Freitagabend', KAP2_B: 'Freitagabend', PARTY_ANKUNFT: 'Party', NACHT_ZUHAUSE: 'Freitagnacht', NACHT_PARTY: 'Freitagnacht', SAMSTAG: 'Samstag', SAMSTAG_1420: 'Samstag', SAMSTAGABEND: 'Samstagabend', SONNTAG: 'Sonntag', SONNTAGNACHT: 'Sonntagnacht', MONTAG: 'Montag' };
+  const haltName = l => HALTEPUNKTE[l] || (l === 'S18' && Probe.an('abhier') ? 'Freitagabend' : '');   // PROBE abhier: zusätzlich kurz vor der ersten Antwort an Jonas
   function standSichern(label) {
-    if (!HALTEPUNKTE[label] || stack.length) return;
+    if (!haltName(label) || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
+      S.stand = JSON.parse(JSON.stringify({ label, titel: haltName(label), n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
       speichere(S);
+      if (Probe.an('abhier')) localStorage.setItem(HALT + label, JSON.stringify(S.stand));   // PROBE abhier: bleibt auch nach dem Ende, für „Noch mal ab …“ im Haus
     } catch (e) { }
   }
-  function standDa() { const s = S.stand; return s && labels[s.label] !== undefined && s.n === prog.length && HALTEPUNKTE[s.label] ? s : null; }
-  function fortsetzen() {
-    const s = standDa(); if (!s) return neustart();
+  const HALT = 'duverpasstwas_halt_', gueltig = s => s && labels[s.label] !== undefined && s.n === prog.length && haltName(s.label) ? s : null;
+  function standDa() { return gueltig(S.stand); }
+  function haltDa(label) { try { return gueltig(JSON.parse(localStorage.getItem(HALT + label))); } catch (e) { return null; } }
+  function fortsetzen(stand) {
+    const s = stand || standDa(); if (!s) return neustart();
     neustart(s.label, V2 => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
@@ -1782,6 +1786,7 @@ const Spiel = (() => {
       spielen() { Ton.init(); neustart(); },
       minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
+      halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });
     grundzustand();
     // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.

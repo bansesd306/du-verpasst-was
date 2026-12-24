@@ -352,6 +352,8 @@ Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
 # Patrick 28.11.: Ton, Bild schnell schwarz, er liegt erst im Bett ohne Handy, kurze Pause, dann schaut er
 @ton bzzz
 @schwarz
+# PROBE abhier: nur eine Marke, damit das Spiel sich diesen Moment merkt (kurz vor der ersten Antwort an Jonas)
+== S18
 @loop seminar aus
 @effekt traum aus
 @raum nacht

@@ -33,6 +33,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | hinter | „Hinter der Geschichte“: zwölf Karten (mit Seminartext Elhai 2016), Selbsttest, fünf Fragen zum Weiterreden, Quellen | hinter.js |
 | fenster | „Was du verpasst hast“, Haus mit 24 Fenstern | fenster.js |
 | vorspulen | Gelesenes vorspulen (▶▶) | engine.js `spul…` |
+| abhier | „Noch mal ab der Party“ im Haus: Kapitelstände bleiben einzeln gespeichert | fenster.js `ab`/`haltFuer`, engine.js `haltDa`/`haltName`, rahmen.js `abHier`, Marke `S18` in story.txt |
 | storykarte | „Als Story“, Bild mit den eigenen Zahlen | storykarte.js |
 | lynnhandy | Epilog „Lynns Handy“ | story.txt `EPILOG_LYNN`, phone.js `besitzer` |
 | raumklang | Vibrieren kommt aus der Richtung des Handys | audio.js `raumOrt` |

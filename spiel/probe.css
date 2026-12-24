@@ -140,7 +140,10 @@
 #z-s-fenster .fe-leise{color:#93a0bd}
 #z-s-fenster .fe-zahl{flex:none;font:400 38px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#93a0bd}
 #z-s-fenster .fe-zahl b{color:#ffb469;font-weight:800;font-size:58px}
-#z-s-fenster .fe-gross .knopf{align-self:center}
+#z-s-fenster .fe-knoepfe{display:flex;gap:26px;align-items:center}
+#z-s-fenster .fe-ab{flex:none;padding-top:14px;padding-bottom:12px;line-height:1.15;border-color:rgba(255,180,105,.55);color:#ffe2c0}
+#z-s-fenster .fe-ab small{font-size:28px;font-weight:400;color:#c9a883}
+#z-s-fenster [hidden]{display:none}
 #z-s-fenster .fe-gross{position:absolute;inset:0;background:rgba(5,8,17,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;z-index:3;cursor:pointer}
 #z-s-fenster .fe-gross.an{opacity:1;visibility:visible;transition:opacity .3s}
 #z-s-fenster .fe-rahmen{position:relative;width:1210px;height:690px;border:22px solid #4d4a52;border-radius:5px;box-shadow:0 0 160px 20px rgba(255,172,92,.3);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
