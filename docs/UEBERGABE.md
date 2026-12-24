@@ -1,3 +1,13 @@
+# STAND 24.12.2026 (Nachtprüfung) – das hier zuerst
+- Zweig `verbesserungen` (von `claude/project-thread-g85lg1` = dcf5d71 = Abgabestand). **Nichts** davon ist auf main, gh-pages oder g85lg1; die Abgabe-Seite https://bansesd306.github.io/du-verpasst-was/ bleibt, wie sie ist.
+- Was behoben ist: `docs/FEHLERLISTE.md`, Abschnitt „NEU 24.12.2026“ (N01–N19), jeweils mit Ursache und Beweis.
+- Bericht für Philip mit Textliste, „würde ich ändern / lasse ich“ und Ideen: https://claude.ai/artifact/QabuRDdx6mjd5k1VdaBtGZ. Nichts aus diesen Listen einbauen, bevor Philip es angekreuzt hat.
+- Privater Test-Link: https://claude.ai/artifact/6Y9goB1Fy4CK6xmFc9CYCH (Slug `2cd71a6a-e2f5-4b81-8b9a-7a7a887c6582`, `db` an). Zum Aktualisieren nur die geänderten Dateien aus `spiel/dist/` nachladen, nie `testversion.html`.
+- Fertig vorbereitet, aber aus: Sonntagsbilder mit Regen (`proc/v103_sonntagsregen.py` → `bilder_neu/v103_regen/`; einschalten = beide Dateien nach `dist/img/` kopieren, Regel L02 danach neu prüfen).
+- Fallen: `Ton`, `Handy`, `Spiel`, `Rahmen` liegen nicht auf `window`. Handys laufen im Sparmodus, deshalb Tests auch mit `GERAET=android`. Wird eine Musikdatei getauscht, `MUSIK_PUNKTE`/`WEICH` in `audio.js` anpassen und `t_naht.py` laufen lassen.
+
+---
+
 # ÜBERGABE (Stand 23.11., 23:15) – für einen neuen Chat/Account HIER ANFANGEN
 Repo `bansesd306/du-verpasst-was`, Zweig `v8-9-etappe5` (enthält alles; `main` ist älter, Merge nur auf Philips Go). Zuerst `bash setup.sh`, dann CLAUDE.md lesen.
 Hinweis: Die Projekt-Docs (`claude/…`) und Artefakte (Test-Link, Story-Datei, Galerie, Protokoll-DB) gehören dem ALTEN Account und sind im neuen Account nicht sichtbar. Alles Nötige steht deshalb hier. `spiel/story.txt` ist die Wahrheit für alle bereits gebauten Texte.
