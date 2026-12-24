@@ -35,7 +35,7 @@ const Ton = (() => {
     // v5: leichte Geräusche + Start/Prolog sofort laden; große Musikstücke gezielt nachladen
     const SPAET_MUSIK = /^M\d|^mia$|lofi|lernflow|restaurant|club2|ende_warm|lied|tim_party|party_fern/;
     const namen = Object.keys(TOENE).filter(k => eintrag(k).datei && !SPAET_MUSIK.test(k)).sort((a, b) => (b === 'muffled_party') - (a === 'muffled_party') || (b === 'Outro') - (a === 'Outro'));
-    let i = 0; const naechste = () => { if (i >= namen.length) return; lade(namen[i++], true).then(naechste); };
+    let i = 0; const naechste = async () => { if (i >= namen.length) return; await Spiel.leitungFrei(); lade(namen[i++], true).then(naechste); };
     for (let k = 0; k < 3; k++) naechste();
     // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter (24.12.: ausgelöst von engine.js sichtWechsel, auch beim Drehen ins Hochformat) → schlaf()
     // 24.12.: Nach Anruf, Wecker oder Siri steht der Ton am iPhone auf „interrupted“ (nicht „suspended“) und kommt nicht immer von selbst zurück → beim nächsten Tippen wieder an
@@ -279,7 +279,8 @@ const Ton = (() => {
 
   return {
     init,
-    vorladen(...namen) { if (!ctx) return; namen.forEach(k => { if (TOENE[k] && eintrag(k).datei && !P[k]) lade(k); }); },
+    // 24.12.: nacheinander statt alle gleichzeitig (bis zu 13 MB auf einmal nahmen bei langsamem Netz den Bildern die Leitung weg); was sofort gebraucht wird, lädt musikStart/loop selbst
+    async vorladen(...namen) { if (!ctx) return; for (const k of namen) if (TOENE[k] && eintrag(k).datei && !P[k]) { await Spiel.leitungFrei(); await lade(k); } },
     bereitFuer(k) { if (!ctx || !TOENE[k] || !eintrag(k).datei) return Promise.resolve(); return P[k] ? Promise.resolve(P[k]) : lade(k); },
     get bereit() { return !!ctx; },
     // V8.5: ist ein Ton schon geladen und dekodiert? (Startbild: Web-Audio-Partymusik übernimmt vom Audio-Element)

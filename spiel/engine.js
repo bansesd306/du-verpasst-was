@@ -435,9 +435,10 @@ const Spiel = (() => {
   }
   // Bilder vorladen: nie halb aufgebaut zeigen
   const VORRAT = {};
-  function lade(datei) {
+  const HALTEN = [];   // die letzten Bilder festhalten: sonst wirft der Browser sie sofort wieder weg und fragt beim Einsetzen noch einmal beim Server nach
+  function lade(datei, eilt) {
     if (!datei) return Promise.resolve();
-    if (!VORRAT[datei]) { const im = new Image(); im.decoding = 'async'; im.src = datei; VORRAT[datei] = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; })).catch(() => { }); }
+    if (!VORRAT[datei]) { const im = new Image(); im.decoding = 'async'; if (eilt) { im.fetchPriority = 'high'; HALTEN.push(im); if (HALTEN.length > 12) HALTEN.shift(); } im.src = datei; VORRAT[datei] = (im.decode ? im.decode() : new Promise(r => { im.onload = r; im.onerror = r; })).catch(() => { }); }
     return VORRAT[datei];
   }
   // Ladestand für den Vorspann (Hinweis- und Ladebildschirm): fertig/gesamt gewichtet, eilig = ohne Bremse
@@ -458,18 +459,49 @@ const Spiel = (() => {
     if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
     (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
     LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
+    aufg.forEach(x => OFFEN.set(x.d, x.w)); nachladen();
+  }
+  // 24.12.: Vorfahrt bei langsamem Netz. Gemessen mit 1,6 Mbit: Bilder kamen bis zu 12 s zu spät, weil sich das Vorladen (90 MB, auch alle Lieder)
+  // die Leitung mit dem Bild teilte, das gerade gebraucht wurde. Jetzt
+  //  1. hält das Vorladen an, solange ein Bild fehlt, das gerade gezeigt werden soll (dringend),
+  //  2. kommt beim Vorladen zuerst dran, was von der aktuellen Stelle aus als Nächstes zu sehen sein kann (vorausschau).
+  const OFFEN = new Map(), LAUFEND = new Map(), DA = new Set(); let vorn = [], vorfahrt = 0;
+  // Sparmodus (30.11.: Handy, Tablet, Safari): nur in den Browser-Zwischenspeicher holen, nicht dekodieren – sonst stürzt Safari wegen Speicher ab
+  const holeRoh = (d, signal) => fetch(d, { signal, priority: 'low' }).then(r => r.blob()).then(() => true, () => false);
+  const holeVor = (d, signal) => (window.SPARMODUS || !/\.(webp|jpe?g|png)$/i.test(d)) ? holeRoh(d, signal) : lade(d).then(() => true);
+  function nachladen() {
+    if (!OFFEN.size && !LAUFEND.size) { if (!LADEN.ende) { LADEN.ende = true; LADEN.fertig = LADEN.gesamt; LADEN.warten.splice(0).forEach(f => f()); } return; }
     // v5: erste 28 Bilder (Start/Prolog/K1) zügig, Rest gedrosselt nachladen (solange der Vorspann offen ist: ungebremst)
-    // iPhone: nur in den Browser-Zwischenspeicher holen, nicht dekodieren (sonst stürzt Safari wegen Speicher ab)
-    // 30.11.: gilt jetzt für alle Sparmodus-Geräte (auch Mac-Safari und Android-Tablets) – vorher wurden dort alle 386 Bilder entpackt (2,4 GB)
-    const holeRoh = d => fetch(d).then(r => r.blob()).catch(() => { });
-    const hole = x => (window.SPARMODUS || !/\.(webp|jpe?g|png)$/i.test(x.d)) ? holeRoh(x.d) : lade(x.d);
-    let i = 0, laufend = 0;
-    const naechstes = () => {
-      if (i >= aufg.length) { if (laufend === 0 && !LADEN.ende) { LADEN.ende = true; LADEN.fertig = LADEN.gesamt; LADEN.warten.splice(0).forEach(f => f()); } return; }
-      const idx = i++, x = aufg[idx]; laufend++;
-      hole(x).then(() => { laufend--; LADEN.fertig += x.w; setTimeout(naechstes, LADEN.eilig ? 0 : idx < 28 ? 15 : 70); });
-    };
-    for (let k = 0; k < (LADEN.eilig ? 6 : 4); k++) naechstes();
+    while (!vorfahrt && OFFEN.size && LAUFEND.size < (LADEN.eilig ? 6 : 4)) {
+      const d = vorn.find(x => OFFEN.has(x)) || OFFEN.keys().next().value, w = OFFEN.get(d), ab = new AbortController(); OFFEN.delete(d); LAUFEND.set(d, ab);
+      holeVor(d, ab.signal).then(ok => {
+        LAUFEND.delete(d); if (ok) DA.add(d);
+        if (!ok && ab.signal.aborted) OFFEN.set(d, w); else LADEN.fertig += w;   // für ein dringendes Bild unterbrochen → später nochmal
+        setTimeout(nachladen, LADEN.eilig ? 0 : DA.size < 28 ? 15 : 70);
+      });
+    }
+  }
+  async function dringend(dateien) {
+    const alle = Promise.all(dateien.map(d => lade(d, true))), fehlt = LADEN.ende ? [] : dateien.filter(d => !DA.has(d)); if (!fehlt.length) return alle;
+    let t = setTimeout(() => { t = 0; vorfahrt++; LAUFEND.forEach((ab, d) => { if (!fehlt.includes(d)) ab.abort(); }); }, 250);
+    await Promise.race([alle, new Promise(r => setTimeout(r, 20000))]); fehlt.forEach(d => DA.add(d));
+    if (t) clearTimeout(t); else { vorfahrt--; nachladen(); }
+  }
+  const leitungFrei = async () => { while (vorfahrt) await new Promise(r => setTimeout(r, 80)); };   // Ton.vorladen wartet, bis kein Bild mehr fehlt
+  const ovDateien = code => typeof OVERLAYS !== 'undefined' ? Object.keys(OVERLAYS).filter(k => OVERLAYS[k].basis === code).map(k => 'img/' + k + '.webp') : [];
+  // die nächsten Bilder auf allen Wegen, die von hier aus möglich sind (Sprünge, Auswahlen, @wenn)
+  function vorausschau(ab) {
+    if (LADEN.ende) return; const bilder = new Set(), offen = [ab], schon = new Set();
+    for (let n = 0; offen.length && bilder.size < 60 && n < 3000; n++) {
+      const i = offen.shift(), p = prog[i]; if (!p || schon.has(i)) continue; schon.add(i);
+      if (p.t === 'sprung') { offen.push(labels[p.ziel]); continue; }
+      if (p.t === 'wahl') { p.opts.forEach(o => { if (labels[o.ziel] !== undefined) offen.push(labels[o.ziel]); }); continue; }
+      if (p.t === 'sonst') { offen.push(p.ende + 1); continue; }
+      if (p.t === 'wenn') offen.push((p.sonst !== undefined ? p.sonst : p.ende) + 1);
+      if (p.t === 'cmd') p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const e = eintrag(c); if (e.datei) { bilder.add(p.name !== 'bild' && e.imHandy || e.datei); if (p.name === 'bild') ovDateien(c).forEach(d => bilder.add(d)); } } else if (labels[c] !== undefined && p.name !== 'text') offen.push(labels[c]); });
+      offen.push(i + 1);
+    }
+    vorn = [...bilder];
   }
   // 25.11. (Patrick): einzelne Birnen der Lichterkette leuchten kurz auf (alle 0,45–1,5 s eine, Stärke zufällig)
   (function birnenTakt() {
@@ -491,9 +523,9 @@ const Spiel = (() => {
     if (zw && BILDER[zw]) { await zeigeBild(zw, 'gesicht'); await warte(.32); }
     const e = eintrag(code); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
     if (e.datei) {   // V8.9: Bild und seine Gesichts-Overlays zusammen abwarten
-      const ovs = typeof OVERLAYS !== 'undefined' ? Object.keys(OVERLAYS).filter(k => OVERLAYS[k].basis === code).map(k => lade('img/' + k + '.webp')) : [];
-      if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push(lade('img/' + k + '.webp')));
-      await Promise.race([Promise.all([lade(e.datei), ...ovs]), new Promise(r => setTimeout(r, 9000))]);   // Patrick 26.11.: am Handy kamen Bilder zu spät → schwarz; das alte Bild bleibt stehen, bis das neue da ist
+      const ovs = ovDateien(code);
+      if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push('img/' + k + '.webp'));
+      await Promise.race([dringend([e.datei, ...ovs]), new Promise(r => setTimeout(r, 9000))]);   // Patrick 26.11.: am Handy kamen Bilder zu spät → schwarz; das alte Bild bleibt stehen, bis das neue da ist
     }
     if (nr !== bildNr) return;   // V8.8 (G63): inzwischen kam ein neueres Bild – dieses nicht mehr zeigen
     PR('bild', code + (modus ? ' ' + modus : ''));
@@ -1439,7 +1471,7 @@ const Spiel = (() => {
         if (DEBUG) dbgInfo(ins);
         switch (ins.t) {
           case 'label':
-            besuchtL.add(ins.name); standSichern(ins.name);
+            besuchtL.add(ins.name); standSichern(ins.name); vorausschau(pc);
             if (Ton.vorladen) {
               if (ins.name === 'KAP2_A' || ins.name === 'KAP2_B') Ton.vorladen('M1_party', 'lernflow', 'party_fern');
               else if (ins.name === 'L3' || ins.name === 'AUFBRUCH') Ton.vorladen('M1_party', 'lied', 'party_fern', 'gemurmel', 'gemurmel2', 'frauen');
@@ -1698,7 +1730,7 @@ const Spiel = (() => {
   }
 
   return {
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, leitungFrei, get schnell() { return schnell; },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => { pausiert = !!an || rueckPos >= 0 || blick.offen; } },
   };
