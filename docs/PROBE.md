@@ -53,6 +53,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 ## Philip hat abgehakt: so kommt es ins Spiel
 Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. „Alle empfohlenen nehmen“ gilt für Zeilen mit `rat: 1` in probe.js. Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
 `PROBE_FEST=regen,name,linkbild ABGABE=1 NOTIZEN=aus python3 build.py` baut eine Fassung, in der genau diese Vorschläge fest an sind. Knopf, Adresse und Speicher zählen dann nicht mehr. `linkbild` ist die Vorschau beim Teilen.
+Mit `ABGABE=1` fehlen im Quelltext auch das Probe-Menü, seine Begründungen und die Vorführszenen; übernommene Namen (`live`, `abspann`) stehen gleich fest im Skript.
+Alle Empfehlungen auf einmal: `PROBE_FEST=$(python3 -c "import re;print(','.join(re.findall(r\"\{ k: '(\w+)', rat: 1\",open('probe.js').read())))") ABGABE=1 NOTIZEN=aus python3 build.py`
 Ohne `PROBE_FEST` ist in der öffentlichen Fassung (`ABGABE=1`) alles aus: Unentschiedenes kommt nie aus Versehen mit.
 Geprüft wird danach wie immer mit `t_rueckfall.py`, dazu `t_netz.py PORT` (Downloadgröße, nichts doppelt).
 

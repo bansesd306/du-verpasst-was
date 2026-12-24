@@ -7,18 +7,24 @@ D = H / os.environ.get('DIST', 'dist')   # DIST=anderer Ordner: daneben bauen, s
 SEITE = 'https://bansesd306.github.io/du-verpasst-was/'   # öffentliche Adresse (Vorschaubild beim Teilen braucht sie vollständig)
 NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Kommentare bauen (für die öffentliche Fassung, siehe ohne_notizen.py)
 # PROBE_FEST=regen,name: nur diese Vorschläge sind fest an, ohne Schalter („linkbild“ = Vorschau beim Teilen). Die öffentliche Fassung ohne Angabe: alles aus, nichts Unentschiedenes kommt mit.
-import json
+import json, re
 PROBE_FEST = os.environ.get('PROBE_FEST', '' if os.environ.get('ABGABE') == '1' else None)
 def r(n, ersetze=None):
     t = (H / n).read_text(encoding='utf-8')
     if ersetze: assert ersetze[0] in t; t = t.replace(*ersetze)
     return t if NOTIZEN else ohne_notizen.datei(n, t)
 
+OEFF = os.environ.get('ABGABE') == '1'
 def probe_js():
     if PROBE_FEST is None: return r('probe.js')
-    fest = [k for k in PROBE_FEST.split(',') if k]; import re
+    fest = [k for k in PROBE_FEST.split(',') if k]
     unbekannt = set(fest) - set(re.findall(r"\{ k: '(\w+)'", (H / 'probe.js').read_text(encoding='utf-8'))); assert not unbekannt, f'Kürzel gibt es nicht: {unbekannt}'
-    return r('probe.js', ('const FEST = null;', f'const FEST = {json.dumps(fest)};'))
+    t = r('probe.js', ('const FEST = null;', f'const FEST = {json.dumps(fest)};'))
+    if OEFF: t = re.sub(r"(\n    \{ k: '\w+'), .*\},(?=\n)", r'\1 },', t)   # öffentlich: nur die Kürzel, nicht meine Begründungen an Philip
+    return t
+def geschichte():   # öffentlich: ohne die Vorführszenen fürs Probe-Menü (stehen am Ende, Zeilennummern bleiben)
+    t = r('story.txt')
+    return t[:t.index('\n== PROBE_') + 1] if OEFF else t
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
 QUELLEN = ''.join(p.read_text(encoding='utf-8') for p in H.iterdir() if p.suffix in ('.js', '.css', '.html') and not p.name.startswith('t_')) + (H / 'build.py').read_text(encoding='utf-8')
@@ -111,7 +117,7 @@ html = f'''<!DOCTYPE html>
      1) STORY-SKRIPT  (Text und Wege – hier wird geschrieben)
      ===================================================================== -->
 <script type="text/plain" id="story">
-{r('story.txt')}
+{geschichte()}
 </script>
 
 <!-- =====================================================================
@@ -163,7 +169,7 @@ Spiel.init();
 {r('sprung.js')}
 </script>
 <script>
-{r('probe_menue.js')}
+{'' if OEFF else r('probe_menue.js')}
 </script>
 <script>
 {r('protokoll.js')}
@@ -174,6 +180,8 @@ Spiel.init();
 import os
 if os.environ.get('ABGABE') == '1':   # V8.8 (G53): öffentliche Fassung ohne Stoppuhr, Sprungmenü, Protokoll
     assert 'const TESTMODUS = true;' in html; html = html.replace('const TESTMODUS = true;', 'const TESTMODUS = false;')
+    for k, alt, neu in (('live', 'drachenlordofficial', 'marv.zockt.nachts'), ('abspann', '(Gemini, Perchance)', '(Gemini)')):   # übernommene Namen gleich fest einsetzen, damit der alte auch im Quelltext nicht mehr steht
+        if k in PROBE_FEST.split(','): html = re.sub(r"\['" + k + r"', .*?'\],? ?", '', html, count=1).replace(alt, neu)
 else:   # Test-Link (claude.ai-Artefakt): Beschreibung für die Suche in der eigenen Artefakt-Liste
     html = html.replace('<title>Du verpasst was.</title>', '<title>Du verpasst was.</title>\n<meta name="claude:search" content="Testfassung von „Du verpasst was.“, einer deutschen Visual Novel über FoMO: Freitagabend lernen oder zur Party, mit Handy-Chats, Entscheidungen, Ton und mehreren Enden. Dunkle, gemalte Szenen im Querformat, zum Durchtippen am Handy oder Laptop.">', 1)
 if not NOTIZEN: html = ohne_notizen.vorlage(html)
@@ -185,7 +193,6 @@ liste = {f.relative_to(D).as_posix(): hashlib.md5(f.read_bytes()).hexdigest()[:8
 (D / 'app.webmanifest').write_text(json.dumps({'name': 'Du verpasst was.', 'short_name': 'Du verpasst was', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'fullscreen', 'orientation': 'landscape', 'background_color': '#0b1121', 'theme_color': '#0b1121', 'icons': [{'src': f'app/icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png', 'purpose': z} for g in (192, 512) for z in ('any', 'maskable')]}, ensure_ascii=False, indent=1), encoding='utf-8')
 print('ok', len(html))
 # PROBE hinter: Zitate auf den Karten müssen im Skript stehen (Textänderungen ziehen sonst nicht nach)
-import re
 _zeilen = re.sub(r'\s+', ' ', ' '.join(l.strip(' ~„“') for l in r('story.txt').splitlines() if l.strip() and not re.match(r'\s*(#|@|…( !|$))', l)))
 for z in re.findall(r"zitat: '„(.*?)“'", r('hinter.js')):
     if re.sub(r' … ', ' ', z) not in _zeilen and z not in r('story.txt'): print('ACHTUNG: Zitat in hinter.js steht nicht (mehr) im Skript:', z)
