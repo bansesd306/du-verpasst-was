@@ -5069,6 +5069,7 @@ Ich: „…“
 #   Start nur über das Menü (nach dem Ende „Montagabend“), Schalter „lynnhandy“ in probe.js.
 #   Was feststeht und hier nur von der anderen Seite gezeigt wird:
 #   Wette um zehn Euro gegen Jonas (BALKON, ENDE_LYNN) · „Ich glaub, der wollte verlieren.“ · bis zwei Uhr auf dem Balkon, 4 °C ·
+#   Er hat im ganzen Spiel keinen Namen (Moritz ist der mit dem Feuerlöscher!), bei ihr steht er deshalb als „Stift 🖊️“ ·
 #   Samstagmorgen schreibt sie zweimal und hört wieder auf (M4_DANACH) · „Man verpasst immer irgendwas.“ · Mo 08:40 „viel glück 🍀“ · 19:30 „Und?“
 # =====================================================================
 == EPILOG_LYNN
@@ -5098,7 +5099,7 @@ Ich: „…“
 @leer
 @handy chat Jonas
 @warte 1.4
-@tippe kommt moritz eigentlich auch
+@tippe kommt dein jurist eigentlich auch
 @warte 1
 @nachricht Jonas: der lernt 🙄
 @nachricht Jonas: montag prüfung
@@ -5169,9 +5170,9 @@ Ich: „…“
 ~ Man verpasst immer irgendwas.
 … !2
 @leer
-@handy chat Moritz
+@handy chat Stift
 @warte 2.4
-@handy online Moritz
+@handy online Stift
 @warte 1.6
 ~ Er ist online.
 … !1.2
@@ -5203,7 +5204,7 @@ Ich: „…“
 @karte Montag. 08:41.
 @schwarz
 @warte 1
-@handy chat Moritz
+@handy chat Stift
 @warte 1.6
 @entwurf denk an den finger
 @warte 1

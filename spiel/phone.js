@@ -439,7 +439,7 @@ const Handy = (() => {
     // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
     besitzer(wer) {
       const l = wer === 'Lynn'; el.classList.toggle('von-lynn', l); if (l) this.reset();
-      KONTAKTE.Moritz = l ? { farbe: '#5d7fa8', name: 'Moritz', info: 'Seminar Gesprächsführung' } : undefined; if (!l) delete KONTAKTE.Moritz;
+      if (l) KONTAKTE.Stift = { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }; else delete KONTAKTE.Stift;
       KONTAKTE.Lena.name = l ? 'Lena 🎂' : 'Lena 🌻';
     },
     setGruppe(name, mitgl) { gruppe = { name, mitglieder: mitgl }; },
