@@ -9548,7 +9548,14 @@ const Spiel = (() => {
   }
   B.addEventListener('pointerdown', aufTippen);
   // V8.8 (G66): am Laptop mit Leertaste/Enter weitertippen
-  addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !Rahmen.sichtbar && !e.target.closest('input,textarea,select,button')) { e.preventDefault(); aufTippen({ target: B }); } });
+  // N31 (24.12.): liegt der Verlauf oder das selbst geöffnete Handy darüber, schließt die Taste nur das – vorher lief die Szene unsichtbar dahinter weiter
+  addEventListener('keydown', e => {
+    if ((e.key !== ' ' && e.key !== 'Enter') || e.repeat || Rahmen.sichtbar || e.target.closest('input,textarea,select,button')) return;
+    e.preventDefault(); if (unsichtbar()) return;
+    if ($('#verlauf').classList.contains('an')) verlaufZu(); else if (blick.offen) blickZu(); else aufTippen({ target: B });
+  });
+  // N31: ein mit der Maus geklickter Knopf behielt den Fokus, die Leertaste löste ihn danach noch einmal aus (Vollbild ging wieder aus, ⏪ sprang weiter zurück)
+  document.addEventListener('click', e => { const b = e.detail && e.target.closest && e.target.closest('button'); if (b) b.blur(); }, true);
 
   // ---------------- Handy-Knopf (V8.4): selbst aufs Handy schauen, das Bild bleibt ----------------
   // Zählt, wie oft man von sich aus nachschaut und wie oft nichts Neues da war (Bilanz am Ende).
@@ -10941,7 +10948,8 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); v.classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }; };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; };
+  function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
   function dbgInfo(ins) {
