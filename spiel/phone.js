@@ -707,9 +707,12 @@ const Handy = (() => {
       const LEUTE = ['Mia', 'Jonas', 'Tim', 'Lena', 'Ben', 'Sophie', 'Max', 'Leo'];
       const FUELL = [['f', 'N32a'], ['t', '😂😂😂'], ['t', '🔥🔥🔥'], ['f', 'N32c'], ['t', '🎤 Sprachnachricht (0:14)'], ['t', '😭😭'], ['f', 'TORTE'], ['t', '🎉🎉'], ['v', 'N32b'], ['t', '💀'], ['f', 'N32d'], ['t', '😂'], ['f', 'A1'], ['t', '🙈'], ['t', '🥳🥳🥳'], ['f', 'B12A'], ['t', '😭😭😭'], ['t', '🎤 Sprachnachricht (0:31)'], ['t', '❤️'], ['t', '🍕'], ['f', 'FEUER'], ['t', '😂😂']];
       const zahl = Math.min(30, n);
+      // 24.12.: die Flut fing immer um 00:10 an, auch wenn darüber schon Nachrichten von 00:50 oder 01:30 standen → Uhrzeiten sprangen beim Hochscrollen zurück
+      const letzte = (chats[aktChat] || []).filter(m => m.tagIdx === heute()).map(m => (m.zeit || '').split(':')).filter(z => z.length === 2).map(z => +z[0] * 60 + +z[1]).filter(z => z < 330).pop();
+      const start = letzte == null ? 10 : letzte + 2;
       for (let i = 0; i < zahl; i++) {
         const [typ, x] = FUELL[i % FUELL.length]; const von = LEUTE[(i * 3 + 1) % LEUTE.length];
-        const min = 10 + Math.round(i * (330 / zahl)); const zeit = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+        const min = start + Math.round(i * ((340 - start) / zahl)); const zeit = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
         anhaengen(typ === 't' ? { von, text: x, zeit } : { von, typ: typ === 'v' ? 'video' : 'foto', bild: x, zeit });
         box.scrollTop = box.scrollHeight;
         await warteZ(10, Math.max(45, 150 - i * 5));
