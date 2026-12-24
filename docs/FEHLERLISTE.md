@@ -36,8 +36,9 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N12 | Textkasten bleibt beim Einschlafen stehen (⚑) | `@leer` vorher | Bildfolge |
 | N13 | Partymusik verstummt alle 3 Minuten für rund 9 s, auch der ferne Bass im Zimmer | Lied blendet am Dateiende aus und die Schleife lief über die ganze Datei → Schleifenpunkte im Takt (`MUSIK_PUNKTE`) | `/tmp/w/seam.py`: Schlagabstand über die Naht ±3 ms |
 | N14 | Regen, Stimmengewirr, Wind, Raumton: 50–100 ms Lücke bei jedem Durchlauf; Uhr und Herzschlag stolpern | Ende und Anfang ineinander geblendet (`WEICH`) | Pegel über die Naht ohne Einbruch |
+| N15 | Gruppenchat „214 neue Nachrichten“: Uhrzeiten springen beim Hochscrollen zurück (nach 0:47 kam 00:10) | Flut begann immer um 00:10 → beginnt nach der letzten Nachricht des Tages (`flut()`) | `t_chats.py` |
 
-Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`.
+Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 
 ---
 
