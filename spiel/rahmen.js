@@ -254,7 +254,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe();
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Offline.frage();   // PROBE offline
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 

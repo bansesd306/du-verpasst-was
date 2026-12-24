@@ -3,6 +3,9 @@ import rahmen_build
 H = pathlib.Path(__file__).parent
 r = lambda n: (H / n).read_text(encoding='utf-8')
 
+# PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
+def spieldateien():
+    return sorted(f for o in ('img', 'ton', 'vid', 'fonts', 'app') for f in (H / 'dist' / o).rglob('*') if f.is_file())
 rahmen_html = rahmen_build.html(r('rahmen.html'))
 buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="kamera"><div id="welt"></div><div id="fenster" class="ov"></div><div id="handylicht" class="ov"><div class="g"></div><div class="raum"></div></div><div id="autolicht" class="ov"><i></i></div><canvas id="partikel" class="ov"></canvas></div>
@@ -105,6 +108,9 @@ html = f'''<!DOCTYPE html>
 {r('phone.js')}
 </script>
 <script>
+{r('offline.js').replace('/*MB*/0', str(round(sum(f.stat().st_size for f in spieldateien()) / 1e6)))}
+</script>
+<script>
 {r('hinter.js')}
 </script>
 <script>
@@ -132,4 +138,9 @@ if os.environ.get('ABGABE') == '1':   # V8.8 (G53): öffentliche Fassung ohne St
 else:   # Test-Link (claude.ai-Artefakt): Beschreibung für die Suche in der eigenen Artefakt-Liste
     html = html.replace('<title>Du verpasst was.</title>', '<title>Du verpasst was.</title>\n<meta name="claude:search" content="Testfassung von „Du verpasst was.“, einer deutschen Visual Novel über FoMO: Freitagabend lernen oder zur Party, mit Handy-Chats, Entscheidungen, Ton und mehreren Enden. Dunkle, gemalte Szenen im Querformat, zum Durchtippen am Handy oder Laptop.">', 1)
 (H / 'dist' / 'index.html').write_text(html, encoding='utf-8')
+# PROBE offline: Dienst mit Prüfsumme je Datei + Angaben fürs Installieren
+import hashlib, json
+liste = {f.relative_to(H / 'dist').as_posix(): hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in spieldateien()}
+(H / 'dist' / 'sw.js').write_text(r('sw_vorlage.js').replace('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':'))), encoding='utf-8')
+(H / 'dist' / 'app.webmanifest').write_text(json.dumps({'name': 'Du verpasst was.', 'short_name': 'Du verpasst was', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'fullscreen', 'orientation': 'landscape', 'background_color': '#0b1121', 'theme_color': '#0b1121', 'icons': [{'src': f'app/icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png', 'purpose': z} for g in (192, 512) for z in ('any', 'maskable')]}, ensure_ascii=False, indent=1), encoding='utf-8')
 print('ok', len(html))

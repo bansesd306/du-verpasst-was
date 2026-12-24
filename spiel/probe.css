@@ -94,3 +94,10 @@
 .pm-s b{display:block;font-size:16px}
 .pm-s small{display:block;margin-top:2px;font-size:14px;color:#a9b5cf}
 @media (max-height:520px){#z-s-hinter .hi-quellen{columns:1;font-size:34px;height:760px;overflow-y:auto;overscroll-behavior:contain}}
+
+/* Offline speichern: leiser Knopf unter „Enden gefunden“ */
+#z-offline{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
+#zimmer.menue-an #z-offline{opacity:1}
+#z-offline:hover{color:#fff}
+#z-offline:focus-visible{outline:4px solid rgba(127,176,255,.7)}
+#z-offline:disabled{text-decoration:none;cursor:default;color:var(--leise)}

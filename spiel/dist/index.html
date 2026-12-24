@@ -1783,6 +1783,13 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 .pm-s small{display:block;margin-top:2px;font-size:14px;color:#a9b5cf}
 @media (max-height:520px){#z-s-hinter .hi-quellen{columns:1;font-size:34px;height:760px;overflow-y:auto;overscroll-behavior:contain}}
 
+/* Offline speichern: leiser Knopf unter „Enden gefunden“ */
+#z-offline{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
+#zimmer.menue-an #z-offline{opacity:1}
+#z-offline:hover{color:#fff}
+#z-offline:focus-visible{outline:4px solid rgba(127,176,255,.7)}
+#z-offline:disabled{text-decoration:none;cursor:default;color:var(--leise)}
+
 </style>
 </head>
 <body>
@@ -7732,6 +7739,7 @@ const ZWISCHEN = {
     <button class="bl pr-m" type="button" data-t="Hinter" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <button class="bl pr-m" type="button" data-t="Lynn" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <div id="z-enden"></div>
+    <button id="z-offline" type="button" style="display:none"><span></span></button>
    </div>
    <div id="z-stapel">
     <div id="z-stapelkopf"><b id="z-anzahl">0 neue Nachrichten</b></div>
@@ -9357,6 +9365,35 @@ const Handy = (() => {
 </script>
 <script>
 // =====================================================================
+//  OFFLINE (Probe): Knopf „Offline speichern“ im Menü. Nur auf der öffentlichen Seite (github.io), zum Testen lokal mit ?offline=an.
+//  In der privaten Vorschau (claude.ai) gibt es keinen Speicher dafür, dort bleibt der Knopf weg.
+// =====================================================================
+const Offline = (() => {
+  const erlaubt = 'serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]offline=an/.test(location.search)));
+  const MB = 94; let k = null, text = null, stand = null, sw = null;
+  function male() {
+    if (!k) return; k.style.display = sw && stand && Probe.an('offline') ? '' : 'none'; if (!stand) return;
+    const fertig = stand.da >= stand.von; k.disabled = fertig || stand.speichert;
+    text.textContent = fertig ? 'Läuft auch ohne Internet ✓' : stand.speichert ? `Wird gespeichert … ${Math.floor(100 * stand.da / stand.von)} %` : stand.schief ? 'Nicht alles gespeichert. Nochmal?' : `Offline speichern (${Math.round(MB * (1 - stand.da / stand.von)) || 1} MB)`;
+  }
+  async function start() {
+    k = document.getElementById('z-offline'); text = k && k.querySelector('span'); if (!erlaubt || !k || !Probe.an('offline')) return;
+    try {
+      const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.appendChild(l);
+      await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready; sw = reg.active;
+      navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.von) { stand = e.data; male(); } });
+      navigator.serviceWorker.addEventListener('controllerchange', () => { sw = navigator.serviceWorker.controller || sw; });
+      k.addEventListener('click', ev => { ev.stopPropagation(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); stand.speichert = true; male(); sw.postMessage('alles'); });
+      sw.postMessage('stand');
+    } catch (f) { sw = null; }
+  }
+  return { start, male, frage() { if (sw) sw.postMessage('stand'); } };
+})();
+addEventListener('load', () => setTimeout(Offline.start, 1500));
+
+</script>
+<script>
+// =====================================================================
 //  PROBE „Hinter der Geschichte“ (24.12.): Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen.
 //  Im Menü zu sehen, sobald man ein Ende gefunden hat. Texte sind ein ENTWURF; Quellen aus docs/video/QUELLEN.md,
 //  am 24.12. noch einmal im Netz nachgeprüft (Milyavskaya nur über Sekundärquellen, die Verlagsseite war nicht lesbar).
@@ -9701,7 +9738,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe();
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Offline.frage();   // PROBE offline
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
