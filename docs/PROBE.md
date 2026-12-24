@@ -49,6 +49,9 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | glanz | Lichtstreifen über den Abzeichen, folgt Neigung oder Maus | glas.js `glanz`, probe.css |
 | zugleich | Knopf „Zur selben Zeit“ im Haus: Freitag 21:00 bis Sa 02:30 als Regler, eigene Bilder gegen das, was woanders lief (`V.spur`, am Ende `S.spur`) | zugleich.js, engine.js `Zugleich.merke/griff`, rahmen.js `zugleichZeigen`, probe.css |
 | falle | „Geheime Szene, nur noch 10 Minuten“ im Hauptmenü nach dem ersten Ende, einmalig (`S.falle`) | falle.js, rahmen.js `Falle.menue`, probe.css |
+| hinein | Vom Foto in die Szene: `@handy hinein` (vor `@handy zu`) bei Tims Wohnzimmer und Lenas Story, `@handy hinein lang` am Anfang bei Lynn | hinein.js `los`, story.txt |
+| handyzeit | „Davon 13 an einem Handy, das es nicht gibt.“ (Zeile unter `uhrzeit`, braucht diesen Schalter) | phone.js `hzeit`, rahmen.js `echtzeitZeigen` |
+| reaktion | Reaktionen unter Nachrichten: `@handy reaktion 😂 5 ❤️ 2`, zählen beim Hinschauen hoch, antippen setzt die eigene dazu | sprachi.js `reagiere`, phone.js `bubble`, `flut` |
 | atem | Atem in der Kälte: Lynn (und er) atmen auf dem Balkon sichtbar aus, Mundstellen je Bild in `MUND` | atem.js, engine.js `Atem.redet` in `text`, `Atem.schritt` in `pSchritt` |
 | lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
 | miahandy | Epilog „Mias Handy“, frei, sobald man `TANZ` gesehen hat | story.txt `EPILOG_MIA`, sonst wie lenahandy |
@@ -56,7 +59,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
 | `nudeln` | Inhalt: Sophie kocht (nur nach „Ich lern.“) | story.txt `NUDELN` |
 | `ergebnis` | Inhalt: „Sechs Wochen später“, Nachricht im Menü ab dem ersten Ende | story.txt `ERGEBNIS`, rahmen.js `echteNachricht`, engine.js `V.datum` |
-| `zuspaet` | Inhalt: Wahl mit Frist beim Geburtstagslied (`@wahlzeit SEK ZIEL`, im Schnelldurchlauf ohne Frist) | story.txt `LIED_…`, engine.js `wahlFrist` |
+| `sprachi` | Inhalt: Jonas’ Sprachnachricht nach dem weggedrückten Anruf (`@handy sprachi NAME SEK TON`, setzt `V.gehoert`) | story.txt `ANRUF_AB`, sprachi.js, `ton_neu/sprachi_jonas.mp3` |
+| `zuspaet` | Inhalt: Wahl mit Frist beim Geburtstagslied (`@wahlzeit SEK ZIEL`, im Schnelldurchlauf ohne Frist); „Filmen.“ öffnet den Sucher (`@effekt sucher`, setzt `V.film`) | story.txt `LIED_…`, engine.js `wahlFrist`, hinein.js `filmen` |
 | `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 

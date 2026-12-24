@@ -282,6 +282,7 @@ Ich weiß, das ist nur die Stadt. Aber irgendwie sieht sie lebendiger aus als ic
 @bild N02
 @handy gruppe
 @foto N26 Mia
+@handy reaktion 🔥 3
 @tipp
 Jonas ist natürlich schon da. Roter Becher.
 An der Küchentür …
@@ -289,6 +290,7 @@ An der Küchentür …
 … !1.5
 Ist sie das wirklich?
 Lynn.
+@handy hinein lang
 @handy weg
 @schwarz langsam
 @musik aus
@@ -638,6 +640,7 @@ Bzzz.
 == L3_SCHAUEN
 @handy story lena.xo B07
 @warte 5
+@handy hinein
 @handy zu
 @bild N32a traum
 @musik party fern
@@ -1003,6 +1006,19 @@ Jonas lacht.
 @handy anruf abgelehnt
 @handy chat Jonas
 @nachricht Jonas: ?? 😂
+# PROBE sprachi: Inhaltsvorschlag 24.12., Entwurf von Claude – was er gerade weggedrückt hat, kommt als Sprachnachricht hinterher
+@wenn probe_sprachi
+  @handy sprachi Jonas 14 sprachi_jonas
+  @wenn gehoert
+    Kein Wort von ihm. Er hält nur das Handy in den Raum.
+    … !1
+    Das kleine Mikro ist jetzt blau.
+    Er weiß, dass ich’s gehört hab.
+  @sonst
+    Vierzehn Sekunden. Hör ich nachher.
+  @ende
+  @leer
+@ende
 @nachricht Jonas: lynn hat nach dir gefragt btw
 @nachricht Jonas: nur so
 @tipp
@@ -1756,8 +1772,10 @@ Jonas: „Der ist so dicht, der kann nix dafür.“
   Ich singe mit.
   -> LIED_WEITER
   == LIED_FILMEN
-  Ich filme. Elf Sekunden.
+  @effekt sucher
+  {film}.
   … !1.5
+  @effekt sucher aus
   Auf dem Video singen alle. Außer mir.
   -> LIED_WEITER
   == LIED_VORBEI
@@ -2540,6 +2558,7 @@ Ich schließe ab. Hier ist es leiser. !2
 @foto N28 Tim
 @nachricht Tim: meine schwester hat die schon reingelassen 😅
 @tipp
+@handy hinein
 @handy zu
 @bild N28 traum
 Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
@@ -3198,6 +3217,7 @@ Ich hab doch …
 Keine neue Nachricht.
 @handy gruppe
 @foto N27 Lena
+@handy reaktion ❤️ 4 😍 2
 @tipp
 …
 Lynn ganz außen. !2
@@ -3431,6 +3451,7 @@ Ich bin auf keinem Foto. !3
 @nachricht Jonas: leute gestern 😭😭
 # V8.5: Balkonfoto (Lena, Tim, Lynn) – muss auf jedem Weg vorkommen
 @foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
 @warte 1.5
 @wenn typ=="gluecklich"
   # (offen: „M2 kurz“ – vorläufige Auswahl)
@@ -3464,6 +3485,7 @@ Ich bin auf keinem Foto. !3
   @nachricht Ben: wer war das eigentlich mit dem feuerlöscher?
   # FORster MOritz = FoMO (Patricks Easter Egg) – muss auf jedem Weg ausgeschrieben vorkommen
   @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+  @handy reaktion 😂 7 🧯 2
 @sonst
   @nachricht Mia: ich hab immer noch bauchschmerzen vom lachen
   @nachricht Mia: ich weiß nicht mehr was gestern passiert ist
@@ -3472,9 +3494,11 @@ Ich bin auf keinem Foto. !3
   @nachricht Ben: wer war das eigentlich mit dem feuerlöscher?
   # Patrick 26.11. (A7): Mia weiß ja nicht mehr, was war – Jonas sagt es
   @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+  @handy reaktion 😂 7 🧯 2
 @ende
 # Patrick 26.11. (B5): wer nicht auf der Afterparty war, sieht Tim erst hier
 @foto TIM_SCHLAEFT Jonas
+@handy reaktion 😂 8 💀 2
 @nachricht Jonas: LEGENDÄR 😭😭
 @nachricht Ben: tim wir haben alles
 @tipp
@@ -3517,6 +3541,8 @@ Ich bin auf keinem Foto. !3
 == M3_FRAGEN
 @tippe was war mit dem feuerlöscher?? 😂
 @nachricht Jonas: musst du dabei gewesen sein 😂
+# PROBE reaktion: seine lachen alle an, die eigene Frage keiner
+@handy reaktion 😂 6
 # Patrick 26.11. (A7): Ben hat gefragt und war nicht dabei – nicht Mia
 @nachricht Ben: hau mal raus jetzt 😭
 @abzeichen Musst du dabei gewesen sein
@@ -3645,8 +3671,10 @@ Ich bin auf keinem Foto. !3
 # V8.7 (D7)
 @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
 @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+@handy reaktion 😂 7 🧯 2
 # V9.1 (Patrick 26.11., B5): Tim auf dem Sofa – passiert, während er gescrollt hat
 @foto TIM_SCHLAEFT Jonas
+@handy reaktion 😂 8 💀 2
 @nachricht Jonas: LEGENDÄR 😭😭
 @nachricht Ben: tim wir haben alles
 @tipp
@@ -3656,6 +3684,7 @@ Ich bin auf keinem Foto. !3
 … !1.5
 # V8.5: Balkonfoto auch auf dem Afterparty-Weg
 @foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
 # Gemini-Prüfung 29.11. (Punkt 7, Philip okay): Foto in Ruhe anschauen
 @tipp
 @handy chat Tim
@@ -6137,8 +6166,10 @@ Und noch mal.
 Ich singe mit.
 -> PZ_ENDE
 == PZ_FILMEN
-Ich filme. Elf Sekunden.
+@effekt sucher
+{film}.
 … !1.5
+@effekt sucher aus
 Auf dem Video singen alle. Außer mir.
 -> PZ_ENDE
 == PZ_VORBEI
@@ -6197,4 +6228,55 @@ Bis ich einsetze, klatschen alle.
 @warte 11
 @handy zu
 @warte 3
+@zum_menue
+
+# Vorführungen im Probe-Menü (Runde 9)
+== PROBE_SPRACHI
+@uhr Fr 22:44
+@bild K10P
+@handy chat Jonas
+@nachricht! Jonas: ?? 😂
+@handy sprachi Jonas 14 sprachi_jonas
+@wenn gehoert
+  Kein Wort von ihm. Er hält nur das Handy in den Raum.
+  … !1
+  Das kleine Mikro ist jetzt blau.
+  Er weiß, dass ich’s gehört hab.
+@sonst
+  Vierzehn Sekunden. Hör ich nachher.
+@ende
+@leer
+@nachricht Jonas: lynn hat nach dir gefragt btw
+@nachricht Jonas: nur so
+@tipp
+@zum_menue
+
+== PROBE_REAKTION
+@uhr Sa 11:20
+@bild K10P
+@handy gruppe
+@foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
+@warte 5
+@tippe was war mit dem feuerlöscher?? 😂
+@nachricht Jonas: musst du dabei gewesen sein 😂
+@handy reaktion 😂 6
+@warte 6
+@tipp
+@zum_menue
+
+== PROBE_HINEIN
+@uhr Fr 23:20
+@bild N16
+@handy chat Tim
+@nachricht! Tim: afterparty bei mir später?? 🔥
+@foto N28 Tim
+@warte 1.4
+@handy hinein
+@handy zu
+@bild N28 traum
+Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
+@effekt traum aus
+@bild N16
+@warte 1.2
 @zum_menue

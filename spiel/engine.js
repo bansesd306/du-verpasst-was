@@ -222,6 +222,7 @@ const Spiel = (() => {
     // Philip 29.11.: Foto im Chat antippen = groß, nochmal tippen = zurück; im Feed wischen = scrollen (nur Tippen ohne Wischen geht weiter)
     if (Handy.offen && e.target.closest('#handy')) {
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && Handy.chatTipp(e.target)) return;   // PROBE sprachi, reaktion
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
       if (Handy.app === 'feed' && e.type === 'pointerdown') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false, weiter: true }; return; }
     }
@@ -279,6 +280,7 @@ const Spiel = (() => {
       // V8.6: in der Liste einen Chat antippen = nur lesen; im Chat „←“ = zurück zur Liste
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && Handy.chatTipp(e.target)) return;   // PROBE sprachi, reaktion
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
       // Philip 29.11.: Story-Ring oben antippen = Story; in der Story rechts tippen = weiter, links = zurück
       if (Handy.app === 'feed') { const rg = e.target.closest('.ig-st[data-n]'); if (rg) { Handy.storySelbst(rg.dataset.n); Ton.spiele('tipp', { vol: .5 }); return; } }
@@ -809,6 +811,7 @@ const Spiel = (() => {
         Ton.lautMaster(.3, 2); lider.classList.add('halb'); await warte(2); lider.classList.remove('halb'); await warte(.9);
         await augen(true); await warte(1.5); Ton.stille(); Ton.lautMaster(.9, .1); zeigeTextbox(false); $('#schwarz').classList.add('an'); lider.classList.remove('zu'); break;
       }
+      case 'sucher': if (arg === 'aus') Hinein.sucherWeg(); else { zeigeTextbox(false); const s = await Hinein.filmen(); pruef(gen); V.film = ['', 'Eine Sekunde', 'Zwei Sekunden', 'Drei Sekunden', 'Vier Sekunden', 'Fünf Sekunden', 'Sechs Sekunden', 'Sieben Sekunden', 'Acht Sekunden', 'Neun Sekunden', 'Zehn Sekunden', 'Elf Sekunden'][s]; } break;   // PROBE zuspaet
       case 'tunnel': {
         const t = $('#tunnel'); t.style.opacity = 1; let p = 75; const g = gen;
         (async () => { while (p > 0 && g === gen && t.style.opacity === '1') { p -= 1.2; t.style.setProperty('--t', p + '%'); await new Promise(r => setTimeout(r, 70)); await pause(); } })();
@@ -845,7 +848,7 @@ const Spiel = (() => {
       }
       case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
-      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
+      case 'alles_aus': Hinein.weg(); B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);
     }
   }
@@ -1374,6 +1377,11 @@ const Spiel = (() => {
       case 'online': Handy.online(t[1] === 'aus' ? null : t[1]); break;   // PROBE lynnhandy: wessen Handy das ist
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
+      case 'sprachi': {   // PROBE sprachi: kommt an und wartet. Antippen spielt sie ab, Tippen daneben geht weiter. V.gehoert = 1, wenn man mindestens vier Sekunden gehört hat
+        if (!Probe.an('sprachi')) break; zeigeTextbox(false); const m = await Handy.sprachi(t[1], +t[2], t[3], () => { if (tippWarter) tippWarter(); }); pruef(gen); await tipp(); V.gehoert = (m.lang || 0) >= 4 ? 1 : 0; Sprachi.halt(); break; }
+      case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
+      case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
+        if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
       case 'zoegern': zeigeTextbox(false); await Handy.zoegern(t[1]); break;
@@ -1798,7 +1806,8 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); Glas.neu(); neustart(); },
-      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
+      minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
+      woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });

@@ -352,6 +352,8 @@ const Rahmen = (() => {
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
+    const hm = Probe.an('handyzeit') && api.handyMinuten ? Math.round(api.handyMinuten()) : 0;   // PROBE handyzeit
+    if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? 'eine' : Math.min(hm, min)))); }
     if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
       const w = api.woanders(), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
       p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));

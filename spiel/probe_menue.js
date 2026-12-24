@@ -95,7 +95,7 @@
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
     abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
     auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
-    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; }, true),
+    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; }, true),
     woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
@@ -107,6 +107,9 @@
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),
     lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die drei Handys auf dem Tisch, dort eins antippen
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
+    hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
+    sprachi: () => Spiel._debug.neustart('PROBE_SPRACHI', null, true),
+    reaktion: () => Spiel._debug.neustart('PROBE_REAKTION', null, true),
     lynnhandy: () => Spiel._debug.neustart('EPILOG_LYNN', null, true),
   };
   panel.addEventListener('click', e => {
@@ -115,7 +118,7 @@
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });

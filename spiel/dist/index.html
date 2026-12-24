@@ -2143,6 +2143,62 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.breit #zimmer #z-s-falle::before{content:"";position:absolute;inset:calc(-1*var(--ry)) calc(-1*var(--rx));background:#000;z-index:-1}#buehne.breit #zimmer #z-s-falle{overflow:visible}
 @media (prefers-reduced-motion:reduce){#z-falle::after,#z-falle.eng .fa-uhr{animation:none}#z-s-falle p,#z-s-falle .knopf{animation-duration:.01s}}
 
+/* PROBE sprachi: Sprachnachricht wie bei WhatsApp (Mikro grün = neu, blau = gehört), die Balken sind die echte Lautstärke */
+.sprachi{display:grid;grid-template-columns:62px 44px 1fr 58px;grid-template-rows:62px 26px;column-gap:10px;align-items:center;width:430px;padding:4px 0 0}
+.blase:has(>.sprachi){max-width:none}
+.sprachi .sp-av{position:relative;grid-row:1/3;width:62px;height:62px;align-self:start}
+.msg .sprachi .av{width:62px;height:62px;font-size:29px}
+.sprachi .sp-mik{position:absolute;right:-8px;bottom:-5px;width:29px;height:29px;fill:#25d366;stroke:#1f272a;stroke-width:1.6;paint-order:stroke;transition:fill .5s}
+.sprachi.gehoert .sp-mik{fill:#53bdeb}
+.sprachi .sp-knopf{display:grid;place-items:center;width:44px;height:62px;color:#aebac1}
+.sprachi .sp-knopf svg{width:36px;height:36px}
+.sprachi .sp-play{width:0;height:0;border:solid transparent;border-width:17px 0 17px 28px;border-left-color:#d1d9dd;margin-left:6px}
+.sprachi.kann:not(.gehoert):not(.laeuft) .sp-play{animation:spruf 1.6s ease-in-out infinite}
+@keyframes spruf{0%,60%,100%{transform:none;border-left-color:#d1d9dd}30%{transform:scale(1.28);border-left-color:#fff}}
+.sprachi.laeuft .sp-play{width:24px;height:32px;border:0;margin:0;background:linear-gradient(90deg,#d1d9dd 0 9px,transparent 9px 15px,#d1d9dd 15px)}
+.sprachi .sp-welle{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px}
+.sprachi .sp-welle i{width:3.4px;border-radius:2px;background:#6d7b83;transition:background .12s}
+.sprachi .sp-welle i.durch{background:#d6dee2}
+.sprachi .sp-welle b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#25d366;transition:background .4s}
+.sprachi.gehoert .sp-welle b{background:#53bdeb}
+.sprachi .sp-tempo{visibility:hidden;padding:7px 0;border-radius:20px;background:rgba(134,150,160,.28);font:600 22px/1 system-ui;text-align:center;color:#e9edef}
+.sprachi.kann.gehoert .sp-tempo{visibility:visible}
+.sprachi .sp-zeit{grid-column:3;font:400 21px/1 system-ui;color:rgba(233,237,239,.6);font-variant-numeric:tabular-nums}
+.blase:has(>.sprachi) .mz{position:absolute;right:18px;bottom:11px;margin:0;float:none}
+
+/* PROBE reaktion: Zähler an der Unterkante der Nachricht */
+.msg.hatreakt{margin-bottom:34px}
+.reakt{position:absolute;left:12px;bottom:-31px;z-index:2;display:flex;align-items:center;gap:3px;padding:5px 11px 5px 9px;border:3px solid #0b1014;border-radius:24px;background:#1f272a;font:400 25px/1.1 system-ui;color:#aebac1;white-space:nowrap}
+.ich .reakt{left:auto;right:12px}
+.reakt i{font-style:normal}.reakt b{margin-left:5px;font-weight:500;font-size:23px;font-variant-numeric:tabular-nums}
+.reakt.meine{background:#103529;color:#e9edef}
+.reakt.neu,.reakt i.neu{animation:reneu .42s cubic-bezier(.2,1.7,.4,1)}
+.reakt.huepf b{animation:rezahl .3s ease-out}
+@keyframes reneu{from{transform:scale(.2);opacity:0}}
+@keyframes rezahl{from{transform:translateY(9px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.sprachi .sp-play,.reakt,.reakt i,.reakt b{animation:none!important}}
+
+/* PROBE hinein: Das Foto wächst aus dem Handy heraus und wird zur Szene */
+.hinein{position:absolute;z-index:5;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
+.hinein img{display:block;width:100%;height:100%}
+
+/* PROBE zuspaet: Filmen – die Küche gibt es nur noch im Sucher */
+.sucher{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.sucher.an{opacity:1}
+.su-rahmen{position:absolute;left:330px;top:96px;width:1260px;height:640px;border:16px solid #05070c;border-radius:64px;box-shadow:0 0 0 3px #39425a,0 0 0 2600px rgba(2,4,9,.78);transform:scale(1.14);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.sucher.an .su-rahmen{transform:none}
+.su-rahmen>i{position:absolute;width:64px;height:64px;border:solid rgba(255,255,255,.85);border-width:5px 0 0 5px}
+.su-rahmen>i:nth-of-type(1){left:44px;top:40px}.su-rahmen>i:nth-of-type(2){right:204px;top:40px;transform:rotate(90deg)}.su-rahmen>i:nth-of-type(3){right:204px;bottom:40px;transform:rotate(180deg)}.su-rahmen>i:nth-of-type(4){left:44px;bottom:40px;transform:rotate(-90deg)}
+.su-zeit{position:absolute;left:50%;top:34px;transform:translateX(-50%);margin-left:-80px;display:flex;align-items:center;gap:14px;padding:9px 22px;border-radius:14px;background:rgba(0,0,0,.45);font:600 36px/1 system-ui;color:#fff;font-variant-numeric:tabular-nums}
+.su-zeit u{width:20px;height:20px;border-radius:50%;background:#ff3b30;animation:suruf 1s steps(2,jump-none) infinite}
+@keyframes suruf{from{opacity:1}to{opacity:.15}}
+.sucher.fertig .su-zeit u{animation:none;opacity:0}
+.su-stopp{position:absolute;right:28px;top:50%;width:124px;height:124px;margin-top:-62px;padding:0;border:7px solid #fff;border-radius:50%;background:rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.su-stopp b{width:46px;height:46px;border-radius:11px;background:#ff3b30;transition:all .25s}
+.sucher.fertig .su-stopp b{width:92px;height:92px;border-radius:50%}.sucher.fertig .su-stopp{pointer-events:none}
+.su-stopp:focus-visible{outline:5px solid #7fb0ff;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.su-zeit u{animation:none}.su-rahmen{transition:none}}
+
 </style>
 </head>
 <body>
@@ -2435,6 +2491,7 @@ Ich weiß, das ist nur die Stadt. Aber irgendwie sieht sie lebendiger aus als ic
 @bild N02
 @handy gruppe
 @foto N26 Mia
+@handy reaktion 🔥 3
 @tipp
 Jonas ist natürlich schon da. Roter Becher.
 An der Küchentür …
@@ -2442,6 +2499,7 @@ An der Küchentür …
 … !1.5
 Ist sie das wirklich?
 Lynn.
+@handy hinein lang
 @handy weg
 @schwarz langsam
 @musik aus
@@ -2791,6 +2849,7 @@ Bzzz.
 == L3_SCHAUEN
 @handy story lena.xo B07
 @warte 5
+@handy hinein
 @handy zu
 @bild N32a traum
 @musik party fern
@@ -3156,6 +3215,19 @@ Jonas lacht.
 @handy anruf abgelehnt
 @handy chat Jonas
 @nachricht Jonas: ?? 😂
+# PROBE sprachi: Inhaltsvorschlag 24.12., Entwurf von Claude – was er gerade weggedrückt hat, kommt als Sprachnachricht hinterher
+@wenn probe_sprachi
+  @handy sprachi Jonas 14 sprachi_jonas
+  @wenn gehoert
+    Kein Wort von ihm. Er hält nur das Handy in den Raum.
+    … !1
+    Das kleine Mikro ist jetzt blau.
+    Er weiß, dass ich’s gehört hab.
+  @sonst
+    Vierzehn Sekunden. Hör ich nachher.
+  @ende
+  @leer
+@ende
 @nachricht Jonas: lynn hat nach dir gefragt btw
 @nachricht Jonas: nur so
 @tipp
@@ -3909,8 +3981,10 @@ Jonas: „Der ist so dicht, der kann nix dafür.“
   Ich singe mit.
   -> LIED_WEITER
   == LIED_FILMEN
-  Ich filme. Elf Sekunden.
+  @effekt sucher
+  {film}.
   … !1.5
+  @effekt sucher aus
   Auf dem Video singen alle. Außer mir.
   -> LIED_WEITER
   == LIED_VORBEI
@@ -4693,6 +4767,7 @@ Ich schließe ab. Hier ist es leiser. !2
 @foto N28 Tim
 @nachricht Tim: meine schwester hat die schon reingelassen 😅
 @tipp
+@handy hinein
 @handy zu
 @bild N28 traum
 Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
@@ -5351,6 +5426,7 @@ Ich hab doch …
 Keine neue Nachricht.
 @handy gruppe
 @foto N27 Lena
+@handy reaktion ❤️ 4 😍 2
 @tipp
 …
 Lynn ganz außen. !2
@@ -5584,6 +5660,7 @@ Ich bin auf keinem Foto. !3
 @nachricht Jonas: leute gestern 😭😭
 # V8.5: Balkonfoto (Lena, Tim, Lynn) – muss auf jedem Weg vorkommen
 @foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
 @warte 1.5
 @wenn typ=="gluecklich"
   # (offen: „M2 kurz“ – vorläufige Auswahl)
@@ -5617,6 +5694,7 @@ Ich bin auf keinem Foto. !3
   @nachricht Ben: wer war das eigentlich mit dem feuerlöscher?
   # FORster MOritz = FoMO (Patricks Easter Egg) – muss auf jedem Weg ausgeschrieben vorkommen
   @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+  @handy reaktion 😂 7 🧯 2
 @sonst
   @nachricht Mia: ich hab immer noch bauchschmerzen vom lachen
   @nachricht Mia: ich weiß nicht mehr was gestern passiert ist
@@ -5625,9 +5703,11 @@ Ich bin auf keinem Foto. !3
   @nachricht Ben: wer war das eigentlich mit dem feuerlöscher?
   # Patrick 26.11. (A7): Mia weiß ja nicht mehr, was war – Jonas sagt es
   @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+  @handy reaktion 😂 7 🧯 2
 @ende
 # Patrick 26.11. (B5): wer nicht auf der Afterparty war, sieht Tim erst hier
 @foto TIM_SCHLAEFT Jonas
+@handy reaktion 😂 8 💀 2
 @nachricht Jonas: LEGENDÄR 😭😭
 @nachricht Ben: tim wir haben alles
 @tipp
@@ -5670,6 +5750,8 @@ Ich bin auf keinem Foto. !3
 == M3_FRAGEN
 @tippe was war mit dem feuerlöscher?? 😂
 @nachricht Jonas: musst du dabei gewesen sein 😂
+# PROBE reaktion: seine lachen alle an, die eigene Frage keiner
+@handy reaktion 😂 6
 # Patrick 26.11. (A7): Ben hat gefragt und war nicht dabei – nicht Mia
 @nachricht Ben: hau mal raus jetzt 😭
 @abzeichen Musst du dabei gewesen sein
@@ -5798,8 +5880,10 @@ Ich bin auf keinem Foto. !3
 # V8.7 (D7)
 @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
 @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+@handy reaktion 😂 7 🧯 2
 # V9.1 (Patrick 26.11., B5): Tim auf dem Sofa – passiert, während er gescrollt hat
 @foto TIM_SCHLAEFT Jonas
+@handy reaktion 😂 8 💀 2
 @nachricht Jonas: LEGENDÄR 😭😭
 @nachricht Ben: tim wir haben alles
 @tipp
@@ -5809,6 +5893,7 @@ Ich bin auf keinem Foto. !3
 … !1.5
 # V8.5: Balkonfoto auch auf dem Afterparty-Weg
 @foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
 # Gemini-Prüfung 29.11. (Punkt 7, Philip okay): Foto in Ruhe anschauen
 @tipp
 @handy chat Tim
@@ -8290,8 +8375,10 @@ Und noch mal.
 Ich singe mit.
 -> PZ_ENDE
 == PZ_FILMEN
-Ich filme. Elf Sekunden.
+@effekt sucher
+{film}.
 … !1.5
+@effekt sucher aus
 Auf dem Video singen alle. Außer mir.
 -> PZ_ENDE
 == PZ_VORBEI
@@ -8350,6 +8437,57 @@ Bis ich einsetze, klatschen alle.
 @warte 11
 @handy zu
 @warte 3
+@zum_menue
+
+# Vorführungen im Probe-Menü (Runde 9)
+== PROBE_SPRACHI
+@uhr Fr 22:44
+@bild K10P
+@handy chat Jonas
+@nachricht! Jonas: ?? 😂
+@handy sprachi Jonas 14 sprachi_jonas
+@wenn gehoert
+  Kein Wort von ihm. Er hält nur das Handy in den Raum.
+  … !1
+  Das kleine Mikro ist jetzt blau.
+  Er weiß, dass ich’s gehört hab.
+@sonst
+  Vierzehn Sekunden. Hör ich nachher.
+@ende
+@leer
+@nachricht Jonas: lynn hat nach dir gefragt btw
+@nachricht Jonas: nur so
+@tipp
+@zum_menue
+
+== PROBE_REAKTION
+@uhr Sa 11:20
+@bild K10P
+@handy gruppe
+@foto BALKON_GRUPPE Lena
+@handy reaktion ❤️ 5 🥹 1
+@warte 5
+@tippe was war mit dem feuerlöscher?? 😂
+@nachricht Jonas: musst du dabei gewesen sein 😂
+@handy reaktion 😂 6
+@warte 6
+@tipp
+@zum_menue
+
+== PROBE_HINEIN
+@uhr Fr 23:20
+@bild N16
+@handy chat Tim
+@nachricht! Tim: afterparty bei mir später?? 🔥
+@foto N28 Tim
+@warte 1.4
+@handy hinein
+@handy zu
+@bild N28 traum
+Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
+@effekt traum aus
+@bild N16
+@warte 1.2
 @zum_menue
 
 </script>
@@ -8784,6 +8922,7 @@ const TOENE = {
   // fehlt noch (bleibt still):
   buegel:          { datei: "ton/decke2.mp3", vol: .45 },   // T23/DATEIEN (28.11.): war leer (stumm) – Stoffrascheln beim Shirt-Ausziehen (z1239), Patrick kann es ablehnen
   jonas_lacht:     { datei: "ton/jonas_lacht.mp3", vol: .42 },   // 24.12.: Jonas lacht am Telefon („Jonas lacht.“), klingt wie durchs Handy. ElevenLabs, Original ton_neu/jonas_lacht_elevenlabs.mp3
+  sprachi_jonas:   { datei: "ton/sprachi_jonas.mp3", vol: .75 },   // PROBE sprachi: Jonas’ Sprachnachricht, 14 s aus der Küche. Gemischt aus vorhandenen Tönen (Musik, Gemurmel, schiefer Gesang, Gelächter, Jonas lacht), Original ton_neu/sprachi_jonas.mp3
   husten: "", stuhl: "",
 };
 
@@ -9089,6 +9228,7 @@ const Probe = (() => {
     { k: 'linkbild', rat: 1, art: 'Vorschlag', t: 'Vorschau beim Teilen', i: 'Wer den Link in WhatsApp verschickt, sieht dieses Bild und einen Satz dazu, statt nur nackten Text. Wirkt nur auf der öffentlichen Seite.', los: null, bild: 'app/vorschau.jpg' },
     { k: 'tiefe', rat: 1, art: 'Idee', t: 'Bilder mit echter Tiefe', i: 'Die gemalten Bilder sind nicht mehr flach: Lynn steht vor dem Geländer, dahinter die Stadt, und jede Ebene bewegt sich für sich. Die Kamera fährt langsam, und wenn du das Handy neigst, schaust du ein Stück um die Figuren herum. Alle 173 Szenenbilder.', los: 'tiefe' },
     { k: 'breit', rat: 1, art: 'Vorschlag', t: 'Das ganze Handy ist Bild', i: 'Keine schwarzen Streifen mehr neben dem Spiel. Die Bilder werden so weit größer, wie alle Köpfe ganz bleiben. Wo das nicht reicht, läuft das Bild an den Seiten weich weiter. Text, Knöpfe und Handy bleiben an ihrem Platz, damit nichts unter der Kamera oder den runden Ecken liegt.', los: 'breit' },
+    { k: 'hinein', rat: 1, art: 'Idee', t: 'Vom Foto in die Szene', i: 'Dreimal wird aus einem Bild auf dem Handy eine Szene: bei Lynn ganz am Anfang, bei Lenas Story und bei Tims Wohnzimmer. Das Foto löst sich aus dem Handy, wächst auf und du bist drin, ohne Schnitt.', los: 'hinein' },
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
     { k: 'textspiel', rat: 1, art: 'Idee', t: 'Text, der mitspielt', i: 'Großgeschriebenes wird laut, laaange Wörter schwingen, Gedanken tauchen auf, statt getippt zu werden. Außerdem springt beim Tippen kein Wort mehr in die nächste Zeile.', los: 'textspiel' },
@@ -9097,6 +9237,7 @@ const Probe = (() => {
     { k: 'glanz', rat: 1, art: 'Idee', t: 'Abzeichen glänzen', i: 'Neigst du das Handy, läuft ein Lichtstreifen über deine Abzeichen, wie bei einer Glitzerkarte. Am Laptop folgt er der Maus.', los: 'glanz' },
     { k: 'auftakt', rat: 1, art: 'Idee', t: 'Fahrt an den Schreibtisch', i: 'Nach „Spielen“ läuft das Lied fünf Sekunden allein, das Bild ist dabei leer. Hier fährt die Kamera in der Zeit vom Partyfenster weg an deinen Schreibtisch. Genauso lang wie vorher.', los: 'auftakt' },
     { k: 'uhrzeit', rat: 1, art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
+    { k: 'handyzeit', rat: 1, art: 'Idee', t: 'Wie viel davon am Handy', i: 'Das Spiel misst, wie lange das Handy im Spiel offen war. Nach der echten Uhrzeit steht dann: „Du hast 34 Minuten hier verbracht. Davon 13 an einem Handy, das es nicht gibt.“', los: 'uhrzeit' },
     { k: 'woanders', art: 'Idee', t: 'Warst du kurz woanders?', i: 'Das Spiel merkt, wenn man mittendrin eine andere App öffnet, und fragt beim Zurückkommen: „Und? Was verpasst?“ Höchstens zweimal, nie auf dem Balkon oder im Bettmonolog. Am Ende steht, wie oft es war. Das bleibt auf dem Gerät.', los: 'woanders' },
     { k: 'hinter', rat: 1, art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, vier Fragen an dich und fünf zum Weiterreden.', los: 'hinter' },
     { k: 'vorspulen', rat: 1, art: 'Idee', t: 'Gelesenes vorspulen', i: 'Ab dem zweiten Durchgang: ein Knopf ▶▶ neben dem Handy-Knopf. Er spult nur, was man schon kennt, und hält bei jeder Entscheidung und bei allem Neuen von selbst an.', los: 'vorspulen' },
@@ -9104,6 +9245,7 @@ const Probe = (() => {
     { k: 'abhier', rat: 1, art: 'Idee', t: 'Noch mal ab hier', i: 'Gehört zum Haus darüber: Wer ein dunkles Fenster antippt, kann von dem Kapitel aus weiterspielen, von dem man dort hinkommt, statt noch mal ganz vorne anzufangen. Auf dem Knopf steht klein „geht nur im Spiel“.', los: 'haus' },
     { k: 'zugleich', rat: 1, art: 'Idee', t: 'Zur selben Zeit', i: 'Im Haus gibt es einen Knopf „Zur selben Zeit“: der Freitagabend als Regler. Auf der einen Seite laufen deine eigenen Bilder, auf der anderen das, was du nicht gesehen hast. Unten leuchtet auf, wer gerade aufs Handy schaut. Beim Geburtstagslied sind es drei.', los: 'zugleich' },
     { k: 'storykarte', rat: 1, art: 'Idee', t: 'Dein Wochenende als Story', i: 'Nach dem Ende gibt es bei den Abzeichen einen Knopf „Als Story“: ein Bild im Story-Format mit den eigenen Zahlen, zum Speichern oder Teilen.', los: 'storykarte' },
+    { k: 'reaktion', rat: 1, art: 'Idee', t: 'Reaktionen, die hochzählen', i: 'Unter den Fotos im Gruppenchat sammeln sich 😂 und ❤️, während du hinschaust. Fragst du nach dem Feuerlöscher, lachen alle über Jonas’ Antwort. Unter deiner Frage steht nichts. Antippen setzt deine eigene dazu.', los: 'reaktion' },
     { k: 'lynnhandy', art: 'Idee', t: 'Lynns Handy', i: 'Epilog nach dem Ende „Montagabend“: dieselben Tage auf Lynns Handy. Die Texte sind ein Entwurf.', los: 'lynnhandy' },
     { k: 'atem', rat: 1, art: 'Idee', t: 'Atem in der Kälte', i: 'Auf dem Balkon sind vier Grad. Wenn Lynn redet, sieht man jetzt ihren Atem, und deinen auch.', los: 'atem' },
     { k: 'raumklang', art: 'Idee', t: 'Vibrieren hat einen Ort', i: 'Das Brummen kommt von da, wo das Handy im Bild liegt: rechts auf dem Tisch, neben dem Kopf im Bett. Mit Kopfhörern hören.', los: 'ort' },
@@ -9117,7 +9259,8 @@ const Probe = (() => {
     { k: 'falle', rat: 1, art: 'Inhalt', t: 'Nur noch kurz: Geheime Szene', i: 'Nach dem ersten Ende taucht im Hauptmenü ein Angebot auf: „Geheime Szene“, darunter laufen zehn Minuten rückwärts. Wer tippt, liest: „Es gibt keine geheime Szene. Da stand nur, dass sie gleich weg ist.“ Und wie viele Sekunden er gebraucht hat. Wer es ablaufen lässt, liest: „Du hast nichts verpasst.“ Kommt nur ein einziges Mal.', los: 'falle' },
     { k: 'lenahandy', rat: 1, art: 'Inhalt', t: 'Lenas Handy', i: 'Derselbe Freitag auf Lenas Handy, nach deinem ersten Ende. „Alle schreiben, dass sie später kommen.“ „Keiner schreibt, wann.“ „Siebzehn Leute schauen zu, wie ich Spaß hab.“ Auch die, um die es geht, schaut nach, ob es schön war. Im Menü liegen die Handys von Lena, Mia und Lynn nebeneinander auf einem Tisch und brummen. Der Schluss hängt davon ab, ob du gekommen bist.', los: 'lenahandy' },
     { k: 'miahandy', rat: 1, art: 'Inhalt', t: 'Mias Handy', i: 'Was stand auf Mias Handy, als du sie gefragt hast: „Alles okay?“ Zwei Partys, von denen sie „nur kurz“ weg ist. Beide haben es gelesen. „Keine fragt, wo ich bleib.“ Zu sehen, sobald du ihr auf der Tanzfläche begegnet bist.', los: 'miahandy' },
-    { k: 'zuspaet', art: 'Inhalt', t: 'Eine Antwort wartet nicht', i: 'Beim Geburtstagslied in der Küche hast du fünf Sekunden: „Mitsingen.“ oder „Filmen.“ Wer zögert, verpasst es: „Bis ich einsetze, klatschen alle.“ Nur an dieser einen Stelle. Nachteil: Wer langsam liest, fühlt sich vielleicht gehetzt.', los: 'zuspaet' },
+    { k: 'sprachi', rat: 1, art: 'Inhalt', t: 'Jonas’ Sprachnachricht', i: 'Drückst du Jonas’ Anruf weg, schickt er vierzehn Sekunden aus der Küche: Musik, Gelächter, einer singt schief. „Kein Wort von ihm. Er hält nur das Handy in den Raum.“ Du kannst sie antippen und hören oder liegen lassen. Dann wird das kleine Mikro blau: „Er weiß, dass ich’s gehört hab.“', los: 'sprachi' },
+    { k: 'zuspaet', art: 'Inhalt', t: 'Eine Antwort wartet nicht', i: 'Beim Geburtstagslied in der Küche hast du fünf Sekunden: „Mitsingen.“ oder „Filmen.“ Wer zögert, verpasst es: „Bis ich einsetze, klatschen alle.“ Wer filmt, sieht die Küche nur noch im Sucher, bis er auf Stopp drückt: „Auf dem Video singen alle. Außer mir.“ Nur an dieser einen Stelle. Nachteil: Wer langsam liest, fühlt sich vielleicht gehetzt.', los: 'zuspaet' },
     { k: 'erinnerung', art: 'Inhalt', t: 'Heute vor einem Jahr', i: 'Sonntag, endlich Ruhe. Dann holt das Handy ein altes Partyfoto hervor: „Wenn keiner was postet, nimmt es halt was Altes.“ „Sieht aus wie der beste Abend meines Lebens.“ „Ich wollte um elf nach Hause.“ Nachteil: Die Ruhe am Sonntag wird unterbrochen.', los: 'erinnerung' },
   ];
   const FEST = null;   // build.py setzt hier für die öffentliche Fassung die Liste der übernommenen Kürzel ein (PROBE_FEST=regen,name …); dann zählen Adresse und Speicher nicht mehr
@@ -9928,7 +10071,7 @@ const Handy = (() => {
   // welches Symbol zu welcher Ansicht gehört (für die Öffnen-Animation)
   const APPFAMILIE = { liste: 'whatsapp', chat: 'whatsapp', pdf: 'whatsapp', video: 'whatsapp', feed: 'instagram', karussell: 'instagram', story: 'instagram', live: 'instagram', notizen: 'notizen' };
   const istGruppe = n => n === 'gruppe' || !!(meta[n] && meta[n].gruppe);
-  function vorschauVon(m) { const t = m.typ === 'foto' ? '📷 Foto' : m.typ === 'video' ? '🎥 Video' : m.typ === 'umfrage' ? '📊 ' + m.text : String(m.text).replace(/^↪ [^:]+: .+? ⏎ /, ''); return (m.von === 'Ich' ? (istGruppe(aktChat) ? '✓✓ Du: ' : '✓✓ ') : (istGruppe(aktChat) ? m.von + ': ' : '')) + t; }
+  function vorschauVon(m) { const t = m.typ === 'foto' ? '📷 Foto' : m.typ === 'video' ? '🎥 Video' : m.typ === 'sprachi' ? '🎤 Sprachnachricht (0:' + String(m.dauer).padStart(2, '0') + ')' : m.typ === 'umfrage' ? '📊 ' + m.text : String(m.text).replace(/^↪ [^:]+: .+? ⏎ /, ''); return (m.von === 'Ich' ? (istGruppe(aktChat) ? '✓✓ Du: ' : '✓✓ ') : (istGruppe(aktChat) ? m.von + ': ' : '')) + t; }
   let gruppe = { name: 'Gruppe', mitglieder: 'Jonas, Lena, Tim' };
   let offen = false, app = null, aktChat = null, notifs = [], callTimer = null, klingelt = false, hGen = 0, tippKnoten = null;
   const warteZ = (f, r) => { if (!Spiel.schnell) return warte(r); Spiel._debug && Spiel._debug.vzPlus((r - f) / 1000); return warte(f); };
@@ -10102,8 +10245,10 @@ const Handy = (() => {
     let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360;
     const k = KONTAKTE[n] || { farbe: `hsl(${h},38%,42%)` }; return `<span class="av" style="background:${k.farbe}">${(n || '?')[0]}</span>`;
   }
+  // PROBE handyzeit: wie lange das Handy im Spiel zu sehen war (Uhr steht, wenn das Spiel im Hintergrund ist)
+  const hzeit = { ms: 0, seit: null, an(j) { const t = Spiel.sichtZeit(); if (this.seit !== null) this.ms += t - this.seit; this.seit = j ? t : null; }, stand() { return this.ms + (this.seit === null ? 0 : Spiel.sichtZeit() - this.seit); } };
   function oeffne() {
-    if (!offen) { offen = true; frischAuf = true; el.classList.add('an', 'aufwachen'); document.getElementById('buehne').classList.add('handyoffen');
+    hzeit.an(true); if (!offen) { offen = true; frischAuf = true; el.classList.add('an', 'aufwachen'); document.getElementById('buehne').classList.add('handyoffen');
       // Display geht an, kurz nachdem das Handy in der Hand ist (nicht schon unterwegs)
       clearTimeout(el.tw); void el.offsetWidth; el.tw = setTimeout(() => el.classList.remove('aufwachen'), Spiel.schnell ? 0 : 260); }
     el.classList.remove('weg'); $('.displayaus').classList.remove('an');
@@ -10152,12 +10297,15 @@ const Handy = (() => {
     if (istGruppe(aktChat) && !ich && !reihe) kopf = `<div class="absender" style="color:${GRUPPENFARBE[m.von] || '#aaa'}">${m.von}</div>`;
     let inhalt = '';
     if (m.typ === 'foto' || m.typ === 'video') inhalt = `<div class="mfoto">${Spiel.bildHTML(m.bild, true)}${m.typ === 'video' ? '<div class="play">▶</div><div class="vdauer">0:12</div>' : ''}</div>`;
+    else if (m.typ === 'sprachi') inhalt = Sprachi.html(m, avatar(m.von));   // PROBE sprachi
+    else if (Probe.an('sprachi') && /^🎤 Sprachnachricht \(\d+:\d\d\)$/.test(m.text)) { const d0 = m.text.match(/(\d+):(\d\d)/); inhalt = Sprachi.html({ von: m.von, dauer: +d0[1] * 60 + +d0[2] }, avatar(m.von)); }   // PROBE sprachi: sieht aus wie eine, noch nicht heruntergeladen
     else if (/^📄 .+\.pdf \(\d+ Seiten\)$/.test(m.text)) { const d0 = m.text.match(/^📄 (.+\.pdf) \((\d+) Seiten\)$/); inhalt = `<div class="mdoc"><span class="md-ic"><i>PDF</i></span><div><b>${esc(d0[1]).replace(/_/g, '_&#8203;')}</b><small>${d0[2]} Seiten • 2,1 MB • PDF</small></div></div>`; }   // V9.1 (A21): wie bei WhatsApp
     else if (/^↪ [^:]+: .+ ⏎ /.test(m.text)) { const q = m.text.match(/^↪ ([^:]+): (.+?) ⏎ (.+)$/); inhalt = `<div class="mzitat" style="border-color:${GRUPPENFARBE[q[1]] || '#53bdeb'}"><b style="color:${GRUPPENFARBE[q[1]] || '#53bdeb'}">${esc(q[1])}</b><span>${esc(q[2])}</span></div><span class="mt">${esc(q[3])}</span>`; }   // V9.1 (B3): Antwort mit Zitat
     else inhalt = `<span class="mt">${esc(m.text)}</span>`;
     const haken = ich ? `<span class="hk ${m.haken || 'grau1'}">${m.haken === 'grau1' ? '✓' : '✓✓'}</span>` : '';
     d.innerHTML = (istGruppe(aktChat) && !ich && !reihe ? avatar(m.von) : (istGruppe(aktChat) && !ich ? '<span class="av leer"></span>' : '')) +
-      `<div class="blase${m.typ === 'foto' || m.typ === 'video' ? ' mitfoto' : ''}">${kopf}${inhalt}<span class="mz">${m.zeit}${haken}</span></div>`;
+      `<div class="blase${m.typ === 'foto' || m.typ === 'video' ? ' mitfoto' : ''}">${kopf}${inhalt}<span class="mz">${m.zeit}${haken}</span>${Sprachi.pille(m)}</div>`;
+    if (m.reakt && m.reakt.length) d.classList.add('hatreakt');   // PROBE reaktion
     m.el = d; return d;
   }
   function anhaengen(m) {
@@ -10232,7 +10380,7 @@ const Handy = (() => {
     if (!m) return; clearTimeout(m._t); if (h === 'blau' && istGruppe(aktChat)) h = 'grau2';   // Patrick 26.11.: in Gruppen werden die Haken nicht blau (erst, wenn alle gelesen haben)
     m.haken = h; if (m.el) { const e = m.el.querySelector('.hk'); if (e) { e.className = 'hk ' + h; e.textContent = h === 'grau1' ? '✓' : '✓✓'; } }
   }
-  async function schreibt(name, sek) {
+  async function schreibt(name, sek, nimmtAuf) {
     if (app === 'liste' && warteAuf) {
       const sp = $(`.l-zeile[data-n="${warteAuf}"] .l-mitte span`); if (!sp) { await warte(sek * 1000); return; }
       const alt = sp.textContent; sp.textContent = (warteAuf === 'gruppe' || (meta[warteAuf] && meta[warteAuf].gruppe)) ? name + ' schreibt …' : 'schreibt …'; sp.classList.add('gruen');
@@ -10240,7 +10388,8 @@ const Handy = (() => {
     }
     const kopf = $('.c-kopf small'); const alt = kopf.textContent;
     const gr = istGruppe(aktChat);
-    kopf.textContent = gr ? name + ' schreibt …' : 'schreibt …'; kopf.classList.add('gruen');
+    kopf.textContent = nimmtAuf ? 'nimmt Audio auf …' : gr ? name + ' schreibt …' : 'schreibt …'; kopf.classList.add('gruen');
+    if (nimmtAuf) { await warte(sek * 1000); kopf.textContent = alt; kopf.classList.remove('gruen'); return; }   // PROBE sprachi: wie bei WhatsApp ohne Punkte im Verlauf
     const box = $('.c-msgs'); const d = document.createElement('div');
     d.className = 'msg du tippen' + (gr ? ' gr' : '');
     d.innerHTML = (gr ? avatar(name) : '') + '<div class="blase"><span class="punkte"><i></i><i></i><i></i></span></div>';
@@ -10262,14 +10411,14 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
-      offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hzeit.an(false); Sprachi.halt(); offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');
       this.klingelAus(); $('.stummtoast').classList.remove('an'); this.fotozoomWeg();
       uebergang.forEach(clearTimeout); uebergang = []; el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter'));
     },
-    weg() { Glas.sog(null); el.classList.add('weg'); document.getElementById('buehne').classList.remove('handyoffen'); },
-    her() { if (offen) Glas.sog(app); el.classList.remove('weg'); if (offen) document.getElementById('buehne').classList.add('handyoffen'); },
+    weg() { hzeit.an(false); Sprachi.halt(); Glas.sog(null); el.classList.add('weg'); document.getElementById('buehne').classList.remove('handyoffen'); },
+    her() { if (offen) { hzeit.an(true); Glas.sog(app); } el.classList.remove('weg'); if (offen) document.getElementById('buehne').classList.add('handyoffen'); },
     sperr() { oeffne(); zeige('sperr'); this.sperrUngelesen(); },
     merkeNachricht(titel, text, zeit) { const k = chatKey(titel); if (k) speichere(k, text, zeit); return k; },
     benachrichtigung(appName, titel, text, zeit) {
@@ -10512,6 +10661,11 @@ const Handy = (() => {
       // V8.8: der Platzhalter aus der Benachrichtigung („🎥 Video“) wird durch das echte Foto/Video ersetzt
       { const l = chatListe(aktChat); const i = l.findIndex(x => x.vorab && x.von === von && /^(📷|🎥)/.test(x.text)); if (i >= 0) { const alt = l.splice(i, 1)[0]; if (alt.el) alt.el.remove(); } }
       anhaengen({ von, typ, bild: code, zeit: uhrText() });  await warte(500); },
+    // PROBE sprachi: Sprachnachricht kommt an; fertig wird gerufen, wenn sie ganz gelaufen ist. Gibt die Nachricht zurück (lang = gehörte Sekunden)
+    async sprachi(von, dauer, ton, fertig) { if (app !== 'chat') await this.chat(von); await warte(500); await schreibt(von, 3.2, true); const m = { von, typ: 'sprachi', text: '', dauer, ton, fertig, zeit: uhrText() }; anhaengen(m); await warte(400); return m; },
+    chatTipp(ziel) { return app === 'chat' && Sprachi.tipp(ziel, chatListe(aktChat)); },
+    // PROBE reaktion: an der letzten Nachricht im offenen Chat (nr = vorletzte usw.)
+    reaktion(paare, nr = 1) { if (app !== 'chat') return; const g = hGen, l = chatListe(aktChat); Sprachi.reagiere(l[l.length - nr], paare, () => g === hGen); },
     async fotozoom() {
       const f = [...el.querySelectorAll('.mfoto')].pop(); if (!f) return; const r = f.cloneNode(true); r.className = 'fotogross'; $('.screen').appendChild(r);
       // Zoom-Ziel aus der Bildliste (z. B. Lynn hinten in der Küche), damit der Ausschnitt im Hochformat auf ihr liegt
@@ -10536,7 +10690,8 @@ const Handy = (() => {
       for (let i = 0; i < zahl; i++) {
         const [typ, x] = FUELL[i % FUELL.length]; const von = LEUTE[(i * 3 + 1) % LEUTE.length];
         const min = start + Math.round(i * ((340 - start) / zahl)); const zeit = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
-        anhaengen(typ === 't' ? { von, text: x, zeit } : { von, typ: typ === 'v' ? 'video' : 'foto', bild: x, zeit });
+        const fm = typ === 't' ? { von, text: x, zeit } : { von, typ: typ === 'v' ? 'video' : 'foto', bild: x, zeit }; if (Probe.an('reaktion') && (typ !== 't' || i % 5 === 1)) fm.reakt = [[['😂', '❤️', '🔥', '😭'][i % 4], 1 + (i * 7) % 5]];   // PROBE reaktion
+        anhaengen(fm);
         box.scrollTop = box.scrollHeight;
         await warteZ(10, Math.max(45, 150 - i * 5));
       }
@@ -10759,17 +10914,18 @@ const Handy = (() => {
     // 24.12.: Zwischenstand (engine.js standSichern/fortsetzen): Chats, Meldungen, Storys und Stummschaltung mitnehmen
     sichern() {
       const c = {}; Object.keys(chats).forEach(k => { c[k] = chats[k].map(m => { const x = Object.assign({}, m); delete x.el; return x; }); });
-      return { chats: c, storyArchiv, storyListe, gesehen: [...storyGesehen], meta, sonst, zaehler, gruppe, stumm: el.classList.contains('handy-stumm'), feedNr: this._feedNr || 0, lesenAlt: this._lesenAlt };
+      return { chats: c, storyArchiv, storyListe, gesehen: [...storyGesehen], meta, sonst, zaehler, gruppe, stumm: el.classList.contains('handy-stumm'), feedNr: this._feedNr || 0, lesenAlt: this._lesenAlt, ms: Math.round(hzeit.stand()) };
     },
     laden(h) {
       h = JSON.parse(JSON.stringify(h));
       [[chats, h.chats], [storyArchiv, h.storyArchiv], [storyListe, h.storyListe], [meta, h.meta]].forEach(([ziel, neu]) => { Object.keys(ziel).forEach(k => delete ziel[k]); Object.assign(ziel, neu); });
-      storyGesehen.clear(); h.gesehen.forEach(x => storyGesehen.add(x)); sonst = h.sonst; zaehler = h.zaehler; gruppe = h.gruppe; this._feedNr = h.feedNr; this._lesenAlt = h.lesenAlt;
+      storyGesehen.clear(); h.gesehen.forEach(x => storyGesehen.add(x)); sonst = h.sonst; zaehler = h.zaehler; gruppe = h.gruppe; this._feedNr = h.feedNr; this._lesenAlt = h.lesenAlt; hzeit.ms = h.ms || 0;
       el.classList.toggle('handy-stumm', h.stumm); $('.sp-stumm').classList.toggle('an', h.stumm);
     },
+    zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; Sprachi.halt(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
@@ -11023,6 +11179,136 @@ const Atem = (() => {
       });
     },
   };
+})();
+
+// =====================================================================
+//  SPRACHI (Probe): zwei Dinge, die es im Chat bisher nicht gab.
+//  sprachi  – eine Sprachnachricht mit echter Wellenform. Antippen spielt sie ab, das Tempo (1×, 1,5×, 2×) lässt sich umstellen. Ist sie zu Ende, wird das kleine Mikro blau.
+//  reaktion – 😂 und ❤️ unter Nachrichten, die hochzählen, während man hinschaut. Antippen setzt die eigene dazu.
+//  Skript: @handy sprachi NAME SEKUNDEN TON (setzt V.gehoert), @handy reaktion 😂 5 ❤️ 2 (an der letzten Nachricht im offenen Chat)
+// =====================================================================
+const Sprachi = (() => {
+  // Lautstärke der Aufnahme in 46 Stufen, aus der Datei gemessen
+  const WELLE = { sprachi_jonas: '2332222235667676869435344332577776655766446655' };
+  const TEMPO = [1, 1.5, 2]; let lauf = null;
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  function wellen(m) {   // ohne Aufnahme (Flut, alte Nachrichten): aus Name und Länge erfunden, bleibt aber immer gleich
+    if (WELLE[m.ton]) return [...WELLE[m.ton]].map(Number);
+    let h = 7; for (const c of m.von + m.dauer) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return Array.from({ length: 46 }, (_, i) => { h = (h * 1103515245 + 12345) >>> 0; return 1 + Math.round(((h >>> 16) % 9) * (.45 + .55 * Math.abs(Math.sin(i / 5 + m.dauer)))); });
+  }
+  const MIK = '<svg class="sp-mik" viewBox="0 0 24 24"><path d="M12 15a3.4 3.4 0 0 0 3.4-3.4V5.4a3.4 3.4 0 0 0-6.8 0v6.2A3.4 3.4 0 0 0 12 15Zm6-3.4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.5a8 8 0 0 0 7-7.9Z"/></svg>';
+  function html(m, avatar) {
+    const kann = !!WELLE[m.ton], st = m.stelle || 0;
+    return `<div class="sprachi${m.gehoert ? ' gehoert' : ''}${kann ? ' kann' : ''}"><span class="sp-av">${avatar}${MIK}</span><span class="sp-knopf">${kann ? '<i class="sp-play"></i>' : '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>` +
+      `<span class="sp-welle">${wellen(m).map(v => `<i style="height:${12 + v * 9.5}%"></i>`).join('')}<b style="left:${st * 100}%"></b></span><span class="sp-tempo">1×</span><span class="sp-zeit">${mmss(m.dauer)}</span></div>`;
+  }
+  function malen(m) {
+    const e = m.el && m.el.querySelector('.sprachi'); if (!e) return; const st = m.stelle || 0, balken = e.querySelectorAll('.sp-welle i');
+    e.querySelector('.sp-welle b').style.left = st * 100 + '%'; balken.forEach((b, i) => b.classList.toggle('durch', (i + .5) / balken.length <= st));
+    e.classList.toggle('laeuft', !!lauf && lauf.m === m); e.classList.toggle('gehoert', !!m.gehoert); e.querySelector('.sp-tempo').textContent = String(TEMPO[m.tempo || 0]).replace('.', ',') + '×'; e.querySelector('.sp-zeit').textContent = mmss(st ? st * m.dauer : m.dauer);
+  }
+  function halt(zuEnde) {
+    if (!lauf) return; const { m, fertig } = lauf; cancelAnimationFrame(lauf.raf); Ton.stoppe(m.ton, .12); lauf = null; if (zuEnde) { m.stelle = 0; m.gehoert = true; } malen(m);
+    if (zuEnde && fertig) fertig();
+  }
+  function start(m, fertig) {
+    halt(); if ((m.stelle || 0) > .985) m.stelle = 0;
+    Ton.spiele(m.ton, { merke: true, ab: (m.stelle || 0) * m.dauer, rate: TEMPO[m.tempo || 0] });
+    lauf = { m, fertig, t: Spiel.sichtZeit(), raf: 0 };
+    const schritt = () => {
+      if (!lauf || lauf.m !== m) return; if (!m.el || !m.el.isConnected || !Handy.offen) return halt();
+      const j = Spiel.sichtZeit(); m.stelle = (m.stelle || 0) + (j - lauf.t) / 1000 * TEMPO[m.tempo || 0] / m.dauer; m.lang = (m.lang || 0) + (j - lauf.t) / 1000 * TEMPO[m.tempo || 0]; lauf.t = j;
+      if (m.stelle >= 1) return halt(true); malen(m); lauf.raf = requestAnimationFrame(schritt);
+    };
+    m.gehoert = true; lauf.raf = requestAnimationFrame(schritt); malen(m);
+  }
+  // Tipp in die Blase: links Knopf und Welle, rechts das Tempo. Gibt true zurück, wenn der Tipp verbraucht ist
+  function tipp(ziel, liste) {
+    const bl = ziel.closest('.blase'), e = bl && bl.querySelector('.sprachi'); if (!e || ziel.closest('.reakt')) return false; const m = liste.find(x => x.el && x.el.contains(e)); if (!m || !WELLE[m.ton]) return false;
+    if (ziel.closest('.sp-tempo')) { m.tempo = ((m.tempo || 0) + 1) % TEMPO.length; const war = lauf && lauf.m === m ? lauf.fertig : null; if (war !== null) start(m, war); else malen(m); return true; }
+    if (lauf && lauf.m === m) { halt(); return true; }
+    start(m, m.fertig); return true;
+  }
+
+  // ---------- Reaktionen ----------
+  function pille(m) {
+    if (!m.reakt || !m.reakt.length) return ''; const n = m.reakt.reduce((a, r) => a + r[1], 0) + (m.meine ? 1 : 0);
+    return `<span class="reakt${m.meine ? ' meine' : ''}">${m.reakt.map(r => `<i>${r[0]}</i>`).join('')}${n > 1 ? `<b>${n}</b>` : ''}</span>`;
+  }
+  function pilleNeu(m, huepf) {
+    const bl = m.el && m.el.querySelector('.blase'); if (!bl) return; const alt = bl.querySelector('.reakt'), kinder = alt ? alt.querySelectorAll('i').length : 0;
+    if (alt) alt.remove(); bl.insertAdjacentHTML('beforeend', pille(m)); m.el.classList.toggle('hatreakt', !!(m.reakt && m.reakt.length)); const neu = bl.querySelector('.reakt'); if (!neu) return;
+    if (!alt) neu.classList.add('neu'); else if (neu.querySelectorAll('i').length > kinder) neu.querySelector('i:last-of-type').classList.add('neu'); if (huepf && alt) neu.classList.add('huepf');
+    const box = m.el.parentNode; if (box && !alt && box.scrollHeight - box.scrollTop - box.clientHeight < 90) box.scrollTop = box.scrollHeight;
+  }
+  // zählt im Hintergrund hoch; bricht ab, wenn neu gestartet wurde. Der Stand hängt an der Nachricht und bleibt beim Wiederöffnen
+  async function reagiere(m, paare, gilt) {
+    if (!m) return; m.reakt = []; const folge = []; const rest = paare.map(p => p[1]); let i = 0;
+    while (rest.some(n => n > 0)) { if (rest[i % rest.length] > 0 && (i < rest.length || Math.random() < rest[i % rest.length] / 4 + .3)) { rest[i % rest.length]--; folge.push(paare[i % rest.length][0]); } i++; }
+    const dazu = z => { const r = m.reakt.find(x => x[0] === z); if (r) r[1]++; else m.reakt.push([z, 1]); };
+    if (Spiel.schnell) { folge.forEach(dazu); return pilleNeu(m); }
+    for (let k = 0; k < folge.length; k++) { await Spiel.spielWarte(k ? 260 + Math.random() * 1100 : 900 + Math.random() * 500); if (!gilt()) return; dazu(folge[k]); pilleNeu(m, true); }
+  }
+  function eigene(ziel, liste) {
+    const e = ziel.closest('.reakt'); if (!e) return false; const m = liste.find(x => x.el && x.el.contains(e)); if (!m) return false;
+    m.meine = !m.meine; pilleNeu(m, true); return true;
+  }
+  return { html, tipp: (z, l) => tipp(z, l) || eigene(z, l), halt, laeuft: () => !!lauf, pille, reagiere, kennt: t => !!WELLE[t] };
+})();
+
+// =====================================================================
+//  HINEIN (Probe): zwischen Handybild und Szene gibt es keinen Schnitt mehr.
+//  hinein  Das Foto (oder die Story) löst sich aus dem Handy, wächst auf die ganze Bühne und wird zur Szene. Skript: @handy hinein vor @handy zu; @handy hinein lang vor @handy weg (Fahrt ins Schwarz).
+//  sucher  Andersherum: Wer beim Lied „Filmen.“ wählt, sieht die Küche nur noch im Sucher. Der rote Knopf hält an, nach elf Sekunden hört es von selbst auf. Skript: @effekt sucher (wartet, setzt V.film)
+// =====================================================================
+const Hinein = (() => {
+  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches; let box = null, film = null;
+  const buehne = () => document.getElementById('buehne');
+  function lokal(el) {   // Rechteck in Bühnenmaßen (1920 × 1080)
+    const b = buehne().getBoundingClientRect(), k = 1920 / b.width, r = el.getBoundingClientRect(); return { x: (r.left - b.left) * k, y: (r.top - b.top) * k, w: r.width * k, h: r.height * k };
+  }
+  const schnitt = (a, b) => { const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y); return { x, y, w: Math.min(a.x + a.w, b.x + b.w) - x, h: Math.min(a.y + a.h, b.y + b.h) - y }; };
+  function quelle() {   // was gerade auf dem Display zu sehen ist: großes Foto, Story oder das letzte Foto im Chat
+    const s = document.querySelector('#handy .screen'); if (!s) return null;
+    const gross = [...s.querySelectorAll('.fotogross img')].filter(i => getComputedStyle(i).opacity > .5).pop(), app = s.querySelector('.app.an');
+    const img = gross || (app && ([...app.querySelectorAll('.st-bild img')].pop() || [...app.querySelectorAll('.mfoto img')].pop())); if (!img || !img.naturalWidth) return null;
+    const rahmen = img.closest('.mfoto,.st-bild,.fotogross'); return { img, sicht: schnitt(schnitt(lokal(img), lokal(rahmen)), lokal(s)) };
+  }
+  // gibt nach gut der halben Strecke zurück: dann kommt darunter schon die Szene, das Foto wächst weiter und wird dabei durchsichtig
+  async function los(lang) {
+    weg(); const q = !RUHIG && !Spiel.schnell && Probe.an('hinein') && quelle(); if (!q || q.sicht.w < 40 || q.sicht.h < 40) return false;
+    const { img, sicht } = q, r = lokal(img), iw = img.naturalWidth, ih = img.naturalHeight, [px, py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const c = Math.max(r.w / iw, r.h / ih), ox = r.x + (r.w - iw * c) * px, oy = r.y + (r.h - ih * c) * py;   // so liegt das ganze Bild gerade auf dem Display
+    const st = getComputedStyle(buehne()), rx = parseFloat(st.getPropertyValue('--rx')) || 0, ry = parseFloat(st.getPropertyValue('--ry')) || 0;
+    const mx = (sicht.x + sicht.w / 2 - ox) / (iw * c);   // Mitte des sichtbaren Ausschnitts, darauf fährt die Kamera zu
+    // oben bündig: was nicht passt, fällt unten weg, nie an den Köpfen
+    const F = Math.max((1920 + 2 * rx) / iw, (1080 + 2 * ry) / ih) * (lang ? 1.42 : 1), w = iw * F, h = ih * F, grenze = (v, von, bis) => Math.min(bis, Math.max(von, v));
+    const fx = grenze(960 - mx * w, 1920 + rx - w, -rx), fy = -ry, k = c / F, P = v => v.toFixed(1) + 'px';
+    box = document.createElement('div'); box.className = 'hinein'; box.style.cssText = `left:${P(fx)};top:${P(fy)};width:${P(w)};height:${P(h)}`; const bild = document.createElement('img'); bild.alt = ''; bild.src = img.currentSrc || img.src; box.appendChild(bild);
+    try { await bild.decode(); } catch (e) { } if (!box) return false; document.getElementById('handy').after(box);
+    const ein = `inset(${P((sicht.y - oy) / k)} ${P((ox + iw * c - sicht.x - sicht.w) / k)} ${P((oy + ih * c - sicht.y - sicht.h) / k)} ${P((sicht.x - ox) / k)} round ${P((img.closest('.mfoto') ? 13 : 40) / k)})`;
+    const dauer = lang ? 2600 : 1700, mein = box, kurve = lang ? 'cubic-bezier(.55,0,.6,1)' : 'cubic-bezier(.6,0,.15,1)';
+    box.animate([{ transform: `translate(${P(ox - fx)},${P(oy - fy)}) scale(${k})`, clipPath: ein }, { transform: 'none', clipPath: 'inset(0 0 0 0 round 0px)' }], { duration: dauer, easing: kurve, fill: 'both' });
+    box.animate(lang ? [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .38 }, { opacity: 0, offset: 1 }] : [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .6 }, { opacity: 0, offset: 1 }], { duration: dauer, fill: 'both' }).finished.then(() => { if (box === mein) weg(); }, () => { });
+    await Spiel.spielWarte(lang ? 700 : 620); return true;
+  }
+  function weg() { if (box) { box.remove(); box = null; } }
+
+  // ---------- Sucher ----------
+  function sucherAuf() {
+    sucherWeg(); film = document.createElement('div'); film.className = 'sucher'; film.innerHTML = '<div class="su-rahmen"><i></i><i></i><i></i><i></i><span class="su-zeit"><u></u>0:00</span><button type="button" class="su-stopp" aria-label="Aufnahme beenden"><b></b></button></div>';
+    document.getElementById('handy').before(film); void film.offsetWidth; film.classList.add('an');
+  }
+  // wartet, bis der rote Knopf gedrückt wird oder elf Sekunden um sind; gibt die Sekunden zurück
+  async function filmen(max = 11) {
+    if (Spiel.schnell) return max; sucherAuf(); const f = film, z = f.querySelector('.su-zeit'); let sek = 0, halt = false; Ton.spiele('klick', { vol: .5 });
+    f.querySelector('.su-stopp').addEventListener('pointerdown', e => { e.stopPropagation(); if (sek >= 1) halt = true; });
+    while (sek < max && !halt) { for (let i = 0; i < 10 && !halt; i++) await Spiel.spielWarte(100); if (film !== f) return max; if (!halt) z.lastChild.textContent = '0:' + String(++sek).padStart(2, '0'); }
+    f.classList.add('fertig'); Ton.spiele('klick', { vol: .5 }); return sek;
+  }
+  function sucherWeg() { if (!film) return; const f = film; film = null; f.classList.remove('an'); setTimeout(() => f.remove(), 700); }
+  return { los, weg() { weg(); sucherWeg(); }, filmen, sucherWeg };
 })();
 
 // =====================================================================
@@ -12040,6 +12326,8 @@ const Rahmen = (() => {
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
+    const hm = Probe.an('handyzeit') && api.handyMinuten ? Math.round(api.handyMinuten()) : 0;   // PROBE handyzeit
+    if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? 'eine' : Math.min(hm, min)))); }
     if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
       const w = api.woanders(), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
       p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
@@ -12536,6 +12824,7 @@ const Spiel = (() => {
     // Philip 29.11.: Foto im Chat antippen = groß, nochmal tippen = zurück; im Feed wischen = scrollen (nur Tippen ohne Wischen geht weiter)
     if (Handy.offen && e.target.closest('#handy')) {
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && Handy.chatTipp(e.target)) return;   // PROBE sprachi, reaktion
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
       if (Handy.app === 'feed' && e.type === 'pointerdown') { feedDruck = { y: e.clientY, y0: e.clientY, zug: false, weiter: true }; return; }
     }
@@ -12593,6 +12882,7 @@ const Spiel = (() => {
       // V8.6: in der Liste einen Chat antippen = nur lesen; im Chat „←“ = zurück zur Liste
       if (Handy.app === 'liste') { const z = e.target.closest('.l-zeile'); if (z) { Handy.lesen(z.dataset.n); Ton.spiele('tipp', { vol: .5 }); } return; }
       if (Handy.fotoOffen) { Handy.fotoGrossZu(); return; }
+      if (Handy.app === 'chat' && Handy.chatTipp(e.target)) return;   // PROBE sprachi, reaktion
       if (Handy.app === 'chat' && e.target.closest('.mfoto')) { Handy.fotoGross(e.target.closest('.mfoto')); Ton.spiele('tipp', { vol: .5 }); return; }
       // Philip 29.11.: Story-Ring oben antippen = Story; in der Story rechts tippen = weiter, links = zurück
       if (Handy.app === 'feed') { const rg = e.target.closest('.ig-st[data-n]'); if (rg) { Handy.storySelbst(rg.dataset.n); Ton.spiele('tipp', { vol: .5 }); return; } }
@@ -13123,6 +13413,7 @@ const Spiel = (() => {
         Ton.lautMaster(.3, 2); lider.classList.add('halb'); await warte(2); lider.classList.remove('halb'); await warte(.9);
         await augen(true); await warte(1.5); Ton.stille(); Ton.lautMaster(.9, .1); zeigeTextbox(false); $('#schwarz').classList.add('an'); lider.classList.remove('zu'); break;
       }
+      case 'sucher': if (arg === 'aus') Hinein.sucherWeg(); else { zeigeTextbox(false); const s = await Hinein.filmen(); pruef(gen); V.film = ['', 'Eine Sekunde', 'Zwei Sekunden', 'Drei Sekunden', 'Vier Sekunden', 'Fünf Sekunden', 'Sechs Sekunden', 'Sieben Sekunden', 'Acht Sekunden', 'Neun Sekunden', 'Zehn Sekunden', 'Elf Sekunden'][s]; } break;   // PROBE zuspaet
       case 'tunnel': {
         const t = $('#tunnel'); t.style.opacity = 1; let p = 75; const g = gen;
         (async () => { while (p > 0 && g === gen && t.style.opacity === '1') { p -= 1.2; t.style.setProperty('--t', p + '%'); await new Promise(r => setTimeout(r, 70)); await pause(); } })();
@@ -13159,7 +13450,7 @@ const Spiel = (() => {
       }
       case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
-      case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
+      case 'alles_aus': Hinein.weg(); B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);
     }
   }
@@ -13688,6 +13979,11 @@ const Spiel = (() => {
       case 'online': Handy.online(t[1] === 'aus' ? null : t[1]); break;   // PROBE lynnhandy: wessen Handy das ist
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
+      case 'sprachi': {   // PROBE sprachi: kommt an und wartet. Antippen spielt sie ab, Tippen daneben geht weiter. V.gehoert = 1, wenn man mindestens vier Sekunden gehört hat
+        if (!Probe.an('sprachi')) break; zeigeTextbox(false); const m = await Handy.sprachi(t[1], +t[2], t[3], () => { if (tippWarter) tippWarter(); }); pruef(gen); await tipp(); V.gehoert = (m.lang || 0) >= 4 ? 1 : 0; Sprachi.halt(); break; }
+      case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
+      case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
+        if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
       case 'zoegern': zeigeTextbox(false); await Handy.zoegern(t[1]); break;
@@ -14112,7 +14408,8 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); Glas.neu(); neustart(); },
-      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
+      minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
+      woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });
@@ -14440,7 +14737,7 @@ const Zurueck = (() => {
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
     abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
     auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
-    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; }, true),
+    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; }, true),
     woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
@@ -14452,6 +14749,9 @@ const Zurueck = (() => {
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),
     lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die drei Handys auf dem Tisch, dort eins antippen
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
+    hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
+    sprachi: () => Spiel._debug.neustart('PROBE_SPRACHI', null, true),
+    reaktion: () => Spiel._debug.neustart('PROBE_REAKTION', null, true),
     lynnhandy: () => Spiel._debug.neustart('EPILOG_LYNN', null, true),
   };
   panel.addEventListener('click', e => {
@@ -14460,7 +14760,7 @@ const Zurueck = (() => {
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });

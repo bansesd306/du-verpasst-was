@@ -424,6 +424,7 @@ const TOENE = {
   // fehlt noch (bleibt still):
   buegel:          { datei: "ton/decke2.mp3", vol: .45 },   // T23/DATEIEN (28.11.): war leer (stumm) – Stoffrascheln beim Shirt-Ausziehen (z1239), Patrick kann es ablehnen
   jonas_lacht:     { datei: "ton/jonas_lacht.mp3", vol: .42 },   // 24.12.: Jonas lacht am Telefon („Jonas lacht.“), klingt wie durchs Handy. ElevenLabs, Original ton_neu/jonas_lacht_elevenlabs.mp3
+  sprachi_jonas:   { datei: "ton/sprachi_jonas.mp3", vol: .75 },   // PROBE sprachi: Jonas’ Sprachnachricht, 14 s aus der Küche. Gemischt aus vorhandenen Tönen (Musik, Gemurmel, schiefer Gesang, Gelächter, Jonas lacht), Original ton_neu/sprachi_jonas.mp3
   husten: "", stuhl: "",
 };
 

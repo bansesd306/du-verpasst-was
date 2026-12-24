@@ -450,3 +450,59 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #z-s-falle .knopf{align-self:center;margin-top:56px;opacity:0;animation:zgauf .8s 6.2s forwards}
 #buehne.breit #zimmer #z-s-falle::before{content:"";position:absolute;inset:calc(-1*var(--ry)) calc(-1*var(--rx));background:#000;z-index:-1}#buehne.breit #zimmer #z-s-falle{overflow:visible}
 @media (prefers-reduced-motion:reduce){#z-falle::after,#z-falle.eng .fa-uhr{animation:none}#z-s-falle p,#z-s-falle .knopf{animation-duration:.01s}}
+
+/* PROBE sprachi: Sprachnachricht wie bei WhatsApp (Mikro grün = neu, blau = gehört), die Balken sind die echte Lautstärke */
+.sprachi{display:grid;grid-template-columns:62px 44px 1fr 58px;grid-template-rows:62px 26px;column-gap:10px;align-items:center;width:430px;padding:4px 0 0}
+.blase:has(>.sprachi){max-width:none}
+.sprachi .sp-av{position:relative;grid-row:1/3;width:62px;height:62px;align-self:start}
+.msg .sprachi .av{width:62px;height:62px;font-size:29px}
+.sprachi .sp-mik{position:absolute;right:-8px;bottom:-5px;width:29px;height:29px;fill:#25d366;stroke:#1f272a;stroke-width:1.6;paint-order:stroke;transition:fill .5s}
+.sprachi.gehoert .sp-mik{fill:#53bdeb}
+.sprachi .sp-knopf{display:grid;place-items:center;width:44px;height:62px;color:#aebac1}
+.sprachi .sp-knopf svg{width:36px;height:36px}
+.sprachi .sp-play{width:0;height:0;border:solid transparent;border-width:17px 0 17px 28px;border-left-color:#d1d9dd;margin-left:6px}
+.sprachi.kann:not(.gehoert):not(.laeuft) .sp-play{animation:spruf 1.6s ease-in-out infinite}
+@keyframes spruf{0%,60%,100%{transform:none;border-left-color:#d1d9dd}30%{transform:scale(1.28);border-left-color:#fff}}
+.sprachi.laeuft .sp-play{width:24px;height:32px;border:0;margin:0;background:linear-gradient(90deg,#d1d9dd 0 9px,transparent 9px 15px,#d1d9dd 15px)}
+.sprachi .sp-welle{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px}
+.sprachi .sp-welle i{width:3.4px;border-radius:2px;background:#6d7b83;transition:background .12s}
+.sprachi .sp-welle i.durch{background:#d6dee2}
+.sprachi .sp-welle b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#25d366;transition:background .4s}
+.sprachi.gehoert .sp-welle b{background:#53bdeb}
+.sprachi .sp-tempo{visibility:hidden;padding:7px 0;border-radius:20px;background:rgba(134,150,160,.28);font:600 22px/1 system-ui;text-align:center;color:#e9edef}
+.sprachi.kann.gehoert .sp-tempo{visibility:visible}
+.sprachi .sp-zeit{grid-column:3;font:400 21px/1 system-ui;color:rgba(233,237,239,.6);font-variant-numeric:tabular-nums}
+.blase:has(>.sprachi) .mz{position:absolute;right:18px;bottom:11px;margin:0;float:none}
+
+/* PROBE reaktion: Zähler an der Unterkante der Nachricht */
+.msg.hatreakt{margin-bottom:34px}
+.reakt{position:absolute;left:12px;bottom:-31px;z-index:2;display:flex;align-items:center;gap:3px;padding:5px 11px 5px 9px;border:3px solid #0b1014;border-radius:24px;background:#1f272a;font:400 25px/1.1 system-ui;color:#aebac1;white-space:nowrap}
+.ich .reakt{left:auto;right:12px}
+.reakt i{font-style:normal}.reakt b{margin-left:5px;font-weight:500;font-size:23px;font-variant-numeric:tabular-nums}
+.reakt.meine{background:#103529;color:#e9edef}
+.reakt.neu,.reakt i.neu{animation:reneu .42s cubic-bezier(.2,1.7,.4,1)}
+.reakt.huepf b{animation:rezahl .3s ease-out}
+@keyframes reneu{from{transform:scale(.2);opacity:0}}
+@keyframes rezahl{from{transform:translateY(9px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.sprachi .sp-play,.reakt,.reakt i,.reakt b{animation:none!important}}
+
+/* PROBE hinein: Das Foto wächst aus dem Handy heraus und wird zur Szene */
+.hinein{position:absolute;z-index:5;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
+.hinein img{display:block;width:100%;height:100%}
+
+/* PROBE zuspaet: Filmen – die Küche gibt es nur noch im Sucher */
+.sucher{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.sucher.an{opacity:1}
+.su-rahmen{position:absolute;left:330px;top:96px;width:1260px;height:640px;border:16px solid #05070c;border-radius:64px;box-shadow:0 0 0 3px #39425a,0 0 0 2600px rgba(2,4,9,.78);transform:scale(1.14);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.sucher.an .su-rahmen{transform:none}
+.su-rahmen>i{position:absolute;width:64px;height:64px;border:solid rgba(255,255,255,.85);border-width:5px 0 0 5px}
+.su-rahmen>i:nth-of-type(1){left:44px;top:40px}.su-rahmen>i:nth-of-type(2){right:204px;top:40px;transform:rotate(90deg)}.su-rahmen>i:nth-of-type(3){right:204px;bottom:40px;transform:rotate(180deg)}.su-rahmen>i:nth-of-type(4){left:44px;bottom:40px;transform:rotate(-90deg)}
+.su-zeit{position:absolute;left:50%;top:34px;transform:translateX(-50%);margin-left:-80px;display:flex;align-items:center;gap:14px;padding:9px 22px;border-radius:14px;background:rgba(0,0,0,.45);font:600 36px/1 system-ui;color:#fff;font-variant-numeric:tabular-nums}
+.su-zeit u{width:20px;height:20px;border-radius:50%;background:#ff3b30;animation:suruf 1s steps(2,jump-none) infinite}
+@keyframes suruf{from{opacity:1}to{opacity:.15}}
+.sucher.fertig .su-zeit u{animation:none;opacity:0}
+.su-stopp{position:absolute;right:28px;top:50%;width:124px;height:124px;margin-top:-62px;padding:0;border:7px solid #fff;border-radius:50%;background:rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.su-stopp b{width:46px;height:46px;border-radius:11px;background:#ff3b30;transition:all .25s}
+.sucher.fertig .su-stopp b{width:92px;height:92px;border-radius:50%}.sucher.fertig .su-stopp{pointer-events:none}
+.su-stopp:focus-visible{outline:5px solid #7fb0ff;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.su-zeit u{animation:none}.su-rahmen{transition:none}}
