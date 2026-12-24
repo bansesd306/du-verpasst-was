@@ -109,12 +109,13 @@ const Tiefe = (() => {
     if (o.lampe && o.lampe.c.parentNode === o.innen) lichter(o.lampe, t); gl.uniform3f(o.k, kam[0], kam[1], kam[2]); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (o.mit) o.mit.forEach(([e, k, x, y]) => { e.style.translate = `${((kam[0] + x * kam[2]) * k * 1920).toFixed(1)}px ${((kam[1] + y * kam[2]) * k * 1080).toFixed(1)}px`; });
   }
-  // Kommt das Gerät nicht mit (unter 22 Bilder je Sekunde, zweimal 3 s lang), rechnet es erst gröber; reicht das nicht, läuft die Fahrt aus und das normale Bild bleibt stehen
+  // Kommt das Gerät nicht mit (unter 22 Bilder je Sekunde, zweimal 3 s lang, oder unter 11 nach knapp zwei Sekunden), rechnet es erst gröber; reicht das nicht, läuft die Fahrt aus und das normale Bild bleibt stehen
   let fensterAb = 0, fensterN = 0, schlecht = 0, stufe = 0, aus = 0, immer = false; document.addEventListener('visibilitychange', () => { fensterAb = 0; });
   function tempo(t) {
     if (immer || fest) return; if (aus) { kraft = Math.max(0, 1 - (t - aus) / 1200); if (!kraft) tot = true; return; }
-    if (!fensterAb) { fensterAb = t; fensterN = 0; return; } fensterN++; if (t - fensterAb < 3000) return;
-    schlecht = fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
+    if (!fensterAb) { fensterAb = t; fensterN = 0; return; } fensterN++; const kriecht = t - fensterAb > 1800 && fensterN / (t - fensterAb) * 1000 < 11;   // kriecht: sofort handeln
+    if (t - fensterAb < 3000 && !kriecht) return;
+    schlecht = kriecht ? 2 : fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
     if (!stufe++) { BREITE = 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
   }
   let verdecktAb = 0; const verdeckt = t => { if (!document.getElementById('schwarz').classList.contains('an')) { verdecktAb = 0; return false; } verdecktAb = verdecktAb || t; return t - verdecktAb > 3600; };   // hinter Schwarz nichts rechnen
