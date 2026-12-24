@@ -9,7 +9,7 @@ UA = {'user_agent': 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.3
 VOR = """let __hid=false; Object.defineProperty(document,'hidden',{get:()=>__hid}); window.__verdecke=v=>{__hid=v; document.dispatchEvent(new Event('visibilitychange'));};
 const AC=window.AudioContext; window.AudioContext=class extends AC{constructor(...a){super(...a); window.__ctx=this;}};"""
 STAND = """()=>({pc:Spiel.pc, text:(document.querySelector('#text')||{}).textContent, handy:document.querySelectorAll('.c-msgs > *').length, eingabe:(document.querySelector('.c-eingabe .txt')||{}).textContent,
- app:Handy.offen?Handy.app:'', bild:([...document.querySelectorAll('#welt .ebene.an img')].pop()||{src:''}).src.split('/').pop(), film:[...document.querySelectorAll('#welt .ebene.an video:not([autoplay])')].map(v=>+v.currentTime.toFixed(1)).pop()||0, ton:window.__ctx?+__ctx.currentTime.toFixed(1):0, ende:document.querySelectorAll('#bw .da, #bw .aus, #bw .weg').length, z:(Spiel._debug.aktuell||{}).nr+1})"""
+ app:Handy.offen?Handy.app:'', bild:([...document.querySelectorAll('#welt .ebene.an img')].pop()||{src:''}).src.split('/').pop(), film:[...document.querySelectorAll('#welt .ebene.an video:not([autoplay])')].map(v=>+v.currentTime.toFixed(1)).pop()||0, ton:window.__ctx?+__ctx.currentTime.toFixed(1):0, ende:document.querySelectorAll('#zimmer .da, #zimmer .aus, #zimmer .weg').length, z:(Spiel._debug.aktuell||{}).nr+1})"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
