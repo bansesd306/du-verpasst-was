@@ -924,6 +924,17 @@ const Handy = (() => {
       c.classList.remove('dialog'); if (aktChat && meta[aktChat]) meta[aktChat].stumm = true; c.classList.add('chatstumm'); await warte(600);
     },
     _dbg() { return { meta: Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { u: m.ungelesen, v: m.vorschau, st: !!m.stumm }])), sonst: sonst.slice() }; },
+    // 24.12.: Zwischenstand (engine.js standSichern/fortsetzen): Chats, Meldungen, Storys und Stummschaltung mitnehmen
+    sichern() {
+      const c = {}; Object.keys(chats).forEach(k => { c[k] = chats[k].map(m => { const x = Object.assign({}, m); delete x.el; return x; }); });
+      return { chats: c, storyArchiv, storyListe, gesehen: [...storyGesehen], meta, sonst, zaehler, gruppe, stumm: el.classList.contains('handy-stumm'), feedNr: this._feedNr || 0, lesenAlt: this._lesenAlt };
+    },
+    laden(h) {
+      h = JSON.parse(JSON.stringify(h));
+      [[chats, h.chats], [storyArchiv, h.storyArchiv], [storyListe, h.storyListe], [meta, h.meta]].forEach(([ziel, neu]) => { Object.keys(ziel).forEach(k => delete ziel[k]); Object.assign(ziel, neu); });
+      storyGesehen.clear(); h.gesehen.forEach(x => storyGesehen.add(x)); sonst = h.sonst; zaehler = h.zaehler; gruppe = h.gruppe; this._feedNr = h.feedNr; this._lesenAlt = h.lesenAlt;
+      el.classList.toggle('handy-stumm', h.stumm); $('.sp-stumm').classList.toggle('an', h.stumm);
+    },
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }

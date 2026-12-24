@@ -228,7 +228,7 @@ const Rahmen = (() => {
     bw.style.setProperty('--sog', 0);
     zeige(null);
     $('toenung').style.background = 'none'; handySetzen(null);
-    sp.classList.remove('gelesen');
+    sp.classList.remove('gelesen'); wk.classList.remove('gelesen');
     bzzzZaehler = 0; besuch(); uhrzeitSetzen();
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
     if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
@@ -237,13 +237,16 @@ const Rahmen = (() => {
     bw.classList.add('tippbar'); tippAb = Date.now() + 500;
     nachrichtenStart(nachWeg ? 1500 : 2400);
   }
+  // 24.12.: „Weiter: Samstag“ steht nur da, wenn ein angefangener Durchgang gespeichert ist (Seite mitten im Spiel neu geladen)
+  const wk = bw.querySelector('#z-menue .weiter');
+  function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel); }
   async function zumMenue() {
     if (bw.classList.contains('menue-an')) return;
     if (ersterTipp) { ersterTipp = false; ton('party_fern'); if (api.ersterTipp) await api.ersterTipp(); }
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu');
+    en.classList.remove('neu'); weiterKnopf();
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -443,13 +446,15 @@ const Rahmen = (() => {
     else if (akt === 's-glaub' && bw.classList.contains('licht-aus')) { planStopp(); insMenueNachEnde(); }
   });
   $('k-weiter').addEventListener('click', ev => { ev.stopPropagation(); if (weiterWarter) { const w = weiterWarter; weiterWarter = null; w(); } });
-  sp.addEventListener('click', ev => {
+  const los = (knopf, start) => ev => {
     ev.stopPropagation();
     if (laeuft) return; laeuft = true;
-    sp.classList.add('gelesen'); sp.blur(); sog(false);
+    knopf.classList.add('gelesen'); knopf.blur(); sog(false);
     plan(() => bw.classList.add('weg'), 260);
-    plan(() => { weg(); api.spielen(); }, 1000);
-  });
+    plan(() => { weg(); start(); }, 1000);
+  };
+  sp.addEventListener('click', los(sp, () => api.spielen()));
+  wk.addEventListener('click', los(wk, () => api.weiterspielen()));
   bw.querySelector('#z-menue [data-t="Abzeichen"]').addEventListener('click', ev => {
     ev.stopPropagation(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung');
     $('toenung').style.background = 'none'; handySetzen(null);
@@ -480,7 +485,8 @@ const Rahmen = (() => {
     init(a) {
       api = a;
       bw.querySelectorAll('#z-menue .bl').forEach(b => {
-        const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits' }[b.dataset.t];
+        const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits', Weiter: 'menue_weiter' }[b.dataset.t];
+        if (b === wk) return;   // Text kommt aus weiterKnopf()
         b.querySelector('.mt').textContent = T(k, b.dataset.t);
       });
       $('tippen').textContent = T('start_tippen', 'Tippen zum Starten');

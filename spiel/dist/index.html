@@ -7316,6 +7316,7 @@ const ZWISCHEN = {
    <div id="z-tippen"></div>
    <div id="z-menue">
     <button class="bl erste spielen" type="button" data-t="Spielen"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
+    <button class="bl weiter" type="button" data-t="Weiter" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <button class="bl" type="button" data-t="Abzeichen"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <!-- Philip 28.11. (⚑19): Mitwirkende erstmal ganz raus (Text muss neu) -->
     <button class="bl" type="button" data-t="Mitwirkende" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
@@ -8732,6 +8733,17 @@ const Handy = (() => {
       c.classList.remove('dialog'); if (aktChat && meta[aktChat]) meta[aktChat].stumm = true; c.classList.add('chatstumm'); await warte(600);
     },
     _dbg() { return { meta: Object.fromEntries(Object.entries(meta).map(([k, m]) => [k, { u: m.ungelesen, v: m.vorschau, st: !!m.stumm }])), sonst: sonst.slice() }; },
+    // 24.12.: Zwischenstand (engine.js standSichern/fortsetzen): Chats, Meldungen, Storys und Stummschaltung mitnehmen
+    sichern() {
+      const c = {}; Object.keys(chats).forEach(k => { c[k] = chats[k].map(m => { const x = Object.assign({}, m); delete x.el; return x; }); });
+      return { chats: c, storyArchiv, storyListe, gesehen: [...storyGesehen], meta, sonst, zaehler, gruppe, stumm: el.classList.contains('handy-stumm'), feedNr: this._feedNr || 0, lesenAlt: this._lesenAlt };
+    },
+    laden(h) {
+      h = JSON.parse(JSON.stringify(h));
+      [[chats, h.chats], [storyArchiv, h.storyArchiv], [storyListe, h.storyListe], [meta, h.meta]].forEach(([ziel, neu]) => { Object.keys(ziel).forEach(k => delete ziel[k]); Object.assign(ziel, neu); });
+      storyGesehen.clear(); h.gesehen.forEach(x => storyGesehen.add(x)); sonst = h.sonst; zaehler = h.zaehler; gruppe = h.gruppe; this._feedNr = h.feedNr; this._lesenAlt = h.lesenAlt;
+      el.classList.toggle('handy-stumm', h.stumm); $('.sp-stumm').classList.toggle('an', h.stumm);
+    },
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
       hGen++; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
@@ -8975,7 +8987,7 @@ const Rahmen = (() => {
     bw.style.setProperty('--sog', 0);
     zeige(null);
     $('toenung').style.background = 'none'; handySetzen(null);
-    sp.classList.remove('gelesen');
+    sp.classList.remove('gelesen'); wk.classList.remove('gelesen');
     bzzzZaehler = 0; besuch(); uhrzeitSetzen();
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
     if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
@@ -8984,13 +8996,16 @@ const Rahmen = (() => {
     bw.classList.add('tippbar'); tippAb = Date.now() + 500;
     nachrichtenStart(nachWeg ? 1500 : 2400);
   }
+  // 24.12.: „Weiter: Samstag“ steht nur da, wenn ein angefangener Durchgang gespeichert ist (Seite mitten im Spiel neu geladen)
+  const wk = bw.querySelector('#z-menue .weiter');
+  function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel); }
   async function zumMenue() {
     if (bw.classList.contains('menue-an')) return;
     if (ersterTipp) { ersterTipp = false; ton('party_fern'); if (api.ersterTipp) await api.ersterTipp(); }
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu');
+    en.classList.remove('neu'); weiterKnopf();
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -9190,13 +9205,15 @@ const Rahmen = (() => {
     else if (akt === 's-glaub' && bw.classList.contains('licht-aus')) { planStopp(); insMenueNachEnde(); }
   });
   $('k-weiter').addEventListener('click', ev => { ev.stopPropagation(); if (weiterWarter) { const w = weiterWarter; weiterWarter = null; w(); } });
-  sp.addEventListener('click', ev => {
+  const los = (knopf, start) => ev => {
     ev.stopPropagation();
     if (laeuft) return; laeuft = true;
-    sp.classList.add('gelesen'); sp.blur(); sog(false);
+    knopf.classList.add('gelesen'); knopf.blur(); sog(false);
     plan(() => bw.classList.add('weg'), 260);
-    plan(() => { weg(); api.spielen(); }, 1000);
-  });
+    plan(() => { weg(); start(); }, 1000);
+  };
+  sp.addEventListener('click', los(sp, () => api.spielen()));
+  wk.addEventListener('click', los(wk, () => api.weiterspielen()));
   bw.querySelector('#z-menue [data-t="Abzeichen"]').addEventListener('click', ev => {
     ev.stopPropagation(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung');
     $('toenung').style.background = 'none'; handySetzen(null);
@@ -9227,7 +9244,8 @@ const Rahmen = (() => {
     init(a) {
       api = a;
       bw.querySelectorAll('#z-menue .bl').forEach(b => {
-        const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits' }[b.dataset.t];
+        const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits', Weiter: 'menue_weiter' }[b.dataset.t];
+        if (b === wk) return;   // Text kommt aus weiterKnopf()
         b.querySelector('.mt').textContent = T(k, b.dataset.t);
       });
       $('tippen').textContent = T('start_tippen', 'Tippen zum Starten');
@@ -9287,9 +9305,10 @@ const Spiel = (() => {
 
   // ---------------- Speicher ----------------
   const SPEICHER = 'duverpasstwas_v1';
-  function lade() { try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; } }
+  // 24.12.: hieß lade() – genau wie die Bilder-Funktion weiter unten, die den Namen überschrieb. Darum waren Abzeichen und gefundene Enden nach jedem Neuladen weg.
+  function ladeSpeicher() { try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; } }
   function speichere(d) { try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) { } }
-  let S = Object.assign({ abz: [], enden: [], entsch: {}, durchgaenge: 0 }, lade());
+  let S = Object.assign({ abz: [], enden: [], entsch: {}, durchgaenge: 0 }, ladeSpeicher());
   S.enden = (S.enden || []).filter(e => ['Leiser', 'Blaues Licht', 'Montagabend'].includes(e));   // V8.9: alte Namen („Hier oder da“) aus früheren Läufen nicht mitzählen
 
   // ---------------- Zeit ----------------
@@ -10690,7 +10709,7 @@ const Spiel = (() => {
         if (DEBUG) dbgInfo(ins);
         switch (ins.t) {
           case 'label':
-            besuchtL.add(ins.name);
+            besuchtL.add(ins.name); standSichern(ins.name);
             if (Ton.vorladen) {
               if (ins.name === 'KAP2_A' || ins.name === 'KAP2_B') Ton.vorladen('M1_party', 'lernflow', 'party_fern');
               else if (ins.name === 'L3' || ins.name === 'AUFBRUCH') Ton.vorladen('M1_party', 'lied', 'party_fern', 'gemurmel', 'gemurmel2', 'frauen');
@@ -10717,6 +10736,26 @@ const Spiel = (() => {
       }
     } catch (e) { if (e !== ABBRUCH) { console.error(e); fehlerLog.push(String(e && e.stack || e)); PR('js-fehler', String(e && e.message || e)); toast('Fehler: ' + e.message); } }
   }
+  // 24.12.: Zwischenstand. Lädt das Handy die Seite mitten im Spiel neu (Anruf, App-Wechsel, Akku leer, Absturz), war bisher alles weg.
+  // Jetzt merkt sich das Spiel jeden Kapitelanfang; im Menü steht dann „Weiter: Samstag“. Am Ende eines Durchgangs wird der Stand gelöscht.
+  // Abschalten: HALTEPUNKTE = {} (dann erscheint der Knopf nie).
+  const HALTEPUNKTE = { KAP2_A: 'Freitagabend', KAP2_B: 'Freitagabend', PARTY_ANKUNFT: 'Party', NACHT_ZUHAUSE: 'Freitagnacht', NACHT_PARTY: 'Freitagnacht', SAMSTAG: 'Samstag', SAMSTAG_1420: 'Samstag', SAMSTAGABEND: 'Samstagabend', SONNTAG: 'Sonntag', SONNTAGNACHT: 'Sonntagnacht', MONTAG: 'Montag' };
+  function standSichern(label) {
+    if (!HALTEPUNKTE[label] || stack.length) return;
+    try {
+      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), wann: Date.now() }));
+      speichere(S);
+    } catch (e) { }
+  }
+  function standDa() { const s = S.stand; return s && labels[s.label] !== undefined && s.n === prog.length && HALTEPUNKTE[s.label] ? s : null; }
+  function fortsetzen() {
+    const s = standDa(); if (!s) return neustart();
+    neustart(s.label, V2 => {
+      Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
+      pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
+      Handy.laden(s.handy); ersteKarte = false; zeigeUhr();
+    }, true);
+  }
   function grundzustand() {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
@@ -10729,7 +10768,7 @@ const Spiel = (() => {
     $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; pModus = '';
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
-  function neustart(label, vorab) {
+  function neustart(label, vorab, ohneVorbild) {
     gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
@@ -10740,7 +10779,7 @@ const Spiel = (() => {
     if (vorab) vorab(V);   // V8.8 (G61): Weg-Variablen setzen, bevor das Skript losläuft
     // 30.11. (Philip, Testversion): nach einem Sprung stand unter Text/Handy nur Schwarz – im echten Spiel steht dort das Bild von davor.
     // Darum: Bilder ab der Sprungstelle zuerst laden und, wenn die Szene nicht selbst mit Bild/Karte/Schwarz anfängt, das letzte Bild davor zeigen.
-    const vorBild = label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
+    const vorBild = !ohneVorbild && label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
     if (vorBild) { const g = gen; zeigeBild(vorBild, 'schnitt').then(() => { if (g === gen) lauf(); }); } else lauf();
   }
   function bildVorSprung(li) {
@@ -10759,7 +10798,7 @@ const Spiel = (() => {
   async function endeSpiel() {
     const p = V.punkte || 0; const ende = V.typ === 'gluecklich' ? 'Montagabend' : p <= V.LEISER_BIS ? 'Leiser' : 'Blaues Licht';   // V8.9 (Storycheck 2B, E1): ein Name pro Schluss – Pizza / Jonas schreibt / Lynn
     kapitelZeiten.push({ n: 'Ende', t: performance.now() });
-    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); speichere(S);
+    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; speichere(S);
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an');
@@ -10787,7 +10826,7 @@ const Spiel = (() => {
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
   $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = '<button class="zu">✕</button>' + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); pausiert = true; v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); v.classList.remove('an'); if (rueckPos < 0 && !blick.offen) pausiert = false; }; };
-  let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5) debugAn(); };
+  let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
   function dbgInfo(ins) {
     const d = $('#dbginfo'); if (!d || !$('#debug').classList.contains('an')) return;
@@ -10900,6 +10939,7 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); neustart(); },
+      stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
     });
     grundzustand();
     // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
