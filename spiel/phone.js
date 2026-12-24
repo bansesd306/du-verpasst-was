@@ -15,6 +15,7 @@ const KONTAKTE = {
 const BESITZER = {
   Lynn: { klasse: 'von-lynn', namen: { Stift: { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }, Lena: { name: 'Lena 🎂' } } },
   Lena: { klasse: 'von-lena', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jurist 📚', info: 'wohnt mit Sophie' } } },
+  Jonas: { klasse: 'von-jonas', namen: { Anwalt: { farbe: '#5d7fa8', name: 'Anwalt ⚖️', info: 'seit der Fünften' }, Lena: { name: 'Lena 🎂' } } },
   Mia: { klasse: 'von-mia', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jura-Typ' }, Jule: { farbe: '#d2734b', name: 'Jule' }, Hannah: { farbe: '#4aa08c', name: 'Hannah' }, Lena: { name: 'Lena 🎂' } } },
 };
 const GRUPPENFARBE = { Mara: '#f48fb1', Paul: '#9ccc65', Sophie: '#4dd0e1', Max: '#ff8a65', Leo: '#ba68c8', Jonas: '#f5a623', Lena: '#ff6b9a', Tim: '#35c9b0', Mia: '#b48cff', Ben: '#6fb3ff', Lynn: '#ffd166' };

@@ -5608,6 +5608,166 @@ Mia: „Klar.“ !1.5
 @zum_menue
 
 # =====================================================================
+#   PROBE (24.12.) – „Jonas’ Handy“: was er dir geschrieben hat und was er vorher wieder gelöscht hat.
+#   DIE TEXTE SIND EIN ENTWURF, nichts davon ist mit Philip abgesprochen. Schalter „jonashandy“ in probe.js.
+#   Gesendet wird Wort für Wort das, was man im Spiel von ihm bekommt (K1, SB_JONAS). Neu sind nur Entwürfe und Gedanken.
+#   Was feststeht: Pizza am 12.07. („bin unten. mach auf 🍕“) und nach beiden 5,0 · So 12:40 „pizza heute?“ · Mo klingelt er mit Pizza (ENDE_PIZZA)
+#   jonaslag = im letzten Durchgang hat man die Nachricht am Sonntag bis 22:31 liegen lassen.
+# =====================================================================
+== EPILOG_JONAS
+@stille
+@handy besitzer Jonas
+@gruppe Lenas Geburtstag 🎂 | Lena, Tim, Lynn, Mia, Ben, Sophie, Max, Leo
+@setze handyweit = 1
+@uhr 21:06
+@verlauf Anwalt | 12.07. | 19:48 | Ich: bin unten. mach auf 🍕
+@verlauf Anwalt | Gestern | 23:41 | Ich: bist du immer noch jede nacht in dem game drin 😭
+@verlauf Anwalt | Gestern | 23:50 | Anwalt: junge ich hab so lang auf das game gewartet
+@verlauf Anwalt | Gestern | 23:51 | Ich: das ist 2 monate her 💀
+@verlauf Anwalt | Gestern | 23:51 | Ich: nur weil du nix besseres zu tun hast
+@verlauf Anwalt | Gestern | 23:58 | Anwalt: ich hab montag klausur. ich zock gar nicht mehr
+@verlauf Anwalt | Gestern | 23:58 | Ich: ja klar 😂
+@schwarz
+@warte 1.2
+@karte Freitag. 21:06.
+@musik party dumpf
+@schwarz
+@warte 1.5
+~ Lenas Küche. Einer fehlt.
+… !1.8
+@leer
+@handy chat Anwalt
+@handy rein
+@warte 1.8
+@entwurf wie gehts dir
+@warte .6
+~ Zu ernst.
+… !1.4
+@leer
+@uhr 21:07
+@tippe ey, lena feiert doch heute!! 🎉
+@warte .5
+@tippe alle kommen. echt alle
+@warte .4
+@entwurf man sieht dich gar nicht mehr
+@tippe bist du dabei??
+@schreibt Anwalt 2.2
+@nachricht Anwalt: junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+@warte 1.6
+~ Mit Smiley.
+… !1.4
+@leer
+@tippe klar
+@warte .4
+@entwurf hast du heut schon was gegessen
+@tippe so wie die letzten 2 male? 😂
+@warte 1.2
+@entwurf ich mach mir sorgen um dich
+@warte .8
+~ So reden wir nicht.
+… !2
+@leer
+@tippe EINE stunde. du kommst eh nicht weiter heute. glaub mir, du verpasst was
+@warte 1.8
+@handy zu
+@warte .8
+~ Der denkt jetzt, ich mein die Party.
+… !2.6
+@leer
+@musik aus langsam
+@schwarz
+@warte 2
+
+@uhr So 12:40
+@karte Sonntag. 12:40.
+@loop regen an
+@schwarz
+@warte 1.6
+~ Vor seiner Haustür. Zwei Kartons.
+… !1.8
+@leer
+@handy chat Anwalt
+@handy rein
+@warte 1.4
+@tippe pizza heute? 🍕
+@warte 1
+~ Früher hab ich nicht gefragt.
+… !2
+@leer
+@wenn jonaslag
+  @haken grau
+  @warte 2.4
+  @uhr laufen So 13:05
+  @warte 1.6
+  ~ Oben brennt Licht.
+  … !2
+  @leer
+  @entwurf bin unten. mach auf 🍕
+  @warte 1
+  @handy zu
+  @warte .8
+  ~ Kalt schmeckt sie auch.
+  … !2.4
+  @leer
+  @schwarz
+  @warte 1.6
+  @uhr So 22:31
+  @karte Sonntag. 22:31.
+  @schwarz
+  @warte 1.2
+  @ton bzzz
+  @warte 1
+  @handy chat Anwalt
+  @nachricht! Anwalt: lern grad
+  @warte 2.4
+  @tippe ok 😔 dann montag
+  @warte 1.6
+  @handy zu
+@sonst
+  @schreibt Anwalt 1.6
+  @nachricht Anwalt: lern grad
+  @warte 1.6
+  @entwurf bin unten. mach auf 🍕
+  @warte .8
+  @tippe ok 😔 dann montag
+  @warte 1.6
+  @handy zu
+  @warte .8
+  ~ Oben brennt Licht.
+  … !2
+  ~ Kalt schmeckt sie auch.
+  … !2.4
+  @leer
+@ende
+@loop regen aus
+@schwarz
+@warte 2
+
+@uhr Mo 13:02
+@karte Montag. 13:02.
+@raum tag
+@schwarz
+@warte 1.4
+@handy chat Anwalt
+@handy rein
+@warte 1.2
+@entwurf bin unten. mach au
+@warte .6
+@handy zu
+@warte .9
+~ Diesmal klingel ich einfach.
+… !1.8
+@leer
+@ton tuerklingel
+@warte 2.6
+@ton schritte_holz 2.4s
+@warte 2.2
+@ton tuer_auf leise
+@warte 1.8
+@raum aus
+@zum_menue
+
+# =====================================================================
 #   PROBE: Inhaltsvorschläge vom 24.12. (Entwürfe von Claude, jeder mit eigenem Schalter)
 # =====================================================================
 == KEINER
@@ -6279,4 +6439,31 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 @effekt traum aus
 @bild N16
 @warte 1.2
+@zum_menue
+
+== PROBE_GANZDA
+@uhr Fr 22:20
+@bild N14
+@loop wind an
+@uhr zeigen
+-> BALKON_VORSCHAU
+
+== BALKON_VORSCHAU
+Lynn: „Du bist ja doch gekommen.“
+Ich: „Ziemlich laut da drin.“
+Lynn: „Zu laut?“
+Ich: „Bisschen.“
+Lynn: „Geht mir auch so.“
+Lynn: „Und? … Wie geht’s meinem Heiligtum?“
+Ich: „Was?“
+Lynn: „Na, der Stift.“
+Ich: „Ach so. Klar hab ich den noch.“
+… !3
+Lynn: „Und? Schon alle vier Farben durch?“
+Ich: „Rot ist fast leer.“
+… !2
+@ton bzzz
+@effekt wackeln
+@warte 3
+@loop wind aus
 @zum_menue

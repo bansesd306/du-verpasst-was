@@ -159,6 +159,7 @@ html = f'''<!DOCTYPE html>
 <script>
 {r('atem.js')}
 {r('sprachi.js')}
+{r('band.js')}
 {r('hinein.js')}
 {r('handys.js')}
 {r('zugleich.js')}

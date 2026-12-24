@@ -1,10 +1,11 @@
 // =====================================================================
-//  HANDYS (Probe): „Drei andere Handys“ – Lynn, Lena, Mia. Sie liegen nebeneinander auf dem Tisch und brummen der Reihe nach.
+//  HANDYS (Probe): „Andere Handys“ – Lena, Jonas, Mia, Lynn. Sie liegen nebeneinander auf dem Tisch und brummen der Reihe nach.
 //  Antippen startet den Epilog auf diesem Handy (EPILOG_… in story.txt), danach liegt man wieder hier. Noch nicht freigespielt = Bildschirm dunkel, mit Hinweis.
 // =====================================================================
 const Handys = (() => {
   const LISTE = [
     { k: 'lenahandy', n: 'Lena', label: 'EPILOG_LENA', uhr: '19:48', tag: 'Freitag', von: 'Mama', was: 'Sind schon alle da? 🥰', frei: () => true },
+    { k: 'jonashandy', n: 'Jonas', label: 'EPILOG_JONAS', uhr: '21:06', tag: 'Freitag', von: 'Entwurf', was: 'wie gehts dir', frei: S => S.enden.includes('Leiser'), zu: 'Geht an, wenn du das Ende gefunden hast, bei dem es klingelt.' },
     { k: 'miahandy', n: 'Mia', label: 'EPILOG_MIA', uhr: '00:58', tag: 'Samstag', von: 'Lena 🎂', was: 'bist du gut weitergekommen? 🫶', frei: S => !!(S.szenen || {}).TANZ, zu: 'Geht an, wenn du ihr auf der Tanzfläche begegnet bist.' },
     { k: 'lynnhandy', n: 'Lynn', label: 'EPILOG_LYNN', uhr: '02:31', tag: 'Samstag', von: 'Schwesterherz', was: 'und??', frei: S => S.enden.includes('Montagabend'), zu: 'Geht an, wenn du das Ende mit ihr gefunden hast.' },
   ];

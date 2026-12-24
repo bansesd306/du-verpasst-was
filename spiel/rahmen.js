@@ -487,7 +487,10 @@ const Rahmen = (() => {
   function insMenueNachEnde() { if (akt !== 's-glaub') return; startZeigen(false); zumMenue(); }
   function nochmal() {
     $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.');
-    zeige('s-wusst'); plan(() => { if (akt === 's-wusst') startZeigen(true); }, 2600);
+    zeige('s-wusst'); plan(async () => {
+      if (akt !== 's-wusst') return; if (Band.bereit()) { await Band.zurueck(bw); if (akt !== 's-wusst') return Band.schliessen(); }   // PROBE band: das Wochenende läuft rückwärts
+      startZeigen(true); Band.schliessen();
+    }, 2600);
   }
 
   // ---------------- Eingaben ----------------
@@ -545,7 +548,7 @@ const Rahmen = (() => {
   function handysZeigen(alle) {
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige('s-handys');
     Handys.oeffnen($('s-handys'), { S, sichern, zurueck: zurueckInsMenue, los(label) {
-      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, V => { V.warDa = !!S().warDa; }); }, 0);
+      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, V => { V.warDa = !!S().warDa; V.jonaslag = !!S().jonaslag; }); }, 0);
     } }, alle);
   }
   lk.addEventListener('click', ev => { if (!Handys.mehr()) return lynnLos(ev); ev.stopPropagation(); handysZeigen(); });
@@ -585,6 +588,10 @@ const Rahmen = (() => {
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    async bandVor() {   // PROBE band: Vorführung
+      startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
+      if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
+    },
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
       zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await spurenZeigen(bil, $('k-bweiter')); bil.style.display = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
@@ -604,7 +611,7 @@ const Rahmen = (() => {
       planStopp(); zeigen(); laeuft = false; if (api) api.variante = this.variante;
       S().laeufe = laeufe() + 1; sichern();
       letzter = { ende: name, neu: neu || [] };
-      bzzzZaehler = 0; besuch();
+      bzzzZaehler = 0; besuch(); if (api && api.band) api.band();   // PROBE band: kleine Kopien der Bilder, während die Endseiten laufen
       // V9.1 (Patrick 26.11., F): direkt nach dem Titel die Bilanz auf Schwarz, dann die Gefühlsfrage, dann Endkarte und Abzeichen
       abzeichen('lauf', true);
       endeVorbereiten(name);   // Menü weg, sonst scheint es hinter der Gefühlsfrage durch

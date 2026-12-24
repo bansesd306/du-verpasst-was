@@ -72,6 +72,7 @@
 /* Lynns Handy: anderer Hintergrund auf Sperrbildschirm und Startseite */
 #handy.von-lynn .wall,#handy.von-lynn .hm-wall{background:linear-gradient(170deg,#1b2a3f,#33465f 45%,#c98a6b 130%)}
 #handy.von-lena .wall,#handy.von-lena .hm-wall{background:linear-gradient(165deg,#4a1f3f,#a8517b 48%,#ffc08a 125%)}
+#handy.von-jonas .wall,#handy.von-jonas .hm-wall{background:linear-gradient(160deg,#11271f,#2c6b4d 52%,#ffb35c 128%)}
 #handy.von-mia .wall,#handy.von-mia .hm-wall{background:linear-gradient(200deg,#1d1440,#5b2f9c 50%,#ff5fa8 120%)}
 
 /* Andere Handys: drei Handys auf dem Tisch */
@@ -82,6 +83,8 @@
 #z-s-handys .hy-h{position:relative;width:340px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#fff;animation:hylegt .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*.16s + .15s)}
 #z-s-handys .hy-geraet{position:relative;display:block;width:340px;height:690px;padding:13px;box-sizing:border-box;border-radius:58px;background:var(--huelle);box-shadow:0 0 0 2px rgba(255,255,255,.08) inset,0 34px 46px rgba(0,0,0,.6),0 6px 10px rgba(0,0,0,.5);transform:rotate(var(--dreh));transition:transform .9s cubic-bezier(.45,0,.2,1)}
 #z-s-handys .hy-lena{--huelle:#d98aa9;--dreh:-5deg;--glas:linear-gradient(165deg,#4a1f3f,#a8517b 48%,#ffc08a 125%);--licht:255,176,150}
+#z-s-handys .hy-jonas{--huelle:#c8552f;--dreh:-2deg;--glas:linear-gradient(160deg,#11271f,#2c6b4d 52%,#ffb35c 128%);--licht:120,220,160;top:18px}
+#z-s-handys .hy-reihe:has(>:nth-child(4)){gap:88px}
 #z-s-handys .hy-mia{--huelle:#7a4fc4;--dreh:2.5deg;--glas:linear-gradient(200deg,#1d1440,#5b2f9c 50%,#ff5fa8 120%);--licht:196,130,255;top:26px}
 #z-s-handys .hy-lynn{--huelle:#2c3a52;--dreh:6deg;--glas:linear-gradient(170deg,#1b2a3f,#33465f 45%,#c98a6b 130%);--licht:140,180,235}
 #z-s-handys .hy-schirm{position:relative;display:block;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#05060a}
@@ -506,3 +509,21 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 .sucher.fertig .su-stopp b{width:92px;height:92px;border-radius:50%}.sucher.fertig .su-stopp{pointer-events:none}
 .su-stopp:focus-visible{outline:5px solid #7fb0ff;outline-offset:6px}
 @media (prefers-reduced-motion:reduce){.su-zeit u{animation:none}.su-rahmen{transition:none}}
+
+/* PROBE band: „Nochmal“ spult zurück */
+.bandlauf{position:absolute;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));z-index:9;background:#000;opacity:0;transition:opacity .8s;overflow:hidden;cursor:pointer}
+.bandlauf.an{opacity:1}
+.bandlauf canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:saturate(.72) brightness(.82)}
+.ba-linien{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 3px,transparent 3px 7px),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55))}
+.ba-uhr{position:absolute;left:calc(120px + var(--rx,0px));bottom:calc(84px + var(--ry,0px));color:#fff;font:800 190px/.9 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.ba-uhr b{display:block;margin-bottom:18px;font:600 54px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#ffb469}
+.ba-zeichen{position:absolute;right:calc(120px + var(--rx,0px));bottom:calc(96px + var(--ry,0px))}
+.ba-zeichen svg{width:150px;height:150px;fill:#fff;filter:drop-shadow(0 4px 20px rgba(0,0,0,.7));animation:bazeichen 1s ease-in-out infinite}
+@keyframes bazeichen{50%{transform:translateX(-14px);opacity:.55}}
+
+/* PROBE ganzda: auf dem Balkon bei Lynn geht alles aus, was nicht sie ist */
+#topbar{transition:opacity .35s}
+#buehne.ganzda #topbar{opacity:0;transition:opacity 3.5s ease-in}
+#buehne.ganzda #topbar button,#buehne.ganzda #uhr{pointer-events:none}
+#vollbildknopf{transition:opacity .35s}
+body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-in}

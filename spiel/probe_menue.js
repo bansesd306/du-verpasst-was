@@ -105,9 +105,12 @@
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
     lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),
-    lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die drei Handys auf dem Tisch, dort eins antippen
+    lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die Handys auf dem Tisch, dort eins antippen
+    jonashandy: () => Spiel._debug.neustart('EPILOG_JONAS', null, true),
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
+    band: () => Rahmen.bandVor(),
+    ganzda: () => Spiel._debug.neustart('PROBE_GANZDA', null, true),
     sprachi: () => Spiel._debug.neustart('PROBE_SPRACHI', null, true),
     reaktion: () => Spiel._debug.neustart('PROBE_REAKTION', null, true),
     lynnhandy: () => Spiel._debug.neustart('EPILOG_LYNN', null, true),

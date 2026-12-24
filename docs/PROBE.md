@@ -46,6 +46,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
 | spuren | am Ende alle Tipps des Durchgangs als Fingerabdrücke auf schwarzem Glas (nur auf dem Gerät gespeichert, `duverpasstwas_spuren`; mit Maus: Klicks) | glas.js, rahmen.js `spurenZeigen` |
 | sog | Raum wird bei Story/Feed/Video langsam dunkel und dumpf | glas.js `sog`, audio.js `raumFilter`, `#sogrand` |
+| band | „Nochmal“ spult das eigene Wochenende rückwärts (`V.band` = welche Bilder wann, kleine Kopien entstehen auf den Endseiten) | band.js, engine.js `Band.merke`, rahmen.js `nochmal` |
+| ganzda | Auf dem Balkon bei Lynn gehen nach fünf Sätzen Uhr und Knöpfe aus, bis es vibriert | engine.js `ganzDa`, probe.css `.ganzda` |
 | glanz | Lichtstreifen über den Abzeichen, folgt Neigung oder Maus | glas.js `glanz`, probe.css |
 | zugleich | Knopf „Zur selben Zeit“ im Haus: Freitag 21:00 bis Sa 02:30 als Regler, eigene Bilder gegen das, was woanders lief (`V.spur`, am Ende `S.spur`) | zugleich.js, engine.js `Zugleich.merke/griff`, rahmen.js `zugleichZeigen`, probe.css |
 | falle | „Geheime Szene, nur noch 10 Minuten“ im Hauptmenü nach dem ersten Ende, einmalig (`S.falle`) | falle.js, rahmen.js `Falle.menue`, probe.css |
@@ -54,6 +56,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | reaktion | Reaktionen unter Nachrichten: `@handy reaktion 😂 5 ❤️ 2`, zählen beim Hinschauen hoch, antippen setzt die eigene dazu | sprachi.js `reagiere`, phone.js `bubble`, `flut` |
 | atem | Atem in der Kälte: Lynn (und er) atmen auf dem Balkon sichtbar aus, Mundstellen je Bild in `MUND` | atem.js, engine.js `Atem.redet` in `text`, `Atem.schritt` in `pSchritt` |
 | lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
+| jonashandy | Epilog „Jonas’ Handy“: gesendet wird wörtlich, was man im Spiel bekommt, dazu gelöschte Entwürfe. Frei nach dem Ende „Leiser“. `S.jonaslag` = Sonntag bis 22:31 liegen gelassen (eigene Fassung) | story.txt `EPILOG_JONAS`, handys.js, phone.js `BESITZER.Jonas` |
 | miahandy | Epilog „Mias Handy“, frei, sobald man `TANZ` gesehen hat | story.txt `EPILOG_MIA`, sonst wie lenahandy |
 | `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |
 | `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
