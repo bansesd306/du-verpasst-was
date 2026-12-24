@@ -32,14 +32,23 @@ ZIELE = {
     'N34Ll': ('Lynn', 'N14c', 'LNN2s', 0),
     'N19n':  ('Lynn', 'N14c', 'LNN2s', 0),
     'N19sk': ('Lynn', 'N14c', 'LNN2s', 0),
+    'LP7':   ('Lynn', 'LP7', 'LP5', .25),        # umgekehrt: der Mund steht offen, auch wenn er redet. Neues Grundbild LP7b mit Mund zu, LP7p macht ihn auf
+    'LP9':   ('Lynn', 'LP5', 'LP7', 0),        # Hörsaal: gleiche Kamera, Mund aus dem ganzen Bild LP7
+    'N38':   ('Lynn', 'LP3', 'LP2', 0),
     'MIA_SM':   ('Mia', 'N35n', 'N35ns', 0),
     'MIA_SM2':  ('Mia', 'N35b', 'N35bs', 0),
     'MIA_GENh': ('Mia', 'N35s', 'N35ss', 0),
 }
 
 
+# Quelle ist ein ganzes Bild: nur hier darf sich etwas unterscheiden (sonst zählen auch Augenbrauen und Hände mit)
+KASTEN = {'LP7': (.283, .43, .352, .56), 'LP2': (.283, .43, .352, .56), 'LP5': (.23, .425, .4, .62)}
+OFFEN = {'LP7'}   # Bilder, in denen der Mund schon offen ist
+
+
 # von Hand geprüfte Lage, wo die Merkmale zu wenige sind: Maß, Drehung in Grad, Verschiebung x, y
-FEST = {'N14w': (.95, 0, -18, 21)}
+FEST = {'N14w': (.95, 0, -18, 21), 'N38': (.96, 0, -44, -26)}
+FEIN = {'N38'}   # Lage von Hand nur als Start, danach automatisch fein ausrichten
 
 
 # Augen zu (Schalter „blinzeln“): Quelle = Grundbild + Augen-zu-Overlay oder ein ganzes Bild mit geschlossenen Augen
@@ -62,8 +71,11 @@ def lade(pfad):
 
 def quelle(code, ov):
     zu = lade(datei(code)); h, w = zu.shape[:2]
-    if ov not in OVERLAYS:   # ganzes Bild mit geschlossenen Augen
-        auf = lade(datei(ov)); auf = cv2.resize(auf, (w, h)) if auf.shape != zu.shape else auf; d = cv2.GaussianBlur(np.abs(auf.astype(np.float32) - zu).max(2), (0, 0), 3); ys, xs = np.nonzero(d > max(14, d.max() * .3)); return zu, auf, (xs.min(), ys.min(), xs.max(), ys.max())
+    if ov not in OVERLAYS:   # ganzes Bild
+        auf = lade(datei(ov)); auf = cv2.resize(auf, (w, h)) if auf.shape != zu.shape else auf
+        if ov in KASTEN:
+            a, b, c, e = KASTEN[ov]; k = np.zeros((h, w, 1), np.uint8); k[int(b * h):int(e * h), int(a * w):int(c * w)] = 1; auf = np.where(k > 0, auf, zu)
+        d = cv2.GaussianBlur(np.abs(auf.astype(np.float32) - zu).max(2), (0, 0), 3); ys, xs = np.nonzero(d > max(14, d.max() * .3)); return zu, auf, (xs.min(), ys.min(), xs.max(), ys.max())
     x = OVERLAYS[ov]['box']
     v = Image.open(os.path.join(IMG, ov + '.webp')).convert('RGBA').resize((round(x[2] * w), round(x[3] * h)))
     p = Image.fromarray(cv2.cvtColor(zu, cv2.COLOR_BGR2RGB)); p.paste(v, (round(x[0] * w), round(x[1] * h)), v)
@@ -99,12 +111,14 @@ def baue(z, augen=False):
     if M is None or not .15 < np.hypot(M[0, 0], M[1, 0]) < 3: return None
     s = float(np.hypot(M[0, 0], M[1, 0])); c = M @ np.float64([(mund[0] + mund[2]) / 2, (mund[1] + mund[3]) / 2, 1]); r = (mund[2] - mund[0]) * s
     x0, x1, y0, y1 = int(c[0] - r * 1.15), int(c[0] + r * 1.15), int(c[1] - r * (.5 if augen else 1.05)), int(c[1] + r * (.55 if augen else .8))
+    if z in OFFEN: x0, x1, y1 = x0 - int(r * .6), x1 + int(r * .3), y1 + int(r * .3)   # hier gehört das Kinn mit dazu
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
     g = lambda a: cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), max(1, 2 * min(1, s))).astype(np.float32)
     Mi = cv2.invertAffineTransform(M).astype(np.float32); Mr = Mi.copy(); Mr[:, 2] = Mi @ np.float32([x0, y0, 1]); Me = Mr.copy(); cc = -1
     try:
         cc, Me = cv2.findTransformECC(g(t)[y0:y1, x0:x1], g(zu), Me, cv2.MOTION_AFFINE, (3, 80, 1e-5), None, 5)
-        if cc < .9 or (z in FEST and not augen): Me = Mr
+        print(z, 'Verschiebung', np.round(Me - Mr, 3).tolist(), file=sys.stderr) if z in FEIN else None
+        if cc < .9 or (z in FEST and z not in FEIN and not augen): Me = Mr
     except cv2.error: Me = Mr
     warp = lambda a: cv2.warpAffine(a, Me, (x1 - x0, y1 - y0), flags=(cv2.INTER_AREA if s < .6 else cv2.INTER_CUBIC) | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     if s < .6:   # kleines Gesicht: Quelle erst weichzeichnen, sonst flimmert die Verkleinerung
@@ -141,6 +155,10 @@ if __name__ == '__main__':
     else:
         for z in wahl:
             if not erg[z]: print('ausgelassen', z, file=sys.stderr); continue
-            fig, rgba, box = erg[z][:3]; k = z + ('pz' if augen else 'p'); Image.fromarray(rgba, 'RGBA').save(os.path.join(IMG, k + '.webp'), quality=90, method=6)
+            fig, rgba, box = erg[z][:3]; k = z + ('pz' if augen else 'p')
+            if z in OFFEN:
+                t, aus = erg[z][3:5]; H, W = t.shape[:2]; x, y = round(box[0] * W), round(box[1] * H); Image.fromarray(aus[..., ::-1]).save(os.path.join(IMG, z + 'b.webp'), quality=90, method=6)
+                rgba[..., :3] = t[y:y + rgba.shape[0], x:x + rgba.shape[1], ::-1]
+            Image.fromarray(rgba, 'RGBA').save(os.path.join(IMG, k + '.webp'), quality=90, method=6)
             ov[k] = {'basis': z, 'box': box}; var[z] = {fig: k}
         print('const MUND_OV =', json.dumps(ov) + ';'); print('const MUND =', json.dumps(var) + ';')

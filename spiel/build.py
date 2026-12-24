@@ -1,10 +1,15 @@
 import pathlib
 import rahmen_build
+import ohne_notizen
 H = pathlib.Path(__file__).parent
 import os
 D = H / os.environ.get('DIST', 'dist')   # DIST=anderer Ordner: daneben bauen, solange ein Test noch auf dist läuft
 SEITE = 'https://bansesd306.github.io/du-verpasst-was/'   # öffentliche Adresse (Vorschaubild beim Teilen braucht sie vollständig)
-r = lambda n: (H / n).read_text(encoding='utf-8')
+NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Kommentare bauen (für die öffentliche Fassung, siehe ohne_notizen.py)
+def r(n, ersetze=None):
+    t = (H / n).read_text(encoding='utf-8')
+    if ersetze: assert ersetze[0] in t; t = t.replace(*ersetze)
+    return t if NOTIZEN else ohne_notizen.datei(n, t)
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)
 def spieldateien():
@@ -121,7 +126,7 @@ html = f'''<!DOCTYPE html>
 {r('phone.js')}
 </script>
 <script>
-{r('offline.js').replace('/*MB*/0', str(round(sum(f.stat().st_size for f in spieldateien()) / 1e6)))}
+{r('offline.js', ('/*MB*/0', str(round(sum(f.stat().st_size for f in spieldateien()) / 1e6))))}
 </script>
 <script>
 {r('storykarte.js')}
@@ -156,10 +161,11 @@ if os.environ.get('ABGABE') == '1':   # V8.8 (G53): öffentliche Fassung ohne St
     assert 'const TESTMODUS = true;' in html; html = html.replace('const TESTMODUS = true;', 'const TESTMODUS = false;')
 else:   # Test-Link (claude.ai-Artefakt): Beschreibung für die Suche in der eigenen Artefakt-Liste
     html = html.replace('<title>Du verpasst was.</title>', '<title>Du verpasst was.</title>\n<meta name="claude:search" content="Testfassung von „Du verpasst was.“, einer deutschen Visual Novel über FoMO: Freitagabend lernen oder zur Party, mit Handy-Chats, Entscheidungen, Ton und mehreren Enden. Dunkle, gemalte Szenen im Querformat, zum Durchtippen am Handy oder Laptop.">', 1)
+if not NOTIZEN: html = ohne_notizen.vorlage(html)
 (D / 'index.html').write_text(html, encoding='utf-8')
 # PROBE offline: Dienst mit Prüfsumme je Datei + Angaben fürs Installieren
 import hashlib, json
 liste = {f.relative_to(D).as_posix(): hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in spieldateien()}
-(D / 'sw.js').write_text(r('sw_vorlage.js').replace('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':'))), encoding='utf-8')
+(D / 'sw.js').write_text(r('sw_vorlage.js', ('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':')))), encoding='utf-8')
 (D / 'app.webmanifest').write_text(json.dumps({'name': 'Du verpasst was.', 'short_name': 'Du verpasst was', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'fullscreen', 'orientation': 'landscape', 'background_color': '#0b1121', 'theme_color': '#0b1121', 'icons': [{'src': f'app/icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png', 'purpose': z} for g in (192, 512) for z in ('any', 'maskable')]}, ensure_ascii=False, indent=1), encoding='utf-8')
 print('ok', len(html))

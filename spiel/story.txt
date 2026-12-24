@@ -5264,6 +5264,17 @@ Ich: „Ja.“
 
 == PROBE_MUND
 @stille
+@bild N38
+@warte .8
+Lynn: „Behalt ihn.“
+@bild LP7
+@warte 1
+Lynn: „Pass auf. Gleich isser wieder weg.“
+Ich: „Schenkung ist Schenkung.“
+Lynn: „Spar dir deine Jura-Scheiße.“
+@bild LP9 schnitt
+@warte .8
+Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
 @bild LNSe
 @warte 1
 Lynn: „Und dann stehst du hier. Auf einem Balkon.“

@@ -11,7 +11,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | regen | Regen im Sonntagsbild, Tropfen auf der Scheibe | probe.js, `dist/img/SO1a_regen.webp`, `SO1b_regen.webp` |
 | name | Name mittig über dem Satz im Schwarz | probe.css |
 | weich | zwei harte Schnitte blenden kurz über (L4b, N35be) | probe.js `WEICH` |
-| mund | Lynns Mund leicht offen in elf Bildern, dazu drei von Mia | probe.js `MUND`, `proc/v104_muender.py`, `dist/img/*p.webp` |
+| mund | Lynns Mund leicht offen in 13 Bildern, beim Laserpointer in Pausen zu (LP7b), dazu drei Bilder von Mia | probe.js `MUND`, `proc/v104_muender.py`, `dist/img/*p.webp` |
 | blinzeln | zwölf Bilder mehr, in denen Mia und Lynn blinzeln | probe.js `AUGEN`, `proc/v104_muender.py --augen`, `dist/img/*pz.webp` |
 | zittern | Handy ruckelt beim Vibrieren | probe.css |
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |

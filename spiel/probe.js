@@ -11,7 +11,7 @@ const Probe = (() => {
     { k: 'regen', art: 'Vorschlag', t: 'Sonntagsregen', i: 'Am Sonntag hört man Regen, aber vor dem Fenster schien die Sonne. Jetzt regnet es auch im Bild, mit Tropfen auf der Scheibe.', los: 'regen' },
     { k: 'name', art: 'Vorschlag', t: 'Name mittig im Schwarz', i: 'Spricht jemand im schwarzen Bild, steht der Name über dem Satz in der Mitte statt links.', los: 'name' },
     { k: 'weich', art: 'Vorschlag', t: 'Zwei weiche Schnitte', i: 'Zweimal sprang das Bild hart um, ohne dass etwas passiert: am offenen Fenster und bei Mia auf der Tanzfläche. Beide blenden jetzt kurz über.', los: 'schnitt' },
-    { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In elf Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel bei der Geschichte ihrer Schwester und im Flur. Jetzt ist er auch da leicht offen. Dazu drei Bilder von Mia.', los: 'mund' },
+    { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In 13 Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel beim Stift im Hörsaal und bei der Geschichte ihrer Schwester. Jetzt ist er auch da leicht offen. Beim Laserpointer stand er dauernd offen, jetzt geht er zu, wenn du redest. Dazu drei Bilder von Mia.', los: 'mund' },
     { k: 'blinzeln', art: 'Vorschlag', t: 'Blinzeln in zwölf Bildern mehr', i: 'Mia flirtet fast eine halbe Minute, ohne ein Mal zu blinzeln. Auch Lynn schaut in sechs Bildern starr. Beide blinzeln jetzt überall gleich.', los: 'blinzeln' },
     { k: 'zittern', art: 'Vorschlag', t: 'Handy ruckelt beim Vibrieren', i: 'Das Wackeln war eingebaut, wurde aber von einer anderen Bewegung überdeckt.', los: 'zittern' },
     { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
@@ -127,6 +127,9 @@ const Probe = (() => {
   // ---------------- Mund leicht offen beim Reden ----------------
   // Kleine Bildstücke aus vorhandenen Bildern derselben Figur (proc/v104_muender.py): img/<Bild>p.webp, box = Lage im Bild
   const MUND = {
+    LP7: { fig: 'Lynn', box: [0.2188, 0.3981, 0.1745, 0.225] },
+    LP9: { fig: 'Lynn', box: [0.2755, 0.4398, 0.0849, 0.1176] },
+    N38: { fig: 'Lynn', box: [0.2427, 0.3685, 0.0849, 0.1306] },
     N14d: { fig: 'Lynn', box: [0.4359, 0.4618, 0.1286, 0.167] },
     LNSl1: { fig: 'Lynn', box: [0.4182, 0.4574, 0.1516, 0.1898] },
     LNS: { fig: 'Lynn', box: [0.4365, 0.4636, 0.1286, 0.1688] },
@@ -142,6 +145,7 @@ const Probe = (() => {
     MIA_SM2: { fig: 'Mia', box: [0.6, 0.3454, 0.1026, 0.1491] },
     MIA_GENh: { fig: 'Mia', box: [0.6182, 0.375, 0.063, 0.112] }
   };
+  const MUNDBILD = { LP7: 'img/LP7b.webp' };   // hier stand der Mund immer offen, auch während er redet: Grundbild mit Mund zu
   // Augen zu, für Bilder, in denen bisher nie jemand geblinzelt hat: img/<Bild>pz.webp
   const AUGEN = { N35f: [0.3901, 0.3315, 0.2208, 0.1454], N35s: [0.5839, 0.2388, 0.1281, 0.0849], N35d: [0.5828, 0.238, 0.1286, 0.0796], N35be: [0.5833, 0.2389, 0.1281, 0.0806], MIA_SM: [0.6125, 0.2194, 0.1234, 0.112], MIA_SM2: [0.5818, 0.2361, 0.126, 0.088], N34Ll: [0.4807, 0.2694, 0.1651, 0.1019], N14e: [0.5568, 0.2369, 0.1984, 0.1157], N14w: [0.3771, 0.3041, 0.1932, 0.1138], N14la: [0.5844, 0.2257, 0.137, 0.0858], N14zb: [0.5849, 0.2257, 0.1365, 0.0868], N19sk: [0.5406, 0.2556, 0.1698, 0.1028] };
   function mundSetzen() {
@@ -161,7 +165,7 @@ const Probe = (() => {
 
   return {
     LISTE, an: k => !!stand[k], setze, stand: () => Object.assign({}, stand), belebe, ort,
-    datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : datei,
+    datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : stand.mund && MUNDBILD[code] ? MUNDBILD[code] : datei,
     modus: (code, modus) => stand.weich && modus === 'schnitt' && WEICH[code] ? 'weich' : modus,
   };
 })();
