@@ -734,3 +734,14 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #album .fw-gross button::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -12px;border:solid #fff;border-width:8px 0 0 8px;border-radius:4px;transform:rotate(-45deg)}#album .fw-nach::after{margin-left:-26px!important;transform:rotate(135deg)!important}
 #album .fw-vor{left:calc(30px + var(--rx,0px))}#album .fw-nach{right:calc(30px + var(--rx,0px))}
 #album .fw-gross button[hidden]{display:none}
+
+/* PROBE kraft: Das Handy zieht zurück */
+#buehne.kraft #handy{will-change:translate}
+#buehne.kraft.sogt #sogrand{opacity:calc(1 - var(--zug,0)*.75);transition:opacity .16s linear}
+#krafthin{position:absolute;left:960px;top:742px;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;padding:20px 34px 24px;border-radius:34px;background:rgba(8,11,24,.8);opacity:0;pointer-events:none;transition:opacity .35s}
+#krafthin.an{opacity:1}
+#krafthin span{margin-top:18px;font:600 34px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff}
+#krafthin i{width:30px;height:30px;margin-top:-10px;border:solid #fff;border-width:0 7px 7px 0;border-radius:4px;transform:rotate(45deg);opacity:.25}
+#krafthin.an i{animation:krzug 1.35s infinite}#krafthin.an i:nth-child(2){animation-delay:.16s}#krafthin.an i:nth-child(3){animation-delay:.32s}
+@keyframes krzug{0%,70%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#krafthin.an i{animation:none;opacity:.8}}

@@ -170,6 +170,7 @@ html = f'''<!DOCTYPE html>
 {r('album.js')}
 {r('zimmer.js')}
 {r('hinlegen.js')}
+{r('kraft.js')}
 {r('licht.js')}
 {r('hinein.js')}
 {r('handys.js')}

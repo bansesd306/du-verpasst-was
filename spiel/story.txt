@@ -1164,6 +1164,7 @@ Aber auch nicht nichts.
 @effekt handylicht an
 @handy feed
 @warte 4
+@handy wehrt
 @handy zu
 @effekt handylicht aus
 -> NACHT_ZUHAUSE
@@ -1187,6 +1188,7 @@ Aber auch nicht nichts.
 @loop bass_leiser an
 @tipp
 Natürlich.
+@handy wehrt
 @handy zu
 Ich darf den Scheiß nicht versauen.
 Aber Lynn …
@@ -3334,6 +3336,8 @@ Ich bin auf keinem Foto. !3
 
 == NP_WEG
 @setze handyweit = 1
+# PROBE kraft: selbst nach unten ziehen, es zieht zurück
+@handy wehrt
 @handy zu
 -> MONOLOG
 
@@ -4649,10 +4653,14 @@ Ich schau nur, wie spät es ist.
 @handy feed
 # Gemini 29.11.: länger scrollen, die Uhr läuft in zwei Stufen
 @warte 2.5
+# PROBE kraft: zweimal rutscht es zurück, und die Uhr springt
+@handy wehrt zurueck
 @uhr springe Mo 02:20
 @warte 2
+@handy wehrt zurueck
 @uhr springe Mo 03:04
 @warte 1
+@handy wehrt
 @handy zu
 -> SN_SCHLAF
 
@@ -6624,6 +6632,26 @@ Das Handy liegt da seit Mittag.
 @loop regen aus
 @schwarz
 @warte .8
+@zum_menue
+
+== PROBE_KRAFT
+@uhr Mo 01:47
+@bild N02D
+@effekt handylicht an
+@handy feed
+@warte 2
+@handy wehrt zurueck
+@uhr springe Mo 02:20
+@warte 1.6
+@handy wehrt zurueck
+@uhr springe Mo 03:04
+@warte 1
+@handy wehrt
+@handy zu
+@effekt handylicht aus
+@warte 1.4
+@schwarz
+@warte .6
 @zum_menue
 
 == PROBE_SELBST

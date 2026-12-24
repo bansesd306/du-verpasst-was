@@ -114,6 +114,7 @@
     zimmer: () => Rahmen.zimmerVor(),
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
+    kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
@@ -159,7 +160,7 @@
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZWOELF = 'breit hinein selbst hinlegen tanzen album zerfall band zugleich spuren jonashandy freitag'.split(' ');
+  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen album band zugleich spuren jonashandy freitag'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? ZWOELF.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

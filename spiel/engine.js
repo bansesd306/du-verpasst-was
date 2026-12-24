@@ -238,6 +238,7 @@ const Spiel = (() => {
     }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
+    if (Kraft.tipp()) return;   // PROBE kraft: Leertaste ruckt am Handy
     if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
@@ -1405,6 +1406,7 @@ const Spiel = (() => {
       case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
       case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku
       case 'laden': V.akkuAb = V.uhr; zeigeTextbox(false); await Handy.aufladen(); break;
+      case 'wehrt': if (Probe.an('kraft') && !schnell && !spul.an && Handy.offen) { zeigeTextbox(false); const g = gen; await Kraft.los(t[1] === 'zurueck', V.punkte || 0); pruef(g); } break;   // PROBE kraft
       case 'hinlegen': if (Probe.an('hinlegen') && !schnell && !spul.an && (t[1] === 'vor' || Hinlegen.geht())) { zeigeTextbox(false); const g = gen; await Hinlegen.los(); pruef(g); await warte(.8); } break;   // PROBE hinlegen
       case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
@@ -1646,7 +1648,7 @@ const Spiel = (() => {
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
     spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
-    gen++; Hinlegen.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
+    gen++; Hinlegen.weg(); Kraft.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
