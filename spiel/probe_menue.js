@@ -95,8 +95,8 @@
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
     abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
     auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
-    uhrzeit: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; }, true),
-    woanders: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.woanders = 3; }, true),
+    uhrzeit: () => Rahmen.echtzeitVor(),
+    woanders: () => Rahmen.echtzeitVor({ woanders: 3 }),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
     storykarte: () => { Rahmen.start(false); Rahmen.storyZeigen({ ende: 'Montagabend', enden: 2, zahl: 14, leer: 9, verpasst: ['Lena heult bei Happy Birthday', 'Die Feuerlöscher-Eskalation', 'Mias Crashout auf der Tanzfläche'], lynn: false }); },
     zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
@@ -116,7 +116,7 @@
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
-    bescheid: () => Spiel._debug.neustart('ENDE', V => { V.typ = 'party'; V.punkte = 5; V.zeitDemo = [34, 13]; V.bescheidDemo = 1; }, true),
+    bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
@@ -162,7 +162,7 @@
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen album band zugleich spuren jonashandy freitag'.split(' ');
+  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? ZWOELF.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

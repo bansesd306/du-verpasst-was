@@ -231,7 +231,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { zeitVor = null; still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -354,24 +354,27 @@ const Rahmen = (() => {
       sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
   }
   // PROBE uhrzeit: noch auf Schwarz, nach der Bilanz – die echte Uhr, die echte Spielzeit und eine Frage. Die Uhr läuft weiter, solange man hinschaut.
+  let zeitVor = null;   // Vorführung: { minuten, handyMinuten, stromWeg, woanders, bescheid } statt der echten Werte
   function echtzeitZeigen(bil, knopf) {
-    const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(api.minuten()));
+    $('bescheidwahl').style.display = 'none'; $('bescheidwahl').classList.remove('da'); knopf.style.display = '';
+    const wert = n => zeitVor && n in zeitVor ? zeitVor[n] : api[n] ? api[n]() : 0;
+    const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(wert('minuten')));
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
-    const hm = Probe.an('handyzeit') && api.handyMinuten ? Math.round(api.handyMinuten()) : 0;   // PROBE handyzeit
+    const hm = Probe.an('handyzeit') ? Math.round(wert('handyMinuten')) : 0;   // PROBE handyzeit
     if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? 'eine' : Math.min(hm, min)))); }
-    const sw = Probe.an('strom') ? api.stromWeg() : 0; if (sw) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_strom', 'Und {n} % von deinem echten Akku.').replace('{n}', sw))); }   // PROBE strom
+    const sw = Probe.an('strom') ? wert('stromWeg') : 0; if (sw) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_strom', 'Und {n} % von deinem echten Akku.').replace('{n}', sw))); }   // PROBE strom
     if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
-      const w = api.woanders(), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
+      const w = wert('woanders'), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
       p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
     }
     p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400));
-    const wahl = Probe.an('bescheid') && (!S().bescheid || api.bescheidVor()) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
-    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!api.bescheidVor()) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
-        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(api.bescheidVor()); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
+    const wahl = Probe.an('bescheid') && (zeitVor ? zeitVor.bescheid : !S().bescheid) ? $('bescheidwahl') : null; plan(() => { if (wahl) { knopf.style.display = 'none'; wahl.style.display = ''; void wahl.offsetWidth; } (wahl || knopf).classList.add('da'); }, z(9200));   // PROBE bescheid
+    return new Promise(r => plan(() => { let gewaehlt = false; if (wahl) wahl.onclick = async ev => { ev.stopPropagation(); const w = ev.target.closest('button'); if (!w || gewaehlt) return; gewaehlt = true; if (!zeitVor) { S().bescheid = 1; sichern(); } wahl.classList.remove('da');
+        if (w.dataset.w === 'ja') { const satz = await Bescheid.ja(!!zeitVor); p3.classList.remove('da'); await new Promise(f => plan(f, z(1200))); p3.textContent = T(satz[0] === 'O' ? 'bescheid_ja' : 'bescheid_nein', satz); p3.classList.add('da'); await new Promise(f => plan(f, z(3400))); }
         if (knopf.onclick) knopf.onclick(ev); };
       knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
@@ -614,6 +617,10 @@ const Rahmen = (() => {
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
       if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
+    },
+    async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
+      zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
+      await echtzeitZeigen(bil, $('k-bweiter')); zeitVor = null; bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
     },
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }

@@ -1835,9 +1835,8 @@ const Spiel = (() => {
       spielen() { Ton.init(); Glas.neu(); neustart(); },
       band: () => Band.vorbereiten(V, c => eintrag(c).datei),   // PROBE band
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
-      minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
-      stromWeg: () => V.zeitDemo ? 9 : Strom.weg(),   // PROBE strom
-      bescheidVor: () => !!V.bescheidDemo,   // PROBE bescheid: Vorführung fragt immer und meldet sich im Spiel
+      minuten: () => gespielt() / 60000, handyMinuten: () => Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit
+      stromWeg: () => Strom.weg(),   // PROBE strom
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
