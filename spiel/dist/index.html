@@ -2058,7 +2058,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 /* PROBE ergebnis: die eine echte Nachricht im Menü */
 #zimmer .nk.echt{position:absolute;left:1220px;bottom:372px;width:auto;border:1px solid rgba(255,180,105,.6);font-family:inherit;text-align:left;cursor:pointer;pointer-events:auto;animation:echtRein .6s cubic-bezier(.2,.9,.3,1.1)}
 #zimmer .nk.echt .satzt{font-size:27px;color:#dfe6f6;margin-top:4px}
-#zimmer .nk.echt .ic{background:#0f6cbd}
+#zimmer .nk.echt .ic{background:#0f6cbd}#zimmer .nk.echt.jonas .ic{background:#1f9d55}
 #zimmer.ende-an .nk.echt,#zimmer:not(.menue-an) .nk.echt{display:none}
 @keyframes echtRein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 /* PROBE erinnerung: Rückblick der Fotos-App */
@@ -2348,6 +2348,54 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #tanzen p{position:absolute;left:62%;width:40%;bottom:42px;margin:0;text-align:center;font:700 44px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);transition:opacity .5s}
 #tanzen p.weg{opacity:0}
 .l-ohneblitz #tanzen .tz-licht{display:none}
+
+/* PROBE zimmer: Das Zimmer im Hauptmenü merkt sich die Enden und ein paar Dinge */
+#zimmer .zi-wand{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;transition:opacity .6s}
+#zimmer.menue-an .zi-wand{opacity:1;transition:opacity 1.4s .5s}
+#zimmer.zi-an #z-falle{left:1352px;top:186px}   /* die Fotos hängen, wo das Angebot sonst steht: dann klebt es am Fenster */
+#zimmer:not(.zi-an) :is(.zi-wand,.zi-karton,.zi-stift,.zi-becher){display:none!important}
+#zimmer.ende-an .zi-wand,#zimmer.sammlung .zi-wand{opacity:0}
+#zimmer .zi-wand figure{position:absolute;margin:0;width:142px;height:172px;padding:9px 9px 0;box-sizing:border-box;background:linear-gradient(175deg,#7d7f86,#5e6068 70%,#6d675e);box-shadow:0 7px 16px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.5);transform:rotate(var(--w))}
+#zimmer .zi-wand figure:nth-child(1){left:806px;top:150px;--w:-4deg}
+#zimmer .zi-wand figure:nth-child(2){left:962px;top:118px;--w:2.5deg}
+#zimmer .zi-wand figure:nth-child(3){left:900px;top:318px;--w:-1.5deg}
+#zimmer .zi-wand figure::before{content:"";position:absolute;left:44px;top:-13px;width:54px;height:23px;background:rgba(196,188,160,.34);transform:rotate(-3deg)}
+#zimmer .zi-wand i{position:relative;display:block;height:118px;background-color:#0b0d13;background-repeat:no-repeat;filter:brightness(0);overflow:hidden}
+#zimmer .zi-wand figcaption{margin-top:3px;text-align:center;white-space:nowrap;font:400 24px/1.35 "Caveat",cursive;color:#17181d;opacity:0}
+#zimmer .zi-wand .da i{filter:brightness(.74) saturate(.88)}
+#zimmer .zi-wand .da figcaption{opacity:.9}
+#zimmer .zi-wand .neu i{transition:filter 5s cubic-bezier(.5,0,.4,1) 1.4s}
+#zimmer .zi-wand .neu figcaption{transition:opacity 1.2s 5.2s}
+#zimmer .zi-karton{position:absolute;left:742px;top:868px;width:236px;filter:brightness(.62)}
+#zimmer .zi-karton svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.6))}
+#zimmer .zi-stift{position:absolute;left:352px;top:70px;width:86px;height:8px;border-radius:4px 2px 2px 4px;transform:rotate(9deg);background:linear-gradient(90deg,#c9c6cf 0 9%,#5b2f86 9% 62%,#c9c6cf 62% 67%,#6a3a99 67% 91%,#b9b4bf 91%);box-shadow:0 3px 3px rgba(0,0,0,.45);filter:brightness(.85)}
+#zimmer .zi-becher{position:absolute;top:409px;width:44px;height:62px;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:linear-gradient(180deg,#d9d3d0 0 5%,transparent 5%),linear-gradient(90deg,#4f0f14,#8d1b22 30%,#6d141a 62%,#3b0a0e)}
+#zimmer .zi-becher::after{content:"";position:absolute;left:0;right:0;top:20px;height:22px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 2px,transparent 2px 9px)}
+#zimmer .zi-becher.b1{left:62px}
+#zimmer .zi-becher.b2{left:112px;top:411px}
+@media (prefers-reduced-motion:reduce){#zimmer .zi-wand .neu :is(i,figcaption){transition:none}}
+
+/* PROBE hinlegen: das echte Handy mit dem Display nach unten auf den Tisch */
+#hinlegen{position:absolute;z-index:60;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));display:flex;align-items:center;justify-content:center;background:rgba(3,5,11,.93);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#hinlegen.an{opacity:1;visibility:visible;transition:opacity .9s}
+#hinlegen.liegt{background:#000}
+#hinlegen .hl-seite{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;font:600 62px/1.25 "Bricolage Grotesque",system-ui,sans-serif}
+#hinlegen .hl-seite.neu>*{animation:hineu .8s ease-out both}
+#hinlegen .hl-seite.neu>.s2{animation-delay:1.3s}#hinlegen .hl-seite.neu>.s3{animation-delay:2.9s}#hinlegen .hl-seite.neu>.s4{animation-delay:4.2s}
+#hinlegen.liegt .hl-seite{visibility:hidden}
+#hinlegen p{margin:0}
+#hinlegen .hl-klein{font-size:42px;font-weight:400;color:#b9c4dc}
+#hinlegen strong{font:800 230px/.95 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;font-variant-numeric:tabular-nums}
+#hinlegen .hl-knoepfe{display:flex;gap:24px}
+#hinlegen button{margin-top:40px;padding:24px 44px 22px;font:500 40px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#dfe6f6;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);border-radius:22px;cursor:pointer}
+#hinlegen button:focus-visible{outline:4px solid rgba(127,176,255,.8);outline-offset:3px}
+#hinlegen .hl-tel{position:relative;width:360px;height:172px;margin-bottom:46px;transform-style:preserve-3d;animation:hldreh 3.8s cubic-bezier(.6,0,.3,1) infinite!important}
+#hinlegen .hl-tel>*{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#hinlegen .hl-tel>i{border:7px solid #20242f;background:linear-gradient(115deg,#8fc6ff,#3e7fe6 60%,#2a52b4);box-shadow:0 0 70px rgba(80,150,255,.55)}
+#hinlegen .hl-tel>b{background:linear-gradient(115deg,#343946,#1c1f29);border:3px solid #474d5c;transform:rotateX(180deg)}
+#hinlegen .hl-tel>b::after{content:"";position:absolute;left:22px;top:22px;width:46px;height:46px;border-radius:50%;background:#0c0e14;border:4px solid #4b5162;box-shadow:0 58px 0 -2px #0c0e14,0 58px 0 2px #4b5162}
+@keyframes hldreh{0%,22%{transform:perspective(1100px) rotateX(34deg)}58%,88%{transform:perspective(1100px) rotateX(214deg)}100%{transform:perspective(1100px) rotateX(394deg)}}
+@media (prefers-reduced-motion:reduce){#hinlegen .hl-tel{animation:none!important;transform:perspective(1100px) rotateX(214deg)}#hinlegen .hl-seite.neu>*{animation-duration:.01s;animation-delay:0s!important}}
 
 </style>
 </head>
@@ -6541,6 +6589,8 @@ Ich leg es wieder hin.
 @lernplan haken 5
 @warte 1
 @lernplan aus
+# PROBE hinlegen: das eigene Handy auch (nur mit Lagesensor, sonst geht es sofort weiter)
+@handy hinlegen
 # Patrick 25.11. (Flagge): nach „Liegen lassen“ nimmt er das Handy nicht von selbst – es leuchtet auf, er entscheidet
 @bild K10P
 @ton bzzz
@@ -8386,6 +8436,95 @@ Hättest du wohl gern gewusst, oder?
 @warte 1.5
 @zum_menue
 
+# ---------------- PROBE freitag: „Nächster Freitag“, erst wenn alle drei Enden gefunden sind (Nachricht von Jonas im Hauptmenü) ----------------
+# Dieselbe Uhrzeit, dieselbe Frage wie am Anfang. Egal, was man antwortet: Jemand sagt „du verpasst was“, und er sagt „ich weiß“. Danach ist das Menü still.
+== FREITAG_NEU
+@stille
+@handy besitzer Er
+@setze handyweit = 1
+@setze datum = "Fr., 18. Januar"
+@verlauf Jonas | Dienstag | 13:12 | Jonas: pennst du immer noch 😂
+@verlauf Jonas | Dienstag | 16:40 | Ich: ja
+@uhr Fr 21:07
+@schwarz
+@warte 1.2
+@karte Freitag, 18. Januar. 21:07.
+@schwarz
+@warte .8
+@bild N02 langsam
+@warte 2
+@ton bzzz
+@warte 1.2
+@handy sperr
+@benachrichtigung WhatsApp | Jonas | ey, tim macht heute was!! 🎉
+@warte 1.8
+@handy chat Jonas
+@nachricht! Jonas: ey, tim macht heute was!! 🎉
+@nachricht Jonas: alle kommen. echt alle
+@nachricht Jonas: bist du dabei??
+@warte 1.4
+~ Diesmal hab ich keine Klausur.
+… !1.4
+~ Diesmal hab ich keine Ausrede.
+@leer
+@handy selbst
+@entwurf mal schauen 😅
+@warte .8
+? „Bin dabei.“ -> FREITAG_JA
+? „Heute nicht.“ -> FREITAG_NEIN
+
+== FREITAG_JA
+@tippe bin dabei
+@schreibt Jonas 1.5
+@nachricht Jonas: JAAAA 🔥
+@warte 1.8
+@handy zu
+@ton reissverschluss
+@bild N08 langsam
+@warte 1.8
+Sophie: „Du gehst?“
+Ich: „Zu Tim. Alle kommen.“
+Sophie: „Ich nicht. Ich koch.“
+… !1.4
+Sophie: „Du verpasst was.“
+Ich: „Ich weiß.“ !1.5
+@leer
+@warte 2
+-> FREITAG_ENDE
+
+== FREITAG_NEIN
+@tippe heute nicht
+@schreibt Jonas 2
+@nachricht Jonas: ???
+@nachricht Jonas: du verpasst was
+@warte 2.2
+@handy selbst
+@tippe ich weiß
+@warte 1.5
+@schreibt Jonas 2.5
+@nachricht Jonas: ok 😂
+@warte 2.4
+@handy zu
+@ton handy_ablegen
+@warte 1
+@bild L4b langsam
+@loop wind an
+@musik fern
+@warte 2.5
+Irgendwo weit weg Bässe.
+… !2
+Klingt gut von hier.
+@leer
+@warte 3
+-> FREITAG_ENDE
+
+== FREITAG_ENDE
+@loop wind aus
+@musik aus
+@schwarz langsam
+@warte 1.8
+@zum_menue still
+
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
 == PROBE_LEER
 # nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
@@ -8878,6 +9017,20 @@ Bis ich einsetze, klatschen alle.
 @nachricht Jonas: lynn hat nach dir gefragt btw
 @nachricht Jonas: nur so
 @tipp
+@zum_menue
+
+== PROBE_HINLEGEN
+@uhr So 20:35
+@loop regen an
+@bild K10P
+@warte 1.2
+Das Handy liegt da seit Mittag.
+@leer
+@handy hinlegen vor
+@warte .6
+@loop regen aus
+@schwarz
+@warte .8
 @zum_menue
 
 == PROBE_SELBST
@@ -9782,6 +9935,8 @@ const Probe = (() => {
     { k: 'hinein', rat: 1, art: 'Idee', t: 'Vom Foto in die Szene', i: 'Dreimal wird aus einem Bild auf dem Handy eine Szene: bei Lynn ganz am Anfang, bei Lenas Story und bei Tims Wohnzimmer. Das Foto löst sich aus dem Handy, wächst auf und du bist drin, ohne Schnitt.', los: 'hinein' },
     { k: 'selbst', rat: 1, art: 'Idee', t: 'Du tippst selbst', i: 'Drei Nachrichten schreibst du mit dem eigenen Daumen. Jeder Tipp setzt die nächsten Buchstaben, die nächste Taste leuchtet: freitags deine Absage an Jonas, sonntags „lern grad“. Und samstags die Nachricht an Lynn: Du tippst sie, drückst auf Senden, und sie geht nicht raus. Dann löschst du sie selbst wieder, Tipp für Tipp. Wer nichts tut, dem schreibt es sich von allein.', los: 'selbst' },
     { k: 'tanzen', rat: 1, art: 'Idee', t: 'Mittanzen heißt mittanzen', i: 'Wer bei Mias Lied „Mittanzen.“ wählt, tanzt mit dem Daumen: Ringe laufen im Takt auf einen Punkt zu, und jeder Tipp ist ein Schritt. Triffst du den Takt, wird das Licht jedes Mal kräftiger. Tanzt du daneben, wackelt es. Nach sieben Sekunden kommt der Refrain, und die Lichtshow läuft wie bisher. Wer nicht tippt, verpasst nichts.', los: 'tanzen' },
+    { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur auf Android-Handys, am Laptop und iPhone fehlt die Stelle einfach. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
+    { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
     { k: 'licht', rat: 1, art: 'Idee', t: 'Text im Licht des Bildes', i: 'Der Rand um Textkasten und Antworten nimmt die Farben an, die gerade im Bild sind: am Schreibtisch warm von der Lampe, auf der Party pink und blau, auf dem Balkon wie die Stadt. Wechselt das Bild, wandern die Farben weich mit. Läuft Partymusik, pulsiert der Rand mit dem Bass.', los: 'licht' },
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
@@ -9813,6 +9968,7 @@ const Probe = (() => {
     { k: 'zuletzt', rat: 1, art: 'Inhalt', t: 'Zuletzt geschaut: gerade eben', i: 'Wer von selbst aufs Handy schaut, sieht unter der Uhrzeit, wann er zuletzt geschaut hat, in Spielzeit gemessen. Wer oft schaut, liest oft „gerade eben“. Das Spiel sagt nichts dazu.', los: 'zuletzt' },
     { k: 'nudeln', rat: 1, art: 'Inhalt', t: 'Sophie hat zu viele Nudeln gemacht', i: 'Sonntag, nur nach „Ich lern.“: Sophie klopft noch mal. Kommst du, sagt sie: „Du hast Freitag gefehlt.“ „Ich hab die Fotos gesehen.“ „Nee. Hier.“ Sagst du „Gleich.“, steht der Teller später kalt vor der Tür. Einmal fehlt nicht dir etwas, sondern du fehlst jemandem.', los: 'nudeln' },
     { k: 'ergebnis', rat: 1, art: 'Inhalt', t: 'Sechs Wochen später', i: 'Wer ein Ende gefunden hat, bekommt im Hauptmenü zwischen den unscharfen Nachrichten eine echte: „Prüfungsamt: Ihr Ergebnis liegt vor.“ Antippen startet eine kurze Szene. Ob er bestanden hat, verrät das Spiel nicht. Dann spürt man es selbst.', los: 'ergebnis' },
+    { k: 'freitag', rat: 1, art: 'Inhalt', t: 'Nächster Freitag', i: 'Wer alle drei Enden gefunden hat, bekommt im Hauptmenü noch eine Nachricht von Jonas: „bist du dabei??“ Eine Woche später, dieselbe Uhrzeit, dieselbe Frage. „Diesmal hab ich keine Klausur. Diesmal hab ich keine Ausrede.“ Sagst du ab, schreibt Jonas: „du verpasst was“. Gehst du hin, steht Sophie in der Küche: „Du verpasst was.“ Beide Male ist die Antwort: „Ich weiß.“ Danach ist das Hauptmenü still. „Keine neuen Nachrichten.“', los: 'freitag' },
     { k: 'falle', rat: 1, art: 'Inhalt', t: 'Nur noch kurz: Geheime Szene', i: 'Nach dem ersten Ende taucht im Hauptmenü ein Angebot auf: „Geheime Szene“, darunter laufen zehn Minuten rückwärts. Wer tippt, liest: „Es gibt keine geheime Szene. Da stand nur, dass sie gleich weg ist.“ Und wie viele Sekunden er gebraucht hat. Wer es ablaufen lässt, liest: „Du hast nichts verpasst.“ Kommt nur ein einziges Mal.', los: 'falle' },
     { k: 'lenahandy', rat: 1, art: 'Inhalt', t: 'Lenas Handy', i: 'Derselbe Freitag auf Lenas Handy, nach deinem ersten Ende. „Alle schreiben, dass sie später kommen.“ „Keiner schreibt, wann.“ „Siebzehn Leute schauen zu, wie ich Spaß hab.“ Auch die, um die es geht, schaut nach, ob es schön war. Im Menü liegen die Handys von Lena, Jonas, Mia und Lynn nebeneinander auf einem Tisch und brummen. Der Schluss hängt davon ab, ob du gekommen bist.', los: 'lenahandy' },
     { k: 'jonashandy', rat: 1, art: 'Inhalt', t: 'Jonas’ Handy', i: 'Was Jonas dir schreibt, und was er vorher getippt und wieder gelöscht hat. „wie gehts dir“, gelöscht. „ich mach mir sorgen um dich“, gelöscht. Dann schickt er: „glaub mir, du verpasst was“. „Der denkt jetzt, ich mein die Party.“ Am Sonntag steht er schon mit zwei Kartons vor der Haustür, als er fragt: „pizza heute? 🍕“ Bei ihm heißt du „Anwalt ⚖️“. Zu sehen nach dem Ende, bei dem es klingelt.', los: 'jonashandy' },
@@ -10557,6 +10713,7 @@ const KONTAKTE = {
 };
 // PROBE lynnhandy, lenahandy, miahandy: wie die Leute auf den anderen Handys heißen (die Hauptfigur hat im Spiel keinen Namen)
 const BESITZER = {
+  Er: { klasse: 'von-ihm', namen: {} },   // PROBE freitag: sein eigenes Handy, eine Woche später (leere Chats)
   Lynn: { klasse: 'von-lynn', namen: { Stift: { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }, Lena: { name: 'Lena 🎂' } } },
   Lena: { klasse: 'von-lena', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jurist 📚', info: 'wohnt mit Sophie' } } },
   Jonas: { klasse: 'von-jonas', namen: { Anwalt: { farbe: '#5d7fa8', name: 'Anwalt ⚖️', info: 'seit der Fünften' }, Lena: { name: 'Lena 🎂' } } },
@@ -12016,6 +12173,95 @@ const Tanz = (() => {
 })();
 
 // =====================================================================
+//  ZIMMER (Probe): Das Zimmer im Hauptmenü merkt sich, was man erlebt hat.
+//  Je Ende hängt ein Foto an der Wand, ein neues entwickelt sich vor den Augen. Dazu bleiben kleine Dinge liegen: Lynns Stift, ein Becher
+//  von der Party (zwei, wenn man auf dem Balkon geblieben ist), Jonas’ Pizzakarton. Fehlende Enden bleiben dunkle Fotos.
+// =====================================================================
+const Zimmer = (() => {
+  const FOTOS = [
+    ['Leiser', 'N37', 'Montag, 12:35', '58% 50%', 104], ['Blaues Licht', 'N09T', 'Montag, 12:35', '50% 60%', 118], ['Montagabend', 'LD1', 'Montag, 19:30', '51% 34%', 200],
+  ];
+  const neu = (cls, html) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; return d; };
+  const zimmer = document.getElementById('zimmer'); let gebaut = null, schau = null;
+  function bauen() {
+    if (gebaut) return gebaut;
+    const wand = neu('zi-wand', FOTOS.map(([ende, bild, wann, wo, gross]) => `<figure data-ende="${ende}"><i style="background-image:url(${BILDER[bild].datei});background-position:${wo};background-size:auto ${gross}%"></i><figcaption>${wann}</figcaption></figure>`).join(''));
+    zimmer.insertBefore(wand, document.getElementById('z-lichtfall'));
+    const karton = neu('zi-karton', '<svg viewBox="0 0 250 74"><polygon points="26,0 224,0 250,42 0,42" fill="#6f563a"/><polygon points="30,3 220,3 243,39 7,39" fill="#7b6143"/><path d="M96 12 q24 -7 52 1 q12 12 -14 16 q-40 4 -44 -6 z" fill="#5e4629" opacity=".45"/><rect x="0" y="42" width="250" height="28" fill="#4c3a27"/><path d="M0 43.5h250" stroke="#8d714f" stroke-width="2"/><path d="M92 42v11h66v-11" fill="none" stroke="#35281a" stroke-width="2.5"/></svg>');
+    const tisch = document.getElementById('z-tisch'); zimmer.insertBefore(karton, tisch); const stift = neu('zi-stift'); tisch.insertBefore(stift, tisch.querySelector('.marker'));
+    const f3d = document.getElementById('z-f3d'), becher = [neu('zi-becher b1'), neu('zi-becher b2')]; becher.forEach(b => f3d.appendChild(b));
+    return gebaut = { wand, karton, stift, becher };
+  }
+  return {
+    vor() { schau = { enden: FOTOS.map(f => f[0]), wand: ['Leiser', 'Blaues Licht'], szenen: { SEMINAR_FLASHBACK: 1, KUECHE: 1, GM_STECKEN: 1 } }; },   // Vorführung: alles da, ein Foto entwickelt sich gerade
+    einrichten(S) {
+      S = schau || S;
+      if (!Probe.an('zimmer')) { if (gebaut) zimmer.classList.remove('zi-an'); return; }
+      const g = bauen(), war = s => !!(S.szenen || {})[s], hat = e => S.enden.includes(e), alt = S.wand || []; zimmer.classList.add('zi-an');
+      g.wand.style.display = S.enden.length ? '' : 'none';   // vor dem ersten Ende verrät die Wand nichts
+      g.wand.querySelectorAll('figure').forEach(f => { f.classList.toggle('da', alt.includes(f.dataset.ende) && hat(f.dataset.ende)); });
+      g.karton.style.display = hat('Leiser') ? '' : 'none'; g.stift.style.display = war('SEMINAR_FLASHBACK') ? '' : 'none';
+      g.becher[0].style.display = war('KUECHE') ? '' : 'none'; g.becher[1].style.display = war('GM_STECKEN') ? '' : 'none';
+    },
+    entwickeln(S, sichern) {   // neue Fotos: erst schwarz, dann kommt langsam das Bild
+      const probe = schau; if (probe) { S = probe; schau = null; }
+      if (!Probe.an('zimmer') || !gebaut) return; const offen = S.enden.filter(e => !(S.wand || []).includes(e)); if (!offen.length) return;
+      gebaut.wand.querySelectorAll('figure').forEach(f => { if (offen.includes(f.dataset.ende)) { f.classList.add('neu'); void f.offsetWidth; f.classList.add('da'); } });
+      S.wand = [...S.enden]; if (!probe) sichern();
+    },
+  };
+})();
+
+// =====================================================================
+//  HINLEGEN (Probe): Sonntagabend lässt er das Handy liegen. Dann heißt es: „Leg deins auch hin.“
+//  Der Lagesensor merkt, dass das echte Handy mit dem Display nach unten liegt. Es brummt wirklich auf dem Tisch, viermal, und man sieht nicht, wer es ist.
+//  Nach zwanzig Sekunden klingelt es. Wer vorher nachschaut, erfährt, wofür. Ohne Lagesensor (Laptop, iPhone) kommt die Stelle im Spiel nicht vor.
+// =====================================================================
+const Hinlegen = (() => {
+  const BRUMMT = [4.6, 8.8, 10.1, 15.4], DAUER = 20, ZAHL = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal'];
+  let hoehe = null, taste = false, el = null, fertig = null, takt = 0;
+  // hoehe: 1 = Display zeigt zur Decke, -1 = Display liegt auf dem Tisch
+  addEventListener('deviceorientation', e => { if (e.beta == null || e.gamma == null) return; const g = Math.PI / 180; hoehe = Math.cos(e.beta * g) * Math.cos(e.gamma * g); });
+  const unten = () => taste || (hoehe !== null && hoehe < -.8), oben = () => !taste && (hoehe === null || hoehe > -.35);
+  const druecken = an => e => { if (!el || !el.classList.contains('ohne')) return; if (e.type.startsWith('key') && e.code !== 'Space') return; e.preventDefault(); e.stopPropagation(); taste = an; };
+  addEventListener('keydown', druecken(true), true); addEventListener('keyup', druecken(false), true);
+  function baue() {
+    el = document.createElement('div'); el.id = 'hinlegen'; el.innerHTML = '<div class="hl-seite"></div>'; document.getElementById('handy').after(el);
+    ['pointerdown', 'pointerup', 'click'].forEach(t => el.addEventListener(t, e => e.stopPropagation()));
+  }
+  const seite = html => { const s = el.querySelector('.hl-seite'); s.innerHTML = html; s.classList.remove('neu'); void s.offsetWidth; s.classList.add('neu'); return s; };
+  const knopf = (s, t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; (s.querySelector('.hl-knoepfe') || s).appendChild(b); return new Promise(r => b.addEventListener('click', () => r(t))); };
+  function weg() { clearInterval(takt); taste = false; Ton.stoppe('wecker', .3); if (el) el.className = ''; if (fertig) { const f = fertig; fertig = null; f(); } }
+  // wartet, bis die Lage „lang“ Millisekunden am Stück stimmt; die Uhr steht, solange eine andere App offen ist. je(sek) läuft bei jedem Schritt mit
+  function bis(lage, lang, je) {
+    return new Promise(r => { let da = 0, sek = 0, vor = performance.now(); clearInterval(takt); takt = setInterval(() => { const t = performance.now(), d = t - vor; vor = t; if (document.hidden) return; sek += d / 1000; if (je) je(sek); da = lage() ? da + d : 0; if (da >= lang) { clearInterval(takt); r(sek - da / 1000); } }, 80); });
+  }
+  async function ablauf() {
+    const ohne = hoehe === null; el.className = 'an' + (ohne ? ' ohne' : '');
+    const s = seite(`<div class="hl-tel"><i></i><b></b></div><p>Leg deins auch hin.</p><p class="hl-klein">${ohne ? 'Am Handy: Display nach unten. Hier: Leertaste gedrückt halten.' : 'Display nach unten. Wenn es klingelt, ist es vorbei.'}</p>`);
+    if (await Promise.race([bis(unten, 450).then(() => 'liegt'), knopf(s, 'Lieber nicht')]) !== 'liegt') return weg();
+    // liegt: alles schwarz, damit auch ein kurzer Blick nichts verrät
+    el.classList.add('liegt'); Ton.spiele('handy_ablegen'); let zahl = 0, klingelt = false;
+    const sek = await bis(oben, 160, t => {
+      if (zahl < BRUMMT.length && t >= BRUMMT[zahl]) { zahl++; Ton.vibration('tisch'); }
+      if (!klingelt && t >= DAUER) { klingelt = true; Ton.spiele('wecker', { vol: .45, merke: true }); }
+    });
+    Ton.stoppe('wecker', .3); el.classList.remove('liegt'); const n = Math.max(1, Math.round(sek)), wort = ZAHL[zahl];
+    if (!klingelt) {
+      await knopf(seite(`<strong>${n}</strong><p>${n === 1 ? 'Sekunde' : 'Sekunden'}.</p><p class="hl-klein s2">${zahl ? `${wort} hat es gebrummt.` : 'Es hat nicht mal gebrummt.'}</p>${zahl ? '<p class="s3">Es war das Wetter. Regen bis 22 Uhr.</p>' : ''}<div class="hl-knoepfe s4"></div>`), 'Weiter');
+      return weg();
+    }
+    const q = seite(`<strong>${DAUER}</strong><p>Sekunden. ${wort} hat es gebrummt.</p><p class="s2">Du weißt nicht, wer es war.</p><div class="hl-knoepfe s3"></div>`);
+    if (await Promise.race([knopf(q, 'Wer war’s?'), knopf(q, 'Egal')]) === 'Egal') return weg();
+    await knopf(seite('<p>Das Wetter.</p><p class="hl-klein s2">Viermal. Regen bis 22 Uhr.</p><div class="hl-knoepfe s3"></div>'), 'Weiter'); weg();
+  }
+  return {
+    geht: () => hoehe !== null, weg,
+    los() { if (!el) baue(); weg(); return new Promise(r => { fertig = r; ablauf(); }); },
+  };
+})();
+
+// =====================================================================
 //  LICHT (Probe): Der Textkasten steht im Licht des Bildes. Aus dem unteren Teil jedes Bildes werden drei Farben gelesen (links, Mitte, rechts),
 //  sie laufen weich über den Rand des Textkastens und der Antworten. Im Zimmer warm von der Lampe, auf der Party bunt, auf dem Balkon blau.
 // =====================================================================
@@ -13068,13 +13314,15 @@ const Rahmen = (() => {
   const nachr = [[220, 140], [300], [160, 90, 120], [260, 110], [190], [140, 200], [310, 60], [230]];
   const stapel = $('stapel'), kopf = $('stapelkopf'), anz = $('anzahl');
   let nIdx = 0, hIdx = 0, nStart = null, nTimer = null;
-  function zaehlerText() { const n = S().nachr || 0; anz.textContent = n + (n === 1 ? ' neue Nachricht' : ' neue Nachrichten'); }
+  let still = false; const istStill = () => Probe.an('freitag') && (still || S().still);   // PROBE freitag: nach „Nächster Freitag“ kommt im Menü nichts mehr
+  function zaehlerText() { const n = S().nachr || 0; if (istStill()) { anz.textContent = 'Keine neuen Nachrichten'; return; } anz.textContent = n + (n === 1 ? ' neue Nachricht' : ' neue Nachrichten'); }
   // PROBE ergebnis: eine einzige Nachricht im Menü ist echt. Sie kommt, sobald man ein Ende gefunden hat, und bleibt liegen.
   let echt = null;
   function echteNachricht() {
-    if (echt && echt.isConnected || !bw.classList.contains('menue-an') || !Probe.an('ergebnis') || !S().enden.length) return false;
-    echt = document.createElement('button'); echt.type = 'button'; echt.className = 'nk echt'; echt.innerHTML = '<div class="ic"><i></i></div><div class="tx"><div class="wer">Prüfungsamt</div><div class="satzt">Ihr Ergebnis liegt vor.</div></div>';
-    echt.addEventListener('click', los(echt, () => api.ergebnis())); stapel.after(echt); ton('bzzz'); return true;
+    const freitag = Probe.an('freitag') && S().enden.length > 2 && !istStill(); if (echt && echt.isConnected && echt.classList.contains('jonas') !== freitag) echt.remove();
+    if (echt && echt.isConnected || !bw.classList.contains('menue-an') || !(freitag || Probe.an('ergebnis')) || !S().enden.length) return false;
+    echt = document.createElement('button'); echt.type = 'button'; echt.className = 'nk echt'; echt.classList.toggle('jonas', freitag); echt.innerHTML = `<div class="ic"><i></i></div><div class="tx"><div class="wer">${freitag ? 'Jonas' : 'Prüfungsamt'}</div><div class="satzt">${freitag ? 'bist du dabei??' : 'Ihr Ergebnis liegt vor.'}</div></div>`;
+    echt.addEventListener('click', los(echt, () => freitag ? api.epilog('FREITAG_NEU') : api.ergebnis())); stapel.after(echt); ton('bzzz'); return true;
   }
   function neu() {
     if (nIdx > 0 && echteNachricht()) return;
@@ -13100,7 +13348,10 @@ const Rahmen = (() => {
     if (!reduziert) { bw.classList.remove('flack'); void bw.offsetWidth; bw.classList.add('flack'); }
     sichern();
   }
-  function nachrichtenStart(verz) { nachrichtenStopp(); nStart = setTimeout(() => { neu(); nTimer = setInterval(neu, 3600); }, verz); }
+  function nachrichtenStart(verz) {
+    nachrichtenStopp(); if (istStill()) { stapel.querySelectorAll('.nk').forEach(k => k.remove()); kopf.classList.add('an'); zaehlerText(); if (!still) nStart = setTimeout(echteNachricht, verz + 1500); return; }
+    nStart = setTimeout(() => { neu(); nTimer = setInterval(neu, 3600); }, verz);
+  }
   function nachrichtenStopp() { clearTimeout(nStart); clearInterval(nTimer); nStart = nTimer = null; }
   function uhrzeitSetzen() { const j = new Date(), hm = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); bw.querySelectorAll('#z-menue .zeit').forEach(z => z.textContent = hm); }
 
@@ -13124,7 +13375,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { still = false; Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -13144,7 +13395,7 @@ const Rahmen = (() => {
     zeige(null);
     $('toenung').style.background = 'none'; handySetzen(null);
     sp.classList.remove('gelesen'); wk.classList.remove('gelesen');
-    bzzzZaehler = 0; besuch(); uhrzeitSetzen();
+    bzzzZaehler = 0; besuch(); uhrzeitSetzen(); Zimmer.einrichten(S());   // PROBE zimmer
     if (nachWeg && laeufe() > 0) { S().nachr = (S().nachr || 0) + 6 + Math.floor(Math.random() * 7); zaehlerText(); kopf.classList.add('an'); sichern(); }
     if (typeof Ton !== 'undefined') { Ton.outroAus(); Ton.stille && Ton.stille(); }   // ⚑20 (Philip 28.11.): Ton ist kein window-Feld – vorher lief das nie, die Endmusik lief im Menü weiter   // V8.9: auch beim Zurückkommen ins Menü nach dem Ende (Endmusik lief doppelt mit)
     ton('party_fern');   // beim allerersten Laden: Autoplay-Versuch (Browser blockt evtl. bis zum ersten Tippen)
@@ -13171,7 +13422,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -13446,7 +13697,7 @@ const Rahmen = (() => {
   fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
-  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); Falle.menue(); };
+  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); if (!istStill()) Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   // PROBE lenahandy, miahandy: gibt es mehr als Lynns Handy, liegen sie erst nebeneinander auf dem Tisch; nach dem Epilog liegt man wieder dort
@@ -13489,11 +13740,13 @@ const Rahmen = (() => {
       $('iosnote').textContent = [a.iosHinweis, 'Tipp: Dunkelmodus für Webseiten ausschalten.'].filter(Boolean).join(' ');
       zaehlerText();
     },
-    start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
+    start: startZeigen, probeKnoepfe, menue(ruhe) {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
+      if (ruhe) { still = true; if (S().enden.length > 2) { S().still = 1; sichern(); } if (echt) echt.remove(); }   // PROBE freitag
       startZeigen(false); zumMenue(true); if (vonHandys) { vonHandys = false; if (Handys.mehr()) handysZeigen(); } const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
       if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
@@ -14911,7 +15164,7 @@ const Spiel = (() => {
       case 'endsong': if (a === 'leise') Ton.outroLeise(); else if (a === 'aus') Ton.outroAus(); break;   // 28.11.: leiser Endsong schon im Tagtraum
       case 'laehmung': await laehmung(a.split('|').map(x => x.trim().replace(/^„|“$/g, ''))); break;
       case 'ende_spiel': spulAus(); spulSichern(); await endeSpiel(); return 'stopp';
-      case 'zum_menue': Handy.zu(); Rahmen.menue(); return 'stopp';   // PROBE lynnhandy
+      case 'zum_menue': Handy.zu(); Rahmen.menue(a === 'still'); return 'stopp';   // PROBE lynnhandy
       default: console.warn('Befehl?', ins.name);
     }
   }
@@ -14946,6 +15199,7 @@ const Spiel = (() => {
       case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
       case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku
       case 'laden': V.akkuAb = V.uhr; zeigeTextbox(false); await Handy.aufladen(); break;
+      case 'hinlegen': if (Probe.an('hinlegen') && !schnell && !spul.an && (t[1] === 'vor' || Hinlegen.geht())) { zeigeTextbox(false); const g = gen; await Hinlegen.los(); pruef(g); await warte(.8); } break;   // PROBE hinlegen
       case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
@@ -15186,7 +15440,7 @@ const Spiel = (() => {
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
     spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
-    gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
+    gen++; Hinlegen.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
@@ -15718,6 +15972,9 @@ const Zurueck = (() => {
     miahandy: () => Spiel._debug.neustart('EPILOG_MIA', null, true),
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
     band: () => Rahmen.bandVor(),
+    zimmer: () => Rahmen.zimmerVor(),
+    freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
+    hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
     akku: () => Spiel._debug.neustart('PROBE_AKKU', null, true),
@@ -15760,9 +16017,9 @@ const Zurueck = (() => {
     ende() { vergleichEnde(); rund = null; rundZeigen(); Rahmen.menue(); },
   };
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
-  const insMenue = Rahmen.menue; Rahmen.menue = function () { if (!rund || !rund.schau) return insMenue.call(Rahmen); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
+  const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZEHN = 'breit hinein selbst tanzen zerfall band zugleich spuren akku jonashandy'.split(' ');
+  const ZEHN = 'breit hinein selbst hinlegen tanzen zerfall band zugleich spuren jonashandy'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? ZEHN.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

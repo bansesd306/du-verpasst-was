@@ -13,6 +13,7 @@ const KONTAKTE = {
 };
 // PROBE lynnhandy, lenahandy, miahandy: wie die Leute auf den anderen Handys heißen (die Hauptfigur hat im Spiel keinen Namen)
 const BESITZER = {
+  Er: { klasse: 'von-ihm', namen: {} },   // PROBE freitag: sein eigenes Handy, eine Woche später (leere Chats)
   Lynn: { klasse: 'von-lynn', namen: { Stift: { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }, Lena: { name: 'Lena 🎂' } } },
   Lena: { klasse: 'von-lena', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jurist 📚', info: 'wohnt mit Sophie' } } },
   Jonas: { klasse: 'von-jonas', namen: { Anwalt: { farbe: '#5d7fa8', name: 'Anwalt ⚖️', info: 'seit der Fünften' }, Lena: { name: 'Lena 🎂' } } },

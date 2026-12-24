@@ -1370,7 +1370,7 @@ const Spiel = (() => {
       case 'endsong': if (a === 'leise') Ton.outroLeise(); else if (a === 'aus') Ton.outroAus(); break;   // 28.11.: leiser Endsong schon im Tagtraum
       case 'laehmung': await laehmung(a.split('|').map(x => x.trim().replace(/^„|“$/g, ''))); break;
       case 'ende_spiel': spulAus(); spulSichern(); await endeSpiel(); return 'stopp';
-      case 'zum_menue': Handy.zu(); Rahmen.menue(); return 'stopp';   // PROBE lynnhandy
+      case 'zum_menue': Handy.zu(); Rahmen.menue(a === 'still'); return 'stopp';   // PROBE lynnhandy
       default: console.warn('Befehl?', ins.name);
     }
   }

@@ -170,13 +170,15 @@ const Rahmen = (() => {
   const nachr = [[220, 140], [300], [160, 90, 120], [260, 110], [190], [140, 200], [310, 60], [230]];
   const stapel = $('stapel'), kopf = $('stapelkopf'), anz = $('anzahl');
   let nIdx = 0, hIdx = 0, nStart = null, nTimer = null;
-  function zaehlerText() { const n = S().nachr || 0; anz.textContent = n + (n === 1 ? ' neue Nachricht' : ' neue Nachrichten'); }
+  let still = false; const istStill = () => Probe.an('freitag') && (still || S().still);   // PROBE freitag: nach „Nächster Freitag“ kommt im Menü nichts mehr
+  function zaehlerText() { const n = S().nachr || 0; if (istStill()) { anz.textContent = 'Keine neuen Nachrichten'; return; } anz.textContent = n + (n === 1 ? ' neue Nachricht' : ' neue Nachrichten'); }
   // PROBE ergebnis: eine einzige Nachricht im Menü ist echt. Sie kommt, sobald man ein Ende gefunden hat, und bleibt liegen.
   let echt = null;
   function echteNachricht() {
-    if (echt && echt.isConnected || !bw.classList.contains('menue-an') || !Probe.an('ergebnis') || !S().enden.length) return false;
-    echt = document.createElement('button'); echt.type = 'button'; echt.className = 'nk echt'; echt.innerHTML = '<div class="ic"><i></i></div><div class="tx"><div class="wer">Prüfungsamt</div><div class="satzt">Ihr Ergebnis liegt vor.</div></div>';
-    echt.addEventListener('click', los(echt, () => api.ergebnis())); stapel.after(echt); ton('bzzz'); return true;
+    const freitag = Probe.an('freitag') && S().enden.length > 2 && !istStill(); if (echt && echt.isConnected && echt.classList.contains('jonas') !== freitag) echt.remove();
+    if (echt && echt.isConnected || !bw.classList.contains('menue-an') || !(freitag || Probe.an('ergebnis')) || !S().enden.length) return false;
+    echt = document.createElement('button'); echt.type = 'button'; echt.className = 'nk echt'; echt.classList.toggle('jonas', freitag); echt.innerHTML = `<div class="ic"><i></i></div><div class="tx"><div class="wer">${freitag ? 'Jonas' : 'Prüfungsamt'}</div><div class="satzt">${freitag ? 'bist du dabei??' : 'Ihr Ergebnis liegt vor.'}</div></div>`;
+    echt.addEventListener('click', los(echt, () => freitag ? api.epilog('FREITAG_NEU') : api.ergebnis())); stapel.after(echt); ton('bzzz'); return true;
   }
   function neu() {
     if (nIdx > 0 && echteNachricht()) return;
@@ -202,7 +204,10 @@ const Rahmen = (() => {
     if (!reduziert) { bw.classList.remove('flack'); void bw.offsetWidth; bw.classList.add('flack'); }
     sichern();
   }
-  function nachrichtenStart(verz) { nachrichtenStopp(); nStart = setTimeout(() => { neu(); nTimer = setInterval(neu, 3600); }, verz); }
+  function nachrichtenStart(verz) {
+    nachrichtenStopp(); if (istStill()) { stapel.querySelectorAll('.nk').forEach(k => k.remove()); kopf.classList.add('an'); zaehlerText(); if (!still) nStart = setTimeout(echteNachricht, verz + 1500); return; }
+    nStart = setTimeout(() => { neu(); nTimer = setInterval(neu, 3600); }, verz);
+  }
   function nachrichtenStopp() { clearTimeout(nStart); clearInterval(nTimer); nStart = nTimer = null; }
   function uhrzeitSetzen() { const j = new Date(), hm = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); bw.querySelectorAll('#z-menue .zeit').forEach(z => z.textContent = hm); }
 
@@ -226,7 +231,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { still = false; Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -273,7 +278,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -548,7 +553,7 @@ const Rahmen = (() => {
   fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
-  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); Falle.menue(); };
+  const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); if (!istStill()) Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   // PROBE lenahandy, miahandy: gibt es mehr als Lynns Handy, liegen sie erst nebeneinander auf dem Tisch; nach dem Epilog liegt man wieder dort
@@ -591,7 +596,8 @@ const Rahmen = (() => {
       $('iosnote').textContent = [a.iosHinweis, 'Tipp: Dunkelmodus für Webseiten ausschalten.'].filter(Boolean).join(' ');
       zaehlerText();
     },
-    start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
+    start: startZeigen, probeKnoepfe, menue(ruhe) {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
+      if (ruhe) { still = true; if (S().enden.length > 2) { S().still = 1; sichern(); } if (echt) echt.remove(); }   // PROBE freitag
       startZeigen(false); zumMenue(true); if (vonHandys) { vonHandys = false; if (Handys.mehr()) handysZeigen(); } const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },

@@ -6029,6 +6029,95 @@ Hättest du wohl gern gewusst, oder?
 @warte 1.5
 @zum_menue
 
+# ---------------- PROBE freitag: „Nächster Freitag“, erst wenn alle drei Enden gefunden sind (Nachricht von Jonas im Hauptmenü) ----------------
+# Dieselbe Uhrzeit, dieselbe Frage wie am Anfang. Egal, was man antwortet: Jemand sagt „du verpasst was“, und er sagt „ich weiß“. Danach ist das Menü still.
+== FREITAG_NEU
+@stille
+@handy besitzer Er
+@setze handyweit = 1
+@setze datum = "Fr., 18. Januar"
+@verlauf Jonas | Dienstag | 13:12 | Jonas: pennst du immer noch 😂
+@verlauf Jonas | Dienstag | 16:40 | Ich: ja
+@uhr Fr 21:07
+@schwarz
+@warte 1.2
+@karte Freitag, 18. Januar. 21:07.
+@schwarz
+@warte .8
+@bild N02 langsam
+@warte 2
+@ton bzzz
+@warte 1.2
+@handy sperr
+@benachrichtigung WhatsApp | Jonas | ey, tim macht heute was!! 🎉
+@warte 1.8
+@handy chat Jonas
+@nachricht! Jonas: ey, tim macht heute was!! 🎉
+@nachricht Jonas: alle kommen. echt alle
+@nachricht Jonas: bist du dabei??
+@warte 1.4
+~ Diesmal hab ich keine Klausur.
+… !1.4
+~ Diesmal hab ich keine Ausrede.
+@leer
+@handy selbst
+@entwurf mal schauen 😅
+@warte .8
+? „Bin dabei.“ -> FREITAG_JA
+? „Heute nicht.“ -> FREITAG_NEIN
+
+== FREITAG_JA
+@tippe bin dabei
+@schreibt Jonas 1.5
+@nachricht Jonas: JAAAA 🔥
+@warte 1.8
+@handy zu
+@ton reissverschluss
+@bild N08 langsam
+@warte 1.8
+Sophie: „Du gehst?“
+Ich: „Zu Tim. Alle kommen.“
+Sophie: „Ich nicht. Ich koch.“
+… !1.4
+Sophie: „Du verpasst was.“
+Ich: „Ich weiß.“ !1.5
+@leer
+@warte 2
+-> FREITAG_ENDE
+
+== FREITAG_NEIN
+@tippe heute nicht
+@schreibt Jonas 2
+@nachricht Jonas: ???
+@nachricht Jonas: du verpasst was
+@warte 2.2
+@handy selbst
+@tippe ich weiß
+@warte 1.5
+@schreibt Jonas 2.5
+@nachricht Jonas: ok 😂
+@warte 2.4
+@handy zu
+@ton handy_ablegen
+@warte 1
+@bild L4b langsam
+@loop wind an
+@musik fern
+@warte 2.5
+Irgendwo weit weg Bässe.
+… !2
+Klingt gut von hier.
+@leer
+@warte 3
+-> FREITAG_ENDE
+
+== FREITAG_ENDE
+@loop wind aus
+@musik aus
+@schwarz langsam
+@warte 1.8
+@zum_menue still
+
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
 == PROBE_LEER
 # nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
