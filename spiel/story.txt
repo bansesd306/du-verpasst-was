@@ -4182,6 +4182,8 @@ Ich leg es wieder hin.
 @lernplan haken 5
 @warte 1
 @lernplan aus
+# PROBE hinlegen: das eigene Handy auch (nur mit Lagesensor, sonst geht es sofort weiter)
+@handy hinlegen
 # Patrick 25.11. (Flagge): nach „Liegen lassen“ nimmt er das Handy nicht von selbst – es leuchtet auf, er entscheidet
 @bild K10P
 @ton bzzz
@@ -6519,6 +6521,20 @@ Bis ich einsetze, klatschen alle.
 @nachricht Jonas: lynn hat nach dir gefragt btw
 @nachricht Jonas: nur so
 @tipp
+@zum_menue
+
+== PROBE_HINLEGEN
+@uhr So 20:35
+@loop regen an
+@bild K10P
+@warte 1.2
+Das Handy liegt da seit Mittag.
+@leer
+@handy hinlegen vor
+@warte .6
+@loop regen aus
+@schwarz
+@warte .8
 @zum_menue
 
 == PROBE_SELBST

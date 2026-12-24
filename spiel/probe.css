@@ -681,3 +681,25 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #zimmer .zi-becher.b1{left:62px}
 #zimmer .zi-becher.b2{left:112px;top:411px}
 @media (prefers-reduced-motion:reduce){#zimmer .zi-wand .neu :is(i,figcaption){transition:none}}
+
+/* PROBE hinlegen: das echte Handy mit dem Display nach unten auf den Tisch */
+#hinlegen{position:absolute;z-index:60;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));display:flex;align-items:center;justify-content:center;background:rgba(3,5,11,.93);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#hinlegen.an{opacity:1;visibility:visible;transition:opacity .9s}
+#hinlegen.liegt{background:#000}
+#hinlegen .hl-seite{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;font:600 62px/1.25 "Bricolage Grotesque",system-ui,sans-serif}
+#hinlegen .hl-seite.neu>*{animation:hineu .8s ease-out both}
+#hinlegen .hl-seite.neu>.s2{animation-delay:1.3s}#hinlegen .hl-seite.neu>.s3{animation-delay:2.9s}#hinlegen .hl-seite.neu>.s4{animation-delay:4.2s}
+#hinlegen.liegt .hl-seite{visibility:hidden}
+#hinlegen p{margin:0}
+#hinlegen .hl-klein{font-size:42px;font-weight:400;color:#b9c4dc}
+#hinlegen strong{font:800 230px/.95 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;font-variant-numeric:tabular-nums}
+#hinlegen .hl-knoepfe{display:flex;gap:24px}
+#hinlegen button{margin-top:40px;padding:24px 44px 22px;font:500 40px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#dfe6f6;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);border-radius:22px;cursor:pointer}
+#hinlegen button:focus-visible{outline:4px solid rgba(127,176,255,.8);outline-offset:3px}
+#hinlegen .hl-tel{position:relative;width:360px;height:172px;margin-bottom:46px;transform-style:preserve-3d;animation:hldreh 3.8s cubic-bezier(.6,0,.3,1) infinite!important}
+#hinlegen .hl-tel>*{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#hinlegen .hl-tel>i{border:7px solid #20242f;background:linear-gradient(115deg,#8fc6ff,#3e7fe6 60%,#2a52b4);box-shadow:0 0 70px rgba(80,150,255,.55)}
+#hinlegen .hl-tel>b{background:linear-gradient(115deg,#343946,#1c1f29);border:3px solid #474d5c;transform:rotateX(180deg)}
+#hinlegen .hl-tel>b::after{content:"";position:absolute;left:22px;top:22px;width:46px;height:46px;border-radius:50%;background:#0c0e14;border:4px solid #4b5162;box-shadow:0 58px 0 -2px #0c0e14,0 58px 0 2px #4b5162}
+@keyframes hldreh{0%,22%{transform:perspective(1100px) rotateX(34deg)}58%,88%{transform:perspective(1100px) rotateX(214deg)}100%{transform:perspective(1100px) rotateX(394deg)}}
+@media (prefers-reduced-motion:reduce){#hinlegen .hl-tel{animation:none!important;transform:perspective(1100px) rotateX(214deg)}#hinlegen .hl-seite.neu>*{animation-duration:.01s;animation-delay:0s!important}}

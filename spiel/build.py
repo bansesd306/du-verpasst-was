@@ -167,6 +167,7 @@ html = f'''<!DOCTYPE html>
 {r('selbst.js')}
 {r('tanzen.js')}
 {r('zimmer.js')}
+{r('hinlegen.js')}
 {r('licht.js')}
 {r('hinein.js')}
 {r('handys.js')}
