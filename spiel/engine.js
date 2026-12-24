@@ -1648,7 +1648,7 @@ const Spiel = (() => {
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
     spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
-    gen++; Hinlegen.weg(); Kraft.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
+    gen++; Hinlegen.weg(); Kraft.weg(); Strom.start(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
@@ -1836,6 +1836,7 @@ const Spiel = (() => {
       band: () => Band.vorbereiten(V, c => eintrag(c).datei),   // PROBE band
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
       minuten: () => V.zeitDemo ? V.zeitDemo[0] : gespielt() / 60000, handyMinuten: () => V.zeitDemo ? V.zeitDemo[1] : Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit (zeitDemo: Vorführung)
+      stromWeg: () => V.zeitDemo ? 9 : Strom.weg(),   // PROBE strom
       bescheidVor: () => !!V.bescheidDemo,   // PROBE bescheid: Vorführung fragt immer und meldet sich im Spiel
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },

@@ -173,6 +173,7 @@ html = f'''<!DOCTYPE html>
 {r('kraft.js')}
 {r('herz.js')}
 {r('bescheid.js')}
+{r('strom.js')}
 {r('licht.js')}
 {r('hinein.js')}
 {r('handys.js')}
