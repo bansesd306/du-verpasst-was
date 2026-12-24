@@ -9788,7 +9788,7 @@ const Spiel = (() => {
     // in Spielreihenfolge: die Bilder, die als Erstes kommen, zuerst
     const reihe = []; prog.forEach(p => { if (p.t === 'cmd' && p.name === 'bild') { const c = p.arg.split(/\s+/)[0]; const e = eintrag(c); if (e.datei && !reihe.includes(e.datei)) reihe.push(e.datei); if (e.blinzeln && BILDER[e.blinzeln]) reihe.push(BILDER[e.blinzeln].datei); } }); if (typeof ZWISCHEN !== 'undefined') Object.values(ZWISCHEN).forEach(c => { if (BILDER[c] && !reihe.includes(BILDER[c].datei)) reihe.push(BILDER[c].datei); });
     // V8.8 (G52): nur Bilder, die das Skript irgendwo nennt (auch im Handy), nicht die ganze Liste
-    const roh = document.getElementById('story').textContent;
+    const roh = document.getElementById('story').textContent.replace(/^\s*#.*$/gm, '');   // 24.12.: ohne Kommentare – fünf Bilder (0,8 MB) wurden nur geladen, weil ein Kommentar sie nennt
     Object.keys(BILDER).forEach(k => { const e = eintrag(k); if (e.datei && !reihe.includes(e.datei) && new RegExp('(^|[\\s|])' + k + '($|[\\s|])', 'm').test(roh)) reihe.push(e.datei); });
     // V8.9: Gesichts-Overlays (blinzeln, sprechen, Mimik) mitladen – sonst poppen sie erst nach dem Bild auf
     if (typeof OVERLAYS !== 'undefined') Object.keys(OVERLAYS).forEach(k => { const d = 'img/' + k + '.webp'; if (!reihe.includes(d)) reihe.push(d); });
@@ -9802,7 +9802,7 @@ const Spiel = (() => {
     LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
     aufg.forEach(x => OFFEN.set(x.d, x.w)); nachladen();
   }
-  // 24.12.: Vorfahrt bei langsamem Netz. Gemessen mit 1,6 Mbit: Bilder kamen bis zu 12 s zu spät, weil sich das Vorladen (90 MB, auch alle Lieder)
+  // 24.12.: Vorfahrt bei langsamem Netz. Gemessen mit 1,6 Mbit: Bilder kamen bis zu 12 s zu spät, weil sich das Vorladen (74 MB, auch alle Lieder)
   // die Leitung mit dem Bild teilte, das gerade gebraucht wurde. Jetzt
   //  1. hält das Vorladen an, solange ein Bild fehlt, das gerade gezeigt werden soll (dringend),
   //  2. kommt beim Vorladen zuerst dran, was von der aktuellen Stelle aus als Nächstes zu sehen sein kann (vorausschau).
