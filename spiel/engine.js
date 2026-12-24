@@ -1171,6 +1171,7 @@ const Spiel = (() => {
       // Vorspann: der Hauptsong läuft erst eine Weile allein, dann kommt die erste Karte ganz langsam
       Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
     }
+    if (erste) Rahmen.auftaktEnde();   // PROBE auftakt
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
     if (zaehlt) {
       const von = vonWert;

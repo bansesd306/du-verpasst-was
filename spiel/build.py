@@ -17,7 +17,7 @@ def r(n, ersetze=None):
 def probe_js():
     if PROBE_FEST is None: return r('probe.js')
     fest = [k for k in PROBE_FEST.split(',') if k]; import re
-    unbekannt = set(fest) - {'linkbild'} - set(re.findall(r"\{ k: '(\w+)'", (H / 'probe.js').read_text(encoding='utf-8'))); assert not unbekannt, f'Kürzel gibt es nicht: {unbekannt}'
+    unbekannt = set(fest) - set(re.findall(r"\{ k: '(\w+)'", (H / 'probe.js').read_text(encoding='utf-8'))); assert not unbekannt, f'Kürzel gibt es nicht: {unbekannt}'
     return r('probe.js', ('const FEST = null;', f'const FEST = {json.dumps(fest)};'))
 
 # PROBE offline: alle Dateien, die das Spiel nachlädt (ohne Seite, Testversion und den Offline-Teil selbst)

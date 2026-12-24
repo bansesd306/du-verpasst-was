@@ -87,7 +87,12 @@
 #probemenue :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
 .pm-info{margin:12px 0 4px;color:#a9b5cf}
 #probemenue h3{margin:20px 0 2px;font:700 15px/1.3 system-ui,sans-serif;color:#ffb469}
-.pm-z{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #1d273b}
+.pm-z{padding:14px 0;border-bottom:1px solid #1d273b}.pm-o{display:flex;align-items:center;gap:14px}
+.pm-e{display:flex;gap:8px;margin:10px 0 0 58px}.pm-fest .pm-e{margin-left:0}
+#probemenue .pm-e button{flex:0 1 auto;padding:9px 14px;background:none;color:#a9b5cf}
+#probemenue .pm-e button[aria-pressed="true"]{color:#0b101c;background:#8fe0a8;border-color:#8fe0a8}#probemenue .pm-e button[data-w="nein"][aria-pressed="true"]{background:#c5cde0;border-color:#c5cde0}
+.pm-stand{margin:8px 0 0;font-weight:600}.pm-bild{display:block;margin-top:10px;width:min(300px,100%);height:auto;border-radius:10px}
+.pm-notiz{display:block;width:100%;box-sizing:border-box;margin:8px 0 24px;padding:12px;border:1px solid #33405e;border-radius:12px;background:#121a2b;color:#e9edf7;font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
 .pm-s{flex:1;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .pm-s input{position:absolute;opacity:0;width:44px;height:26px;margin:0}
 .pm-s i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#33405e;transition:background .15s}
@@ -206,3 +211,9 @@
 #lesen .le-zu{align-self:flex-end;height:84px;padding:0 48px;border:none;border-radius:42px;background:#f0b35a;color:#20180a;font:600 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #lesen button:focus-visible{outline:4px solid #7fb0ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#lesen.an,#geraeusche div{animation:none}}
+
+/* Auftakt: Fahrt vom Partyfenster an den Schreibtisch, solange das Lied allein läuft (rahmen.js los/auftaktEnde) */
+#zimmer.auftakt{transform-origin:873px 752px;animation:auftakt 7.6s cubic-bezier(.45,0,.3,1) both;pointer-events:none}
+#zimmer.auftakt #z-startui,#zimmer.auftakt #z-handy,#zimmer.auftakt #z-handyglow{opacity:0!important;transition:opacity .8s;animation:none!important}
+#zimmer.auftakt-aus{opacity:0;transition:opacity 1.6s ease}
+@keyframes auftakt{to{transform:translate(87px,-110px) scale(1.95)}}

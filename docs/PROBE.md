@@ -24,7 +24,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | leicht | sechs Musikdateien mit 128 statt 256 kbit/s, gleich laut, gleich lang (19 → 9,5 MB) | probe.js `Probe.ton`, audio.js `lade`, `proc/v104_leichter.sh`, `dist/ton/l_*.mp3` |
 | uhrzeit | echte Uhrzeit und Spielzeit nach der Bilanz | rahmen.js `echtzeitZeigen` |
 | woanders | zählt App-Wechsel mitten im Spiel, „Und? Was verpasst?“, Zeile am Ende | engine.js (bei `szeneJetzt`), rahmen.js `echtzeitZeigen` |
-| (ohne Schalter) | Vorschaubild und Text beim Teilen des Links, Symbol im Browser-Tab | build.py `og:`, `proc/v104_linkbild.py`, `dist/app/vorschau.jpg` |
+| `linkbild` | Vorschaubild und Text beim Teilen des Links, Symbol im Browser-Tab (kein An/Aus, nur Nehmen/Weglassen) | build.py `og:`, `proc/v104_linkbild.py`, `dist/app/vorschau.jpg` |
+| `auftakt` | Fahrt vom Partyfenster an den Schreibtisch, solange das Lied am Anfang allein läuft (vorher 5 s leeres Bild) | rahmen.js `auftakt`, `auftaktEnde`, engine.js `karte`, probe.css |
 | hinter | „Hinter der Geschichte“: zwölf Karten (mit Seminartext Elhai 2016), Selbsttest, fünf Fragen zum Weiterreden, Quellen | hinter.js |
 | fenster | „Was du verpasst hast“, Haus mit 24 Fenstern | fenster.js |
 | vorspulen | Gelesenes vorspulen (▶▶) | engine.js `spul…` |
@@ -45,6 +46,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 - Vor dem Übernehmen von `offline`: Notausgang steht oben in `sw_vorlage.js`.
 
 ## Philip hat abgehakt: so kommt es ins Spiel
+Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
 `PROBE_FEST=regen,name,linkbild ABGABE=1 NOTIZEN=aus python3 build.py` baut eine Fassung, in der genau diese Vorschläge fest an sind. Knopf, Adresse und Speicher zählen dann nicht mehr. `linkbild` ist die Vorschau beim Teilen.
 Ohne `PROBE_FEST` ist in der öffentlichen Fassung (`ABGABE=1`) alles aus: Unentschiedenes kommt nie aus Versehen mit.
 Geprüft wird danach wie immer mit `t_rueckfall.py`, dazu `t_netz.py PORT` (Downloadgröße, nichts doppelt).
