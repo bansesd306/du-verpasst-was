@@ -115,6 +115,7 @@
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
+    herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),

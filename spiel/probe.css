@@ -745,3 +745,6 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #krafthin.an i{animation:krzug 1.35s infinite}#krafthin.an i:nth-child(2){animation-delay:.16s}#krafthin.an i:nth-child(3){animation-delay:.32s}
 @keyframes krzug{0%,70%,100%{opacity:.25}30%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#krafthin.an i{animation:none;opacity:.8}}
+
+/* PROBE herz: Der Bildrand atmet mit dem Herzschlag */
+#herzrand{opacity:0;pointer-events:none;background:radial-gradient(ellipse 74% 78% at 50% 50%,rgba(10,0,8,0) 52%,rgba(24,0,14,.5) 82%,rgba(30,0,16,.86) 100%)}

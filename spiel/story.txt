@@ -6634,6 +6634,20 @@ Das Handy liegt da seit Mittag.
 @warte .8
 @zum_menue
 
+== PROBE_HERZ
+@uhr Mo 01:12
+@bild N02D
+@warte 1.4
+@loop herzschlag an
+@warte 6
+@ton bzzz
+@warte 5
+@loop herzschlag aus
+@warte 1
+@schwarz
+@warte .6
+@zum_menue
+
 == PROBE_KRAFT
 @uhr Mo 01:47
 @bild N02D

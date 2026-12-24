@@ -199,7 +199,7 @@ const Ton = (() => {
     if (!ctx) return;
     wach();
     if (an && loops[name]) return;
-    if (loops[name]) { loops[name](); delete loops[name]; }
+    if (loops[name]) { loops[name](); delete loops[name]; if (name === 'herzschlag') Herz.aus(); }   // PROBE herz
     if (!an || gesperrt) return;
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
@@ -214,7 +214,7 @@ const Ton = (() => {
     }
     else if (def === 'lampe') stops.push(synthLampe(g));
     else if (def === 'rauschen') stops.push(synthRauschen(g));
-    else def.forEach(([k, o]) => { const q = quelle(k, g, Object.assign({ loop: true, ab: Math.random() * 3 }, o)); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (lebt && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) stops.push(() => q2.stop()); } }); });
+    else def.forEach(([k, o]) => { const ab = Math.random() * 3, q = quelle(k, g, Object.assign({ loop: true, ab }, o)); if (q && k === 'herzschlag') Herz.an(ab); if (q) stops.push(() => q.stop()); else lade(k).then(() => { if (lebt && !q) { const q2 = quelle(k, g, Object.assign({ loop: true }, o)); if (q2) { stops.push(() => q2.stop()); if (k === 'herzschlag') Herz.an(0); } } }); });
     const tau = AUSKLANG[name] || .15;
     loops[name] = () => { lebt = false; try { g.gain.setTargetAtTime(0, now(), tau); setTimeout(() => { stops.forEach(s => { try { s(); } catch (e) { } }); g.disconnect(); }, tau * 4500 + 200); } catch (e) { } };
   }
@@ -296,7 +296,8 @@ const Ton = (() => {
     return { nochNicht: () => now() < start, stop: () => { try { s.stop(); } catch (e) { } } };
   }
 
-  function vibriere(m) { try { if (m.length && navigator.vibrate) navigator.vibrate(m); } catch (e) { } }
+  let vibBis = 0;   // PROBE herz: so lange läuft die letzte Meldung noch
+  function vibriere(m) { try { if (m.length && navigator.vibrate) { navigator.vibrate(m); vibBis = performance.now() + m.reduce((a, x) => a + x, 0) + 150; } } catch (e) { } }
 
   return {
     init,
@@ -374,6 +375,7 @@ const Ton = (() => {
     daempfe(v, zeit = .15) { if (!ctx) return; const t = now(); dampf.gain.cancelScheduledValues(t); dampf.gain.setTargetAtTime(v, t, zeit); },   // PROBE vorspulen
     lautMaster(v, zeit = .3) { if (!ctx) return; const t = now(); master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v, t, zeit); },
     vibriere,
+    puls(m) { if (performance.now() > vibBis && navigator.vibrate) try { navigator.vibrate(m); } catch (e) { /* nicht erlaubt */ } },   // PROBE herz: überdeckt nie eine Meldung
     // Vibration je nach Ort: tisch (scheppert), bett (nah, voll), tasche (gedämpft), sonst normal
     vibration(ort, o = {}) {
       if (!ctx || gesperrt) return 0;
