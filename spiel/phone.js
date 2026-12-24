@@ -354,11 +354,12 @@ const Handy = (() => {
     return m;
   }
   function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  let onlineBei = null;   // PROBE lynnhandy: bei wem gerade „online“ unter dem Namen steht
   function setzeKopf() {
     const n = aktChat; const kopf = $('.c-kopf');
     kopf.querySelector('.av').outerHTML = avatar(n);
     kopf.querySelector('b').textContent = anzeige(n);
-    kopf.querySelector('small').textContent = n === 'gruppe' ? gruppe.mitglieder : istGruppe(n) ? 'tippe hier für Gruppeninfo' : '';
+    kopf.querySelector('small').textContent = n === 'gruppe' ? gruppe.mitglieder : istGruppe(n) ? 'tippe hier für Gruppeninfo' : (onlineBei === n ? 'online' : '');
     kopf.classList.toggle('gr', istGruppe(n));
     $('[data-app=chat]').classList.toggle('chatstumm', !!(meta[n] && meta[n].stumm));   // V8.8 (G2): 🔕 nur am stummen Chat
   }
@@ -434,6 +435,13 @@ const Handy = (() => {
   return {
     get offen() { return offen; },
     get app() { return app; },
+    online(n) { onlineBei = n || null; if (offen && app === 'chat') setzeKopf(); },
+    // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
+    besitzer(wer) {
+      const l = wer === 'Lynn'; el.classList.toggle('von-lynn', l); if (l) this.reset();
+      KONTAKTE.Moritz = l ? { farbe: '#5d7fa8', name: 'Moritz', info: 'Seminar Gesprächsführung' } : undefined; if (!l) delete KONTAKTE.Moritz;
+      KONTAKTE.Lena.name = l ? 'Lena 🎂' : 'Lena 🌻';
+    },
     setGruppe(name, mitgl) { gruppe = { name, mitglieder: mitgl }; },
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },

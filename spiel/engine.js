@@ -427,7 +427,7 @@ const Spiel = (() => {
   function eintrag(code) {
     const e = BILDER[code] || { datei: '', text: '(nicht in der Liste)', stimmung: 'nacht' };
     if (!e.datei && e.ersatz && BILDER[e.ersatz]) return Object.assign({}, BILDER[e.ersatz], { filter: e.filter, code: e.ersatz, ersatzFuer: code });
-    return Object.assign({ code }, e);
+    return Object.assign({ code }, e, e.datei ? { datei: Probe.datei(code, e.datei) } : null);   // PROBE regen: Sonntagsbilder mit Regen
   }
   function phHTML(code, e, klein) {
     const st = e.stimmung || 'nacht';
@@ -469,7 +469,16 @@ const Spiel = (() => {
     if (typeof TOENE !== 'undefined') Object.keys(TOENE).forEach(k => { const e = TOENE[k]; dazu(typeof e === 'string' ? e : e && e.datei); });
     (roh + JSON.stringify(BILDER)).replace(/vid\/[\w.\-]+\.mp4/g, v => { dazu(v); return v; });
     LADEN.gesamt = aufg.reduce((a, x) => a + x.w, 0); LADEN.fertig = 0; LADEN.ende = false;
+    // PROBE schnellstart: erst alles, was bis zum Anfang von Kapitel 2 vorkommt; darauf wartet der Ladebildschirm, der Rest kommt beim Spielen (vorausschau, dringend)
+    LADEN.erste = null; if (Probe.an('schnellstart')) { const e = ersteDateien(); aufg.sort((a, b) => e.has(b.d) - e.has(a.d)); const da = aufg.filter(x => e.has(x.d)); LADEN.erste = new Set(da.map(x => x.d)); LADEN.ersteGesamt = da.reduce((a, x) => a + x.w, 0); LADEN.ersteFertig = 0; }
     aufg.forEach(x => OFFEN.set(x.d, x.w)); nachladen();
+  }
+  // PROBE schnellstart: Bilder, Gesichter und Töne vom Prolog bis zur ersten Etappe zu Hause (beide Wege), dazu die Töne, die das Handy selbst macht
+  function ersteDateien() {
+    const e = new Set(), bis = Math.max(labels.L2 || 0, labels.S2 || 0), ton = k => { const t = typeof TOENE !== 'undefined' && TOENE[k], d = typeof t === 'string' ? t : t && t.datei; if (d) e.add(d); };
+    for (let i = 0; i < bis; i++) { const p = prog[i]; if (p.t !== 'cmd') continue; p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const b = eintrag(c); [b.datei, b.imHandy, b.blinzeln && eintrag(b.blinzeln).datei].forEach(d => d && e.add(d)); ovDateien(c).forEach(d => e.add(d)); } else ton(c); }); }
+    ['Outro', 'bzzz', 'tipplauf', 'tipp', 'senden', 'empfangen', 'nachricht', 'display_klick', 'klick', 'uhr', 'wind', 'raum_tag', 'tippen_laptop', 'gemurmel', 'flashback', 'anruf', 'M1_party'].forEach(ton);
+    (BILDER.K12.fensterLichter || []).forEach(k => e.add('img/' + k + '.webp')); return e;
   }
   // 24.12.: Vorfahrt bei langsamem Netz. Gemessen mit 1,6 Mbit: Bilder kamen bis zu 12 s zu spät, weil sich das Vorladen (74 MB, auch alle Lieder)
   // die Leitung mit dem Bild teilte, das gerade gebraucht wurde. Jetzt
@@ -486,7 +495,7 @@ const Spiel = (() => {
       const d = vorn.find(x => OFFEN.has(x)) || OFFEN.keys().next().value, w = OFFEN.get(d), ab = new AbortController(); OFFEN.delete(d); LAUFEND.set(d, ab);
       holeVor(d, ab.signal).then(ok => {
         LAUFEND.delete(d); if (ok) DA.add(d);
-        if (!ok && ab.signal.aborted) OFFEN.set(d, w); else LADEN.fertig += w;   // für ein dringendes Bild unterbrochen → später nochmal
+        if (!ok && ab.signal.aborted) OFFEN.set(d, w); else { LADEN.fertig += w; if (LADEN.erste && LADEN.erste.delete(d)) LADEN.ersteFertig += w; }   // für ein dringendes Bild unterbrochen → später nochmal
         setTimeout(nachladen, LADEN.eilig ? 0 : DA.size < 28 ? 15 : 70);
       });
     }
@@ -576,7 +585,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); void neu.offsetWidth; neu.classList.add('an');
+    welt.appendChild(neu); if (!schnell) Probe.belebe(innen, code, modus); void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -749,7 +758,8 @@ const Spiel = (() => {
       case 'wegnicken': {
         Ton.lautMaster(.4, 1.5); lider.classList.add('halb'); await warte(1.8); lider.classList.remove('halb'); await warte(.8);
         lider.classList.add('halb'); await warte(.9); lider.classList.remove('halb'); lider.classList.add('zu'); await warte(2.4);
-        lider.classList.add('schnell'); lider.classList.remove('zu'); Ton.lautMaster(.9, .1); Ton.spiele('schritte', { dauer: .3, vol: .5 });
+        lider.classList.add('schnell'); lider.classList.remove('zu'); Ton.lautMaster(.9, .1); if (Probe.an('rascheln')) Ton.spiele('decke2', { vol: .9 }); else Ton.spiele('schritte', { dauer: .3, vol: .5 });   // PROBE rascheln
+       
         kamera.classList.remove('wackeln'); void kamera.offsetWidth; kamera.classList.add('wackeln'); await warte(.6); lider.classList.remove('schnell'); break;
       }
       case 'schlummer': {
@@ -831,7 +841,7 @@ const Spiel = (() => {
     let ort = 'bett';
     if (o.dumpf) ort = 'tasche';
     else if (aktBild && ['party', 'flur', 'balkon', 'bad', 'strasse'].includes(aktBild.stimmung)) ort = 'tasche';
-    const d = Ton.vibration(ort, o);
+    const d = Ton.vibration(ort, Probe.an('raumklang') ? Object.assign({ wo: Probe.ort(aktBild, Handy.offen && !document.getElementById('handy').classList.contains('weg')) }, o) : o);   // PROBE raumklang
     if (!o.leise && (ort !== 'tasche' || o.phantom)) { kamera.classList.remove('zittern'); void kamera.offsetWidth; kamera.classList.add('zittern'); clearTimeout(bzzz.t); bzzz.t = setTimeout(() => kamera.classList.remove('zittern'), 600); }   // G62
     const h = document.getElementById('handy'); if (Handy.offen) { h.classList.remove('zittert'); void h.offsetWidth; h.classList.add('zittert'); }
     return d;
@@ -1185,7 +1195,7 @@ const Spiel = (() => {
         { const z = zeit(a); if (!(V.uhr > z && V.uhr - z <= blickPlus)) V.uhr = z; blickPlus = 0; } zeigeUhr(); break;   // V9.3: Handy-Minuten nicht wieder zurückdrehen
       }
       case 'karte': PR('karte', a); await karte(a); break;
-      case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if ((m === 'geste' && LYNN_POSEN.includes(teile[0])) || LYNN_POSEN.includes(teile[0]) || teile[0] === 'N14ru' || teile[0] === 'N14c') gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
+      case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if ((m === 'geste' && LYNN_POSEN.includes(teile[0])) || LYNN_POSEN.includes(teile[0]) || teile[0] === 'N14ru' || teile[0] === 'N14c') gesteGeskriptet = true; await zeigeBild(teile[0], Probe.modus(teile[0], m), gt ? gt.slice(9) : ''); break; }
       case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
       zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
       case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
@@ -1290,6 +1300,7 @@ const Spiel = (() => {
       case 'endsong': if (a === 'leise') Ton.outroLeise(); else if (a === 'aus') Ton.outroAus(); break;   // 28.11.: leiser Endsong schon im Tagtraum
       case 'laehmung': await laehmung(a.split('|').map(x => x.trim().replace(/^„|“$/g, ''))); break;
       case 'ende_spiel': await endeSpiel(); return 'stopp';
+      case 'zum_menue': Handy.zu(); Rahmen.menue(); return 'stopp';   // PROBE lynnhandy
       default: console.warn('Befehl?', ins.name);
     }
   }
@@ -1311,6 +1322,8 @@ const Spiel = (() => {
     if (was === 'zu' || was === 'weg') blick.neu = 0; else blick.neu++;
     if (['sperr', 'chat', 'gruppe', 'liste', 'story', 'post', 'anruf', 'feed', 'karussell', 'live', 'pdf', 'wecker', 'video', 'stumm', 'notizneu', 'her', 'zu', 'weg'].includes(was)) haendeTausch(was);
     switch (was) {
+      case 'besitzer': Handy.besitzer(t[1]); break;
+      case 'online': Handy.online(t[1] === 'aus' ? null : t[1]); break;   // PROBE lynnhandy: wessen Handy das ist
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
@@ -1481,7 +1494,8 @@ const Spiel = (() => {
         if (DEBUG) dbgInfo(ins);
         switch (ins.t) {
           case 'label':
-            besuchtL.add(ins.name); standSichern(ins.name); vorausschau(pc);
+            besuchtL.add(ins.name); if (Hinter.SZENEN.has(ins.name)) (S.szenen || (S.szenen = {}))[ins.name] = 1;   // PROBE hinter: welche Szenen man schon gesehen hat
+            standSichern(ins.name); vorausschau(pc);
             if (Ton.vorladen) {
               if (ins.name === 'KAP2_A' || ins.name === 'KAP2_B') Ton.vorladen('M1_party', 'lernflow', 'party_fern');
               else if (ins.name === 'L3' || ins.name === 'AUFBRUCH') Ton.vorladen('M1_party', 'lied', 'party_fern', 'gemurmel', 'gemurmel2', 'frauen');
@@ -1515,7 +1529,7 @@ const Spiel = (() => {
   function standSichern(label) {
     if (!HALTEPUNKTE[label] || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), wann: Date.now() }));
+      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
       speichere(S);
     } catch (e) { }
   }
@@ -1525,7 +1539,7 @@ const Spiel = (() => {
     neustart(s.label, V2 => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
-      Handy.laden(s.handy); ersteKarte = false; zeigeUhr();
+      Handy.laden(s.handy); ersteKarte = false; zeigeUhr(); spielVor = s.dauer || 0;
     }, true);
   }
   function grundzustand() {
@@ -1541,7 +1555,10 @@ const Spiel = (() => {
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
+  // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
+  let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
+    spielAb = sichtZeit(); spielVor = 0; Handy.besitzer();
     gen++; if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
@@ -1571,7 +1588,7 @@ const Spiel = (() => {
   async function endeSpiel() {
     const p = V.punkte || 0; const ende = V.typ === 'gluecklich' ? 'Montagabend' : p <= V.LEISER_BIS ? 'Leiser' : 'Blaues Licht';   // V8.9 (Storycheck 2B, E1): ein Name pro Schluss – Pizza / Jonas schreibt / Lynn
     kapitelZeiten.push({ n: 'Ende', t: performance.now() });
-    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; speichere(S);
+    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an');
@@ -1702,6 +1719,7 @@ const Spiel = (() => {
   // Körnung
   (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); const k = $('#koernung'); k.style.background = `url(${c.toDataURL()})`; k.style.inset = '-60px'; })();
 
+  const ersteDa = () => !!LADEN.erste && !LADEN.erste.size;   // PROBE schnellstart
   function init() {
     const src = document.getElementById('story').textContent;
     const r = parse(src); prog = r.P; labels = r.L;
@@ -1725,6 +1743,7 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); neustart(); },
+      minuten: () => gespielt() / 60000, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
     });
     grundzustand();
@@ -1733,8 +1752,8 @@ const Spiel = (() => {
     const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined';
     if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
     else Vorspann.zeigen({
-      stand: () => LADEN.ende ? 1 : Math.min(.99, LADEN.fertig / LADEN.gesamt),
-      ende: () => LADEN.ende, warten: f => LADEN.warten.push(f),
+      stand: () => LADEN.ende || ersteDa() ? 1 : Math.min(.99, LADEN.erste ? LADEN.ersteFertig / LADEN.ersteGesamt : LADEN.fertig / LADEN.gesamt),
+      ende: () => LADEN.ende || ersteDa(),   // PROBE schnellstart warten: f => LADEN.warten.push(f),
       ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
       los: () => { LADEN.eilig = false; Rahmen.start(false); },
     });

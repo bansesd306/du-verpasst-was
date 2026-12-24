@@ -1,0 +1,125 @@
+// =====================================================================
+//  PROBE (24.12.): Vorschläge und Ideen zum Ausprobieren, jeder mit eigenem Schalter.
+//  Das Spiel selbst bleibt, wie es ist: Ist ein Schalter aus, läuft genau der alte Code.
+//  Alle Stellen in den anderen Dateien, die davon abhängen, fragen Probe.an('…') und sind mit „PROBE“ markiert.
+//  Adresse: ?probe=aus (alles aus), ?probe=name,regen (nur diese), ohne Angabe: gespeicherte Wahl, sonst alles an.
+// =====================================================================
+const Probe = (() => {
+  const SPEICHER = 'duverpasstwas_probe';
+  // k = Kürzel, art, t = Titel, i = was sich ändert, los = Vorführung in probe_menue.js (meist eine kurze Szene PROBE_… am Ende von story.txt)
+  const LISTE = [
+    { k: 'regen', art: 'Vorschlag', t: 'Sonntagsregen', i: 'Am Sonntag hört man Regen, aber vor dem Fenster schien die Sonne. Jetzt regnet es auch im Bild, mit Tropfen auf der Scheibe.', los: 'regen' },
+    { k: 'name', art: 'Vorschlag', t: 'Name mittig im Schwarz', i: 'Spricht jemand im schwarzen Bild, steht der Name über dem Satz in der Mitte statt links.', los: 'name' },
+    { k: 'weich', art: 'Vorschlag', t: 'Zwei weiche Schnitte', i: 'Zweimal sprang das Bild hart um, ohne dass etwas passiert: am offenen Fenster und bei Mia auf der Tanzfläche. Beide blenden jetzt kurz über.', los: 'schnitt' },
+    { k: 'zittern', art: 'Vorschlag', t: 'Handy ruckelt beim Vibrieren', i: 'Das Wackeln war eingebaut, wurde aber von einer anderen Bewegung überdeckt.', los: 'zittern' },
+    { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
+    { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
+    { k: 'schnellstart', art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
+    { k: 'uhrzeit', art: 'Idee', t: 'Echte Uhrzeit am Ende', i: 'Nach der Bilanz steht da, wie spät es wirklich ist und wie lange du gespielt hast.', los: 'uhrzeit' },
+    { k: 'hinter', art: 'Idee', t: 'Hinter der Geschichte', i: 'Neuer Punkt im Menü, sobald du ein Ende gesehen hast: Szenen aus dem Spiel, was die Forschung dazu sagt, und vier Fragen an dich.', los: 'hinter' },
+    { k: 'lynnhandy', art: 'Idee', t: 'Lynns Handy', i: 'Epilog nach dem Ende „Montagabend“: dieselben Tage auf Lynns Handy. Die Texte sind ein Entwurf.', los: 'lynnhandy' },
+    { k: 'raumklang', art: 'Idee', t: 'Vibrieren hat einen Ort', i: 'Das Brummen kommt von da, wo das Handy im Bild liegt: rechts auf dem Tisch, neben dem Kopf im Bett. Mit Kopfhörern hören.', los: 'ort' },
+    { k: 'leben', art: 'Idee', t: 'Leben gegenüber', i: 'Beim Blick aus dem Fenster flackert drüben ein Fernseher, jemand geht am Licht vorbei, der Nebel zieht.', los: 'fenster' },
+    { k: 'offline', art: 'Idee', t: 'Ohne Internet spielbar', i: 'Einmal ganz geladen, läuft das Spiel auch ohne Netz und lässt sich wie eine App auf den Startbildschirm legen. Geht nur auf der eigenen Internetseite, nicht hier im Test-Link.', los: null },
+  ];
+  const KUERZEL = LISTE.map(x => x.k), stand = {};
+  const html = document.documentElement;
+  const klassen = () => KUERZEL.forEach(k => html.classList.toggle('p-' + k, stand[k]));
+  (() => {
+    let gespeichert = null; try { gespeichert = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { }
+    const m = location.search.match(/[?&]probe=([\w,]*)/);
+    KUERZEL.forEach(k => { stand[k] = m ? m[1] === 'an' || m[1].split(',').includes(k) : !(gespeichert && gespeichert[k] === false); });
+    klassen();
+  })();
+  function setze(k, an) { stand[k] = !!an; klassen(); try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { } }
+
+  // ---------------- Bilder, die lebendig werden ----------------
+  // Koordinaten im Originalbild (1920 breit); die Bühne zeigt es randlos (cover), daher hoehe = Höhe des Bilds
+  const REGENBILD = { SO1a: 'img/SO1a_regen.webp', SO1b: 'img/SO1b_regen.webp' };
+  const REGEN = {
+    SO1a: { hoehe: 1072, scheiben: [[759, 118, 918, 507], [967, 118, 1124, 507]], farbe: '235,242,250', staerke: 1 },
+    SO1b: { hoehe: 1072, scheiben: [[759, 118, 918, 507], [967, 118, 1124, 507]], farbe: '235,242,250', staerke: 1 },
+    SO1d: { hoehe: 1080, scheiben: [[758, 118, 920, 512], [967, 118, 1131, 512]], farbe: '176,196,226', staerke: .85 },
+  };
+  // drüben: tv = dunkles Fenster, in dem ein Fernseher läuft; geht = helles Fenster, an dem jemand vorbeigeht; [x0,y0,x1,y1] + Scheiben als Anteile
+  const GEGENUEBER = {
+    K12: { hoehe: 1072, tv: [1370, 482, 1403, 550], geht: [1371, 358, 1407, 425], nebel: [1022, 330, 1590, 815], lampe: [1220, 574] },
+    L4b: { hoehe: 1072, tv: [1381, 482, 1413, 551], geht: [1383, 356, 1418, 423], nebel: [930, 330, 1500, 885], lampe: [1228, 574] },
+  };
+  GEGENUEBER.K12N = GEGENUEBER.K12;
+  const reduziert = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const lage = (k, h) => { const s = 1080 / h, dx = (1920 * s - 1920) / 2; return { l: k[0] * s - dx, t: k[1] * s, w: (k[2] - k[0]) * s, h: (k[3] - k[1]) * s }; };
+  const kasten = (k, h, cls) => { const d = document.createElement('div'), p = lage(k, h); d.className = cls; d.style.cssText = `left:${p.l}px;top:${p.t}px;width:${p.w}px;height:${p.h}px`; return d; };
+
+  function regenAn(innen, r) {
+    const x0 = r.scheiben[0][0], y0 = r.scheiben[0][1], x1 = r.scheiben[1][2], y1 = r.scheiben[1][3];
+    const box = kasten([x0, y0, x1, y1], r.hoehe, 'pr-regen'), c = document.createElement('canvas'), W = c.width = x1 - x0, H = c.height = y1 - y0; box.appendChild(c); innen.appendChild(box);
+    const x = c.getContext('2d'), z = Math.random;
+    const fall = Array.from({ length: 120 }, () => ({ x: z() * W, y: z() * (H + 40) - 30, v: 9 + z() * 3, l: 9 + z() * 11, a: .16 + z() * .22 }));
+    const tropf = Array.from({ length: 11 }, () => ({ x: 4 + z() * (W - 8), y: z() * H, r: 1.3 + z() * 1.2, v: .1 + z() * .3, halt: z() * 90, spur: 0 }));
+    const maske = x.createLinearGradient(0, 0, 0, H); maske.addColorStop(0, '#000'); maske.addColorStop(.62, '#000'); maske.addColorStop(.78, 'transparent');   // unten stehen Kopf und Pflanze davor
+    let vor = 0;
+    return t => {
+      const k = Math.min(3, vor ? (t - vor) / 16.7 : 1); vor = t; x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; x.lineWidth = 1;
+      fall.forEach(f => { f.y += f.v * k; if (f.y > H + 10) { f.y = -30; f.x = z() * W; } x.strokeStyle = `rgba(${r.farbe},${f.a * r.staerke})`; x.beginPath(); x.moveTo(f.x - f.y * .05, f.y); x.lineTo(f.x - (f.y + f.l) * .05, f.y + f.l); x.stroke(); });
+      // Tropfen auf der Scheibe: bleiben hängen, rutschen ein Stück, bleiben wieder hängen
+      tropf.forEach(d => {
+        if (d.halt > 0) { d.halt -= k; d.spur = Math.max(0, d.spur - .12 * k); } else { d.y += d.v * 6 * k; d.spur = Math.min(26, d.spur + d.v * 5 * k); if (z() < .02 * k) d.halt = 20 + z() * 110; }
+        if (d.y > H * .8) { d.y = -4; d.x = 4 + z() * (W - 8); d.spur = 0; }
+        x.strokeStyle = `rgba(${r.farbe},${.24 * r.staerke})`; x.lineWidth = 1.2; x.beginPath(); x.moveTo(d.x, d.y - d.spur); x.lineTo(d.x, d.y); x.stroke();
+        x.fillStyle = `rgba(${r.farbe},${.75 * r.staerke})`; x.beginPath(); x.ellipse(d.x, d.y, d.r, d.r * 1.35, 0, 0, 7); x.fill();
+      });
+      x.globalCompositeOperation = 'destination-in'; x.fillStyle = maske; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.fillRect(r.scheiben[0][2] - x0, 0, r.scheiben[1][0] - r.scheiben[0][2], H);   // Rahmen zwischen den Scheiben
+    };
+  }
+
+  function gegenueberAn(innen, g, dunkel) {
+    const nebel = kasten(g.nebel, g.hoehe, 'pr-nebel'), [lx, ly] = g.lampe, n = lage(g.nebel, g.hoehe), l = lage([lx, ly, lx, ly], g.hoehe);
+    nebel.innerHTML = '<i></i><i></i><i></i><b></b>'; nebel.style.setProperty('--lx', l.l - n.l + 'px'); nebel.style.setProperty('--ly', l.t - n.t + 'px'); innen.appendChild(nebel);
+    const tv = kasten(g.tv, g.hoehe, 'pr-tv'), geht = kasten(g.geht, g.hoehe, 'pr-geht'); geht.innerHTML = '<i></i>'; tv.innerHTML = '<span><i></i></span>'; innen.appendChild(tv); innen.appendChild(geht);
+    const lichter = [...innen.querySelectorAll('img.fw')], aus = k => { const e = lichter.find(x => x.src.includes(k)); return !!(e && e.classList.contains('aus')); };
+    if (dunkel) { tv.remove(); geht.remove(); return null; }
+    let wechsel = 0, person = performance.now() + 5000;
+    return t => {
+      const schluss = lichter.filter(x => x.classList.contains('aus')).length >= 3;   // wenn drüben die Lichter ausgehen, ist auch der Fernseher aus
+      if (t > wechsel) {   // Filmschnitte: mal ruhig, mal schnell hintereinander, selten eine warme Einstellung
+        wechsel = t + (Math.random() < .3 ? 120 + Math.random() * 200 : 500 + Math.random() * 1900);
+        const h = Math.random(); tv.style.opacity = schluss ? 0 : (.22 + h * .5).toFixed(2); tv.style.setProperty('--tv', Math.random() < .16 ? '#d9b48a' : ['#6f9be0', '#8fb6f2', '#5a7fd0', '#a7c4ee'][Math.floor(Math.random() * 4)]);
+      }
+      if (t > person) { person = t + 14000 + Math.random() * 12000; if (!aus('K12_fe')) { const i = geht.firstChild, r = Math.random() < .5; i.animate([{ transform: `translateX(${r ? -26 : 48}px)` }, { transform: 'translateX(11px)', offset: .42 }, { transform: 'translateX(11px)', offset: .6 }, { transform: `translateX(${r ? 48 : -26}px)` }], { duration: 4200 + Math.random() * 2600, easing: 'ease-in-out' }); } }
+    };
+  }
+
+  // engine.js ruft das beim Aufbau jedes Bilds auf; ein Takt für alles, er endet, sobald kein belebtes Bild mehr da ist
+  let belebt = [], laeuft = false;
+  function takt(t) {
+    belebt = belebt.filter(b => b.neu || b.innen.isConnected); if (!belebt.length) { laeuft = false; return; }
+    if (!document.hidden) belebt.forEach(b => { if (b.innen.isConnected) b.neu = false; if (b.innen.isConnected && t - b.zuletzt > 30) { b.zuletzt = t; b.fn(t); } });   // höchstens 30 Bilder pro Sekunde
+    requestAnimationFrame(takt);
+  }
+  function belebe(innen, code, modus) {
+    if (reduziert) return;
+    const fns = [];
+    if (stand.regen && REGEN[code]) fns.push(regenAn(innen, REGEN[code]));
+    if (stand.leben && GEGENUEBER[code]) fns.push(gegenueberAn(innen, GEGENUEBER[code], modus === 'dunkel'));
+    fns.filter(Boolean).forEach(fn => belebt.push({ innen, fn, zuletzt: 0, neu: true }));
+    if (belebt.length && !laeuft) { laeuft = true; requestAnimationFrame(takt); }
+  }
+
+  // Wo liegt das Handy? −1 = ganz links, 1 = ganz rechts, dazu wie weit weg (0 nah, 1 fern)
+  function ort(bild, offen) {
+    if (offen || !bild) return { x: 0, fern: 0 };
+    if (bild.fernLicht) return { x: Math.max(-.9, Math.min(.9, parseFloat(bild.fernLicht[0]) / 50 - 1)), fern: .35 };
+    if (bild.handy) return { x: Math.max(-.9, Math.min(.9, (bild.handy[0] + bild.handy[2] / 2) * 2 - 1)), fern: 0 };
+    if (['party', 'flur', 'balkon', 'bad', 'strasse'].includes(bild.stimmung)) return { x: .3, fern: 0 };   // rechte Hosentasche
+    return { x: 0, fern: 0 };
+  }
+  const WEICH = { L4b: 1, N35be: 1 };   // Bilder, die im Skript hart geschnitten werden, ohne dass etwas passiert
+
+  return {
+    LISTE, an: k => !!stand[k], setze, stand: () => Object.assign({}, stand), belebe, ort,
+    datei: (code, datei) => stand.regen && REGENBILD[code] ? REGENBILD[code] : datei,
+    modus: (code, modus) => stand.weich && modus === 'schnitt' && WEICH[code] ? 'weich' : modus,
+  };
+})();

@@ -241,13 +241,20 @@ const Rahmen = (() => {
   // 24.12.: „Weiter: Samstag“ steht nur da, wenn ein angefangener Durchgang gespeichert ist (Seite mitten im Spiel neu geladen)
   const wk = bw.querySelector('#z-menue .weiter');
   function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel); }
-  async function zumMenue() {
+  // PROBE hinter, lynnhandy: erst nach einem gefundenen Ende bzw. nach dem Lynn-Ende
+  const hk = bw.querySelector('#z-menue [data-t="Hinter"]'), lk = bw.querySelector('#z-menue [data-t="Lynn"]');
+  function probeKnoepfe() {
+    hk.style.display = Probe.an('hinter') && S().enden.length ? '' : 'none'; hk.querySelector('.mt').textContent = T('menue_hinter', 'Hinter der Geschichte');
+    lk.style.display = Probe.an('lynnhandy') && S().enden.includes('Montagabend') ? '' : 'none'; lk.querySelector('.mt').textContent = T('menue_lynn', 'Lynns Handy');
+    bw.classList.toggle('pr-voll', [hk, lk].some(k => k.style.display === ''));
+  }
+  async function zumMenue(leise) {
     if (bw.classList.contains('menue-an')) return;
     if (ersterTipp) { ersterTipp = false; ton('party_fern'); if (api.ersterTipp) await api.ersterTipp(); }
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
-    blitz();
+    if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', S().enden.length);
-    en.classList.remove('neu'); weiterKnopf();
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe();
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -314,13 +321,24 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null;
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf);   // PROBE uhrzeit
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
       const fertig = () => { if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
         r(); if (dk) { void dk.offsetWidth; dk.style.transition = 'opacity 1.4s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1500); } };
       if (reduziert) return fertig();
       sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
+  }
+  // PROBE uhrzeit: noch auf Schwarz, nach der Bilanz – die echte Uhr, die echte Spielzeit und eine Frage. Die Uhr läuft weiter, solange man hinschaut.
+  function echtzeitZeigen(bil, knopf) {
+    const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(api.minuten()));
+    const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
+    p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
+    p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute'); p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
+    [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
+    plan(() => { bil.style.display = 'none'; e.style.display = ''; }, z(900)); plan(() => p1.classList.add('da'), z(1500)); plan(() => p2.classList.add('da'), z(4200)); plan(() => p3.classList.add('da'), z(7400)); plan(() => knopf.classList.add('da'), z(9200));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
+      plan(() => { e.style.display = 'none'; bil.style.display = bil.style.opacity = bil.style.transition = ''; r(); }, z(900)); }; }, z(9200)));
   }
   function abzeichen(modus, nurText) {
     if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(p => { p.aus = true; }); plaene = pl; return; }
@@ -468,9 +486,12 @@ const Rahmen = (() => {
     $('c-text').innerHTML = (T('credits', '')).split(' // ').join('<br>');
     zeige('s-credits');
   });
+  function hinterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); Hinter.oeffnen($('s-hinter'), api); zeige('s-hinter'); }
+  hk.addEventListener('click', ev => { ev.stopPropagation(); hinterZeigen(); });
   const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
-  $('c-zurueck').addEventListener('click', zurueckInsMenue);
+  $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue);
+  lk.addEventListener('click', los(lk, () => api.lynnHandy()));
   $('k-nochmal').addEventListener('click', ev => { ev.stopPropagation(); nochmal(); });
   $('k-beenden').addEventListener('click', ev => { ev.stopPropagation(); planStopp(); beenden(1); });
   addEventListener('keydown', ev => {
@@ -487,14 +508,17 @@ const Rahmen = (() => {
       api = a;
       bw.querySelectorAll('#z-menue .bl').forEach(b => {
         const k = { Spielen: 'menue_spielen', Abzeichen: 'menue_abzeichen', Mitwirkende: 'menue_credits', Weiter: 'menue_weiter' }[b.dataset.t];
-        if (b === wk) return;   // Text kommt aus weiterKnopf()
+        if (b === wk || b === hk || b === lk) return;   // Text kommt aus weiterKnopf()
         b.querySelector('.mt').textContent = T(k, b.dataset.t);
       });
+      probeKnoepfe();
       $('tippen').textContent = T('start_tippen', 'Tippen zum Starten');
       $('iosnote').textContent = [a.iosHinweis, 'Tipp: Dunkelmodus für Webseiten ausschalten.'].filter(Boolean).join(' ');
       zaehlerText();
     },
-    start: startZeigen,
+    start: startZeigen, probeKnoepfe, menue() {   // aus dem Epilog zurück: aus dem Schwarz heraus, ohne den weißen Blitz
+      startZeigen(false); zumMenue(true); const dk = bw.querySelector('.zdeckel'); if (!dk || reduziert) return;
+      dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen,   // PROBE
     weg,
     get sichtbar() { return bw.classList.contains('an'); },
     // Spielende: Endkarte → (Testmodus: Stoppuhr) → Gefühlsfrage → Abzeichen mit Nochmal/Beenden

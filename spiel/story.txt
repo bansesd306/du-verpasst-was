@@ -5061,3 +5061,288 @@ Ich: „…“
 
 == ENDE
 @ende_spiel
+
+
+# =====================================================================
+#   PROBE (24.12.) – „Lynns Handy“: dieselben Tage auf ihrem Handy.
+#   DIE TEXTE SIND EIN ENTWURF, nichts davon ist mit Philip abgesprochen.
+#   Start nur über das Menü (nach dem Ende „Montagabend“), Schalter „lynnhandy“ in probe.js.
+#   Was feststeht und hier nur von der anderen Seite gezeigt wird:
+#   Wette um zehn Euro gegen Jonas (BALKON, ENDE_LYNN) · „Ich glaub, der wollte verlieren.“ · bis zwei Uhr auf dem Balkon, 4 °C ·
+#   Samstagmorgen schreibt sie zweimal und hört wieder auf (M4_DANACH) · „Man verpasst immer irgendwas.“ · Mo 08:40 „viel glück 🍀“ · 19:30 „Und?“
+# =====================================================================
+== EPILOG_LYNN
+@stille
+@handy besitzer Lynn
+@setze handyweit = 1
+@uhr 20:55
+@verlauf Schwesterherz | Dienstag | 22:40 | Schwesterherz: wie heißt nochmal der mit dem stift
+@verlauf Schwesterherz | Dienstag | 22:41 | Ich: welcher stift
+@verlauf Schwesterherz | Dienstag | 22:41 | Schwesterherz: LYNN
+@verlauf Jonas | Gestern | 19:12 | Jonas: bringst du morgen chips mit
+@verlauf Jonas | Gestern | 19:20 | Ich: welche
+@verlauf Jonas | Gestern | 19:21 | Jonas: ja
+@schwarz
+@warte 1.2
+@karte Freitag. 20:55.
+@musik party dumpf
+@schwarz
+@warte 1.5
+~ Lenas Küche. Alle da.
+… !1.2
+~ Fast alle.
+@leer
+@handy chat Jonas
+@warte 1.4
+@tippe kommt moritz eigentlich auch
+@warte 1
+@nachricht Jonas: der lernt 🙄
+@nachricht Jonas: montag prüfung
+@warte 1.8
+@entwurf schade
+@tippe der kommt
+@nachricht Jonas: nie im leben
+@tippe 10 euro
+@nachricht Jonas: DEAL 😂
+@warte 1.4
+@schreibt Jonas 2
+@nachricht Jonas: schreib ihm grad. hab gesagt er verpasst was
+@warte 1.6
+@tippe du willst GEWINNEN jonas
+@schreibt Jonas 1.6
+@nachricht Jonas: achso
+@warte 2
+@tipp
+@handy zu
+@warte .8
+~ Ich glaub, der will verlieren.
+… !1.5
+@leer
+@musik aus langsam
+@schwarz
+@warte 2
+
+@uhr Sa 02:31
+@karte Samstag. 02:31.
+@raum nacht
+@schwarz
+@warte 1.4
+~ Meine Hände sind immer noch kalt.
+@leer
+@ton bzzz
+@warte 1
+@handy chat Schwesterherz
+@nachricht! Schwesterherz: und??
+@nachricht Schwesterherz: war stift da
+@warte 1.4
+@tippe vielleicht
+@nachricht Schwesterherz: LYNN
+@tippe wir waren kurz auf dem balkon
+@nachricht Schwesterherz: wie kurz
+@warte 2.2
+@tippe bis zwei
+@schreibt Schwesterherz 1.8
+@nachricht Schwesterherz: es hat 4 grad???
+@warte 2
+@tippe hab ich nicht gemerkt
+@warte 3
+@tipp
+@handy zu
+@schwarz
+@warte 1.8
+
+@uhr Sa 10:41
+@karte Samstag. 10:41.
+@raum tag
+@schwarz
+@warte 1.2
+@handy story tim_k97 TIM_FEIER_1 9 Std.
+@warte 3
+@handy story x.mia.x TIM_FEIER_4 9 Std.
+@warte 3
+~ Tims Afterparty. Ohne mich.
+… !1.5
+~ Man verpasst immer irgendwas.
+… !2
+@leer
+@handy chat Moritz
+@warte 2.4
+@handy online Moritz
+@warte 1.6
+~ Er ist online.
+… !1.2
+@leer
+@entwurf gut heimgekommen?
+@warte .8
+~ Klingt wie Mama.
+@leer
+@entwurf das war schön
+@warte .8
+~ Nee.
+… !2
+~ Er ist immer noch online.
+… !2.5
+~ Schreib halt du.
+… !3
+@leer
+@handy online aus
+@warte 2.2
+~ Feigling.
+… !1.5
+~ … Ich auch.
+@leer
+@handy zu
+@schwarz
+@warte 2
+
+@uhr Mo 08:38
+@karte Montag. 08:38.
+@schwarz
+@warte 1
+@handy chat Moritz
+@warte 1.6
+@entwurf denk an den finger
+@warte 1
+@tippe viel glück 🍀
+@warte 1.6
+@haken blau
+@warte 2
+~ Zwei Tage. Für zwei Wörter.
+@leer
+@handy zu
+@raum aus
+@schwarz
+@warte 1.6
+
+@uhr Mo 19:24
+@karte Montag. 19:24.
+@loop restaurant an
+@schwarz
+@warte 1.6
+~ Er ist zu spät.
+… !1.5
+~ Nein. Ich bin zu früh.
+… !1.5
+@leer
+@ton bzzz
+@warte 1
+@handy chat Jonas
+@nachricht! Jonas: 10 euro dass er sich nicht traut
+@warte 1.2
+@tippe was traut
+@nachricht Jonas: ALLES
+@warte 1.8
+@tippe deal
+@warte 1.4
+@handy zu
+@ton handy_ablegen
+@warte 2.2
+~ Da ist er.
+… !2
+Lynn: „Und?“ !2.5
+@leer
+@loop restaurant aus
+@warte 2.5
+@zum_menue
+
+# ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
+== PROBE_NAME
+@stille
+@schwarz
+@warte .8
+Lynn: „Und …“
+… !1.5
+Lynn: „Traust du dich nächstes Mal?“
+… !1.5
+Ich: „Ja.“
+@leer
+@zum_menue
+
+== PROBE_WEGNICKEN
+@stille
+@raum nacht
+@bild K10P
+@warte 1
+@effekt wegnicken
+~ Ich pack’s nicht mehr.
+@leer
+@zum_menue
+
+== PROBE_ZITTERN
+@stille
+@raum nacht
+@uhr Sa 23:10
+@bild N02D
+@warte 1
+@handy sperr
+@warte 1
+@ton bzzz
+@benachrichtigung WhatsApp | Jonas | wo bist du??
+@warte 2.4
+@ton bzzz
+@benachrichtigung WhatsApp | Lena | kommst du noch? 🥺
+@warte 2.4
+@tipp
+@handy zu
+@zum_menue
+
+== PROBE_SCHNITT
+@stille
+@raum nacht
+@bild K10P
+@warte 2
+@bild L4b schnitt
+@warte 2.6
+@bild K10P
+@warte 2
+@bild N35n
+@warte 2
+@bild N35be schnitt
+@warte 2.6
+@zum_menue
+
+== PROBE_ORT
+@stille
+@raum nacht
+@uhr 21:30
+@bild K10P
+@warte 1.4
+Auf dem Tisch, rechts.
+@ton bzzz
+@warte 2.4
+@bild N1
+@warte 1.4
+Neben dem Kissen.
+@ton bzzz
+@warte 2.4
+@bild N02
+@warte 1.4
+Auf der Matratze, ganz rechts.
+@ton bzzz
+@warte 2.6
+@leer
+@zum_menue
+
+== PROBE_FENSTER
+@stille
+@raum nacht
+@bild K12 langsam
+@warte 12
+@bild L4b
+@warte 10
+@zum_menue
+
+== PROBE_REGEN
+@stille
+@raum tag
+@loop regen an
+@uhr So 09:00
+@bild SO1a langsam
+@warte 5
+@bild SO1b langsam
+@warte 5
+@bild SO1d langsam
+@raum nacht
+@warte 6
+@loop regen aus
+@zum_menue

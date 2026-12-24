@@ -36,6 +36,7 @@ buehne = f'''<div id="rahmen"><div id="buehne">
     <li><i>📱</i><span>Am besten am Handy spielen, im Querformat.</span></li>
     <li><i>🔊</i><span>Ton an, am besten mit Kopfhörern.</span></li>
     <li><i>📳</i><span>Vibration an.</span></li>
+    <li class="vs-blitz"><i>⚡</i><span>Eine Partyszene enthält Lichtblitze.</span></li>
     <li><i>☀️</i><span>Helle Ansicht: Dunkelmodus und „dunkle Website-Ansicht“ im Browser ausschalten.</span></li>
     <li><i>🔁</i><span>Mindestens zweimal spielen: mehr Wege, mehr Enden, und das Erklärvideo ergibt mehr Sinn.</span></li>
    </ul>
@@ -68,6 +69,7 @@ html = f'''<!DOCTYPE html>
 {r('phone.css')}
 {rahmen_build.css(r('rahmen_src.css'))}
 {r('vorspann.css')}
+{r('probe.css')}
 </style>
 </head>
 <body>
@@ -91,6 +93,9 @@ html = f'''<!DOCTYPE html>
      ===================================================================== -->
 {buehne}
 <script>
+{r('probe.js')}
+</script>
+<script>
 {r('audio.js')}
 </script>
 <script>
@@ -98,6 +103,9 @@ html = f'''<!DOCTYPE html>
 </script>
 <script>
 {r('phone.js')}
+</script>
+<script>
+{r('hinter.js')}
 </script>
 <script>
 {r('rahmen.js')}
@@ -108,6 +116,9 @@ Spiel.init();
 </script>
 <script>
 {r('sprung.js')}
+</script>
+<script>
+{r('probe_menue.js')}
 </script>
 <script>
 {r('protokoll.js')}

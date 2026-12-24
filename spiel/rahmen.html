@@ -77,6 +77,9 @@
     <button class="bl" type="button" data-t="Abzeichen"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <!-- Philip 28.11. (⚑19): Mitwirkende erstmal ganz raus (Text muss neu) -->
     <button class="bl" type="button" data-t="Mitwirkende" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
+    <!-- PROBE (24.12.): neue Punkte, nur zu sehen, wenn der Schalter an und der Punkt freigespielt ist -->
+    <button class="bl pr-m" type="button" data-t="Hinter" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
+    <button class="bl pr-m" type="button" data-t="Lynn" style="display:none"><span class="mt"></span><span class="mz"><span class="zeit">00:00</span><span class="hk">✓✓</span></span></button>
     <div id="enden"></div>
    </div>
    <div id="stapel">
@@ -96,6 +99,7 @@
    <div class="liste" id="g-liste"></div>
   </section>
   <section class="schirm2" id="s-bilanz">
+   <div id="echtzeit" style="display:none"><p class="e1"><span></span><b></b></p><p class="e2"></p><p class="e3"></p></div>
    <button class="knopf" type="button" id="k-bweiter">Weiter</button>
   </section>
   <section class="schirm2" id="s-abz">
@@ -114,6 +118,11 @@
    <h2 class="gross" id="c-titel"></h2>
    <div class="ctext" id="c-text"></div>
    <button class="knopf" type="button" id="c-zurueck">Zurück</button>
+  </section>
+  <section class="schirm2" id="s-hinter">
+   <div class="hi-bild"></div>
+   <div class="hi-text"></div>
+   <div class="hi-leiste"><button class="knopf hi-zurueck" type="button">Zurück</button><div class="hi-punkte"></div><div class="hi-pfeile"><button class="knopf hi-rueck" type="button" aria-label="Vorherige Seite">‹</button><button class="knopf hi-vor" type="button" aria-label="Nächste Seite">›</button></div></div>
   </section>
   <section class="schirm2" id="s-beenden">
    <h2 class="gross" id="b-frage"></h2>

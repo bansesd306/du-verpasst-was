@@ -118,6 +118,12 @@ const Ton = (() => {
   // ---------- synthetische Reste ----------
   function synthLampe(g) { const a = ctx.createOscillator(); a.frequency.value = 100; const b = ctx.createOscillator(); b.frequency.value = 50; const gg = ctx.createGain(); gg.gain.value = .01; a.connect(gg); b.connect(gg); gg.connect(g); a.start(); b.start(); return () => { a.stop(); b.stop(); }; }
   function synthRauschen(g) { const n = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = n; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500; const gg = ctx.createGain(); gg.gain.value = .015; s.connect(f); f.connect(gg); gg.connect(g); s.start(); return () => s.stop(); }
+  // PROBE raumklang: links/rechts nach der Lage des Handys im Bild; liegt es weiter weg, etwas leiser und dumpfer
+  function raumOrt(wo) {
+    if (!ctx.createStereoPanner) return sfx;
+    const p = ctx.createStereoPanner(), f = ctx.createBiquadFilter(), g = ctx.createGain(); p.pan.value = wo.x * .85; f.type = 'lowpass'; f.frequency.value = 9000 - wo.fern * 9000; g.gain.value = 1 - wo.fern * .25;
+    f.connect(g); g.connect(p); p.connect(sfx); setTimeout(() => p.disconnect(), 4000); return f;
+  }
   // tiefes Motor-Brummen unter der Vibration (wie in Version 1)
   function brumm(ab, dauer, dumpf, laut, ziel) {
     const t = now() + ab; const v = (dumpf ? .1 : .2) * (laut == null ? 1 : laut);
@@ -363,7 +369,8 @@ const Ton = (() => {
       let d = 0;
       // 24.12.: ein Handy hat nur einen Motor – das neue Vibrieren löst das alte ab (zwei übereinander übersteuerten, Spitze 1,05)
       if (motor) { const alt = motor; alt.gain.setTargetAtTime(0, now(), .015); setTimeout(() => alt.disconnect(), 200); }
-      const m = motor = ctx.createGain(); m.connect(sfx); setTimeout(() => { if (motor === m) { motor = null; m.disconnect(); } }, 2500);
+      const m = motor = ctx.createGain(); m.connect(o.wo ? raumOrt(o.wo) : sfx);   // PROBE raumklang
+      setTimeout(() => { if (motor === m) { motor = null; m.disconnect(); } }, 2500);
       if (ort === 'tisch') { const q = quelle('bzzz_tisch', m, { vol: 1.1 * leise }); quelle('bzzz', m, { vol: .45 * leise, ab: .2 }); d = q ? q.laenge : 0; brumm(.1, .62, false, leise, m); }
       else if (ort === 'bett') { const q = quelle('bzzz', m, { vol: 1.25 * leise, lp: 3400 }); d = q ? q.laenge : 0; brumm(.25, .4, false, leise, m); brumm(.7, .35, false, leise, m); }
       else { const q = quelle('bzzz', m, { vol: (dumpf ? .9 : 1.15) * leise, lp: dumpf ? 380 : undefined }); d = q ? q.laenge : 0; brumm(.25, .4, dumpf, leise, m); brumm(.7, .35, dumpf, leise, m); }

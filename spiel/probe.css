@@ -1,0 +1,96 @@
+/* PROBE (24.12.): Aussehen der Vorschläge und Ideen; gilt nur, solange der Schalter an ist (Klasse p-… am <html>) */
+.p-name #textbox.schwarzmodus #name{left:50%;transform:translateX(-50%);top:-44px}
+.p-zittern #handy.an.zittert .geraet{animation:hzittern .6s linear,handhalten 9s ease-in-out infinite .7s}
+#vorspann .vs-blitz{display:none}.p-blitzhinweis #vorspann .vs-blitz{display:flex}
+.pr-regen,.pr-tv,.pr-geht,.pr-nebel{position:absolute;pointer-events:none}
+.pr-regen canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Fensterscheiben gegenüber: oben ein Flügel, unten zwei */
+.pr-tv i,.pr-geht{clip-path:polygon(14% 1%,96% 1%,96% 32%,14% 32%,14% 42%,4% 42%,4% 98%,42% 98%,42% 42%,54% 42%,54% 98%,97% 98%,97% 42%,14% 42%)}
+.pr-tv{opacity:0;mix-blend-mode:screen;transition:opacity .07s linear;--tv:#6f9be0}
+.pr-tv::before{content:"";position:absolute;inset:-60% -90%;border-radius:50%;background:radial-gradient(closest-side,var(--tv),transparent);opacity:.2}
+.pr-tv span{position:absolute;inset:0;filter:blur(.8px)}
+.pr-tv i{position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.55),transparent 45%),linear-gradient(to top,var(--tv),rgba(20,26,44,.5) 130%)}
+.pr-geht i{position:absolute;left:0;top:16%;width:18px;height:90%;border-radius:9px 9px 3px 3px;background:rgba(40,24,12,.46);transform:translateX(-30px);filter:blur(1.4px)}
+.pr-geht i::before{content:"";position:absolute;left:4px;top:-10px;width:10px;height:13px;border-radius:50%;background:inherit}
+.pr-nebel{overflow:hidden;mix-blend-mode:screen}
+.pr-nebel i{position:absolute;left:calc(var(--lx) - 260px);top:calc(var(--ly) - 60px);width:520px;height:250px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,190,96,.17),rgba(214,190,96,.06) 55%,transparent);animation:prnebel 17s ease-in-out infinite alternate}
+.pr-nebel i:nth-child(2){top:calc(var(--ly) + 40px);animation-duration:23s;animation-delay:-9s;animation-direction:alternate-reverse}
+.pr-nebel i:nth-child(3){left:calc(var(--lx) - 420px);top:calc(var(--ly) - 120px);width:440px;background:radial-gradient(closest-side,rgba(150,176,190,.12),transparent);animation-duration:29s;animation-delay:-14s}
+.pr-nebel b{position:absolute;left:calc(var(--lx) - 150px);top:calc(var(--ly) + 130px);width:190px;height:220px;background:repeating-linear-gradient(176deg,transparent 0 7px,rgba(255,224,130,.13) 9px 11px,transparent 13px 19px);-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);animation:prnass 5.5s linear infinite}
+@keyframes prnebel{0%{transform:translate(-70px,8px) scale(.92);opacity:.35}50%{opacity:1}100%{transform:translate(90px,-14px) scale(1.1);opacity:.5}}
+@keyframes prnass{0%{background-position:0 0;opacity:.5}30%{opacity:.95}55%{opacity:.6}80%{opacity:1}100%{background-position:0 38px;opacity:.5}}
+@media (prefers-reduced-motion:reduce){.pr-nebel i,.pr-nebel b{animation:none}}
+
+/* echte Uhrzeit am Ende (auf dem schwarzen Bilanz-Bildschirm) */
+#z-echtzeit{text-align:center;width:1300px;margin-left:160px}
+#z-echtzeit:not([style*="none"])~.knopf{align-self:flex-start;margin-left:810px;translate:-50% 0}
+#z-echtzeit p{margin:0 0 44px;opacity:0;transition:opacity 1.2s;font:400 48px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#c9d2e6}
+#z-echtzeit p.da{opacity:1}
+#z-echtzeit b{display:block;margin-top:6px;font:800 210px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;font-variation-settings:"opsz" 96,"wdth" 75;color:#fff;font-variant-numeric:tabular-nums}
+#z-echtzeit .e3{color:#fff;font-size:58px;font-weight:600;margin-bottom:0}
+
+/* Menü mit den neuen Punkten: etwas enger, damit alles passt */
+#zimmer.pr-voll #z-menue{top:300px;gap:6px}
+#zimmer.menue-an #z-menue .pr-m{transition-delay:1.8s,1.8s,0s,0s,0s}
+
+/* Hinter der Geschichte */
+#zimmer #z-s-hinter{left:0;width:1920px;padding:0;transform:none;background:#0a0d18;display:block;z-index:8}
+#z-s-hinter .hi-bild{position:absolute;left:0;top:0;width:860px;height:1080px;background-size:cover;background-position:50% 40%;transition:filter .8s;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+#z-s-hinter.hi-zu .hi-bild{filter:brightness(.13) saturate(.3)}
+#z-s-hinter.hi-voll .hi-bild{display:none}
+#z-s-hinter .hi-text{position:absolute;left:900px;top:0;width:880px;height:900px;display:flex;flex-direction:column;justify-content:center;color:#e9edf8;font:400 41px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+#z-s-hinter .hi-text.hi-neu{animation:hineu .5s ease-out}
+@keyframes hineu{from{opacity:0;transform:translateY(14px)}}
+#z-s-hinter.hi-voll .hi-text{left:150px;width:1620px}
+#z-s-hinter .hi-klein{font-weight:600;font-size:31px;letter-spacing:.06em;color:#ffb469;margin-bottom:22px}
+#z-s-hinter h2{margin:0 0 30px;font:700 66px/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:85%;color:#fff;text-wrap:balance}
+#z-s-hinter p{margin:0 0 26px}
+#z-s-hinter b{color:#fff}
+#z-s-hinter .hi-quelle,#z-s-hinter .hi-leise{font-size:32px;color:#93a0bd}
+#z-s-hinter .hi-doch{font-size:38px}
+#z-s-hinter .hi-frage{display:flex;align-items:center;justify-content:space-between;gap:50px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+#z-s-hinter .hi-frage span{flex:1;font-size:41px;line-height:1.25}
+#z-s-hinter .hi-frage div{display:flex;gap:12px;flex:none}
+#z-s-hinter .hi-frage button{font:500 34px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#dfe6f6;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:24px 24px 21px;cursor:pointer}
+#z-s-hinter .hi-frage button:hover{border-color:rgba(127,176,255,.6)}
+#z-s-hinter .hi-frage button.an{background:#ffb469;border-color:#ffb469;color:#1b1006}
+#z-s-hinter .hi-frage button:focus-visible{outline:4px solid rgba(127,176,255,.7);outline-offset:2px}
+#z-s-hinter .hi-quellen{columns:2;column-gap:60px;font-size:24px;line-height:1.32;color:#c3cce0;overflow-wrap:anywhere}
+#z-s-hinter .hi-quellen p{margin:0 0 15px;break-inside:avoid}
+#z-s-hinter .hi-leiste{position:absolute;left:150px;right:150px;bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+#z-s-hinter .hi-leiste .knopf{font-size:38px;align-self:center}
+#z-s-hinter .hi-pfeile{display:flex;gap:16px}
+#z-s-hinter .hi-pfeile .knopf{font-size:56px;line-height:.8;padding:16px 38px 22px}
+#z-s-hinter .hi-pfeile .knopf:disabled{opacity:.25;cursor:default}
+#z-s-hinter .hi-punkte{display:flex;gap:14px}
+#z-s-hinter .hi-punkte i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2)}
+#z-s-hinter .hi-punkte i.an{background:#ffb469}
+
+/* Lynns Handy: anderer Hintergrund auf Sperrbildschirm und Startseite */
+#handy.von-lynn .wall,#handy.von-lynn .hm-wall{background:linear-gradient(170deg,#1b2a3f,#33465f 45%,#c98a6b 130%)}
+
+@media (prefers-reduced-motion:reduce){#z-s-hinter .hi-text.hi-neu{animation:none}}
+
+/* Probe-Menü (nur Testversion) */
+#probeknopf{position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 144px);right:max(8px,env(safe-area-inset-right));z-index:98;height:36px;padding:0 12px;border:none;border-radius:18px;background:#ffb469;color:#1b1006;font:700 14px/36px system-ui,sans-serif;opacity:.55;cursor:pointer;touch-action:manipulation}
+#probeknopf:hover,#probeknopf:focus-visible{opacity:1}
+@media (orientation:portrait){#probeknopf{display:none}}
+#probemenue{position:fixed;top:0;right:0;bottom:0;width:min(620px,96vw);z-index:100;display:none;overflow-y:auto;overscroll-behavior:contain;padding:0 16px max(20px,env(safe-area-inset-bottom));background:#0b101c;color:#e9edf7;font:400 15px/1.4 system-ui,sans-serif;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+#probemenue.an{display:block}
+.pm-kopf{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:12px 0;background:#0b101c;z-index:1;border-bottom:1px solid #253049}
+.pm-kopf b{flex:1;font-size:19px}
+#probemenue button{font:600 14px/1 system-ui,sans-serif;color:#e9edf7;background:#1a2336;border:1px solid #33405e;border-radius:18px;padding:11px 15px;min-height:40px;cursor:pointer;touch-action:manipulation}
+#probemenue button:hover{border-color:#7fb0ff}
+#probemenue :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.pm-info{margin:12px 0 4px;color:#a9b5cf}
+#probemenue h3{margin:20px 0 2px;font:700 15px/1.3 system-ui,sans-serif;color:#ffb469}
+.pm-z{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #1d273b}
+.pm-s{flex:1;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.pm-s input{position:absolute;opacity:0;width:44px;height:26px;margin:0}
+.pm-s i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#33405e;transition:background .15s}
+.pm-s i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.pm-s input:checked+i{background:#ff9a3c}.pm-s input:checked+i::after{transform:translateX(18px)}
+.pm-s input:focus-visible+i{outline:3px solid #7fb0ff;outline-offset:2px}
+.pm-s b{display:block;font-size:16px}
+.pm-s small{display:block;margin-top:2px;font-size:14px;color:#a9b5cf}
+@media (max-height:520px){#z-s-hinter .hi-quellen{columns:1;font-size:34px;height:760px;overflow-y:auto;overscroll-behavior:contain}}
