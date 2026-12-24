@@ -190,6 +190,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 .handyoffen #uhr{opacity:.35}
 #toast{position:absolute;z-index:40;left:50%;top:130px;transform:translate(-50%,-30px);padding:22px 40px;border-radius:40px;background:rgba(20,20,24,.95);color:#fff;font:500 32px system-ui;opacity:0;transition:all .4s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;gap:18px;align-items:center;white-space:nowrap}
 #toast.an{opacity:1;transform:translate(-50%,0)}
+#toast.vorn{z-index:9500;top:44px;left:auto;right:150px;transform:none;text-align:center;line-height:1.35}   /* neben dem Vollbild-Knopf, verdeckt den Titel nicht */
 #toast .ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#ffcf4a,#ff7a2f);display:flex;align-items:center;justify-content:center;font-size:32px}
 
 /* ---------- Kapitelkarte ---------- */

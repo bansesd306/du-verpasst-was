@@ -36,7 +36,7 @@ const Breit = (() => {
     an, get rx() { return rx; }, get ry() { return ry; }, rechne,
     passe(b, w, h, s) {
       const ja = an(); rx = ja ? Math.max(0, w / s - 1920) / 2 : 0; ry = ja ? Math.max(0, h / s - 1080) / 2 : 0; if (rx < 3) rx = 0; if (ry < 3) ry = 0;
-      if (ja && !meta) { meta = true; const m = document.querySelector('meta[name=viewport]'); if (m) m.content += ',viewport-fit=cover'; }
+      if (ja && !meta) { meta = true; const m = document.querySelector('meta[name=viewport]'); if (m) m.content += ',viewport-fit=cover'; const l = document.createElement('link'); l.rel = 'apple-touch-icon'; l.href = 'app/icon-192.png'; document.head.appendChild(l); }   // iPhone: ganz ohne Leisten geht nur vom Home-Bildschirm, dort mit diesem Symbol
       b.classList.toggle('breit', !!(rx || ry)); b.style.setProperty('--rx', rx.toFixed(1) + 'px'); b.style.setProperty('--ry', ry.toFixed(1) + 'px');
       const p = document.getElementById('partikel'); if (p) { const pw = Math.round(960 * (1920 + 2 * rx) / 1920), ph = Math.round(540 * (1080 + 2 * ry) / 1080); if (p.width !== pw) p.width = pw; if (p.height !== ph) p.height = ph; }
       document.querySelectorAll('[data-breit]').forEach(el => api.lege(el, el.dataset.breit, true));

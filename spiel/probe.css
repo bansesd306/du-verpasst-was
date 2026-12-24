@@ -685,7 +685,7 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @media (prefers-reduced-motion:reduce){#zimmer .zi-wand .neu :is(i,figcaption){transition:none}}
 
 /* PROBE hinlegen: das echte Handy mit dem Display nach unten auf den Tisch */
-#hinlegen{position:absolute;z-index:60;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));display:flex;align-items:center;justify-content:center;background:rgba(3,5,11,.93);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#hinlegen{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:absolute;z-index:60;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));display:flex;align-items:center;justify-content:center;background:rgba(3,5,11,.93);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 #hinlegen.an{opacity:1;visibility:visible;transition:opacity .9s}
 #hinlegen.liegt{background:#000}
 #hinlegen .hl-seite{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;font:600 62px/1.25 "Bricolage Grotesque",system-ui,sans-serif}

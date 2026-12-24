@@ -1233,7 +1233,7 @@ const Spiel = (() => {
       t.classList.add('an'); Ton.spiele('abzeichen'); await warte(2.2); t.classList.remove('an'); await warte(.4);
     }
   }
-  function toast(txt) { const t = $('#toast'); t.innerHTML = txt; t.classList.add('an'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('an'), 2000); }
+  function toast(txt, ms = 2000, vorn) { const t = $('#toast'); t.innerHTML = txt; t.classList.toggle('vorn', !!vorn); t.classList.add('an'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('an'), ms); }
 
   // ---------------- Befehle ----------------
   async function befehl(ins) {
@@ -1786,7 +1786,7 @@ const Spiel = (() => {
   ['pointerdown', 'pointerup', 'touchend', 'mousedown'].forEach(t => vbKnopf.addEventListener(t, e => e.stopPropagation()));
   vbKnopf.addEventListener('click', e => {
     e.stopPropagation(); e.preventDefault();
-    if (IPHONE && !fsGeht()) { toast('iPhone: Safari erlaubt kein Vollbild.<br>Quer halten, dann ist die Leiste fast weg.'); return; }
+    if (IPHONE && !fsGeht()) { toast(Probe.an('breit') ? 'iPhone: Tipp auf „Teilen“, dann „Zum Home-Bildschirm“.<br>Von dort startet das Spiel ganz ohne Leisten.' : 'iPhone: Safari erlaubt kein Vollbild.<br>Quer halten, dann ist die Leiste fast weg.', Probe.an('breit') ? 5500 : 3500, true); return; }   // PROBE breit; vorn: lag im Menü unsichtbar hinter dem Bild
     if (fsEl()) { vollbildAbgewaehlt = true; vollbildAus(); } else { vollbildAbgewaehlt = false; vollbildAn(); }
   });
   // 24.12.: Bildschirm wach halten. Handys dunkeln nach 15–30 s ohne Berührung ab; Szenen, die von selbst laufen (Filme, Prüfung, Stille nach der Party),
