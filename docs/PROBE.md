@@ -51,7 +51,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 - Vor dem Übernehmen von `offline`: Notausgang steht oben in `sw_vorlage.js`.
 
 ## Philip hat abgehakt: so kommt es ins Spiel
-Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
+Entscheidungen fallen im Probe-Menü (Test-Link) mit „Nehmen“/„Weglassen“ oder im Bericht. „Alle empfohlenen nehmen“ gilt für Zeilen mit `rat: 1` in probe.js. Lesen: `db_list`, Sammlung `entscheidung` (Dokument je Kürzel: `wahl` = `ja`, `nein` oder leer; `entscheidung/notiz` = freier Text).
 `PROBE_FEST=regen,name,linkbild ABGABE=1 NOTIZEN=aus python3 build.py` baut eine Fassung, in der genau diese Vorschläge fest an sind. Knopf, Adresse und Speicher zählen dann nicht mehr. `linkbild` ist die Vorschau beim Teilen.
 Ohne `PROBE_FEST` ist in der öffentlichen Fassung (`ABGABE=1`) alles aus: Unentschiedenes kommt nie aus Versehen mit.
 Geprüft wird danach wie immer mit `t_rueckfall.py`, dazu `t_netz.py PORT` (Downloadgröße, nichts doppelt).

@@ -8,11 +8,11 @@
   const knopf = document.createElement('button'), panel = document.createElement('div');
   knopf.id = 'probeknopf'; knopf.type = 'button'; knopf.textContent = 'Probe'; knopf.title = 'Vorschläge und Ideen an- und ausschalten';
   panel.id = 'probemenue'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Probe');
-  const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
+  const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><p class="pm-stand" role="status"></p>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
@@ -30,11 +30,12 @@
   // ---------------- Entscheidungen ----------------
   const MERK = 'duverpasstwas_entscheidung', stand = panel.querySelector('.pm-stand'), notiz = panel.querySelector('.pm-notiz');
   let e = {}, db = null, laeuft = false; try { e = JSON.parse(localStorage.getItem(MERK)) || {}; } catch (x) { }   // e[kürzel] = { w: 'ja' | 'nein' | '', wann, da: schon in der Datenbank }
+  const jaKnopf = panel.querySelector('.pm-ja'); let eben = null;   // eben = gerade gemeinsam genommene Kürzel, solange „Rückgängig“ möglich ist
   const merke = () => { try { localStorage.setItem(MERK, JSON.stringify(e)); } catch (x) { } };
   function zeige(hinweis) {
     panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
     if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
-    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
+    const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : '');
   }
   async function schicke() {   // alles, was noch nicht in der Datenbank steht, nacheinander
     if (laeuft) return; laeuft = true; let ok = true;
@@ -46,7 +47,7 @@
     laeuft = false; const offen = Object.values(e).some(x => !x.da);
     if (ok && offen) return schicke(); zeige(offen ? 'Auf diesem Gerät gemerkt.' : Object.keys(e).length ? 'Gespeichert.' : '');
   }
-  function entscheide(k, w) { e[k] = { w, wann: Date.now() }; merke(); zeige('Wird gespeichert …'); schicke(); }
+  function entscheide(k, w) { if (k !== 'notiz') eben = null; e[k] = { w, wann: Date.now() }; merke(); zeige('Wird gespeichert …'); schicke(); }
   async function hole() {   // Entscheidungen von einem anderen Gerät: das Neuere gilt
     try { if (!db && window.claude && claude.use) db = await claude.use('db'); if (!db) return; const s = await db.collection('entscheidung').get();
       s.docs.forEach(d => { const x = d.data(); if (x && x.k && x.wann > ((e[x.k] || {}).wann || 0)) e[x.k] = { w: x.wahl, wann: x.wann, da: true }; }); merke(); } catch (x) { db = null; }
@@ -54,6 +55,10 @@
   }
   let geholt = false; knopf.addEventListener('click', () => { if (!geholt) { geholt = true; hole(); } else if (Object.values(e).some(x => !x.da)) schicke(); }); zeige('');
   panel.addEventListener('click', ev => { const b = ev.target.closest('.pm-e button'); if (!b) return; const k = b.closest('.pm-z').dataset.k; entscheide(k, (e[k] || {}).w === b.dataset.w ? '' : b.dataset.w); });
+  jaKnopf.addEventListener('click', () => {   // nimmt nur, wozu noch nichts entschieden ist
+    const wann = Date.now(), alle = eben || Probe.LISTE.filter(x => x.rat && !(e[x.k] || {}).w).map(x => x.k), w = eben ? '' : 'ja'; eben = eben ? null : alle;
+    alle.forEach(k => { e[k] = { w, wann }; }); merke(); zeige('Wird gespeichert …'); schicke();
+  });
   let tippt = 0; notiz.addEventListener('input', () => { clearTimeout(tippt); tippt = setTimeout(() => entscheide('notiz', notiz.value.trim()), 900); });
   notiz.addEventListener('blur', () => { if (notiz.value.trim() !== ((e.notiz || {}).w || '')) { clearTimeout(tippt); entscheide('notiz', notiz.value.trim()); } });
   panel.addEventListener('keydown', ev => { if (ev.key !== 'Escape') ev.stopPropagation(); });   // Leertaste in der Notiz soll das Spiel nicht weiterschalten
