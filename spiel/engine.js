@@ -372,6 +372,7 @@ const Spiel = (() => {
     zeigeTextbox(true); textEl.textContent = '';
     verlauf.push({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll); if (verlauf.length > 60) verlauf.shift();
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
+    Atem.redet(ins.sprecher || null);   // PROBE atem
     tippt = true; ueberspringen = Lesen.sofort(); if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';   // PROBE lesen: Text sofort
     const vtIdx = ins.vertipp ? voll.indexOf(ins.vertipp) : -1; let vtFertig = false, zeichenNr = 0;
     const vSp = aktBild && typeof VARIANTEN !== 'undefined' && VARIANTEN[aktBild.code] && VARIANTEN[aktBild.code].spricht;
@@ -406,7 +407,7 @@ const Spiel = (() => {
         vz += d / 1000; d *= Lesen.faktor(); if (schnell) d = 2; await new Promise(r => setTimeout(r, d)); await pause(); pruef(g); }
     }
     const endText = vtIdx >= 0 ? voll.slice(0, vtIdx) + voll.slice(vtIdx + ins.vertipp.length) : voll;
-    if (spiel) spiel.alles(); else textEl.textContent = endText; tippt = false;
+    if (spiel) spiel.alles(); else textEl.textContent = endText; tippt = false; Atem.redet(null);
     if (vtIdx >= 0) { const r = rueck[rueck.length - 1]; if (r) r.voll = endText; verlauf[verlauf.length - 1].t = endText; }
     if (klappe) { clearInterval(klappe); setTimeout(() => spEl.classList.remove('klapp'), 600); }
     if (spEl) setTimeout(() => { spEl.classList.add('kurz'); spEl.classList.remove('spricht'); setTimeout(() => spEl.classList.remove('kurz'), 300); }, 220);
@@ -1107,6 +1108,7 @@ const Spiel = (() => {
     if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v; t.x -= t.v * .18; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
     if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03; t.y += t.v * 7 + .6; t.x += Math.sin(t.w) * .8; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
     if (pModus === 'staub') pTeile.forEach(t => { t.w += .006; t.x += Math.sin(t.w) * .15; t.y -= t.v; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
+    if (pModus === 'atem' && Atem.an()) { Atem.schritt(pctx, partikel, aktBild, (aktBild && aktBild.el) || welt.lastElementChild); requestAnimationFrame(pSchritt); return; }   // PROBE atem
     if (pModus === 'atem' && Math.random() < .004 && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
     if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35; t.r += .5; t.a -= .0012; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
     requestAnimationFrame(pSchritt);
@@ -1372,6 +1374,7 @@ const Spiel = (() => {
       case 'online': Handy.online(t[1] === 'aus' ? null : t[1]); break;   // PROBE lynnhandy: wessen Handy das ist
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
+      case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
       case 'zoegern': zeigeTextbox(false); await Handy.zoegern(t[1]); break;
       case 'umfrage': { zeigeTextbox(false); const [f, ...o] = t.slice(1).join(' ').split('|').map(x => x.trim()); await Handy.umfrage(f, o); break; }
@@ -1639,7 +1642,7 @@ const Spiel = (() => {
   async function endeSpiel() {
     const p = V.punkte || 0; const ende = V.typ === 'gluecklich' ? 'Montagabend' : p <= V.LEISER_BIS ? 'Leiser' : 'Blaues Licht';   // V8.9 (Storycheck 2B, E1): ein Name pro Schluss – Pizza / Jonas schreibt / Lynn
     kapitelZeiten.push({ n: 'Ende', t: performance.now() });
-    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs
+    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; S.warDa = !!V.ankunft; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs; lenahandy: war er auf der Party?
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an');
@@ -1795,7 +1798,7 @@ const Spiel = (() => {
         await vollbildAn();
       },
       spielen() { Ton.init(); Glas.neu(); neustart(); },
-      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, lynnHandy() { Ton.init(); neustart('EPILOG_LYNN', null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
+      minuten: () => gespielt() / 60000, woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });

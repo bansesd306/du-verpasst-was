@@ -5241,7 +5241,8 @@ Ich: „…“
 … !2
 @leer
 @handy chat Stift
-@warte 2.4
+@handy rein
+@warte 1.8
 @handy online Stift
 @warte 1.6
 ~ Er ist online.
@@ -5321,11 +5322,268 @@ Lynn: „Und?“ !2.5
 @zum_menue
 
 # =====================================================================
+#   PROBE (24.12.) – „Lenas Handy“ und „Mias Handy“: derselbe Freitag auf zwei anderen Handys.
+#   DIE TEXTE SIND EIN ENTWURF, nichts davon ist mit Philip abgesprochen. Schalter „lenahandy“ und „miahandy“ in probe.js.
+#   Start über die Seite mit den Handys im Menü (handys.js). warDa setzt rahmen.js: ob man im letzten Durchgang auf der Party war.
+#   Was feststeht und hier nur von der anderen Seite gezeigt wird:
+#   Lena: „Ich hatte echt Angst, dass keiner kommt.“ · Chat vom Dienstag („mal schauen 😅“ – „okiii 🥺❤️“) · Selfie um 21:58 (B07) ·
+#   beim Lied filmen drei Handys · in die Gruppe schreibt sie nur 🎂🎂🎂 · Tims Bier auf ihrem Teppich · danach fegt sie Konfetti
+#   Mia: „Falls eine scheiße ist.“ „Meistens sind’s dann alle.“ · „Und die drei ghostest du dann alle?“ · der leere Blick aufs Handy, „Alles okay?“ „Klar.“ ·
+#   „Ich geh halt immer zuerst.“ · „Party Nummer vieeer.“ (bei Tim)
+# =====================================================================
+== EPILOG_LENA
+@stille
+@handy besitzer Lena
+@gruppe Lenas Geburtstag 🎂 | Jonas, Tim, Mia, Lynn, Ben, Sophie, Max, Leo, Jurist
+@setze handyweit = 1
+@uhr 19:48
+@verlauf Jurist | Dienstag | 16:20 | Ich: heyy 🥰 hab gehört montag ist dein großer tag??
+@verlauf Jurist | Dienstag | 16:20 | Ich: du schaffst das 🍀💪
+@verlauf Jurist | Dienstag | 17:02 | Jurist: danke 🙈
+@verlauf Jurist | Dienstag | 17:03 | Ich: und freitag feierst du trotzdem ein bisschen mit, ja? 🎂🫶
+@verlauf Jurist | Dienstag | 17:40 | Jurist: mal schauen 😅
+@verlauf Jurist | Dienstag | 17:41 | Ich: okiii 🥺❤️
+@verlauf Mama | Gestern | 20:14 | Mama: Wie viele kommen denn? 🥰
+@verlauf Mama | Gestern | 20:15 | Ich: viele 🙈
+@schwarz
+@warte 1.2
+@karte Freitag. 19:48.
+@schwarz
+@warte 1.5
+~ Um acht geht’s los.
+… !1.2
+~ Die Torte steht. Ich auch.
+… !1.5
+@leer
+@ton bzzz
+@warte .8
+@handy gruppe
+@nachricht! Mia: wird bisschen später 😭 aber ICH KOMME
+@warte .9
+@nachricht Ben: same
+@warte .8
+@nachricht Max: same 🙏
+@warte 1.8
+~ Alle schreiben, dass sie später kommen.
+… !1.2
+~ Keiner schreibt, wann.
+… !1.5
+@leer
+@handy chat Jurist
+@handy rein
+@warte 2.4
+~ Acht haben zugesagt. Einer schaut mal.
+… !2
+@leer
+@handy chat Mama
+@nachricht! Mama: Sind schon alle da? 🥰
+@warte 1.4
+@entwurf noch keiner
+@warte .9
+@tippe kommen gleich 🎉
+@warte 1.8
+@handy zu
+@schwarz
+@warte 1.4
+~ Ich hab zweimal getestet, ob die Klingel geht.
+… !2
+@leer
+@warte 2
+@ton tuerklingel
+@warte 2.2
+
+@uhr 21:58
+@karte Freitag. 21:58.
+@musik party dumpf
+@schwarz
+@warte 1.4
+~ Versuch zwölf.
+… !1.2
+~ Auf dem hier hab ich Spaß.
+… !1
+@leer
+@handy post B07
+@warte 1.4
+@aufrufe 3
+@warte .9
+@aufrufe 9
+@warte .9
+@aufrufe 17
+@warte 1.2
+~ Siebzehn Leute schauen zu, wie ich Spaß hab.
+… !1.5
+~ Achtzehn.
+… !1
+~ Ich schau ja auch.
+… !2
+@leer
+@handy zu
+@schwarz
+@warte 1.2
+
+@uhr 22:51
+@karte Freitag. 22:51.
+@schwarz
+@warte 1.4
+~ Alle haben für mich gesungen.
+… !1.5
+~ Gesehen hab ich nur Handys.
+… !1.8
+@leer
+@handy gruppe
+@warte 1.2
+@nachricht Jonas: 🎥 Video
+@warte .7
+@nachricht Mia: 🎥 Video
+@warte .7
+@nachricht Tim: 🎥 Video
+@warte 1.8
+~ Drei Videos.
+… !1.2
+~ Auf jedem heul ich in eine andere Richtung.
+… !1.5
+@leer
+@tippe 🎂🎂🎂
+@warte 1.8
+@handy zu
+@musik aus langsam
+@schwarz
+@warte 2
+
+@verlauf Mama | Heute | 23:12 | Mama: Und? Ist es schön, mein Schatz? 🥰
+@uhr Sa 02:38
+@karte Samstag. 02:38.
+@raum nacht
+@schwarz
+@warte 1.4
+~ Das Konfetti geht raus. Das Bier nicht.
+… !1.8
+@wenn warDa
+  ~ Acht hatten zugesagt.
+  … !1.5
+  ~ Gekommen sind neun.
+@sonst
+  ~ Acht waren da.
+  … !1.5
+  ~ Einer wollte mal schauen.
+@ende
+… !2.2
+@leer
+@handy chat Mama
+@handy rein
+@warte 2.4
+@tippe war so schön 🥹
+@warte 1.8
+@handy story lena.xo B07 4 Std. | 214
+@warte 2.8
+~ Sieht auf jeden Fall so aus.
+… !3
+@leer
+@handy zu
+@raum aus
+@schwarz
+@warte 2
+@zum_menue
+
+== EPILOG_MIA
+@stille
+@handy besitzer Mia
+@gruppe Lenas Geburtstag 🎂 | Jonas, Lena, Tim, Lynn, Ben, Sophie, Max, Leo, Jurist
+@setze handyweit = 1
+@uhr 21:52
+@verlauf Jule | Heute | 18:55 | Jule: komm hoch, tür ist offen 🥳
+@verlauf Jule | Heute | 19:48 | Ich: muss kurz weg, komm gleich wieder!! 🏃‍♀️
+@verlauf Hannah | Heute | 20:04 | Hannah: da bist du ja endlich 😍
+@verlauf Hannah | Heute | 20:57 | Ich: nur kurz luft holen, bin gleich zurück 😘
+@schwarz
+@warte 1.2
+@karte Freitag. 21:52.
+@musik party dumpf
+@schwarz
+@warte 1.5
+~ Dritte Party.
+… !1.2
+~ Der Jura-Typ fragt, ob ich Leute ghoste.
+… !1.8
+~ Ich schau kurz nach.
+… !1
+@leer
+@handy chat Jule
+@handy rein
+@haken blau
+@warte 2.2
+~ Gelesen.
+… !1.2
+~ Vor zwei Stunden.
+… !1.5
+@leer
+@handy chat Hannah
+@handy rein
+@haken blau
+@warte 2.2
+~ Auch gelesen.
+… !2
+~ Keine fragt, wo ich bleib.
+… !2.5
+@leer
+Jura-Typ: „Alles okay?“ !1.5
+@leer
+@handy zu
+@warte .9
+Mia: „Klar.“ !1.5
+@leer
+@musik aus langsam
+@schwarz
+@warte 2
+
+@uhr Sa 00:58
+@karte Samstag. 00:58.
+@musik party dumpf
+@schwarz
+@warte 1.4
+~ Vierte Party.
+… !1.2
+~ Tims Sofa. Vier Leute, fünf Handys.
+… !1.8
+@leer
+@ton bzzz
+@warte 1
+@handy chat Lena
+@nachricht! Lena: bist du gut weitergekommen? 🫶
+@warte 1.2
+@nachricht Lena: hab dich gar nicht tschüss sagen hören
+@warte 2.6
+~ Eine hat’s gemerkt.
+… !2.2
+@leer
+@entwurf bin nur kurz weg
+@warte 1
+@tippe jaa 😘
+@warte 1
+@tippe sorry. nächstes mal sag ich tschüss
+@warte 1.4
+@schreibt Lena 1.8
+@nachricht Lena: nächstes mal bleibst du 🎂
+@warte 2.6
+@handy zu
+@schwarz
+@warte 1.2
+~ Party Nummer fünf wär gleich um die Ecke.
+… !2.5
+~ Ich geh heut mal als Letzte.
+… !2.2
+@leer
+@musik aus langsam
+@schwarz
+@warte 2.2
+@zum_menue
+
+# =====================================================================
 #   PROBE: Inhaltsvorschläge vom 24.12. (Entwürfe von Claude, jeder mit eigenem Schalter)
 # =====================================================================
 == KEINER
 @nachricht Mia: es gab TORTE??
-@nachricht Lena: hat das lied jemand gefilmt? hab nur geheult
+@nachricht Lena: wie war eigentlich das lied? ich hab nur geheult 😭
 @warte .8
 @nachricht Ben: war da kurz draußen
 @nachricht Tim: was war nach 1
@@ -5520,6 +5778,25 @@ Lynn: „Geht schon mal.“
 Lynn: „Feigling.“
 @bild N19n
 Lynn: „Du kommst doch noch mit zu Tim, oder?“
+@leer
+@zum_menue
+
+== PROBE_ATEM
+@stille
+@loop wind an
+@bild N14
+@warte 2.5
+Lynn: „Und dann stehst du hier. Auf einem Balkon.“
+Ich: „Sieht so aus.“
+@bild N14d gesicht
+Lynn: „Bereust du’s?“
+… !3
+@leer
+@bild N34L
+@warte 2.5
+Lynn: „Pass auf. Gleich isser wieder weg.“
+… !3
+@loop wind aus
 @leer
 @zum_menue
 

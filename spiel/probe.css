@@ -71,6 +71,48 @@
 
 /* Lynns Handy: anderer Hintergrund auf Sperrbildschirm und Startseite */
 #handy.von-lynn .wall,#handy.von-lynn .hm-wall{background:linear-gradient(170deg,#1b2a3f,#33465f 45%,#c98a6b 130%)}
+#handy.von-lena .wall,#handy.von-lena .hm-wall{background:linear-gradient(165deg,#4a1f3f,#a8517b 48%,#ffc08a 125%)}
+#handy.von-mia .wall,#handy.von-mia .hm-wall{background:linear-gradient(200deg,#1d1440,#5b2f9c 50%,#ff5fa8 120%)}
+
+/* Andere Handys: drei Handys auf dem Tisch */
+#zimmer #z-s-handys{left:0;width:1920px;padding:0;transform:none;display:block;z-index:8;background:#0a0c14;overflow:hidden}
+#buehne.breit #zimmer #z-s-handys{left:calc(-1*var(--rx));top:calc(-1*var(--ry));width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
+#z-s-handys .hy-tisch{position:absolute;inset:0;background:repeating-linear-gradient(91.2deg,rgba(255,255,255,.012) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 29px),radial-gradient(1100px 620px at 50% 42%,#3a2c26,#1d1617 62%,#0d0b10)}
+#z-s-handys .hy-reihe{position:absolute;left:0;right:0;top:calc(64px + var(--ry,0px));display:flex;justify-content:center;gap:170px;transition:opacity .5s}
+#z-s-handys .hy-h{position:relative;width:340px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#fff;animation:hylegt .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*.16s + .15s)}
+#z-s-handys .hy-geraet{position:relative;display:block;width:340px;height:690px;padding:13px;box-sizing:border-box;border-radius:58px;background:var(--huelle);box-shadow:0 0 0 2px rgba(255,255,255,.08) inset,0 34px 46px rgba(0,0,0,.6),0 6px 10px rgba(0,0,0,.5);transform:rotate(var(--dreh));transition:transform .9s cubic-bezier(.45,0,.2,1)}
+#z-s-handys .hy-lena{--huelle:#d98aa9;--dreh:-5deg;--glas:linear-gradient(165deg,#4a1f3f,#a8517b 48%,#ffc08a 125%);--licht:255,176,150}
+#z-s-handys .hy-mia{--huelle:#7a4fc4;--dreh:2.5deg;--glas:linear-gradient(200deg,#1d1440,#5b2f9c 50%,#ff5fa8 120%);--licht:196,130,255;top:26px}
+#z-s-handys .hy-lynn{--huelle:#2c3a52;--dreh:6deg;--glas:linear-gradient(170deg,#1b2a3f,#33465f 45%,#c98a6b 130%);--licht:140,180,235}
+#z-s-handys .hy-schirm{position:relative;display:block;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#05060a}
+#z-s-handys .hy-schirm::before{content:"";position:absolute;inset:0;background:var(--glas);opacity:0;transition:opacity .45s}
+#z-s-handys .hy-schirm::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.07) 0 26%,transparent 26.4%)}
+#z-s-handys .hy-schirm>*{opacity:0;transition:opacity .45s,transform .45s}
+#z-s-handys .hy-uhr{position:absolute;left:0;right:0;top:92px;text-align:center;font:300 84px/1 system-ui;letter-spacing:-2px}
+#z-s-handys .hy-tag{position:absolute;left:0;right:0;top:186px;text-align:center;font:400 25px/1.2 system-ui;color:rgba(255,255,255,.85)}
+#z-s-handys .hy-karte{position:absolute;left:16px;right:16px;top:280px;padding:18px 20px 20px;border-radius:26px;background:rgba(18,20,28,.62);text-align:left;transform:translateY(16px)}
+#z-s-handys .hy-karte b{display:block;font:600 24px/1.25 system-ui}#z-s-handys .hy-karte span{display:block;margin-top:4px;font:400 24px/1.3 system-ui;color:#e3e8f2}
+#z-s-handys .hy-schein{position:absolute;left:-170px;right:-170px;top:-90px;bottom:-60px;background:radial-gradient(closest-side,rgba(var(--licht),.38),rgba(var(--licht),.12) 55%,transparent);opacity:0;transition:opacity .6s}
+#z-s-handys .hy-h.hell .hy-schirm::before{opacity:1}
+#z-s-handys .hy-h.hell .hy-schirm>*{opacity:1;transform:none}#z-s-handys .hy-h.hell .hy-schein{opacity:1}
+#z-s-handys .hy-name{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;font:700 40px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#f3efe9;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#z-s-handys .hy-name svg{width:38px;height:24px;fill:none;stroke:#53bdeb;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#z-s-handys .hy-h:not(.frei) .hy-name{color:#9b949a}
+#z-s-handys .hy-h:focus{outline:none}#z-s-handys .hy-h:focus-visible .hy-geraet{outline:5px solid #7fb0ff;outline-offset:7px}
+#z-s-handys .hy-h.brummt .hy-geraet{animation:hybrumm .11s linear 9}
+#z-s-handys .hy-h.nein .hy-geraet{animation:hynein .34s ease}
+#z-s-handys .hy-h.nimmt{z-index:3}#z-s-handys .hy-h.nimmt .hy-geraet{transform:translate(var(--zx),var(--zy)) rotate(0) scale(1.5)}
+#z-s-handys.geht .hy-h:not(.nimmt),#z-s-handys.geht .hy-unten,#z-s-handys.geht .hy-name{opacity:0;transition:opacity .4s}
+#z-s-handys.geht::after{content:"";position:absolute;inset:0;z-index:4;background:#000;animation:hyschwarz .55s ease .6s both}
+#z-s-handys .hy-unten{position:absolute;left:calc(60px + var(--rx,0px));right:calc(90px + var(--rx,0px));bottom:calc(28px + var(--ry,0px));display:flex;align-items:center;gap:50px;z-index:2}
+#z-s-handys .knopf{font-size:38px;flex:none;align-self:center}
+#z-s-handys .hy-sag{font:400 38px/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#e6e0da;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+@keyframes hylegt{from{opacity:0;transform:translateY(-70px) scale(1.07)}}
+@keyframes hybrumm{0%,100%{transform:rotate(var(--dreh))}25%{transform:translate(-3px,1px) rotate(calc(var(--dreh) - .5deg))}75%{transform:translate(3px,-1px) rotate(calc(var(--dreh) + .5deg))}}
+@keyframes hynein{0%,100%{transform:rotate(var(--dreh))}30%{transform:translateX(-9px) rotate(var(--dreh))}70%{transform:translateX(9px) rotate(var(--dreh))}}
+@keyframes hyschwarz{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#z-s-handys .hy-h,#z-s-handys .hy-h.brummt .hy-geraet,#z-s-handys .hy-h.nein .hy-geraet{animation:none}#z-s-handys .hy-geraet{transition:none}}
+
 
 @media (prefers-reduced-motion:reduce){#z-s-hinter .hi-text.hi-neu{animation:none}}
 

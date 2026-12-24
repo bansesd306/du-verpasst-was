@@ -11,6 +11,12 @@ const KONTAKTE = {
   Mama: { farbe: '#c0a062', name: 'Mama' },
   Paul: { farbe: '#7cb342', name: 'Paul', info: 'Lerngruppe Schuldrecht' },
 };
+// PROBE lynnhandy, lenahandy, miahandy: wie die Leute auf den anderen Handys heißen (die Hauptfigur hat im Spiel keinen Namen)
+const BESITZER = {
+  Lynn: { klasse: 'von-lynn', namen: { Stift: { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }, Lena: { name: 'Lena 🎂' } } },
+  Lena: { klasse: 'von-lena', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jurist 📚', info: 'wohnt mit Sophie' } } },
+  Mia: { klasse: 'von-mia', namen: { Jurist: { farbe: '#5d7fa8', name: 'Jura-Typ' }, Jule: { farbe: '#d2734b', name: 'Jule' }, Hannah: { farbe: '#4aa08c', name: 'Hannah' }, Lena: { name: 'Lena 🎂' } } },
+};
 const GRUPPENFARBE = { Mara: '#f48fb1', Paul: '#9ccc65', Sophie: '#4dd0e1', Max: '#ff8a65', Leo: '#ba68c8', Jonas: '#f5a623', Lena: '#ff6b9a', Tim: '#35c9b0', Mia: '#b48cff', Ben: '#6fb3ff', Lynn: '#ffd166' };
 
 // V8.8 (C15): Instagram wie die echte App (Dunkelmodus): Kopf mit Logo, Story-Ringe, Posts, Aktionszeile, untere Leiste
@@ -438,9 +444,8 @@ const Handy = (() => {
     online(n) { onlineBei = n || null; if (offen && app === 'chat') setzeKopf(); },
     // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
     besitzer(wer) {
-      const l = wer === 'Lynn'; el.classList.toggle('von-lynn', l); if (l) this.reset();
-      if (l) KONTAKTE.Stift = { farbe: '#5d7fa8', name: 'Stift 🖊️', info: 'Seminar Gesprächsführung' }; else delete KONTAKTE.Stift;
-      KONTAKTE.Lena.name = l ? 'Lena 🎂' : 'Lena 🌻';
+      const b = BESITZER[wer]; Object.values(BESITZER).forEach(x => { el.classList.toggle(x.klasse, x === b); Object.keys(x.namen).forEach(k => { if (KONTAKTE[k] && KONTAKTE[k].neu) delete KONTAKTE[k]; }); }); if (b) this.reset();
+      KONTAKTE.Lena.name = 'Lena 🌻'; if (b) Object.entries(b.namen).forEach(([k, v]) => { if (KONTAKTE[k]) KONTAKTE[k].name = v.name; else KONTAKTE[k] = Object.assign({ neu: true }, v); });
     },
     setGruppe(name, mitgl) { gruppe = { name, mitglieder: mitgl }; },
     aktualisiereZeit,

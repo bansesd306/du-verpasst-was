@@ -49,6 +49,9 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | glanz | Lichtstreifen über den Abzeichen, folgt Neigung oder Maus | glas.js `glanz`, probe.css |
 | zugleich | Knopf „Zur selben Zeit“ im Haus: Freitag 21:00 bis Sa 02:30 als Regler, eigene Bilder gegen das, was woanders lief (`V.spur`, am Ende `S.spur`) | zugleich.js, engine.js `Zugleich.merke/griff`, rahmen.js `zugleichZeigen`, probe.css |
 | falle | „Geheime Szene, nur noch 10 Minuten“ im Hauptmenü nach dem ersten Ende, einmalig (`S.falle`) | falle.js, rahmen.js `Falle.menue`, probe.css |
+| atem | Atem in der Kälte: Lynn (und er) atmen auf dem Balkon sichtbar aus, Mundstellen je Bild in `MUND` | atem.js, engine.js `Atem.redet` in `text`, `Atem.schritt` in `pSchritt` |
+| lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
+| miahandy | Epilog „Mias Handy“, frei, sobald man `TANZ` gesehen hat | story.txt `EPILOG_MIA`, sonst wie lenahandy |
 | `keiner` | Inhalt: Gruppenchat am Samstag, „Und keiner war überall.“ | story.txt `KEINER` |
 | `zuletzt` | Inhalt: „Zuletzt geschaut: gerade eben“ auf dem Sperrbildschirm (Spielzeit) | engine.js `blickEnde`, phone.js `zuletzt` |
 | `nudeln` | Inhalt: Sophie kocht (nur nach „Ich lern.“) | story.txt `NUDELN` |

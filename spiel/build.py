@@ -157,6 +157,8 @@ html = f'''<!DOCTYPE html>
 {r('fenster.js')}
 </script>
 <script>
+{r('atem.js')}
+{r('handys.js')}
 {r('zugleich.js')}
 </script>
 <script>
