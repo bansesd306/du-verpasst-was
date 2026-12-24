@@ -12,15 +12,17 @@ FINGER="""()=>{const d=document.createElement('div');d.id='finger';d.style.cssTe
 TON="""()=>{const C=AudioNode.prototype.connect;AudioNode.prototype.connect=function(z,...a){if(z instanceof AudioDestinationNode){const c=this.context;if(!c.__auf){c.__auf=c.createMediaStreamDestination();window.__strom=c.__auf.stream}C.call(this,c.__auf)}return C.call(this,z,...a)}}"""
 async def seite(b,ton):
     c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=1 if ton else DSF,has_touch=True,is_mobile=True,user_agent=UA); s=await c.new_page(); s.fehler=[]
-    s.on('pageerror',lambda e:s.fehler.append(str(e)[:200]))
+    s.on('pageerror',lambda e:s.fehler.append(str(e)[:200]+' | '+(e.stack or '')[:500]))
     await s.add_init_script(f"({TON})()" if ton else open(HIER+'/uhr.js').read())
     await s.goto(f'http://localhost:{PORT}/index.html?probe=an&vorspann=aus'); await s.wait_for_timeout(900); await s.touchscreen.tap(416,330); await s.wait_for_timeout(900); await s.evaluate(FINGER)
     return s
 class Hand:   # Finger: tippen, ziehen (Zeiten in Filmsekunden)
-    def __init__(h,s): h.s=s
-    async def los(h,x,y): h.cdp=getattr(h,'cdp',None) or await h.s.context.new_cdp_session(h.s); h.x,h.y=x,y; await h.s.evaluate('p=>__finger(p[0],p[1],1)',[x,y]); await h.cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+    def __init__(h,s): h.s=s; h.unten=False
+    async def los(h,x,y): h.unten=True; h.cdp=getattr(h,'cdp',None) or await h.s.context.new_cdp_session(h.s); h.x,h.y=x,y; await h.s.evaluate('p=>__finger(p[0],p[1],1)',[x,y]); await h.cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
     async def zu(h,x,y): h.x,h.y=x,y; await h.s.evaluate('p=>__finger(p[0],p[1],1)',[x,y]); await h.cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y}]})
-    async def ab(h): await h.s.evaluate('p=>__finger(p[0],p[1],0)',[h.x,h.y]); await h.cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    async def ab(h):
+        if not h.unten: return
+        h.unten=False; await h.s.evaluate('p=>__finger(p[0],p[1],0)',[h.x,h.y]); await h.cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
 def plan(sz):   # Handgriffe → Liste (Zeit, Art, …) in Einzelschritten
     L=[]
     for a in sz['tut']:
@@ -39,32 +41,35 @@ async def griff(s,h,g):
     elif g[1]=='ab': await h.ab()
     elif g[1]=='js': await s.evaluate(g[2])
     elif g[1]=='klick':
-        p=await s.evaluate("q=>{const e=[...document.querySelectorAll(q)].find(x=>x.offsetParent!==null||x.getClientRects().length);if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}",g[2])
+        p=await s.evaluate("q=>{const e=q.split('||').map(w=>[...document.querySelectorAll(w)].find(x=>x.getClientRects().length)).find(x=>x);if(!e)return null;const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}",g[2])
         if p: await h.los(*p)
-        else: print('  nicht gefunden:',g[2],'bei',g[0]); h.x=h.y=-99; h.cdp=getattr(h,'cdp',None) or await s.context.new_cdp_session(s)
+        else: print('  nicht gefunden:',g[2],'bei',g[0]); pass
 async def bild(b,n):
     sz=SZENEN[n]; s=await seite(b,False); h=Hand(s); Z=f'{AUS}/{n}'; os.makedirs(Z,exist_ok=True); cdp=await s.context.new_cdp_session(s); L=plan(sz); t0=time.time()
     if sz.get('css'): await s.add_style_tag(content=sz['css'])
-    await s.evaluate('__uhr.halt()'); await s.evaluate('()=>{'+sz['los']+f";__auto({sz.get('auto',1.3)*1000})"+'}'); t=0.0; dt=float(os.environ.get('DT','0'))/1000 or 1/FPS; von,bis=sz['von'],sz['bis']; k=0; i=0; probe=float(os.environ.get('NUR','0'))
+    await s.evaluate('__uhr.halt()'); await s.evaluate('()=>{'+sz['los']+f";__auto({sz.get('auto',1.3)*1000})"+'}'); t=0.0; dt=float(os.environ.get('DT','0'))/1000 or 1/FPS; ST=sz['stuecke']; bis=ST[-1][1]; k=0; i=0; probe=float(os.environ.get('NUR','0'))
     while t<bis-1e-6:
         while i<len(L) and L[i][0]<=t+1e-6: await griff(s,h,L[i]); i+=1
-        await s.evaluate('d=>__uhr.schritt(d)',dt*1000); t+=dt
-        if t<von:
-            if round(t/dt)%5==0: await s.evaluate('__uhr.luft(20)')
+        d=dt if any(a-1.2<=t<=e for a,e in ST) else max(dt,.12); await s.evaluate('d=>__uhr.schritt(d)',d*1000); t=round(t+d,4)
+        if not any(a-1e-6<=t<=e+1e-6 for a,e in ST):
+            if round(t*10)%4==0: await s.evaluate('__uhr.luft(20)')
             continue
-        if not probe or round(k*dt/probe,6)%1<dt/probe-1e-6:
-            d=await cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':93}); open(f'{Z}/{round(k*dt*FPS):05d}.jpg','wb').write(base64.b64decode(d['data']))
+        if not probe or round(t/probe,6)%1<dt/probe-1e-6:
+            d=await cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':93}); open(f'{Z}/{round(t*FPS):05d}.jpg','wb').write(base64.b64decode(d['data']))
         k+=1
     print(n,k,'Bilder',round(time.time()-t0),'s',s.fehler,flush=True); await s.context.close()
 async def ton(b,n):
     sz=SZENEN[n]; s=await seite(b,True); h=Hand(s); L=plan(sz); os.makedirs(AUS,exist_ok=True)
     await s.evaluate("()=>{const r=new MediaRecorder(__strom,{audioBitsPerSecond:192000}),d=[];r.ondataavailable=e=>d.push(e.data);window.__fertig=()=>new Promise(f=>{r.onstop=async()=>{const u=new Uint8Array(await new Blob(d).arrayBuffer());let x='';for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode(...u.subarray(i,i+32768));f(btoa(x))};r.stop()});r.start()}")
+    if sz.get('marke'): await s.evaluate("q=>{const t=performance.now(),i=setInterval(()=>{if(document.querySelector(q)){window.__marke=(performance.now()-t)/1000;clearInterval(i)}},10)}",sz['marke'])
     await s.evaluate('()=>{'+sz['los']+f";__auto({sz.get('auto',1.3)*1000})"+'}'); t0=time.time()
     for g in L:
         w=t0+g[0]-time.time()
         if w>0: await asyncio.sleep(w)
         await griff(s,h,g)
-    await asyncio.sleep(max(0,t0+sz['bis']-time.time())); open(f'{AUS}/{n}.webm','wb').write(base64.b64decode(await s.evaluate('__fertig()'))); print(n,'Ton',s.fehler,flush=True); await s.context.close()
+    await asyncio.sleep(max(0,t0+sz['stuecke'][-1][1]-time.time()))
+    if sz.get('marke'): m=await s.evaluate("()=>window.__marke"); open(f'{AUS}/{n}.marke','w').write(str(m)); print('  Marke',m)   # wann die Stelle im Echtzeitlauf wirklich begann
+    open(f'{AUS}/{n}.webm','wb').write(base64.b64decode(await s.evaluate('__fertig()'))); print(n,'Ton',s.fehler,flush=True); await s.context.close()
 async def main():
     art,namen=sys.argv[1],sys.argv[2:] or list(SZENEN)
     async with async_playwright() as p:

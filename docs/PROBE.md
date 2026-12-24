@@ -112,3 +112,8 @@ Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale 
 
 ## Rundgang im Probe-Menü
 Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGLEICH` in probe_menue.js), nehmen oder weglassen, nächste Karte. Zeigt nur, was noch nicht entschieden ist. Stand in `sessionStorage` (`dvw-rundgang`), weil manche Vorführungen neu laden. Neue Schalter mit sinnvollem Vorher in `VERGLEICH` eintragen.
+
+Oben im Menü „So spielt es gerade“: vier Fassungen auf einen Tipp (wie bisher, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
+
+## Ideenfilm
+`tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILM`). Vorschau mit `NUR=.5 DT=100`.
