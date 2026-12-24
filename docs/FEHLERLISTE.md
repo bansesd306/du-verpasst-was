@@ -38,6 +38,7 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N14 | Regen, Stimmengewirr, Wind, Raumton: 50–100 ms Lücke bei jedem Durchlauf; Uhr und Herzschlag stolpern | Ende und Anfang ineinander geblendet (`WEICH`) | Pegel über die Naht ohne Einbruch |
 | N15 | Gruppenchat „214 neue Nachrichten“: Uhrzeiten springen beim Hochscrollen zurück (nach 0:47 kam 00:10) | Flut begann immer um 00:10 → beginnt nach der letzten Nachricht des Tages (`flut()`) | `t_chats.py` |
 | N16 | Handy dunkelt ab oder sperrt sich, wenn eine Szene länger von selbst läuft (nirgends eine Wachhalte-Sperre) | Screen Wake Lock bis 3 Minuten nach dem letzten Tippen (`wachBleiben()`) | `an` nach dem ersten Tippen, `aus` nach 3 min, wieder `an` |
+| N17 | iPhone: nach Anruf, Wecker oder Siri kann der Ton wegbleiben (Zustand „interrupted“ wurde nicht behandelt) | nächstes Tippen weckt den Ton in jedem Fall (`wecke()` in audio.js) | Ton von außen angehalten → nach dem Tippen `running`; echtes iPhone nicht getestet |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 

@@ -7459,6 +7459,9 @@ const Ton = (() => {
     for (let k = 0; k < 3; k++) naechste();
     // V8.8 (G67): App-Wechsel/Bildschirmsperre – Ton anhalten und danach weiter
     document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); });
+    // 24.12.: Nach Anruf, Wecker oder Siri steht der Ton am iPhone auf „interrupted“ (nicht „suspended“) und kommt nicht immer von selbst zurück → beim nächsten Tippen wieder an
+    const wecke = () => { if (ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) ctx.resume().catch(() => { }); };
+    ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wecke, { capture: true, passive: true }));
   }
   function eintrag(k) { const e = TOENE[k]; return typeof e === 'string' ? { datei: e } : (e || {}); }
   const ladend = {}; let stilleNr = 0; const nachholen = {};
