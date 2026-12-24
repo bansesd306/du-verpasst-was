@@ -5284,6 +5284,14 @@ Lynn: „Du kommst doch noch mit zu Tim, oder?“
 @leer
 @zum_menue
 
+== PROBE_BLINZELN
+@stille
+@bild N35f
+@warte 14
+@bild N34Ll
+@warte 12
+@zum_menue
+
 == PROBE_WEGNICKEN
 @stille
 @raum nacht

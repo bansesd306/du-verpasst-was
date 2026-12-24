@@ -12,6 +12,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | name | Name mittig über dem Satz im Schwarz | probe.css |
 | weich | zwei harte Schnitte blenden kurz über (L4b, N35be) | probe.js `WEICH` |
 | mund | Lynns Mund leicht offen in elf Bildern, dazu drei von Mia | probe.js `MUND`, `proc/v104_muender.py`, `dist/img/*p.webp` |
+| blinzeln | zwölf Bilder mehr, in denen Mia und Lynn blinzeln | probe.js `AUGEN`, `proc/v104_muender.py --augen`, `dist/img/*pz.webp` |
 | zittern | Handy ruckelt beim Vibrieren | probe.css |
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |
 | rascheln | Decke statt Schritte beim Wegnicken | engine.js `wegnicken` |

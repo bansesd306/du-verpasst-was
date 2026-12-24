@@ -12,6 +12,7 @@ const Probe = (() => {
     { k: 'name', art: 'Vorschlag', t: 'Name mittig im Schwarz', i: 'Spricht jemand im schwarzen Bild, steht der Name über dem Satz in der Mitte statt links.', los: 'name' },
     { k: 'weich', art: 'Vorschlag', t: 'Zwei weiche Schnitte', i: 'Zweimal sprang das Bild hart um, ohne dass etwas passiert: am offenen Fenster und bei Mia auf der Tanzfläche. Beide blenden jetzt kurz über.', los: 'schnitt' },
     { k: 'mund', art: 'Vorschlag', t: 'Lynns Mund in allen Bildern', i: 'In elf Bildern blieb Lynns Mund zu, obwohl sie redet, zum Beispiel bei der Geschichte ihrer Schwester und im Flur. Jetzt ist er auch da leicht offen. Dazu drei Bilder von Mia.', los: 'mund' },
+    { k: 'blinzeln', art: 'Vorschlag', t: 'Blinzeln in zwölf Bildern mehr', i: 'Mia flirtet fast eine halbe Minute, ohne ein Mal zu blinzeln. Auch Lynn schaut in sechs Bildern starr. Beide blinzeln jetzt überall gleich.', los: 'blinzeln' },
     { k: 'zittern', art: 'Vorschlag', t: 'Handy ruckelt beim Vibrieren', i: 'Das Wackeln war eingebaut, wurde aber von einer anderen Bewegung überdeckt.', los: 'zittern' },
     { k: 'blitzhinweis', art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
     { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
@@ -141,12 +142,19 @@ const Probe = (() => {
     MIA_SM2: { fig: 'Mia', box: [0.6, 0.3454, 0.1026, 0.1491] },
     MIA_GENh: { fig: 'Mia', box: [0.6182, 0.375, 0.063, 0.112] }
   };
+  // Augen zu, für Bilder, in denen bisher nie jemand geblinzelt hat: img/<Bild>pz.webp
+  const AUGEN = { N35f: [0.3901, 0.3315, 0.2208, 0.1454], N35s: [0.5839, 0.2388, 0.1281, 0.0849], N35d: [0.5828, 0.238, 0.1286, 0.0796], N35be: [0.5833, 0.2389, 0.1281, 0.0806], MIA_SM: [0.6125, 0.2194, 0.1234, 0.112], MIA_SM2: [0.5818, 0.2361, 0.126, 0.088], N34Ll: [0.4807, 0.2694, 0.1651, 0.1019], N14e: [0.5568, 0.2369, 0.1984, 0.1157], N14w: [0.3771, 0.3041, 0.1932, 0.1138], N14la: [0.5844, 0.2257, 0.137, 0.0858], N14zb: [0.5849, 0.2257, 0.1365, 0.0868], N19sk: [0.5406, 0.2556, 0.1698, 0.1028] };
   function mundSetzen() {
     if (typeof OVERLAYS === 'undefined' || typeof VARIANTEN === 'undefined') return;
     Object.keys(MUND).forEach(b => {
       const { fig, box } = MUND[b], k = b + 'p';
       if (stand.mund) { OVERLAYS[k] = { basis: b, box }; VARIANTEN[b] = VARIANTEN[b] || {}; VARIANTEN[b].spricht = { [fig]: k }; }
       else { delete OVERLAYS[k]; if (VARIANTEN[b]) delete VARIANTEN[b].spricht; }
+    });
+    Object.keys(AUGEN).forEach(b => {
+      const k = b + 'pz';
+      if (stand.blinzeln) { OVERLAYS[k] = { basis: b, box: AUGEN[b] }; VARIANTEN[b] = VARIANTEN[b] || {}; VARIANTEN[b].blink = [k]; }
+      else { delete OVERLAYS[k]; if (VARIANTEN[b]) delete VARIANTEN[b].blink; }
     });
   }
   mundSetzen();

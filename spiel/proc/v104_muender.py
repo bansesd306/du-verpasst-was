@@ -6,6 +6,7 @@ auf das Zielbild gelegt, an dessen Licht angepasst und als kleines Overlay mit w
 
   python3 proc/v104_muender.py [ZIEL…]        schreibt dist/img/<Ziel>p.webp und gibt die Einträge für probe.js aus
   python3 proc/v104_muender.py --bogen X.jpg  Vergleichsbogen vorher/nachher
+  … --augen                                   dasselbe für geschlossene Augen (Blinzeln), schreibt <Ziel>pz.webp
 """
 import json, os, re, sys
 import cv2
@@ -41,6 +42,15 @@ ZIELE = {
 FEST = {'N14w': (.95, 0, -18, 21)}
 
 
+# Augen zu (Schalter „blinzeln“): Quelle = Grundbild + Augen-zu-Overlay oder ein ganzes Bild mit geschlossenen Augen
+AUGEN = {
+    'N35f':  ('Mia', 'N35c', 'N35cz'), 'N35s': ('Mia', 'N35c', 'N35cz'), 'N35d': ('Mia', 'N35c', 'N35cz'), 'N35be': ('Mia', 'N35c', 'N35cz'),
+    'MIA_SM': ('Mia', 'N35c', 'N35cz'), 'MIA_SM2': ('Mia', 'N35c', 'N35cz'),
+    'N34Ll': ('Lynn', 'N14c', 'LNN2z'), 'N14e': ('Lynn', 'LNSn', 'LNSnzz'), 'N14w': ('Lynn', 'N14c', 'LNN2z'),
+    'N14la': ('Lynn', 'N14', 'N14zo'), 'N14zb': ('Lynn', 'N14', 'N14zo'), 'N19sk': ('Lynn', 'N19n', 'N19nz'),
+}
+
+
 def datei(code):
     m = re.search(r'\b%s: *\{[^}]*?datei: *"([^"]+)"' % re.escape(code), JS)
     return os.path.join(HIER, 'dist', m.group(1)) if m else os.path.join(IMG, code + '.webp')
@@ -51,7 +61,10 @@ def lade(pfad):
 
 
 def quelle(code, ov):
-    zu = lade(datei(code)); h, w = zu.shape[:2]; x = OVERLAYS[ov]['box']
+    zu = lade(datei(code)); h, w = zu.shape[:2]
+    if ov not in OVERLAYS:   # ganzes Bild mit geschlossenen Augen
+        auf = lade(datei(ov)); auf = cv2.resize(auf, (w, h)) if auf.shape != zu.shape else auf; d = cv2.GaussianBlur(np.abs(auf.astype(np.float32) - zu).max(2), (0, 0), 3); ys, xs = np.nonzero(d > max(14, d.max() * .3)); return zu, auf, (xs.min(), ys.min(), xs.max(), ys.max())
+    x = OVERLAYS[ov]['box']
     v = Image.open(os.path.join(IMG, ov + '.webp')).convert('RGBA').resize((round(x[2] * w), round(x[3] * h)))
     p = Image.fromarray(cv2.cvtColor(zu, cv2.COLOR_BGR2RGB)); p.paste(v, (round(x[0] * w), round(x[1] * h)), v)
     auf = cv2.cvtColor(np.asarray(p), cv2.COLOR_RGB2BGR)
@@ -68,10 +81,10 @@ CL = cv2.createCLAHE(3, (8, 8))
 def grau(a): return CL.apply(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY))
 
 
-def lege_auf(zu, mund, ziel):
+def lege_auf(zu, mund, ziel, augen=False):
     """Ähnlichkeitsabbildung Quelle -> Ziel über Merkmale im Gesicht"""
     b = mund[2] - mund[0]; cx, cy = (mund[0] + mund[2]) / 2, (mund[1] + mund[3]) / 2
-    m = np.zeros(zu.shape[:2], np.uint8); cv2.ellipse(m, (int(cx), int(cy - b * .75)), (int(b * 1.55), int(b * 1.75)), 0, 0, 360, 255, -1)
+    m = np.zeros(zu.shape[:2], np.uint8); cv2.ellipse(m, (int(cx), int(cy - b * (-.15 if augen else .75))), (int(b * (.95 if augen else 1.55)), int(b * (.95 if augen else 1.75))), 0, 0, 360, 255, -1)
     k1, d1 = SIFT.detectAndCompute(grau(zu), m); k2, d2 = SIFT.detectAndCompute(grau(ziel), None)
     g = [a for a, c in cv2.BFMatcher().knnMatch(d1, d2, k=2) if a.distance < .78 * c.distance]
     if len(g) < 4: return None, len(g)
@@ -79,19 +92,19 @@ def lege_auf(zu, mund, ziel):
     return M, int(inl.sum()) if inl is not None else 0
 
 
-def baue(z):
-    fig, qc, ov, plus = ZIELE[z]
-    t = lade(datei(z)); H, W = t.shape[:2]; zu, auf, mund = quelle(qc, ov); M, n = lege_auf(zu, mund, t)
-    if z in FEST: a, w_, x_, y_ = FEST[z]; w_ = np.radians(w_); M = np.float64([[a * np.cos(w_), -a * np.sin(w_), x_], [a * np.sin(w_), a * np.cos(w_), y_]])
-    if M is None: return None
+def baue(z, augen=False):
+    fig, qc, ov, plus = AUGEN[z] + (0,) if augen else ZIELE[z]
+    t = lade(datei(z)); H, W = t.shape[:2]; zu, auf, mund = quelle(qc, ov); M, n = lege_auf(zu, mund, t, augen)
+    if z in FEST and not augen: a, w_, x_, y_ = FEST[z]; w_ = np.radians(w_); M = np.float64([[a * np.cos(w_), -a * np.sin(w_), x_], [a * np.sin(w_), a * np.cos(w_), y_]])
+    if M is None or not .15 < np.hypot(M[0, 0], M[1, 0]) < 3: return None
     s = float(np.hypot(M[0, 0], M[1, 0])); c = M @ np.float64([(mund[0] + mund[2]) / 2, (mund[1] + mund[3]) / 2, 1]); r = (mund[2] - mund[0]) * s
-    x0, x1, y0, y1 = int(c[0] - r * 1.15), int(c[0] + r * 1.15), int(c[1] - r * 1.05), int(c[1] + r * .8)
+    x0, x1, y0, y1 = int(c[0] - r * 1.15), int(c[0] + r * 1.15), int(c[1] - r * (.5 if augen else 1.05)), int(c[1] + r * (.55 if augen else .8))
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
     g = lambda a: cv2.GaussianBlur(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), (0, 0), max(1, 2 * min(1, s))).astype(np.float32)
     Mi = cv2.invertAffineTransform(M).astype(np.float32); Mr = Mi.copy(); Mr[:, 2] = Mi @ np.float32([x0, y0, 1]); Me = Mr.copy(); cc = -1
     try:
         cc, Me = cv2.findTransformECC(g(t)[y0:y1, x0:x1], g(zu), Me, cv2.MOTION_AFFINE, (3, 80, 1e-5), None, 5)
-        if cc < .9 or z in FEST: Me = Mr
+        if cc < .9 or (z in FEST and not augen): Me = Mr
     except cv2.error: Me = Mr
     warp = lambda a: cv2.warpAffine(a, Me, (x1 - x0, y1 - y0), flags=(cv2.INTER_AREA if s < .6 else cv2.INTER_CUBIC) | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     if s < .6:   # kleines Gesicht: Quelle erst weichzeichnen, sonst flimmert die Verkleinerung
@@ -100,6 +113,7 @@ def baue(z):
     d = cv2.GaussianBlur(np.abs(O - A).max(2), (0, 0), max(1, 3 * s)); ys, xs = np.nonzero(d > max(8, d.max() * .15))
     mx, my, rx, ry = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, (xs.max() - xs.min()) / 2 * (1.04 + plus), (ys.max() - ys.min()) / 2 * (.98 + plus * .5)
     m = np.zeros(T.shape[:2], np.float32); cv2.ellipse(m, (int(mx), int(my)), (int(rx), int(ry)), 0, 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), max(2, r * .06 * (1 + plus)))
+    if augen: m = cv2.GaussianBlur(cv2.dilate((d > max(8, d.max() * .12)).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(r * .07)),) * 2)).astype(np.float32), (0, 0), max(1.5, r * .018))   # nur die Augen selbst, nicht die Nase dazwischen
     licht = lambda a: cv2.GaussianBlur(a, (0, 0), max(5, r * .22))   # grobes Licht vom Ziel, Zeichnung von der Quelle
     f = np.clip((licht(T) + 6) / (licht(A) + 6), .5, 2); neu = np.clip(O * f, 0, 255)
     if plus < 0:   # nichts über den Gesichtsrand malen: neben der Wange ist das Zielbild dunkel
@@ -114,7 +128,7 @@ def baue(z):
 
 if __name__ == '__main__':
     arg = sys.argv[1:]; bogen = arg[arg.index('--bogen') + 1] if '--bogen' in arg else None
-    wahl = [a for a in arg if a in ZIELE] or list(ZIELE); erg = {z: baue(z) for z in wahl}; ov, var = {}, {}
+    augen = '--augen' in arg; alle = AUGEN if augen else ZIELE; wahl = [a for a in arg if a in alle] or list(alle); erg = {z: baue(z, augen) for z in wahl}; ov, var = {}, {}
     if bogen:
         o = Image.new('RGB', (8 * 240, 4 * 225))
         for i, z in enumerate(wahl):
@@ -127,6 +141,6 @@ if __name__ == '__main__':
     else:
         for z in wahl:
             if not erg[z]: print('ausgelassen', z, file=sys.stderr); continue
-            fig, rgba, box = erg[z][:3]; k = z + 'p'; Image.fromarray(rgba, 'RGBA').save(os.path.join(IMG, k + '.webp'), quality=90, method=6)
+            fig, rgba, box = erg[z][:3]; k = z + ('pz' if augen else 'p'); Image.fromarray(rgba, 'RGBA').save(os.path.join(IMG, k + '.webp'), quality=90, method=6)
             ov[k] = {'basis': z, 'box': box}; var[z] = {fig: k}
         print('const MUND_OV =', json.dumps(ov) + ';'); print('const MUND =', json.dumps(var) + ';')

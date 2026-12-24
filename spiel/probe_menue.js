@@ -28,6 +28,7 @@
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),
     mund: () => Spiel._debug.neustart('PROBE_MUND', null, true),
+    blinzeln: () => Spiel._debug.neustart('PROBE_BLINZELN', null, true),
     zittern: () => Spiel._debug.neustart('PROBE_ZITTERN', null, true),
     schnitt: () => Spiel._debug.neustart('PROBE_SCHNITT', null, true),
     ort: () => Spiel._debug.neustart('PROBE_ORT', null, true),
