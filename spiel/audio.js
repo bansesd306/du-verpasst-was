@@ -3,6 +3,7 @@
 //   es still. Synthetisch sind nur noch: Lampensummen, Tinnitus, Rauschen.
 // =====================================================================
 const Ton = (() => {
+  let motor = null;   // laufendes Vibrieren (siehe vibration)
   let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
@@ -89,14 +90,14 @@ const Ton = (() => {
   function synthLampe(g) { const a = ctx.createOscillator(); a.frequency.value = 100; const b = ctx.createOscillator(); b.frequency.value = 50; const gg = ctx.createGain(); gg.gain.value = .01; a.connect(gg); b.connect(gg); gg.connect(g); a.start(); b.start(); return () => { a.stop(); b.stop(); }; }
   function synthRauschen(g) { const n = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = n; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500; const gg = ctx.createGain(); gg.gain.value = .015; s.connect(f); f.connect(gg); gg.connect(g); s.start(); return () => s.stop(); }
   // tiefes Motor-Brummen unter der Vibration (wie in Version 1)
-  function brumm(ab, dauer, dumpf, laut) {
+  function brumm(ab, dauer, dumpf, laut, ziel) {
     const t = now() + ab; const v = (dumpf ? .1 : .2) * (laut == null ? 1 : laut);
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.setValueAtTime(v, t + dauer - .07); g.gain.linearRampToValueAtTime(0, t + dauer);
     const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = dumpf ? 200 : 520;
     const o1 = ctx.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 168;
     const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 84; const m = ctx.createGain(); m.gain.value = .7;
     const lfo = ctx.createOscillator(); lfo.frequency.value = 23; const lg = ctx.createGain(); lg.gain.value = v * .35; lfo.connect(lg); lg.connect(g.gain);
-    o1.connect(f); o2.connect(m); m.connect(f); f.connect(g); g.connect(sfx);
+    o1.connect(f); o2.connect(m); m.connect(f); f.connect(g); g.connect(ziel || sfx);
     [o1, o2, lfo].forEach(o => { o.start(t); o.stop(t + dauer + .05); });
   }
   function tinnitus() { const t = now(); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.02, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 4); g.connect(master); const o = ctx.createOscillator(); o.frequency.value = 7200; o.connect(g); o.start(t); o.stop(t + 4.2); }
@@ -328,9 +329,12 @@ const Ton = (() => {
       if (!ctx || gesperrt) return 0;
       const leise = o.leise ? .5 : 1; const dumpf = ort === 'tasche' || o.dumpf;
       let d = 0;
-      if (ort === 'tisch') { const q = quelle('bzzz_tisch', sfx, { vol: 1.1 * leise }); quelle('bzzz', sfx, { vol: .45 * leise, ab: .2 }); d = q ? q.laenge : 0; brumm(.1, .62, false, leise); }
-      else if (ort === 'bett') { const q = quelle('bzzz', sfx, { vol: 1.25 * leise, lp: 3400 }); d = q ? q.laenge : 0; brumm(.25, .4, false, leise); brumm(.7, .35, false, leise); }
-      else { const q = quelle('bzzz', sfx, { vol: (dumpf ? .9 : 1.15) * leise, lp: dumpf ? 380 : undefined }); d = q ? q.laenge : 0; brumm(.25, .4, dumpf, leise); brumm(.7, .35, dumpf, leise); }
+      // 24.12.: ein Handy hat nur einen Motor – das neue Vibrieren löst das alte ab (zwei übereinander übersteuerten, Spitze 1,05)
+      if (motor) { const alt = motor; alt.gain.setTargetAtTime(0, now(), .015); setTimeout(() => alt.disconnect(), 200); }
+      const m = motor = ctx.createGain(); m.connect(sfx); setTimeout(() => { if (motor === m) { motor = null; m.disconnect(); } }, 2500);
+      if (ort === 'tisch') { const q = quelle('bzzz_tisch', m, { vol: 1.1 * leise }); quelle('bzzz', m, { vol: .45 * leise, ab: .2 }); d = q ? q.laenge : 0; brumm(.1, .62, false, leise, m); }
+      else if (ort === 'bett') { const q = quelle('bzzz', m, { vol: 1.25 * leise, lp: 3400 }); d = q ? q.laenge : 0; brumm(.25, .4, false, leise, m); brumm(.7, .35, false, leise, m); }
+      else { const q = quelle('bzzz', m, { vol: (dumpf ? .9 : 1.15) * leise, lp: dumpf ? 380 : undefined }); d = q ? q.laenge : 0; brumm(.25, .4, dumpf, leise, m); brumm(.7, .35, dumpf, leise, m); }
       vibriere(dumpf ? [180] : [350, 90, 350]); return d;
     },
     // Titelmusik im Hauptmenü: ab Sekunde 0, ohne Einblenden

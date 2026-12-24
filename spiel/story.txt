@@ -665,6 +665,10 @@ Nochmal von vorn.
 ~ Maaan.
 @schema 5
 Check.
+# ⚑ (Philip 30.11., „Lernmusik ruhig länger“): ab hier hört er die Party oben nicht mehr, ab 22:20 läuft das Lern-Lied (vorher erst um 22:45)
+@wenn flow
+  @loop bass_fern aus
+@ende
 Geht doch.
 @schema aus
 -> L4
@@ -723,6 +727,9 @@ Sophie: „Aha.“
 @setze lernstand + 1
 @rufe CHECK_WOBLEIBST
 @bild K10P
+@wenn flow
+  @musik flow sanft
+@ende
 „Der 17-jährige K kauft sich von seinem Taschengeld …“
 Check. Check. Check.
 Herr Senner weiß wohl noch nicht, mit wem er es diesmal zu tun hat.
@@ -803,6 +810,9 @@ Fenster zu.
 Den Vorhang auch.
 … !2
 @bild K10P
+@wenn flow
+  @musik flow sanft
+@ende
 ~ Die da draußen haben ihren Abend.
 ~ Ich hab meinen.
 … !2
@@ -910,6 +920,7 @@ Lena: „Leute, gleich kommt die Torte!“
 == S4_LIVE_ENDE
 @handy zu
 … !2
+@leer
 @effekt schlummer 25
 -> B_UEBER
 
@@ -928,12 +939,11 @@ Lena: „Leute, gleich kommt die Torte!“
 „V verkauft K ein Auto und verschweigt den Unfall …“
 # V9.1 (Patrick 26.11., D1): Flow klingt und sieht aus wie der Balkon – warmes Licht, ruhiges Lied ganz leise
 @effekt waermer
-# Patrick 26.11. (Flagge): erst verstummt die Party in seinem Kopf, dann kommt langsam das Lern-Lied
+# Patrick 26.11. abends: eigenes Lied für den Flow (läuft seit 22:20, siehe L4; nach dem warmen Licht wieder auf „sanft“)
+@musik flow sanft
 @loop bass_fern aus
 @warte 3
 Easy.
-# Patrick 26.11. abends: eigenes Lied für den Flow
-@musik flow sanft
 @anruf_unbemerkt Jonas
 @warte 2.5
 ~~ Ha.
@@ -952,8 +962,6 @@ So fühlt sich das also an.
 @uhr laufen 23:38
 … !2
 @uhr laufen 23:40
-@musik aus langsam
-@effekt waermer aus
 -> L5
 
 == ANRUF_NICHTFLOW
@@ -1070,12 +1078,13 @@ Aber auch nicht nichts.
 @wenn !jonasAnruf
   @ton bzzz
   @benachrichtigung WhatsApp | Jonas | lynn hat nach dir gefragt btw
-  @warte 1.2
+  # ⚑ (Philip 29.11., „nicht richtig gesehen“): 1,2 → 2,3 s, dafür nach der letzten Meldung 1,4 → 0,4 s (zusammen so lang wie der 12-s-Ton)
+  @warte 2.3
 @ende
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: 😂😂😂
 @warte 0.3
 @benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
-@warte 1.4
+@warte 0.4
 @setze handyweit = 1
 @shutdown
 @warte 2
@@ -1126,7 +1135,6 @@ Aber auch nicht nichts.
 # ---- 23:40 – Auftauchen (Weg A, aus dem Flow) ----
 == L5
 @loop bass_fern aus
-@loop bass_leiser an
 @uhr mind 23:40
 @setze lernstand + 1
 @bild K10P
@@ -1137,6 +1145,10 @@ Aber auch nicht nichts.
 … !1.5
 @ton bzzz
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty bei mir später?? 🔥
+# ⚑ (Philip 30.11.): erst das Vibrieren holt ihn aus dem Flow – Lied und warmes Licht gehen, die Party oben ist wieder zu hören
+@musik aus langsam
+@effekt waermer aus
+@loop bass_leiser an
 @tipp
 Natürlich.
 @handy zu
@@ -3154,6 +3166,7 @@ Ich schlafe nicht. Ich warte.
 -> NACHT_ZUHAUSE_ENDE
 
 == NACHT_ZUHAUSE_ENDE
+@leer
 @effekt einschlafen
 -> SAMSTAG
 

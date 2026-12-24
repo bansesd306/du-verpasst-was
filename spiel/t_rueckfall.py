@@ -41,6 +41,8 @@ REGELN = {
  'W12': 'Abzeichen: jedes vergebene Abzeichen steht in der Liste und hat ein Symbol; Liste = Tabelle',
  'G01': 'Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm',
  'L01': 'Handy, Tablet und Safari (Sparmodus): jeder Ton, den das Skript oder der Code mit spiele() abspielt, ist höchstens 300 KB groß – größere lädt der Sparmodus nicht vor, sie bleiben dort stumm (24.12.: Treppe, Teller, Aufräumen, Straße)',
+ 'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
+ 'L03': 'Lern-Flow (Weg A): das Lern-Lied beginnt um 22:20 (L4) und endet erst mit dem Vibrieren um 23:40 (L5); der Partybass bleibt so lange aus (⚑ Philip 30.11.)',
  'DATEIEN': 'Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)',
  'H26': 'Die Uhr läuft nie rückwärts (23:51 → 23:50)',
  'H30': 'Auch die selten gespielten Stellen laufen durch: S4_LIVE_LOESCHEN und SN_UMDREHEN werden besucht, ohne Fehler',
@@ -102,6 +104,19 @@ def statisch():
         if (SRC / f).exists(): gespielt |= set(re.findall(r"Ton\.spiele\('(\w+)'", (SRC / f).read_text(encoding='utf-8')))
     gross = sorted((k, (dist / toene[k]).stat().st_size // 1000) for k in gespielt if toene.get(k) and (dist / toene[k]).exists() and (dist / toene[k]).stat().st_size > 300000)
     r['L01'] = (not gross, f'{len(gespielt)} Einzeltöne geprüft' + (', zu groß: ' + ', '.join(f'{k} {g} KB' for k, g in gross) if gross else ', alle ≤ 300 KB'))
+    # L02/L03 (24.12.): offene ⚑-Meldungen vom 29./30.11.
+    from PIL import Image, ImageStat
+    def mittel(k, box):
+        im = Image.open(dist / 'img' / f'{k}.webp').convert('L'); W, H = im.size
+        return ImageStat.Stat(im.crop((int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)))).mean[0]
+    lampe = (.300, .395, .322, .425); wand = (.325, .22, .345, .30); dach = (.425, .385, .445, .42); himmel = (.41, .13, .45, .17)
+    werte = {k: (mittel(k, lampe) - mittel(k, wand), mittel(k, dach) / mittel(k, himmel)) for k in ('SO1a', 'SO1b')}
+    r['L02'] = (all(l < 10 and d > .35 for l, d in werte.values()), ', '.join(f'{k}: Lampe {l:+.0f} gegen Wand, Dach/Himmel {d:.2f}' for k, (l, d) in werte.items()))
+    def szene(name):
+        m2 = re.search(r'^== ' + name + r'\n(.*?)^== ', st, re.S | re.M); return [z.strip() for z in (m2.group(1) if m2 else '').split('\n') if z.strip() and not z.strip().startswith('#')]
+    l4, af, l5 = szene('L4'), szene('ANRUF_FLOW'), szene('L5'); aus = [i for i, z in enumerate(l5) if z.startswith('@musik aus')]; bz = [i for i, z in enumerate(l5) if z == '@ton bzzz']; bass = [i for i, z in enumerate(l5) if z == '@loop bass_leiser an']
+    ok3 = '@musik flow sanft' in l4 and not any(z.startswith('@musik aus') for z in af) and aus and bz and bass and bz[0] < aus[0] < bass[0]
+    r['L03'] = (bool(ok3), f'L4 startet das Lied: {"@musik flow sanft" in l4}, L5 Folge Vibrieren→Lied aus→Bass: {bz[:1]}→{aus[:1]}→{bass[:1]}')
     # G01 (Gemini-Prüfung 29.11., Philip: gleiche Fehler überall automatisch finden)
     import subprocess
     def tonlaenge(k):

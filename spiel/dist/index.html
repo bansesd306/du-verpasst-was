@@ -2355,6 +2355,10 @@ Nochmal von vorn.
 ~ Maaan.
 @schema 5
 Check.
+# ⚑ (Philip 30.11., „Lernmusik ruhig länger“): ab hier hört er die Party oben nicht mehr, ab 22:20 läuft das Lern-Lied (vorher erst um 22:45)
+@wenn flow
+  @loop bass_fern aus
+@ende
 Geht doch.
 @schema aus
 -> L4
@@ -2413,6 +2417,9 @@ Sophie: „Aha.“
 @setze lernstand + 1
 @rufe CHECK_WOBLEIBST
 @bild K10P
+@wenn flow
+  @musik flow sanft
+@ende
 „Der 17-jährige K kauft sich von seinem Taschengeld …“
 Check. Check. Check.
 Herr Senner weiß wohl noch nicht, mit wem er es diesmal zu tun hat.
@@ -2493,6 +2500,9 @@ Fenster zu.
 Den Vorhang auch.
 … !2
 @bild K10P
+@wenn flow
+  @musik flow sanft
+@ende
 ~ Die da draußen haben ihren Abend.
 ~ Ich hab meinen.
 … !2
@@ -2600,6 +2610,7 @@ Lena: „Leute, gleich kommt die Torte!“
 == S4_LIVE_ENDE
 @handy zu
 … !2
+@leer
 @effekt schlummer 25
 -> B_UEBER
 
@@ -2618,12 +2629,11 @@ Lena: „Leute, gleich kommt die Torte!“
 „V verkauft K ein Auto und verschweigt den Unfall …“
 # V9.1 (Patrick 26.11., D1): Flow klingt und sieht aus wie der Balkon – warmes Licht, ruhiges Lied ganz leise
 @effekt waermer
-# Patrick 26.11. (Flagge): erst verstummt die Party in seinem Kopf, dann kommt langsam das Lern-Lied
+# Patrick 26.11. abends: eigenes Lied für den Flow (läuft seit 22:20, siehe L4; nach dem warmen Licht wieder auf „sanft“)
+@musik flow sanft
 @loop bass_fern aus
 @warte 3
 Easy.
-# Patrick 26.11. abends: eigenes Lied für den Flow
-@musik flow sanft
 @anruf_unbemerkt Jonas
 @warte 2.5
 ~~ Ha.
@@ -2642,8 +2652,6 @@ So fühlt sich das also an.
 @uhr laufen 23:38
 … !2
 @uhr laufen 23:40
-@musik aus langsam
-@effekt waermer aus
 -> L5
 
 == ANRUF_NICHTFLOW
@@ -2760,12 +2768,13 @@ Aber auch nicht nichts.
 @wenn !jonasAnruf
   @ton bzzz
   @benachrichtigung WhatsApp | Jonas | lynn hat nach dir gefragt btw
-  @warte 1.2
+  # ⚑ (Philip 29.11., „nicht richtig gesehen“): 1,2 → 2,3 s, dafür nach der letzten Meldung 1,4 → 0,4 s (zusammen so lang wie der 12-s-Ton)
+  @warte 2.3
 @ende
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: 😂😂😂
 @warte 0.3
 @benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
-@warte 1.4
+@warte 0.4
 @setze handyweit = 1
 @shutdown
 @warte 2
@@ -2816,7 +2825,6 @@ Aber auch nicht nichts.
 # ---- 23:40 – Auftauchen (Weg A, aus dem Flow) ----
 == L5
 @loop bass_fern aus
-@loop bass_leiser an
 @uhr mind 23:40
 @setze lernstand + 1
 @bild K10P
@@ -2827,6 +2835,10 @@ Aber auch nicht nichts.
 … !1.5
 @ton bzzz
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty bei mir später?? 🔥
+# ⚑ (Philip 30.11.): erst das Vibrieren holt ihn aus dem Flow – Lied und warmes Licht gehen, die Party oben ist wieder zu hören
+@musik aus langsam
+@effekt waermer aus
+@loop bass_leiser an
 @tipp
 Natürlich.
 @handy zu
@@ -4844,6 +4856,7 @@ Ich schlafe nicht. Ich warte.
 -> NACHT_ZUHAUSE_ENDE
 
 == NACHT_ZUHAUSE_ENDE
+@leer
 @effekt einschlafen
 -> SAMSTAG
 
@@ -7409,6 +7422,7 @@ const ZWISCHEN = {
 //   es still. Synthetisch sind nur noch: Lampensummen, Tinnitus, Rauschen.
 // =====================================================================
 const Ton = (() => {
+  let motor = null;   // laufendes Vibrieren (siehe vibration)
   let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus;
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
@@ -7495,14 +7509,14 @@ const Ton = (() => {
   function synthLampe(g) { const a = ctx.createOscillator(); a.frequency.value = 100; const b = ctx.createOscillator(); b.frequency.value = 50; const gg = ctx.createGain(); gg.gain.value = .01; a.connect(gg); b.connect(gg); gg.connect(g); a.start(); b.start(); return () => { a.stop(); b.stop(); }; }
   function synthRauschen(g) { const n = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = n; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500; const gg = ctx.createGain(); gg.gain.value = .015; s.connect(f); f.connect(gg); gg.connect(g); s.start(); return () => s.stop(); }
   // tiefes Motor-Brummen unter der Vibration (wie in Version 1)
-  function brumm(ab, dauer, dumpf, laut) {
+  function brumm(ab, dauer, dumpf, laut, ziel) {
     const t = now() + ab; const v = (dumpf ? .1 : .2) * (laut == null ? 1 : laut);
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.setValueAtTime(v, t + dauer - .07); g.gain.linearRampToValueAtTime(0, t + dauer);
     const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = dumpf ? 200 : 520;
     const o1 = ctx.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 168;
     const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 84; const m = ctx.createGain(); m.gain.value = .7;
     const lfo = ctx.createOscillator(); lfo.frequency.value = 23; const lg = ctx.createGain(); lg.gain.value = v * .35; lfo.connect(lg); lg.connect(g.gain);
-    o1.connect(f); o2.connect(m); m.connect(f); f.connect(g); g.connect(sfx);
+    o1.connect(f); o2.connect(m); m.connect(f); f.connect(g); g.connect(ziel || sfx);
     [o1, o2, lfo].forEach(o => { o.start(t); o.stop(t + dauer + .05); });
   }
   function tinnitus() { const t = now(); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.02, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 4); g.connect(master); const o = ctx.createOscillator(); o.frequency.value = 7200; o.connect(g); o.start(t); o.stop(t + 4.2); }
@@ -7734,9 +7748,12 @@ const Ton = (() => {
       if (!ctx || gesperrt) return 0;
       const leise = o.leise ? .5 : 1; const dumpf = ort === 'tasche' || o.dumpf;
       let d = 0;
-      if (ort === 'tisch') { const q = quelle('bzzz_tisch', sfx, { vol: 1.1 * leise }); quelle('bzzz', sfx, { vol: .45 * leise, ab: .2 }); d = q ? q.laenge : 0; brumm(.1, .62, false, leise); }
-      else if (ort === 'bett') { const q = quelle('bzzz', sfx, { vol: 1.25 * leise, lp: 3400 }); d = q ? q.laenge : 0; brumm(.25, .4, false, leise); brumm(.7, .35, false, leise); }
-      else { const q = quelle('bzzz', sfx, { vol: (dumpf ? .9 : 1.15) * leise, lp: dumpf ? 380 : undefined }); d = q ? q.laenge : 0; brumm(.25, .4, dumpf, leise); brumm(.7, .35, dumpf, leise); }
+      // 24.12.: ein Handy hat nur einen Motor – das neue Vibrieren löst das alte ab (zwei übereinander übersteuerten, Spitze 1,05)
+      if (motor) { const alt = motor; alt.gain.setTargetAtTime(0, now(), .015); setTimeout(() => alt.disconnect(), 200); }
+      const m = motor = ctx.createGain(); m.connect(sfx); setTimeout(() => { if (motor === m) { motor = null; m.disconnect(); } }, 2500);
+      if (ort === 'tisch') { const q = quelle('bzzz_tisch', m, { vol: 1.1 * leise }); quelle('bzzz', m, { vol: .45 * leise, ab: .2 }); d = q ? q.laenge : 0; brumm(.1, .62, false, leise, m); }
+      else if (ort === 'bett') { const q = quelle('bzzz', m, { vol: 1.25 * leise, lp: 3400 }); d = q ? q.laenge : 0; brumm(.25, .4, false, leise, m); brumm(.7, .35, false, leise, m); }
+      else { const q = quelle('bzzz', m, { vol: (dumpf ? .9 : 1.15) * leise, lp: dumpf ? 380 : undefined }); d = q ? q.laenge : 0; brumm(.25, .4, dumpf, leise, m); brumm(.7, .35, dumpf, leise, m); }
       vibriere(dumpf ? [180] : [350, 90, 350]); return d;
     },
     // Titelmusik im Hauptmenü: ab Sekunde 0, ohne Einblenden
