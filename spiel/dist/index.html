@@ -1777,7 +1777,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 @text menue_credits = Mitwirkende
 @text menue_enden = Enden gefunden: {n} von 3
 @text ende_nr = Ende {x} von 3
-@text credits = <b>Idee und Story:</b> Philip // <b>Lernbaustein:</b> Psychologie der Digitalisierung, KSH München // <b>Bilder:</b> KI-generiert (Gemini, Perchance), bearbeitet und hochskaliert // <b>Musik:</b> „Lost in FOMO“ (Royect), „Dance Until Dark“ (DJDoblina), „Club Trance“ (HumanStudioed), „Club Party Dance“ (mondamusic), „Melancholy Lofi“ (zephiramusic), „Lofi Restaurant“ (Alex Morgan), „Warm“ (Andrii G.), „Muffled Party“ (mccrunchy) – Pixabay // <b>Mias Lied:</b> KI-generiert // <b>Geräusche:</b> Pixabay (freesound_community u. a.) // <b>Schriften:</b> Bricolage Grotesque, Caveat, Patrick Hand, Reenie Beanie (SIL Open Font License), Permanent Marker (Apache 2.0) – Google Fonts // <b>Umsetzung:</b> mit Claude
+@text credits = <b>Idee und Story:</b> Philip // <b>Lernbaustein:</b> Psychologie der Digitalisierung, KSH München // <b>Bilder:</b> KI-generiert (Gemini, Perchance), bearbeitet und hochskaliert // <b>Musik:</b> „Lost in FOMO“ (Royect), „Dance Until Dark“ (DJDoblina), „Club Trance“ (HumanStudioed), „Club Party Dance“ (mondamusic), „Melancholy Lofi“ (zephiramusic), „Lofi Restaurant“ (Alex Morgan), „Warm“ (Andrii G.), „Muffled Party“ (mccrunchy) – Pixabay // <b>Mias Lied:</b> KI-generiert // <b>Geräusche:</b> Pixabay (freesound_community u. a.), Besen und schiefer Gesang: ElevenLabs (elevenlabs.io) // <b>Schriften:</b> Bricolage Grotesque, Caveat, Patrick Hand, Reenie Beanie (SIL Open Font License), Permanent Marker (Apache 2.0) – Google Fonts // <b>Umsetzung:</b> mit Claude
 @abzeichenliste Leiser | Blaues Licht | Montagabend | Mal schauen | Find’s raus | Senden? | Stumm | Eine Stunde | Zwischen den Jacken | Musst du dabei gewesen sein | § 827 | Gar nicht gemerkt | Planen gehört dazu | Ich lern. | Rot ist fast leer | Das tut weh | MORITZ! | Laucharm | Konfetti | Außer Reichweite | Fotograf des Jahres
 @gruppe Lenas Geburtstag 🎂 | Jonas, Lena, Tim, Mia, Lynn, Ben, Sophie, Max, Leo
 # Ältere Chats im Handy (vor Spielbeginn), älteste zuerst: Chat | Tag | Uhrzeit | Absender: Text
@@ -3064,6 +3064,8 @@ Okay. Diesmal wirklich.
 @uhr +4
 @bild N12
 @musik party strasse 3
+# 24.12.: man hört ihn jetzt auch (vorher nur Text)
+@ton schief
 Alter, singt der schief.
 … !2
 ~ Ich glaub, ich dreh doch wieder um.
@@ -7098,7 +7100,7 @@ const TOENE = {
   treppe:          { datei: "ton/treppe_kurz.mp3", vol: 1.4 }, // Gemini-Prüfung 26.11.: +5 dB     // Schritte im Treppenhaus
   strasse:         { datei: "ton/strasse_fenster.mp3", vol: .4 },   // = strasse_betrunken ab 16,8 s, 13,7 s lang // Gemini-Prüfung 26.11.: −8 dB + Tiefpass 800 im Skript       // Leute unten auf der Straße
   tasse:           { datei: "ton/geschirr.mp3", sprite: [[.08, .9], [1.14, .9]], vol: 1.5 }, // Gemini-Prüfung 26.11.: +4 dB
-  aufraeumen:      { datei: "ton/geschirr.mp3", sprite: [[2.2, 1.4], [3.76, 1.4], [5.32, 1.4], [6.88, 1.4]], vol: 1.4 }, // Gemini-Prüfung 26.11.: +6 dB (Datei falsch: Geschirr statt Fegen, Ersatz offen)
+  aufraeumen:      { datei: "ton/besen.mp3", sprite: [[.35, 1.85], [2.5, 1.55], [3.42, 1.8]], vol: .9 }, // 24.12.: Lena fegt (vorher Geschirrklappern). ElevenLabs, Original ton_neu/besen_elevenlabs.mp3; je zwei Besenstriche
   regen_strasse:   { datei: "ton/regen_strasse.mp3" },
   mia:             { datei: "ton/mia_lied.mp3", vol: .84 },  // Gemini-Prüfung 26.11.: −1,5 dB                // Mias Lied (KI-Song von Philip)
   jubel:           { datei: "ton/crowd_cheers.mp3", vol: .3 }, // Gemini-Prüfung 26.11.: −8,5 dB (Stadion-Jubel war lauter als die Party)
@@ -7108,7 +7110,7 @@ const TOENE = {
   display_klick:   { datei: "ton/tipp.mp3", sprite: [[0, .09]], vol: .8 },
   bzzz_dumpf:      { datei: "ton/bzzz_tisch.mp3", vol: .55 },
   bzzz_doppel:     { datei: "ton/bzzz.mp3" },                            // Sophie klopft (fehlt noch)
-  schief:          { datei: "" },                            // schiefer Gesang aus den Fenstern (fehlt noch)
+  schief:          { datei: "ton/schief.mp3", vol: .3 },     // 24.12.: schiefer Gesang aus dem Partyfenster (Weg, „Alter, singt der schief.“). ElevenLabs, Original ton_neu/schief_elevenlabs.mp3
   // Handy
   bzzz:            { datei: "ton/bzzz.mp3" },              // Nachricht (phone-vibration-96623)
   bzzz_tisch:      { datei: "ton/bzzz_tisch.mp3" },        // Vibration auf dem Tisch (konpeito 305372)

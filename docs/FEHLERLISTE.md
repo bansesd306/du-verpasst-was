@@ -39,6 +39,8 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N15 | Gruppenchat „214 neue Nachrichten“: Uhrzeiten springen beim Hochscrollen zurück (nach 0:47 kam 00:10) | Flut begann immer um 00:10 → beginnt nach der letzten Nachricht des Tages (`flut()`) | `t_chats.py` |
 | N16 | Handy dunkelt ab oder sperrt sich, wenn eine Szene länger von selbst läuft (nirgends eine Wachhalte-Sperre) | Screen Wake Lock bis 3 Minuten nach dem letzten Tippen (`wachBleiben()`) | `an` nach dem ersten Tippen, `aus` nach 3 min, wieder `an` |
 | N17 | iPhone: nach Anruf, Wecker oder Siri kann der Ton wegbleiben (Zustand „interrupted“ wurde nicht behandelt) | nächstes Tippen weckt den Ton in jedem Fall (`wecke()` in audio.js) | Ton von außen angehalten → nach dem Tippen `running`; echtes iPhone nicht getestet |
+| N18 | „Lena fegt Konfetti zusammen“ klang nach Geschirr (stand als „Datei falsch“ in bilder.js) | Besen auf Holzboden, je zwei Striche (ElevenLabs, gratis erzeugt; Original `ton_neu/besen_elevenlabs.mp3`) | Pegel in der Szene −16 dB, Musik darunter −20 dB |
+| N19 | „Alter, singt der schief.“ – es sang niemand (Ton fehlte) | schiefer Gesang aus dem Fenster (`ton_neu/schief_elevenlabs.mp3`); Quellenangabe im Abspann ergänzt (Pflicht im Gratis-Tarif, nur nicht-kommerziell) | Pegelmessung W3 |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 

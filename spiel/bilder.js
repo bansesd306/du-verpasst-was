@@ -341,7 +341,7 @@ const TOENE = {
   treppe:          { datei: "ton/treppe_kurz.mp3", vol: 1.4 }, // Gemini-Prüfung 26.11.: +5 dB     // Schritte im Treppenhaus
   strasse:         { datei: "ton/strasse_fenster.mp3", vol: .4 },   // = strasse_betrunken ab 16,8 s, 13,7 s lang // Gemini-Prüfung 26.11.: −8 dB + Tiefpass 800 im Skript       // Leute unten auf der Straße
   tasse:           { datei: "ton/geschirr.mp3", sprite: [[.08, .9], [1.14, .9]], vol: 1.5 }, // Gemini-Prüfung 26.11.: +4 dB
-  aufraeumen:      { datei: "ton/geschirr.mp3", sprite: [[2.2, 1.4], [3.76, 1.4], [5.32, 1.4], [6.88, 1.4]], vol: 1.4 }, // Gemini-Prüfung 26.11.: +6 dB (Datei falsch: Geschirr statt Fegen, Ersatz offen)
+  aufraeumen:      { datei: "ton/besen.mp3", sprite: [[.35, 1.85], [2.5, 1.55], [3.42, 1.8]], vol: .9 }, // 24.12.: Lena fegt (vorher Geschirrklappern). ElevenLabs, Original ton_neu/besen_elevenlabs.mp3; je zwei Besenstriche
   regen_strasse:   { datei: "ton/regen_strasse.mp3" },
   mia:             { datei: "ton/mia_lied.mp3", vol: .84 },  // Gemini-Prüfung 26.11.: −1,5 dB                // Mias Lied (KI-Song von Philip)
   jubel:           { datei: "ton/crowd_cheers.mp3", vol: .3 }, // Gemini-Prüfung 26.11.: −8,5 dB (Stadion-Jubel war lauter als die Party)
@@ -351,7 +351,7 @@ const TOENE = {
   display_klick:   { datei: "ton/tipp.mp3", sprite: [[0, .09]], vol: .8 },
   bzzz_dumpf:      { datei: "ton/bzzz_tisch.mp3", vol: .55 },
   bzzz_doppel:     { datei: "ton/bzzz.mp3" },                            // Sophie klopft (fehlt noch)
-  schief:          { datei: "" },                            // schiefer Gesang aus den Fenstern (fehlt noch)
+  schief:          { datei: "ton/schief.mp3", vol: .3 },     // 24.12.: schiefer Gesang aus dem Partyfenster (Weg, „Alter, singt der schief.“). ElevenLabs, Original ton_neu/schief_elevenlabs.mp3
   // Handy
   bzzz:            { datei: "ton/bzzz.mp3" },              // Nachricht (phone-vibration-96623)
   bzzz_tisch:      { datei: "ton/bzzz_tisch.mp3" },        // Vibration auf dem Tisch (konpeito 305372)
