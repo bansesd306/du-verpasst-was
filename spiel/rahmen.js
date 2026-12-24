@@ -28,8 +28,9 @@ const Rahmen = (() => {
   // Zeitpläne, damit Wechsel sauber abbrechen
   let plaene = [];
   let verpasstPlan = null, verpasstLauf = null;
-  function plan(fn, ms) { const id = setTimeout(fn, ms); plaene.push(id); return id; }
-  function planStopp() { plaene.forEach(clearTimeout); plaene = []; }
+  // 24.12.: zählt nur, solange man den Bildschirm sieht (App-Wechsel, Hochformat) – sonst liefen die Sätze am Ende ungesehen durch
+  function plan(fn, ms) { const p = { aus: false }; plaene.push(p); Spiel.sichtWarte(ms).then(() => { if (!p.aus) fn(); }); return p; }
+  function planStopp() { plaene.forEach(p => { p.aus = true; }); plaene = []; }
 
   // ---------------- Draußen ----------------
   const farben = ['#ff9a3c', '#ff4fa3', '#ffd27a', '#9a5cff', '#3cf0ff', '#7dff8a', '#ff6a3c', '#ffe14d'];
@@ -322,7 +323,7 @@ const Rahmen = (() => {
       sb.style.transition = 'opacity .8s'; sb.style.opacity = '0'; plan(fertig, 900); }; });
   }
   function abzeichen(modus, nurText) {
-    if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(clearTimeout); plaene = pl; return; }
+    if (nurText) { const pl = plaene; plaene = []; abzeichen(modus); plaene.forEach(p => { p.aus = true; }); plaene = pl; return; }
     const sek = $('s-abz'); sek.classList.toggle('sammlung', modus === 'sammlung');
     $('a-titel').textContent = T('menue_abzeichen', 'Abzeichen');
     const r = $('raster'); r.innerHTML = '';
