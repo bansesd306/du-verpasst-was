@@ -48,7 +48,7 @@ const Alle = (() => {
     const t = { ort, griff, salz }; return summe(t) === pr ? t : null;
   }
   function finde(text) {   // Codes aus beliebigem Text fischen, z. B. einem kopierten Gruppenchat; doppelte zählen einmal
-    const da = new Map(); for (const m of text.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').matchAll(/(?<![0-9A-Z])([0-9A-Z]{5})\s?[-–—]\s?([0-9A-Z]{5})(?![0-9A-Z])/g)) { const c = m[1] + m[2], t = lies(c); if (t) da.set(c, t); } return [...da.values()];
+    const da = new Map(); for (const m of text.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').matchAll(/(?:^|[^0-9A-Z])([0-9A-Z]{5})\s?[-–—]\s?([0-9A-Z]{5})(?![0-9A-Z])/g)) { const c = m[1] + m[2], t = lies(c); if (t) da.set(c, t); } return [...da.values()];
   }
   function beispiel() {   // 24 erfundene Abende
     let r = 5; const w = () => (r = (r * 1103 + 377) % 10007) / 10007, muster = ['00000000000', '00000000000', '00000000000', '00000000000', '00000000000', '00000000000', '01222222000', '01222222100', '01223222000', '01223233000', '01233333000', '01223332100', '00122222000', '00012222100', '00012222244', '01222222244', '01223222144', '00001222000', '00000012000', '00000012210', '01222221000', '01222222000', '00122322000', '01232222100'];

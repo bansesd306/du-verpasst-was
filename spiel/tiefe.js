@@ -8,6 +8,8 @@ const Tiefe = (() => {
   const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, SPAR = typeof SPARMODUS !== 'undefined' && SPARMODUS;
   const TAKT = SPAR ? 33 : 24; let BREITE = SPAR ? 1440 : 1920;
   let karten = null, laeuft = false, tot = false, da = [], neigX = 0, neigY = 0, zielX = 0, zielY = 0, letzte = 0;
+  // Safari und alle Browser auf dem iPhone verrechnen eine Grafikfläche mit „color-dodge“ falsch (das Bild stand riesig in der Ecke, nur noch als Lichtfleck). Dort rechnet die Lampe selbst Bild × L aus und wird nur dazugezählt
+  const SUMME = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent);
   const lampen = [], vorrat = [];   // höchstens drei Grafikflächen, reihum wiederverwendet (altes und neues Bild beim Überblenden + eine frei)
   const an = () => !tot && !RUHIG && Probe.an('tiefe');
   function holen() { if (karten) return karten; return karten = fetch('app/tiefe.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => (karten.fertig = j)).catch(() => { karten = null; return null; }); }
@@ -24,15 +26,15 @@ const Tiefe = (() => {
       gl_FragColor=vec4(texture2D(b,q).rgb,1.);}`;
   // Party: zwei farbige Scheinwerfer, die über Gesichter, Haare und Wände wandern (Richtung der Flächen aus der Tiefenkarte).
   // Eigene kleine Fläche über Mund und Augen, sonst blieben die unbeleuchtet. Ergebnis L/(1+L) mit „color-dodge“ = Bild × (1+L)
-  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D t;uniform vec4 l1,l2;uniform vec3 c1,c2;
+  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D b,t;uniform vec4 l1,l2;uniform vec3 c1,c2;
     float d(vec2 q){return texture2D(t,q).r;}
     vec3 schein(vec4 l,vec3 c,vec2 q,float z,vec3 n){vec3 r=vec3((l.xy-q)*vec2(1.78,1.),l.z-z*.6);float a=dot(r,r);return c*l.w*max(dot(n,r/sqrt(a)),0.)/(.25+a*2.2);}
     void main(){vec2 e=vec2(1./240.,1./135.);float z=d(u);vec2 g=vec2(d(u-vec2(e.x,0.))-d(u+vec2(e.x,0.)),d(u-vec2(0.,e.y))-d(u+vec2(0.,e.y)));float s=1.-smoothstep(.03,.13,length(g));vec3 n=normalize(vec3(g*s,.16));   // s: an Umrissen flach beleuchten, sonst entsteht ein heller Saum
      
-      vec3 l=schein(l1,c1,u,z,n)+schein(l2,c2,u,z,n);gl_FragColor=vec4(l/(1.+l),1.);}`;
+      vec3 l=schein(l1,c1,u,z,n)+schein(l2,c2,u,z,n);gl_FragColor=${SUMME ? 'vec4(l*texture2D(b,u).rgb,0.)' : 'vec4(l/(1.+l),1.)'};}`;
   function flaeche(licht) {
-    const c = document.createElement('canvas'); c.className = licht ? 'tiefenlicht' : 'tiefe'; c.width = licht ? 480 : 16; c.height = licht ? 270 : 9;
-    const gl = c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); if (!gl) return null;
+    const c = document.createElement('canvas'); c.className = licht ? 'tiefenlicht' + (SUMME ? ' summe' : '') : 'tiefe'; c.width = licht ? 480 : 16; c.height = licht ? 270 : 9;
+    const gl = c.getContext('webgl', { alpha: !!licht && SUMME, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); if (!gl) return null;
     const teil = (art, q) => { const s = gl.createShader(art); gl.shaderSource(s, q); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     const p = gl.createProgram(); gl.attachShader(p, teil(gl.VERTEX_SHADER, VS)); gl.attachShader(p, teil(gl.FRAGMENT_SHADER, licht ? FS_LICHT : FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link'); gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
@@ -48,7 +50,7 @@ const Tiefe = (() => {
   }
   function lampe() { let o = lampen.find(x => !x.c.isConnected); if (!o && lampen.length < 2) { o = flaeche(true); if (o) lampen.push(o); } return o; }
   function anknipsen(o) {
-    const l = o.lampe = lampe(); if (!l) return; const g = l.gl; g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, g.LUMINANCE, g.UNSIGNED_BYTE, o.karteBild); g.viewport(0, 0, 480, 270); l.party = false; o.innen.appendChild(l.c);
+    const l = o.lampe = lampe(); if (!l) return; const g = l.gl; if (SUMME && o.klein) { g.activeTexture(g.TEXTURE0); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, o.klein); } g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, g.LUMINANCE, g.UNSIGNED_BYTE, o.karteBild); g.viewport(0, 0, 480, 270); l.party = false; o.innen.appendChild(l.c);
   }
   // Bild und Tiefenkarte schon entschlüsselt bereitlegen, damit beim Bildwechsel nichts ruckelt
   const bereit = new Map();
@@ -72,6 +74,7 @@ const Tiefe = (() => {
       const { gl, c } = o, B = Math.min(BREITE, x.b.width), H = Math.round(B * x.b.height / x.b.width); if (c.width !== B || c.height !== H) { c.width = B; c.height = H; gl.viewport(0, 0, B, H); }
       gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, x.b); gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, x.t); gl.uniform1f(o.f, x.f);
       const m = messer.getContext('2d', { willReadFrequently: true }); m.drawImage(x.t, 0, 0, 96, 54); o.karte = m.getImageData(0, 0, 96, 54).data; o.fokus = x.f;
+      if (SUMME) { o.klein = o.klein || Object.assign(document.createElement('canvas'), { width: 480, height: 270 }); o.klein.getContext('2d').drawImage(x.b, 0, 0, 480, 270); }
       x.benutzt = true; bereit.delete(datei); x.b.close(); if (o.karteBild) o.karteBild.close(); o.karteBild = x.t; o.lampe = null;
     } catch (e) { o.belegt = false; return; }
     o.c.className = 'tiefe ' + img.className; o.c.style.cssText = img.style.cssText; img.after(o.c); o.innen = innen; if (party) { anknipsen(o); if (o.lampe) o.lampe.party = true; } o.mit = null; o.belegt = false; if (!da.includes(o)) da.push(o);
