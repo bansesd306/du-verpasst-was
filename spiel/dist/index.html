@@ -2397,6 +2397,48 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @keyframes hldreh{0%,22%{transform:perspective(1100px) rotateX(34deg)}58%,88%{transform:perspective(1100px) rotateX(214deg)}100%{transform:perspective(1100px) rotateX(394deg)}}
 @media (prefers-reduced-motion:reduce){#hinlegen .hl-tel{animation:none!important;transform:perspective(1100px) rotateX(214deg)}#hinlegen .hl-seite.neu>*{animation-duration:.01s;animation-delay:0s!important}}
 
+/* PROBE album: die Fotowand */
+#zimmer .zi-wand.fuehrt figure{cursor:pointer;pointer-events:auto}
+#album{position:absolute;inset:calc(-1*var(--ry,0px)) calc(-1*var(--rx,0px));z-index:70;visibility:hidden;opacity:0;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#1a2036,#0a0d18 80%);transition:opacity .45s,visibility 0s .45s;user-select:none;-webkit-user-select:none}
+#album.an{visibility:visible;opacity:1;transition:opacity .45s}
+#album .fw-wand{position:absolute;inset:0;touch-action:none;cursor:grab}
+#album .fw-wand:active{cursor:grabbing}
+#album .fw-reihe{position:absolute;left:var(--rx,0px);height:240px;width:1px;transform-origin:0 0;will-change:transform}
+#album .fw-reihe:nth-child(1){top:calc(196px + var(--ry,0px))}#album .fw-reihe:nth-child(2){top:calc(490px + var(--ry,0px))}#album .fw-reihe:nth-child(3){top:calc(784px + var(--ry,0px))}
+#album .fw-reihe svg{position:absolute;left:0;top:0;width:9016px;height:60px;overflow:visible}
+#album .fw-reihe path{fill:none;stroke:#7f88a6;stroke-width:3.5}
+#album .fw-foto{position:absolute;width:288px;height:206px;padding:12px;box-sizing:border-box;border:0;border-radius:2px;background:linear-gradient(170deg,#565a66,#3f434e);box-shadow:0 12px 22px rgba(0,0,0,.45);transform:rotate(var(--w));transform-origin:50% 0;cursor:inherit}
+#album .fw-foto::before{content:"";position:absolute;left:134px;top:-14px;width:18px;height:36px;border-radius:4px;background:linear-gradient(90deg,#b98c57,#8b6337);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+#album .fw-foto i{display:block;width:264px;height:148.5px;background:#0a0c12}
+#album .fw-foto.da{background:linear-gradient(170deg,#eceae4,#cfccc4)}
+#album .fw-foto.da i{background-color:#111;background-image:url(img/album.webp);background-size:1000% auto}
+#album .fw-foto.nein{animation:fwnein .5s ease}@keyframes fwnein{25%{transform:rotate(calc(var(--w) + 4deg))}60%{transform:rotate(calc(var(--w) - 3deg))}}
+#album .fw-foto:focus-visible,#album .fw-gross button:focus-visible{outline:6px solid #7fb0ff;outline-offset:5px}
+#album .fw-kopf{position:absolute;left:calc(150px + var(--rx,0px));right:calc(150px + var(--rx,0px));top:calc(44px + var(--ry,0px));display:flex;align-items:baseline;gap:40px;pointer-events:none;color:#fff;font:400 38px/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+#album .fw-kopf h2{margin:0;font-size:66px;font-weight:700;font-stretch:85%}
+#album .fw-kopf p{margin:0;flex:1;color:#aab6d2}
+#album .fw-zu{pointer-events:auto;align-self:center}
+#album .fw-gross{position:absolute;inset:0;background:rgba(4,6,12,0);visibility:hidden;transition:background .35s,visibility 0s .35s}
+#album.gross .fw-gross{background:rgba(4,6,12,.94);visibility:visible;transition:background .35s}
+#album .fw-bild{position:absolute;left:var(--rx,0px);top:var(--ry,0px);width:1920px;height:1080px;transform-origin:0 0;cursor:zoom-out;overflow:hidden}
+#album .fw-bild img{width:100%;height:100%;object-fit:cover;display:block}
+#album:not(.gross) .fw-bild{visibility:hidden}
+#album .fw-gross button{position:absolute;top:50%;width:110px;height:190px;margin-top:-95px;border:0;border-radius:26px;background:rgba(6,9,18,.46);cursor:pointer}
+#album .fw-gross button::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -12px;border:solid #fff;border-width:8px 0 0 8px;border-radius:4px;transform:rotate(-45deg)}#album .fw-nach::after{margin-left:-26px!important;transform:rotate(135deg)!important}
+#album .fw-vor{left:calc(30px + var(--rx,0px))}#album .fw-nach{right:calc(30px + var(--rx,0px))}
+#album .fw-gross button[hidden]{display:none}
+
+/* PROBE kraft: Das Handy zieht zurück */
+#buehne.kraft #handy{will-change:translate}
+#buehne.kraft.sogt #sogrand{opacity:calc(1 - var(--zug,0)*.75);transition:opacity .16s linear}
+#krafthin{position:absolute;left:960px;top:742px;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;padding:20px 34px 24px;border-radius:34px;background:rgba(8,11,24,.8);opacity:0;pointer-events:none;transition:opacity .35s}
+#krafthin.an{opacity:1}
+#krafthin span{margin-top:18px;font:600 34px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff}
+#krafthin i{width:30px;height:30px;margin-top:-10px;border:solid #fff;border-width:0 7px 7px 0;border-radius:4px;transform:rotate(45deg);opacity:.25}
+#krafthin.an i{animation:krzug 1.35s infinite}#krafthin.an i:nth-child(2){animation-delay:.16s}#krafthin.an i:nth-child(3){animation-delay:.32s}
+@keyframes krzug{0%,70%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#krafthin.an i{animation:none;opacity:.8}}
+
 </style>
 </head>
 <body>
@@ -3571,6 +3613,7 @@ Aber auch nicht nichts.
 @effekt handylicht an
 @handy feed
 @warte 4
+@handy wehrt
 @handy zu
 @effekt handylicht aus
 -> NACHT_ZUHAUSE
@@ -3594,6 +3637,7 @@ Aber auch nicht nichts.
 @loop bass_leiser an
 @tipp
 Natürlich.
+@handy wehrt
 @handy zu
 Ich darf den Scheiß nicht versauen.
 Aber Lynn …
@@ -5741,6 +5785,8 @@ Ich bin auf keinem Foto. !3
 
 == NP_WEG
 @setze handyweit = 1
+# PROBE kraft: selbst nach unten ziehen, es zieht zurück
+@handy wehrt
 @handy zu
 -> MONOLOG
 
@@ -7056,10 +7102,14 @@ Ich schau nur, wie spät es ist.
 @handy feed
 # Gemini 29.11.: länger scrollen, die Uhr läuft in zwei Stufen
 @warte 2.5
+# PROBE kraft: zweimal rutscht es zurück, und die Uhr springt
+@handy wehrt zurueck
 @uhr springe Mo 02:20
 @warte 2
+@handy wehrt zurueck
 @uhr springe Mo 03:04
 @warte 1
+@handy wehrt
 @handy zu
 -> SN_SCHLAF
 
@@ -9033,6 +9083,26 @@ Das Handy liegt da seit Mittag.
 @warte .8
 @zum_menue
 
+== PROBE_KRAFT
+@uhr Mo 01:47
+@bild N02D
+@effekt handylicht an
+@handy feed
+@warte 2
+@handy wehrt zurueck
+@uhr springe Mo 02:20
+@warte 1.6
+@handy wehrt zurueck
+@uhr springe Mo 03:04
+@warte 1
+@handy wehrt
+@handy zu
+@effekt handylicht aus
+@warte 1.4
+@schwarz
+@warte .6
+@zum_menue
+
 == PROBE_SELBST
 @uhr Fr 21:07
 @bild N02
@@ -9822,9 +9892,11 @@ const ZWISCHEN = {
     <button class="knopf warm" type="button" id="z-k-nochmal"></button>
     <button class="knopf" type="button" id="z-k-beenden"></button>
     <button class="knopf" type="button" id="z-k-story" style="display:none"></button>
+    <button class="knopf" type="button" id="z-k-fotos1" style="display:none">Fotowand</button>
    </div>
    <div class="knopfreihe nur-sammlung">
     <button class="knopf" type="button" id="z-k-zurueck">Zurück</button>
+    <button class="knopf" type="button" id="z-k-fotos2" style="display:none">Fotowand</button>
    </div>
   </section>
   <section class="schirm2" id="z-s-credits">
@@ -9936,7 +10008,9 @@ const Probe = (() => {
     { k: 'selbst', rat: 1, art: 'Idee', t: 'Du tippst selbst', i: 'Drei Nachrichten schreibst du mit dem eigenen Daumen. Jeder Tipp setzt die nächsten Buchstaben, die nächste Taste leuchtet: freitags deine Absage an Jonas, sonntags „lern grad“. Und samstags die Nachricht an Lynn: Du tippst sie, drückst auf Senden, und sie geht nicht raus. Dann löschst du sie selbst wieder, Tipp für Tipp. Wer nichts tut, dem schreibt es sich von allein.', los: 'selbst' },
     { k: 'tanzen', rat: 1, art: 'Idee', t: 'Mittanzen heißt mittanzen', i: 'Wer bei Mias Lied „Mittanzen.“ wählt, tanzt mit dem Daumen: Ringe laufen im Takt auf einen Punkt zu, und jeder Tipp ist ein Schritt. Triffst du den Takt, wird das Licht jedes Mal kräftiger. Tanzt du daneben, wackelt es. Nach sieben Sekunden kommt der Refrain, und die Lichtshow läuft wie bisher. Wer nicht tippt, verpasst nichts.', los: 'tanzen' },
     { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur auf Android-Handys, am Laptop und iPhone fehlt die Stelle einfach. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
+    { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
+    { k: 'album', rat: 1, art: 'Idee', t: 'Die Fotowand', i: 'Alle Szenenbilder hängen als kleine Fotos an Leinen, in der Reihenfolge der Geschichte. Was du gesehen hast, ist zu sehen, alles andere bleibt schwarz: „43 von 82 Bildern. Den Rest hast du verpasst.“ Die Wand lässt sich ziehen, die Fotos schwingen mit. Antippen macht ein Bild groß, ohne Text und Knöpfe davor. Zu finden nach dem ersten Ende bei den Abzeichen und über die Fotos im Zimmer. Das Spiel merkt sich die Bilder ab jetzt, dein alter Stand fängt also schwarz an.', los: 'album' },
     { k: 'licht', rat: 1, art: 'Idee', t: 'Text im Licht des Bildes', i: 'Der Rand um Textkasten und Antworten nimmt die Farben an, die gerade im Bild sind: am Schreibtisch warm von der Lampe, auf der Party pink und blau, auf dem Balkon wie die Stadt. Wechselt das Bild, wandern die Farben weich mit. Läuft Partymusik, pulsiert der Rand mit dem Bass.', los: 'licht' },
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
@@ -11704,7 +11778,7 @@ const Handy = (() => {
 // =====================================================================
 const Offline = (() => {
   const erlaubt = 'serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]offline=an/.test(location.search)));
-  const MB = 79; let k = null, text = null, stand = null, sw = null;
+  const MB = 80; let k = null, text = null, stand = null, sw = null;
   function male() {
     if (!k) return; k.style.display = sw && stand && Probe.an('offline') ? '' : 'none'; if (!stand) return;
     const fertig = stand.da >= stand.von; k.disabled = fertig || stand.speichert;
@@ -12172,6 +12246,88 @@ const Tanz = (() => {
   };
 })();
 
+// erzeugt von proc/v105_album.py: je Foto an der Wand die Bild-Codes, die dazugehören (Reihenfolge = Platz im Bogen img/album.webp)
+const ALBUM = ["B05 N04", "L4", "K10H K10P K10O", "N03", "N31d", "N1L", "N02 N02D", "K12 K12N", "N38a", "N38b N38 LP11", "LP2 LP3 LP5 LP7 LP8 LP9 LP4", "N32a N35w", "L4b", "L7", "N34 N34b N34a1 N34a2 N29b", "N06", "N08", "N09 N09D", "B10", "W0 B14", "B15", "N11", "N12", "B16 HAUS HAUS_ruhig", "TREPPE_HELL", "T", "B09 B12T N17 FL1", "B12A", "B12B", "N36 N36L H36a H36b HB1 A1 AO4", "N36Z", "N13 N13L", "B12 B12L", "N30", "N32d N32dC N32dP N32dA", "TORTE", "LENA_NAH", "N35M1 N35M2", "N35b N35t N35s N35n MIA_SM MIA_GR N35be MIA_HAND N35d MIA_GENh MIA_GEN MIA_SM2", "N35c N35cL", "N35f N35fz", "MIA_GENn", "MIA_HANDY MIA_GRINST_b MIA_GRINST_c", "MIA_HANDY_LEER", "N32b MM01", "MM06", "N14 N14h N14s N14b N14la N14ru N14dw N14g0 N14g N15 N14zb N14zs N14zg", "N14d N14c LNSe LNSl1 LNSn LNSt LNS N14w", "N14g2 N14g3", "BR BALKON_AUSSEN", "N34S1 N34S1b N34S1c N34Z2 N34Z3 N34Z3a N34ZA N34ZB", "N34Ls N34Lt N34Ll", "N34S5", "N14e", "N16", "N28", "FEUER", "A1W", "TV0 TV2", "TVn", "N18 N20 N21", "N19n N19 N19sk", "N29n", "HW_TUER", "TREPPE TREPPE_ruhig", "SP1", "LENA_FEGT", "N07", "TIM_FEIER_1", "TIM_FEIER_2", "TIM_FEIER_3", "SO_ICH", "TAG1", "SO1a", "SO1d", "MO_KAFFEE", "N25V", "N25 N25Sa N25S N25L N25LS", "N25B", "N09T", "N37", "LD1"];
+
+// =====================================================================
+//  ALBUM (Probe): die Fotowand. Alle Szenenbilder hängen als kleine Fotos an drei Leinen, in der Reihenfolge der Geschichte. Was man gesehen hat, ist zu sehen,
+//  der Rest bleibt schwarz. Die Wand lässt sich ziehen, die Fotos schwingen mit. Antippen macht ein Foto groß, dort geht es mit den Pfeilen weiter.
+//  Vorschaubogen und Liste (ALBUM) erzeugt proc/v105_album.py. S.bilder = gesehene Bild-Codes.
+// =====================================================================
+const Album = (() => {
+  const REIHEN = 3, SPALTE = 322, RAND = 150, BOGEN = 10, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const zufall = n => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); };
+  let el = null, S = null, danach = null, x = 0, v = 0, zug = null, lauf = 0, gross = -1, weit = 0, schwung = 0, sagt = 0;
+  const $ = s => el.querySelector(s), codes = n => ALBUM[n].split(' '), gesehen = n => codes(n).some(c => S.bilder && S.bilder[c]);
+  const massstab = () => el.getBoundingClientRect().width / el.offsetWidth || 1;
+  function baue() {
+    el = document.createElement('div'); el.id = 'album'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Fotowand');
+    const spalten = Math.ceil(ALBUM.length / REIHEN); weit = spalten * SPALTE;
+    el.innerHTML = `<div class="fw-wand">${Array.from({ length: REIHEN }, (_, r) => `<div class="fw-reihe"><svg viewBox="0 0 ${weit} 60" preserveAspectRatio="none"><path d="M0 8${Array.from({ length: Math.ceil(spalten / 4) }, () => `q${SPALTE * 2} 34 ${SPALTE * 4} 0`).join('')}"/></svg></div>`).join('')}</div>
+      <div class="fw-kopf"><h2>Dein Wochenende</h2><p aria-live="polite"></p><button type="button" class="knopf fw-zu">Zurück</button></div>
+      <div class="fw-gross"><div class="fw-bild"><img alt=""></div><button type="button" class="fw-vor" aria-label="Voriges Foto"></button><button type="button" class="fw-nach" aria-label="Nächstes Foto"></button></div>`;
+    const reihen = [...el.querySelectorAll('.fw-reihe')];
+    ALBUM.forEach((_, n) => {
+      const sp = Math.floor(n / REIHEN), f = document.createElement('button'), u = (sp % 4 + .5) / 4; f.type = 'button'; f.className = 'fw-foto'; f.dataset.n = n;
+      f.style.cssText = `left:${sp * SPALTE + 14 + (zufall(n) - .5) * 14}px;top:${8 + 34 * 2 * u * (1 - u)}px;--w:${((zufall(n + 40) - .5) * 5).toFixed(1)}deg`;
+      f.innerHTML = `<i style="background-position:${n % BOGEN * 100 / (BOGEN - 1)}% ${Math.floor(n / BOGEN) * 100 / (Math.ceil(ALBUM.length / BOGEN) - 1)}%"></i>`; reihen[n % REIHEN].appendChild(f);
+    });
+    document.getElementById('zimmer').appendChild(el);
+    el.addEventListener('click', e => e.stopPropagation());
+    const w = $('.fw-wand');
+    w.addEventListener('pointerdown', e => { zug = { x: e.clientX, von: x, weg: 0, t: e.timeStamp, m: massstab(), foto: e.target.closest('.fw-foto') }; v = 0; w.setPointerCapture(e.pointerId); starte(); });
+    w.addEventListener('pointermove', e => { if (!zug) return; const d = (e.clientX - zug.x) / zug.m, neu = zug.von + d, dt = Math.max(1, e.timeStamp - zug.t); zug.weg = Math.max(zug.weg, Math.abs(d)); v = v * .5 + (neu - x) / dt * 8; x = neu; zug.t = e.timeStamp; });
+    const los = e => { if (!zug) return; const z = zug; zug = null; if (e.timeStamp - z.t > 90) v = 0; if (e.type === 'pointerup' && z.weg < 12 && z.foto) tippe(+z.foto.dataset.n); };
+    w.addEventListener('pointerup', los); w.addEventListener('pointercancel', los);
+    w.addEventListener('click', e => { if (!e.detail && e.target.closest('.fw-foto')) tippe(+e.target.closest('.fw-foto').dataset.n); });   // nur Tastatur (Leertaste, Enter); Finger und Maus laufen über pointerup
+    w.addEventListener('focusin', e => { const f = e.target.closest('.fw-foto'); if (f && f.matches(':focus-visible')) { x = 960 - RAND - Math.floor(f.dataset.n / REIHEN) * SPALTE; w.scrollLeft = 0; starte(); } });
+    el.addEventListener('wheel', e => { e.preventDefault(); if (gross < 0) { v -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .14; starte(); } }, { passive: false });
+    $('.fw-zu').addEventListener('click', schliessen); $('.fw-vor').addEventListener('click', () => blaettere(-1)); $('.fw-nach').addEventListener('click', () => blaettere(1)); $('.fw-bild').addEventListener('click', klein);
+  }
+  function taste(e) {
+    if (e.code === 'Escape') zurueck(); else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { const r = e.code === 'ArrowLeft' ? -1 : 1; if (gross > -1) blaettere(r); else { v -= r * 34; starte(); } } else return;
+    e.preventDefault(); e.stopPropagation();
+  }
+  // Ziehen, Ausrollen, Schwingen: die drei Leinen sind je eine Ebene, die Fotos selbst werden nicht einzeln bewegt
+  function starte() { if (!lauf) lauf = requestAnimationFrame(schritt); }
+  function schritt() {
+    lauf = 0; if (!el.classList.contains('an')) return; const links = Math.min(0, 1920 - 2 * RAND - weit);
+    if (!zug) { x += v; v *= .94; if (x > 0) { x *= .82; v *= .6; } else if (x < links) { x = links + (x - links) * .82; v *= .6; } }
+    schwung += (Math.max(-7, Math.min(7, -v * .22)) - schwung) * .12;
+    el.querySelectorAll('.fw-reihe').forEach((r, i) => { r.style.transform = `translate3d(${(x + RAND + [0, -90, -30][i]).toFixed(1)}px,0,0)${ruhig ? '' : ` skewX(${(schwung * [1, .8, 1.15][i]).toFixed(2)}deg)`}`; });
+    if (zug || Math.abs(v) > .05 || Math.abs(schwung) > .02 || x > .5 || x < links - .5) starte();
+  }
+  const zeile = t => { $('.fw-kopf p').textContent = t; };
+  function stand() { const n = ALBUM.filter((_, i) => gesehen(i)).length; zeile(n === ALBUM.length ? `Alle ${n} Bilder. Du hast nichts verpasst.` : n ? `${n} von ${ALBUM.length} Bildern. Den Rest hast du verpasst.` : 'Noch nichts erlebt.'); }
+  const datei = n => { const c = codes(n).filter(k => S.bilder && S.bilder[k]); return BILDER[c[c.length - 1]].datei; };
+  function lage(n) { const f = $(`.fw-foto[data-n="${n}"] i`).getBoundingClientRect(), b = el.getBoundingClientRect(), m = b.width / el.offsetWidth; const s = f.width / m / 1920; return `translate(${(f.left - b.left) / m - $('.fw-bild').offsetLeft}px,${(f.top - b.top) / m - $('.fw-bild').offsetTop}px) scale(${s})`; }
+  function tippe(n) {
+    const f = $(`.fw-foto[data-n="${n}"]`);
+    if (!gesehen(n)) { f.classList.remove('nein'); void f.offsetWidth; f.classList.add('nein'); zeile('Da warst du nicht.'); clearTimeout(sagt); sagt = setTimeout(stand, 1900); return; }
+    gross = n; const i = $('.fw-gross img'); i.src = datei(n); el.classList.add('gross'); pfeile();
+    if (!ruhig) $('.fw-bild').animate([{ transform: lage(n) }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function nachbar(r) { for (let n = gross + r; n >= 0 && n < ALBUM.length; n += r) if (gesehen(n)) return n; return -1; }
+  function pfeile() { $('.fw-vor').hidden = nachbar(-1) < 0; $('.fw-nach').hidden = nachbar(1) < 0; }
+  function blaettere(r) {
+    const n = nachbar(r); if (n < 0) return; gross = n; const i = $('.fw-gross img'); i.src = datei(n); pfeile(); if (!ruhig) i.animate([{ opacity: 0, transform: `translateX(${r * 90}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    x = Math.max(Math.min(0, 1920 - 2 * RAND - weit), Math.min(0, 960 - RAND - Math.floor(n / REIHEN) * SPALTE)); v = 0; starte();
+  }
+  function klein() { if (gross < 0) return; const n = gross; gross = -1; if (ruhig) { el.classList.remove('gross'); return; } $('.fw-bild').animate([{ transform: 'none' }, { transform: lage(n) }], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => { if (gross < 0) el.classList.remove('gross'); }; }
+  function schliessen() { if (!el || !el.classList.contains('an')) return; removeEventListener('keydown', taste, true); el.classList.remove('an', 'gross'); gross = -1; clearTimeout(sagt); const d = danach; danach = null; if (d) d(); }
+  function zurueck() { if (!el || !el.classList.contains('an')) return false; if (gross > -1) klein(); else schliessen(); return true; }
+  return {
+    merke(s, code) { if (Probe.an('album')) (s.bilder || (s.bilder = {}))[code] = 1; },
+    oeffnen(s, fertig) {
+      S = s; danach = fertig || null; if (!el) baue(); el.querySelectorAll('.fw-foto').forEach(f => { const n = +f.dataset.n, da = gesehen(n); f.classList.toggle('da', da); f.setAttribute('aria-label', da ? `Foto ${n + 1}` : `Foto ${n + 1}, nicht gesehen`); });
+      stand(); v = schwung = 0; const erstes = ALBUM.findIndex((_, n) => gesehen(n)); x = 0; el.classList.remove('gross'); el.classList.add('an'); addEventListener('keydown', taste, true); starte();
+      if (!ruhig && erstes > -1) { x = -520; v = 31; }   // die Wand rollt beim Öffnen einmal an den Anfang
+    },
+    schliessen, zurueck, offen: () => !!el && el.classList.contains('an'),
+    vor: () => ({ bilder: Object.fromEntries(ALBUM.flatMap((g, n) => zufall(n + 7) < .62 ? [[g.split(' ')[0], 1]] : [])) }),   // Vorführung: gut die Hälfte gesehen
+  };
+})();
+
 // =====================================================================
 //  ZIMMER (Probe): Das Zimmer im Hauptmenü merkt sich, was man erlebt hat.
 //  Je Ende hängt ein Foto an der Wand, ein neues entwickelt sich vor den Augen. Dazu bleiben kleine Dinge liegen: Lynns Stift, ein Becher
@@ -12187,6 +12343,7 @@ const Zimmer = (() => {
     if (gebaut) return gebaut;
     const wand = neu('zi-wand', FOTOS.map(([ende, bild, wann, wo, gross]) => `<figure data-ende="${ende}"><i style="background-image:url(${BILDER[bild].datei});background-position:${wo};background-size:auto ${gross}%"></i><figcaption>${wann}</figcaption></figure>`).join(''));
     zimmer.insertBefore(wand, document.getElementById('z-lichtfall'));
+    if (Probe.an('album')) { wand.classList.add('fuehrt'); wand.addEventListener('click', e => { e.stopPropagation(); if (!schau) Rahmen.fotowand(); }); }   // PROBE album: von den Fotos am Schreibtisch zur ganzen Wand
     const karton = neu('zi-karton', '<svg viewBox="0 0 250 74"><polygon points="26,0 224,0 250,42 0,42" fill="#6f563a"/><polygon points="30,3 220,3 243,39 7,39" fill="#7b6143"/><path d="M96 12 q24 -7 52 1 q12 12 -14 16 q-40 4 -44 -6 z" fill="#5e4629" opacity=".45"/><rect x="0" y="42" width="250" height="28" fill="#4c3a27"/><path d="M0 43.5h250" stroke="#8d714f" stroke-width="2"/><path d="M92 42v11h66v-11" fill="none" stroke="#35281a" stroke-width="2.5"/></svg>');
     const tisch = document.getElementById('z-tisch'); zimmer.insertBefore(karton, tisch); const stift = neu('zi-stift'); tisch.insertBefore(stift, tisch.querySelector('.marker'));
     const f3d = document.getElementById('z-f3d'), becher = [neu('zi-becher b1'), neu('zi-becher b2')]; becher.forEach(b => f3d.appendChild(b));
@@ -12258,6 +12415,57 @@ const Hinlegen = (() => {
   return {
     geht: () => hoehe !== null, weg,
     los() { if (!el) baue(); weg(); return new Promise(r => { fertig = r; ablauf(); }); },
+  };
+})();
+
+// =====================================================================
+//  KRAFT (Probe): „Weglegen kostet Kraft.“ – @handy wehrt vor @handy zu: Man zieht das Handy selbst nach unten aus dem Bild, und es zieht zurück wie ein
+//  Gummiband. Je mehr Handy-Punkte der Abend gebracht hat, desto fester. @handy wehrt zurueck: Es ist fast weg und rutscht wieder hoch (Sonntagnacht im Feed).
+//  Tippen statt Ziehen ruckt daran, der zweite Tipp legt es weg. Wer nichts tut, dem rutscht es nach fünf Sekunden von allein weg.
+// =====================================================================
+const Kraft = (() => {
+  const RAUS = 250, RUHE = 5200, id = s => document.getElementById(s);   // RAUS: so weit (Bühnen-Pixel) muss das Handy nachgeben, dann lässt es los
+  let an = false, el = null, hin = null, fertig = null, zurueck = false, halt = .8, druck = null, y = 0, rucke = 0, takt = 0, stille = 0, stufe = 0, gekonnt = false, lauf = 0;
+  const pause = ms => new Promise(r => setTimeout(r, ms)), brumm = ms => { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* nicht erlaubt */ } };
+  function setze(n, ms = 0, kurve = 'cubic-bezier(.2,1.5,.4,1)') {
+    y = n; el.style.transition = ms ? `translate ${ms}ms ${kurve},rotate ${ms}ms ${kurve}` : 'none';
+    el.style.translate = `${(n * .06).toFixed(1)}px ${n.toFixed(1)}px`; el.style.rotate = `${(n * .011).toFixed(2)}deg`; id('buehne').style.setProperty('--zug', Math.max(0, Math.min(1, n / RAUS)).toFixed(2));
+  }
+  function raeumeAuf() { an = false; druck = null; clearInterval(takt); if (hin) hin.classList.remove('an'); id('buehne').classList.remove('kraft'); id('buehne').style.removeProperty('--zug'); if (el) el.style.transition = el.style.translate = el.style.rotate = ''; }
+  function schluss() { lauf++; raeumeAuf(); if (fertig) { const f = fertig; fertig = null; f(); } }
+  async function gibtNach() {   // weit genug gezogen: es lässt los
+    if (!an) return; an = false; druck = null; gekonnt = true; clearInterval(takt); hin.classList.remove('an'); const l = lauf; brumm(18);
+    if (zurueck) {
+      setze(840, 280, 'cubic-bezier(.3,.6,.5,1)'); await pause(950); if (l !== lauf) return;
+      Ton.spiele('whoosh_kurz', { vol: .16, rate: .8 }); setze(0, 520); brumm([12, 60, 12]); for (let i = 0; i < 14; i++) { await pause(26); if (l !== lauf) return; Handy.feedZiehen(-26); } await pause(220);
+    } else {
+      setze(1300, 300, 'cubic-bezier(.5,0,.9,.6)'); await pause(300); if (l !== lauf) return; Handy.zu(); await pause(460);
+    }
+    if (l === lauf) schluss();
+  }
+  async function ruck() { if (!an) return; stille = 0; rucke++; if (rucke > 1) return gibtNach(); setze(80, 110, 'ease-out'); brumm(8); const l = lauf; await pause(130); if (an && l === lauf && !druck) setze(0, 420); }
+  const mass = () => 1080 / (id('buehne').getBoundingClientRect().height || 1080);
+  addEventListener('pointerdown', e => {
+    if (!an || Rahmen.sichtbar || !e.target.closest('#buehne') || e.target.closest('button,input,select,a')) return;
+    e.preventDefault(); e.stopPropagation(); druck = { id: e.pointerId, y0: e.clientY, weit: 0 }; stille = stufe = 0;
+  }, true);
+  addEventListener('pointermove', e => {
+    if (!druck || e.pointerId !== druck.id) return; e.preventDefault(); e.stopPropagation(); if (!an) return; const d = (e.clientY - druck.y0) * mass(); druck.weit = Math.max(druck.weit, Math.abs(d));
+    setze(d > 0 ? d * halt : d * .12); const s = Math.floor(y / 62); if (s > stufe) brumm(5); stufe = s; if (y > 30) hin.classList.remove('an'); if (y >= RAUS) gibtNach();
+  }, true);
+  const lass = e => { if (!druck || e.pointerId !== druck.id) return; e.stopPropagation(); const w = druck.weit; druck = null; stille = 0; if (!an) return; if (w < 14 && e.type === 'pointerup') ruck(); else { if (y > 90) brumm([8, 40, 8]); setze(0, 460); } };
+  addEventListener('pointerup', lass, true); addEventListener('pointercancel', lass, true);
+  return {
+    weg() { if (an || fertig) schluss(); },
+    tipp() { if (!an) return !!fertig; ruck(); return true; },   // Leertaste
+    // wieder: rutscht zurück · punkte: Handy-Punkte bisher
+    los(wieder, punkte) {
+      el = id('handy'); if (!hin) { hin = document.createElement('div'); hin.id = 'krafthin'; hin.innerHTML = '<i></i><i></i><i></i><span>Runterziehen</span>'; el.after(hin); }
+      schluss(); an = true; zurueck = wieder; halt = .82 - .3 * Math.min(1, punkte / 14); rucke = stille = stufe = 0; id('buehne').classList.add('kraft'); setze(0);
+      const zeigen = gekonnt ? 1900 : 450; let t = 0;
+      takt = setInterval(() => { if (document.hidden || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
+      return new Promise(r => { fertig = r; });
+    },
   };
 })();
 
@@ -13375,7 +13583,7 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { still = false; Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
@@ -13582,6 +13790,7 @@ const Rahmen = (() => {
       } else verpasstPlan = null;
     }
     const sk = $('k-story'); sk.textContent = T('story_knopf', 'Als Story'); sk.style.display = Probe.an('storykarte') && modus === 'lauf' && letzter ? '' : 'none';   // PROBE storykarte
+    ['k-fotos1', 'k-fotos2'].forEach(k => { $(k).style.display = Probe.an('album') && S().enden.length ? '' : 'none'; });   // PROBE album
     $('k-nochmal').textContent = T('nochmal_knopf', 'Nochmal');
     $('k-beenden').textContent = T('beenden', 'Beenden');
     const schritt = reduziert ? 0 : 45; let t = 150;
@@ -13716,6 +13925,7 @@ const Rahmen = (() => {
   }
   $('k-story').addEventListener('click', ev => { ev.stopPropagation(); Storykarte.oeffnen($('storykarte'), storyDaten()); });
   $('storykarte').addEventListener('click', ev => ev.stopPropagation());
+  ['k-fotos1', 'k-fotos2'].forEach(k => $(k).addEventListener('click', ev => { ev.stopPropagation(); Album.oeffnen(S()); }));   // PROBE album
   $('k-nochmal').addEventListener('click', ev => { ev.stopPropagation(); nochmal(); });
   $('k-beenden').addEventListener('click', ev => { ev.stopPropagation(); planStopp(); beenden(1); });
   addEventListener('keydown', ev => {
@@ -13746,6 +13956,7 @@ const Rahmen = (() => {
       dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; dk.style.transition = 'opacity 1.6s ease'; dk.style.opacity = '0'; plan(() => { dk.style.transition = ''; dk.style.opacity = ''; }, 1700); }, hinterZeigen, fensterZeigen, zugleichZeigen, alleZeigen, handysZeigen,
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
+    albumVor() { startZeigen(false); zumMenue(true); nachrichtenStopp(); Album.oeffnen(Album.vor(), () => nachrichtenStart(1200)); }, fotowand() { nachrichtenStopp(); Album.oeffnen(S(), () => nachrichtenStart(1200)); },   // PROBE album
     zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
@@ -13760,6 +13971,7 @@ const Rahmen = (() => {
     get sichtbar() { return bw.classList.contains('an'); },
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
       if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
+      if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album
       const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === 'Zurück' && x.offsetParent);
       if (b) { if (!nurFragen) b.click(); return 'zu'; }
       return bw.classList.contains('ende-an') ? 'spiel' : 'menue';
@@ -14032,6 +14244,7 @@ const Spiel = (() => {
     }
     if (Ton.introLaeuft && !$('#karte').classList.contains('an') && !$('#karte').classList.contains('vorspann')) Ton.introAus();
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
+    if (Kraft.tipp()) return;   // PROBE kraft: Leertaste ruckt am Handy
     if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
@@ -14387,7 +14600,7 @@ const Spiel = (() => {
     // V9.3b: Zwischenbild bei Gesichtswechseln (z. B. Lächeln → Lachen), damit es nicht springt
     const zw = (modus === 'gesicht' || modus === 'sanft') && !schnell && aktBild && typeof ZWISCHEN !== 'undefined' && ZWISCHEN[aktBild.code + '>' + code];
     if (zw && BILDER[zw]) { await zeigeBild(zw, 'gesicht'); await warte(.32); }
-    const e = eintrag(code); Zugleich.merke(V, code, e, szeneJetzt); Band.merke(V, code, e); if (e.stimmung !== 'balkon') ganzDa(false); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
+    const e = eintrag(code); Album.merke(S, code); Zugleich.merke(V, code, e, szeneJetzt); Band.merke(V, code, e); if (e.stimmung !== 'balkon') ganzDa(false); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
     if (e.datei) {   // V8.9: Bild und seine Gesichts-Overlays zusammen abwarten
       const ovs = ovDateien(code);
       if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push('img/' + k + '.webp'));
@@ -15199,6 +15412,7 @@ const Spiel = (() => {
       case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
       case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku
       case 'laden': V.akkuAb = V.uhr; zeigeTextbox(false); await Handy.aufladen(); break;
+      case 'wehrt': if (Probe.an('kraft') && !schnell && !spul.an && Handy.offen) { zeigeTextbox(false); const g = gen; await Kraft.los(t[1] === 'zurueck', V.punkte || 0); pruef(g); } break;   // PROBE kraft
       case 'hinlegen': if (Probe.an('hinlegen') && !schnell && !spul.an && (t[1] === 'vor' || Hinlegen.geht())) { zeigeTextbox(false); const g = gen; await Hinlegen.los(); pruef(g); await warte(.8); } break;   // PROBE hinlegen
       case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
@@ -15440,7 +15654,7 @@ const Spiel = (() => {
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
     spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
-    gen++; Hinlegen.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
+    gen++; Hinlegen.weg(); Kraft.weg(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
     if (label) { // Einstellungen am Anfang trotzdem ausführen
@@ -15873,7 +16087,7 @@ const Zurueck = (() => {
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-alle">Alles aus</button><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zehn stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert: Alles aus heißt, es läuft wie bisher. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
   document.body.appendChild(knopf); document.body.appendChild(panel);
@@ -15973,7 +16187,9 @@ const Zurueck = (() => {
     hinein: () => Spiel._debug.neustart('PROBE_HINEIN', null, true),
     band: () => Rahmen.bandVor(),
     zimmer: () => Rahmen.zimmerVor(),
+    album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
+    kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
     tanzen: () => Spiel._debug.neustart('PROBE_TANZEN', null, true),
     serie: () => Spiel._debug.neustart('PROBE_SERIE', null, true),
@@ -16004,7 +16220,7 @@ const Zurueck = (() => {
     const x = ding(), n = `${rund.i + 1} von ${rund.liste.length}`;
     if (!x) {
       const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
-      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zehn stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
+      karte.innerHTML = `<div><h2>${rund.kurz ? 'Das waren die zwölf stärksten.' : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende" class="haupt">Zurück ins Spiel</button></nav></div>`;
     } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
     else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
@@ -16019,9 +16235,9 @@ const Zurueck = (() => {
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
-  const ZEHN = 'breit hinein selbst hinlegen tanzen zerfall band zugleich spuren jonashandy'.split(' ');
+  const ZWOELF = 'breit hinein selbst kraft hinlegen tanzen album band zugleich spuren jonashandy freitag'.split(' ');
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
-    const alle = (kurz ? ZEHN.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
+    const alle = (kurz ? ZWOELF.map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }
     rund = { liste: (offen.length ? offen : alle).map(x => x.k), i: 0, schau: false, kurz }; panel.classList.remove('an'); rundZeigen(); Spiel._debug.neustart('PROBE_LEER', null, true);
   };
