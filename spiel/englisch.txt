@@ -2497,3 +2497,47 @@ Now what?
 ~ Just a pink dot now.
 = ~ Dreimal umgedreht. Gesehen hat’s keiner.
 ~ Looked back three times. Nobody saw.
+= @handy hinweis Instagram | paul.b | Hat auf deine Story geantwortet
+@handy hinweis Instagram | paul.b | Replied to your story
+= @nachricht! paul.b: ↪ Story: BAD_POST ⏎ hä ich dachte du lernst 😭
+@nachricht! paul.b: ↪ Story: BAD_POST ⏎ huh i thought you were studying 😭
+= @nachricht paul.b: ich sitz immer noch hier
+@nachricht paul.b: i'm still sitting here
+= @nachricht! paul.b: ↪ Story: BAD_POST ⏎ sieht so geil aus 🥲
+@nachricht! paul.b: ↪ Story: BAD_POST ⏎ looks so good 🥲
+= @nachricht paul.b: ich sitz noch an fall 12
+@nachricht paul.b: i'm still on case 12
+= ~ Paul sitzt da, wo ich sonst sitz.
+~ Paul’s sitting where I usually sit.
+= @nachricht! paul.b: lohnt sichs noch zu kommen?
+@nachricht! paul.b: still worth coming?
+= ?? „beste party 🎉“ -> BN_BESTE
+?? „best party 🎉“ -> BN_BESTE
+= ?? „ich sitz im bad“ -> BN_BAD
+?? „i’m in the bathroom“ -> BN_BAD
+= @nachricht paul.b: man
+@nachricht paul.b: man
+= @nachricht! paul.b: ich verpass immer alles
+@nachricht! paul.b: i always miss everything
+= ~ Du verpasst ein Bad.
+~ You’re missing a bathroom.
+= @nachricht paul.b: allein?
+@nachricht paul.b: alone?
+= @nachricht paul.b: dann mach ich hier weiter 😂
+@nachricht paul.b: then i’ll keep going here 😂
+= ~ Einer weniger, der was verpasst.
+~ One less person missing out.
+= Paul: „Hey. War noch gut am Freitag, oder?“
+Paul: „Hey. Friday was still good, right?“
+= Paul: „Ich hab nach deiner Story nichts mehr hingekriegt.“
+Paul: „After your story I couldn’t get anything done.“
+= ~ Ich war im Bad.
+~ I was in the bathroom.
+= Paul: „Na? Wieder raus aus dem Bad?“
+Paul: „So? Out of the bathroom yet?“
+= Paul: „Ich hab Fall 12 noch geschafft. Dank dir.“
+Paul: „I finished case 12 after all. Thanks to you.“
+= Drei Tage später.
+Three days later.
+= @tippe ja
+@tippe yeah

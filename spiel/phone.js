@@ -10,6 +10,7 @@ const KONTAKTE = {
   Ben: { farbe: '#4f8ad6', name: 'Ben' },
   Mama: { farbe: '#c0a062', name: 'Mama' },
   Paul: { farbe: '#7cb342', name: 'Paul', info: 'Lerngruppe Schuldrecht' },
+  'paul.b': { farbe: '#7cb342', name: 'Paul', insta: true },   // PROBE neid: derselbe Paul, aber als Direktnachricht in Instagram
 };
 // PROBE lynnhandy, lenahandy, miahandy: wie die Leute auf den anderen Handys heißen (die Hauptfigur hat im Spiel keinen Namen)
 const BESITZER = {
@@ -274,7 +275,7 @@ const Handy = (() => {
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
-    const direkt = direktVonSperr && (alt === 'sperr' || name === 'story'); direktVonSperr = false;   // Philip 29.11.: Meldung angetippt → App direkt, ohne Homescreen-Animation
+    const direkt = direktVonSperr && (alt === 'sperr' || alt === 'story' || name === 'story'); direktVonSperr = false;   // Philip 29.11.: Meldung angetippt → App direkt, ohne Homescreen-Animation
     const mitAnim = !direkt && APPFAMILIE[name] && APPFAMILIE[name] !== famAlt && offen && (!Spiel.schnell || window.__animTest) && !el.classList.contains('weg');   // __animTest: Rückfall-Prüfung (W01) im Schnelldurchlauf
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
@@ -300,7 +301,7 @@ const Handy = (() => {
   function avatar(n, gross) {
     if (istGruppe(n)) return `<span class="av gr">👥</span>`;
     let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360;
-    const k = KONTAKTE[n] || { farbe: `hsl(${h},38%,42%)` }; return `<span class="av" style="background:${k.farbe}">${(n || '?')[0]}</span>`;
+    const k = KONTAKTE[n] || { farbe: `hsl(${h},38%,42%)` }; return `<span class="av" style="background:${k.farbe}">${((k.insta && k.name) || n || '?')[0]}</span>`;
   }
   // PROBE handyzeit: wie lange das Handy im Spiel zu sehen war (Uhr steht, wenn das Spiel im Hintergrund ist)
   const hzeit = { ms: 0, seit: null, an(j) { const t = Spiel.sichtZeit(); if (this.seit !== null) this.ms += t - this.seit; this.seit = j ? t : null; }, stand() { return this.ms + (this.seit === null ? 0 : Spiel.sichtZeit() - this.seit); } };
@@ -314,7 +315,7 @@ const Handy = (() => {
 
   // ---------- Chatliste (WhatsApp-Übersicht) ----------
   function renderListe(ziel) {
-    const namen = Object.keys(meta).filter(n => meta[n].vorschau !== undefined && (meta[n].vorschau || n === ziel)).sort((a, b) => (meta[b].pin ? 1 : 0) - (meta[a].pin ? 1 : 0) || meta[b].n - meta[a].n);
+    const namen = Object.keys(meta).filter(n => !(KONTAKTE[n] || {}).insta && meta[n].vorschau !== undefined && (meta[n].vorschau || n === ziel)).sort((a, b) => (meta[b].pin ? 1 : 0) - (meta[a].pin ? 1 : 0) || meta[b].n - meta[a].n);
     const unz = namen.filter(n => meta[n].ungelesen && !meta[n].stumm).length; const ue = $('.l-unz'); if (ue) ue.textContent = unz || ''; const nb = $('.l-nbadge'); if (nb) { nb.textContent = unz || ''; nb.style.display = unz ? '' : 'none'; }
     const vorschauHTML = v => { v = esc(v || ''); return v.startsWith('✓✓ ') ? `<svg viewBox="0 0 18 12" class="hk-blau"><path d="M1 6.5 4.5 10 11 2.5M7 10l.6.6L14 2.5" fill="none" stroke="${v.startsWith('✓✓ Du: ') ? '#8696a0' : '#53bdeb'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${v.slice(3)}` : v; };   // V8.8 (C16)
     $('.l-zeilen').innerHTML = namen.map(n => { const m = meta[n]; const titel = anzeige(n);
@@ -341,7 +342,7 @@ const Handy = (() => {
   function renderChat() {
     const n = aktChat, liste = chatListe(n), box = $('.c-msgs'); box.innerHTML = '';
     let vorher = null, tag = null;
-    if (!liste.length) box.insertAdjacentHTML('beforeend', '<div class="c-system">🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.</div>');
+    if (!liste.length && !(KONTAKTE[n] || {}).insta) box.insertAdjacentHTML('beforeend', '<div class="c-system">🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.</div>');
     liste.forEach(m => { const t = tagVon(m); if (t !== tag) { box.insertAdjacentHTML('beforeend', `<div class="c-tag"><span>${esc(t)}</span></div>`); tag = t; vorher = null; } box.appendChild(bubble(m, vorher)); vorher = m; });
     box.querySelectorAll('.blase').forEach(b => b.style.animation = 'none');   // ⚑5 (Philip 29.11.): beim Öffnen/Neuaufbau nicht alle Blasen einblenden – sah aus, als zoomt der Chat kurz raus
     box.scrollTop = box.scrollHeight;
@@ -353,15 +354,16 @@ const Handy = (() => {
     d.className = 'msg ' + (ich ? 'ich' : 'du') + (reihe ? ' folge' : '') + (istGruppe(aktChat) && !ich ? ' gr' : '');
     let kopf = '';
     if (istGruppe(aktChat) && !ich && !reihe) kopf = `<div class="absender" style="color:${GRUPPENFARBE[m.von] || '#aaa'}">${m.von}</div>`;
-    let inhalt = '';
+    let inhalt = '', davor = '';
     if (m.typ === 'foto' || m.typ === 'video') inhalt = `<div class="mfoto">${Spiel.bildHTML(m.bild, true)}${m.typ === 'video' ? '<div class="play">▶</div><div class="vdauer">0:12</div>' : ''}</div>`;
     else if (m.typ === 'sprachi') inhalt = Sprachi.html(m, avatar(m.von));   // PROBE sprachi
     else if (Probe.an('sprachi') && /^🎤 Sprachnachricht \(\d+:\d\d\)$/.test(m.text)) { const d0 = m.text.match(/(\d+):(\d\d)/); inhalt = Sprachi.html({ von: m.von, dauer: +d0[1] * 60 + +d0[2] }, avatar(m.von)); }   // PROBE sprachi: sieht aus wie eine, noch nicht heruntergeladen
     else if (/^📄 .+\.pdf \(\d+ Seiten\)$/.test(m.text)) { const d0 = m.text.match(/^📄 (.+\.pdf) \((\d+) Seiten\)$/); inhalt = `<div class="mdoc"><span class="md-ic"><i>PDF</i></span><div><b>${esc(d0[1]).replace(/_/g, '_&#8203;')}</b><small>${d0[2]} Seiten • 2,1 MB • PDF</small></div></div>`; }   // V9.1 (A21): wie bei WhatsApp
+    else if (/^↪ Story: \S+ ⏎ /.test(m.text)) { const q = m.text.match(/^↪ Story: (\S+) ⏎ (.+)$/); d.classList.add('mitstory'); davor = `<div class="mstory"><small>Hat auf deine Story geantwortet</small><div>${Spiel.bildHTML(q[1], true)}</div></div>`; inhalt = `<span class="mt">${esc(q[2])}</span>`; }   // PROBE neid
     else if (/^↪ [^:]+: .+ ⏎ /.test(m.text)) { const q = m.text.match(/^↪ ([^:]+): (.+?) ⏎ (.+)$/); inhalt = `<div class="mzitat" style="border-color:${GRUPPENFARBE[q[1]] || '#53bdeb'}"><b style="color:${GRUPPENFARBE[q[1]] || '#53bdeb'}">${esc(q[1])}</b><span>${esc(q[2])}</span></div><span class="mt">${esc(q[3])}</span>`; }   // V9.1 (B3): Antwort mit Zitat
     else inhalt = `<span class="mt">${esc(m.text)}</span>`;
     const haken = ich ? `<span class="hk ${m.haken || 'grau1'}">${m.haken === 'grau1' ? '✓' : '✓✓'}</span>` : '';
-    d.innerHTML = (istGruppe(aktChat) && !ich && !reihe ? avatar(m.von) : (istGruppe(aktChat) && !ich ? '<span class="av leer"></span>' : '')) +
+    d.innerHTML = (istGruppe(aktChat) && !ich && !reihe ? avatar(m.von) : (istGruppe(aktChat) && !ich ? '<span class="av leer"></span>' : '')) + davor +
       `<div class="blase${m.typ === 'foto' || m.typ === 'video' ? ' mitfoto' : ''}">${kopf}${inhalt}<span class="mz">${m.zeit}${haken}</span>${Sprachi.pille(m)}</div>`;
     if (m.reakt && m.reakt.length) d.classList.add('hatreakt');   // PROBE reaktion
     m.el = d; return d;
@@ -382,8 +384,8 @@ const Handy = (() => {
     const n = aktChat; const kopf = $('.c-kopf');
     kopf.querySelector('.av').outerHTML = avatar(n);
     kopf.querySelector('b').textContent = anzeige(n);
-    kopf.querySelector('small').textContent = n === 'gruppe' ? gruppe.mitglieder : istGruppe(n) ? 'tippe hier für Gruppeninfo' : (onlineBei === n ? 'online' : '');
-    kopf.classList.toggle('gr', istGruppe(n));
+    kopf.querySelector('small').textContent = n === 'gruppe' ? gruppe.mitglieder : istGruppe(n) ? 'tippe hier für Gruppeninfo' : (KONTAKTE[n] || {}).insta ? n : (onlineBei === n ? 'online' : '');
+    kopf.classList.toggle('gr', istGruppe(n)); $('[data-app=chat]').classList.toggle('dm', !!(KONTAKTE[n] || {}).insta);
     $('[data-app=chat]').classList.toggle('chatstumm', !!(meta[n] && meta[n].stumm));   // V8.8 (G2): 🔕 nur am stummen Chat
   }
   function eingabe(txt, beimLoeschen) {
@@ -693,6 +695,7 @@ const Handy = (() => {
       chatListe(name).push({ von, text, zeit, tag, tagIdx: ti, tagText: bek ? null : tag, haken: von === 'Ich' ? ((g || name === 'gruppe') ? 'grau2' : 'blau') : null });
       merke(name, (von === 'Ich' ? ((g || name === 'gruppe') ? '✓✓ Du: ' : '✓✓ ') : ((g || name === 'gruppe') ? von + ': ' : '')) + text, zeit, 0, ti); meta[name].tagText = bek ? null : tag;
     },
+    dm(name) { direktVonSperr = true; oeffne(); $('.hhinweis').classList.remove('an'); this.appGeoeffnet('Instagram', name); warteAuf = null; aktChat = name; zeige('chat'); setzeKopf(); renderChat(); eingabe(''); tastatur(false); },   // PROBE neid
     gruppeOeffnen() { return this.chat('gruppe'); },
     async nachricht(von, text, sofort, nachBzzz) {
       let schonGewartet = false;
@@ -1008,7 +1011,7 @@ const Handy = (() => {
       hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; el.classList.remove('zittert', 'dunkelstatus'); Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
-      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
+      $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog', 'dm'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
     },
   };
 })();

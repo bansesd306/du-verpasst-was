@@ -100,6 +100,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `sprachi` | Inhalt: Jonas’ Sprachnachricht nach dem weggedrückten Anruf (`@handy sprachi NAME SEK TON`, setzt `V.gehoert`) | story.txt `ANRUF_AB`, sprachi.js, `ton_neu/sprachi_jonas.mp3` |
 | `zuspaet` | Inhalt: Wahl mit Frist beim Geburtstagslied (`@wahlzeit SEK ZIEL`, im Schnelldurchlauf ohne Frist); „Filmen.“ öffnet den Sucher (`@effekt sucher`, setzt `V.film`) | story.txt `LIED_…`, engine.js `wahlFrist`, hinein.js `filmen` |
 | `umdrehen` | Inhalt: Heimweg allein selbst gehen, „Zurückschauen.“ bis zu dreimal (Haus nah, weiter, fern; Musik kurz lauter). Nur vor Sa 01:15 und nicht nach dem Abend mit Lynn. Geht über `gehen.js` (`WEG.B14`, `V.heimw` = wie weit schon), Drehung über Bildmodus `dreh`/`drehz` | story.txt `HEIM_UM…`, gehen.js, engine.js `zeigeBild` |
+| `neid` | Inhalt: Auf „Beste Party 🎉“ (Bad) antwortet Paul, der zu Hause lernt; Wahl wird getippt (`??`), setzt `V.neid` = beste/bad, Montag kommt es zurück (nur ohne `paulGeholfen`/`gefickt`). `@handy dm NAME` = Nachricht in Instagram, `↪ Story: CODE ⏎ Text` = Antwort auf eine Story | story.txt `BAD_NEID`, `BN_…`, `MO_NEID`, phone.js `dm`, probe.css `.dm` |
 | `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 
@@ -143,6 +144,8 @@ Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bis
 
 ## Fehler, die hier ohne Schalter behoben sind (fehlen noch in `verbesserungen`)
 - 25.12.: Dunkler Fleck über Mias Gesicht beim Tanzen (⚑2 vom 29.11.). War nur in N35f, MM und MK abgestellt, lief aber in 23 weiteren Bildern mit ihrem Gesicht vorn alle elf Sekunden durch. `tanznah` in engine.js, Regel L05.
+- 25.12.: Auf allen Kapitelkarten endete das unscharfe Hintergrundbild nach zwei Dritteln mit einer senkrechten Kante (`#karte div{max-width:1400px}` galt auch für `.k-hg`, auch hinter der Uhr vor dem Restaurant). style.css, Regel L06
+- 25.12.: `breit.js` holt den gespiegelten Rand nach, wenn ein Bild erst nach dem Einblenden geladen ist (langsames Netz: links und rechts blieb es schwarz).
 - 25.12.: `tiefe.js` gibt den Grafikspeicher unbenutzter Flächen nach vier Sekunden zurück (`ruhen`).
 - 25.12.: `atem.js` atmet erst, wenn das Bild zu sehen ist (vorher hing beim Aufblenden eine Wolke im Schwarz); `tiefe.js` übersetzt sein Grafikprogramm schon im Menü (`vorwaermen`), das erste Bild stockte sonst rund 0,4 s.
 - Früher: Tonlader fragt am Listenende eine Datei an, die es nicht gibt (404); gedrückte Handytaste bleibt hell; ✕ im Verlauf liegt bei 16:9-Handys unter dem Vollbild-Knopf.

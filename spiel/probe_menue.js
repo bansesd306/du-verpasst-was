@@ -147,6 +147,7 @@
     dran: () => Spiel._debug.neustart('PROBE_DRAN', V => { V.uhr = 4865; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     endlos: () => Spiel._debug.neustart('PROBE_ENDLOS', V => { V.uhr = 1518; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     nachbild: () => Spiel._debug.neustart('PROBE_NACHBILD', V => { V.uhr = 4427; V.uhr_zeigen = true; V.typ = 'party'; }, true),
+    neid: () => Spiel._debug.neustart('PROBE_NEID', V => { V.uhr = 1418; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
@@ -207,7 +208,7 @@
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
   // Die beiden kurzen Rundgänge zeigen dasselbe wie die zwei Ideenfilme
-  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'gehen umdrehen endlos groesser dran schon eilig'.split(' ')] };
+  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'gehen neid umdrehen endlos groesser dran schon eilig'.split(' ')] };
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? TOUR[kurz][1].map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

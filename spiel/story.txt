@@ -2660,8 +2660,85 @@ Was war das?
 …
 @aufrufe 12
 12.
+# PROBE neid: Inhaltsvorschlag 25.12., Entwurf von Claude
+@wenn probe_neid
+  @rufe BAD_NEID
+@ende
 @handy zu
 -> BAD_RAUS
+
+# PROBE neid: Auf seine Story hat bisher keiner reagiert. Paul sitzt am Freitag zu Hause und lernt (S. L4_PAUL)
+== BAD_NEID
+@warte 1.2
+@handy hinweis Instagram | paul.b | Hat auf deine Story geantwortet
+@warte 2
+@handy dm paul.b
+@wenn paulGeholfen
+  @nachricht! paul.b: ↪ Story: BAD_POST ⏎ hä ich dachte du lernst 😭
+  @warte 1.4
+  @nachricht paul.b: ich sitz immer noch hier
+@sonst
+  @nachricht! paul.b: ↪ Story: BAD_POST ⏎ sieht so geil aus 🥲
+  @warte 1.4
+  @nachricht paul.b: ich sitz noch an fall 12
+@ende
+… !1.8
+~ Paul sitzt da, wo ich sonst sitz.
+… !1
+@schreibt paul.b 2.5
+@nachricht! paul.b: lohnt sichs noch zu kommen?
+@warte 1.2
+?? „beste party 🎉“ -> BN_BESTE
+?? „ich sitz im bad“ -> BN_BAD
+
+== BN_BESTE
+@setze neid = "beste"
+@warte .8
+@nachricht paul.b: man
+@schreibt paul.b 2
+@nachricht! paul.b: ich verpass immer alles
+… !2.2
+~ Nee.
+… !1.6
+~ Du verpasst ein Bad.
+… !2.4
+@leer
+@zurueck
+
+== BN_BAD
+@setze neid = "bad"
+@warte .8
+@nachricht paul.b: 😂😂
+@warte 1.4
+@nachricht paul.b: allein?
+@tippe ja
+@warte .8
+@schreibt paul.b 2.6
+@nachricht! paul.b: ok
+@nachricht paul.b: dann mach ich hier weiter 😂
+… !2
+~ Einer weniger, der was verpasst.
+… !2.2
+@leer
+@zurueck
+
+# Montag vor der Prüfung
+== MO_NEID
+@wenn neid=="beste"
+  Paul: „Hey. War noch gut am Freitag, oder?“
+  … !1.4
+  Paul: „Ich hab nach deiner Story nichts mehr hingekriegt.“
+  … !2
+  ~ Ich war im Bad.
+  … !2
+@ende
+@wenn neid=="bad"
+  Paul: „Na? Wieder raus aus dem Bad?“
+  … !1.2
+  Paul: „Ich hab Fall 12 noch geschafft. Dank dir.“
+  … !1.6
+@ende
+@zurueck
 
 == BAD_SCHAUEN
 # V8.7: wieder Tims Wohnzimmer (Konzert-Leute, Tim selbst ist noch bei Lena) – passt zu „an beiden Orten“
@@ -4995,6 +5072,10 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
   … !1.5
   Paul: „Passt schon. Danke trotzdem für Freitag.“
 @ende
+# PROBE neid
+@wenn probe_neid && neid && !paulGeholfen && !gefickt
+  @rufe MO_NEID
+@ende
 # V9.1 (Patrick 26.11., B12): bei allen, die schlecht gelernt haben
 @wenn lernstand<LERN_MITTEL
   ~ Ich les die Karteikarte von dem vor mir. Nichts bleibt hängen.
@@ -7276,6 +7357,33 @@ Lynn: „Schon gut.“
 @spalt zurueck
 Was war das? !3
 @tipp
+@zum_menue
+
+== PROBE_NEID
+@uhr Fr 23:38
+@musik party dumpf
+@bild N16
+@warte 1.4
+@handy post BAD_POST Beste Party 🎉
+@aufrufe 7
+@warte 1.2
+@aufrufe 12
+12.
+@rufe BAD_NEID
+@handy zu
+@musik aus langsam
+@schwarz langsam
+@warte 1
+Drei Tage später.
+@leer
+@uhr Mo 08:41
+@bild N25V langsam
+@loop halle an
+@warte 1.6
+@rufe MO_NEID
+@loop halle aus
+@schwarz langsam
+@warte 1.2
 @zum_menue
 
 == PROBE_BEIDE

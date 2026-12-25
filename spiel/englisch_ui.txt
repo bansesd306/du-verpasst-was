@@ -1607,3 +1607,5 @@ You’ve done this one.
 ACTUALLY
 = Halten, um zu gehen
 Hold to walk
+= Hat auf deine Story geantwortet
+Replied to your story

@@ -388,7 +388,8 @@ const Spiel = (() => {
   }
   // PROBE chatlog: zu jeder Zeile Uhrzeit (nur wenn sie zu sehen ist) und Bild, dazu die Entscheidungen (w = alle Antworten, i = genommen, -1 = getippt und gelöscht)
   function merke(z) { if (V.uhr_zeigen) z.u = V.uhr; if (aktBild && aktBild.datei) z.b = aktBild.code; verlauf.push(z); while (verlauf.length > Chatlog.max()) verlauf.shift(); }
-  function amHandy(n, t) { if (Handy.fremd()) return; merke(n ? { n, t, h: 1 } : { w: [t], i: -1 }); }   // was er am Handy liest und schreibt, kommt nur im Chat-Verlauf vor (h); getippt und gelöscht wie eine nicht genommene Antwort
+  function amHandy(n, t) { if (Handy.fremd()) return; if (n === 'paul.b') { n = 'Paul'; t = t.replace(/^↪ Story: \S+ ⏎ /, ''); }   // PROBE neid
+    merke(n ? { n, t, h: 1 } : { w: [t], i: -1 }); }   // was er am Handy liest und schreibt, kommt nur im Chat-Verlauf vor (h); getippt und gelöscht wie eine nicht genommene Antwort
   function naechsterSprecher() { for (let i = pc, n = 0; i < prog.length && n < 14; i++, n++) { const p = prog[i]; if (p.t === 'text') { if (i > pc) return p.sprecher || ''; } else if (p.t !== 'cmd') return ''; } return ''; }
   let textZahl = 0;
   let textSofort = false;
@@ -1466,6 +1467,7 @@ const Spiel = (() => {
       case 'hinlegen': if (Probe.an('hinlegen') && !schnell && !spul.an && (t[1] === 'vor' || Hinlegen.geht())) { zeigeTextbox(false); const g = gen; await Hinlegen.los(); pruef(g); await warte(.8); } break;   // PROBE hinlegen
       case 'selbst': if (Probe.an('selbst') && !schnell && !spul.an) Selbst.bereit(); break;   // PROBE selbst: die nächste Nachricht (oder der nächste Entwurf) wird selbst getippt
       case 'rein': await Handy.rein(); break;   // PROBE lynnhandy, lenahandy, miahandy: aus der Liste in den Chat, auch wenn gerade keiner schreibt
+      case 'dm': zeigeTextbox(false); Handy.dm(t[1]); await warte(.2); break;   // PROBE neid: Direktnachricht in Instagram
       case 'chat': zeigeTextbox(false); await Handy.vorChat(t.slice(1).join(' ')); await warte(.2); break;
       case 'zoegern': zeigeTextbox(false); await Handy.zoegern(t[1]); break;
       case 'umfrage': { zeigeTextbox(false); const [f, ...o] = t.slice(1).join(' ').split('|').map(x => x.trim()); await Handy.umfrage(f, o); break; }

@@ -47,7 +47,9 @@ const Breit = (() => {
     lege(ebene, datei, neu) {
       if (!an() && !neu) return; ebene.dataset.breit = datei; const innen = ebene.querySelector('.innen .innen') || ebene, w = rechne(datei); stelle(ebene, w);
       innen.querySelectorAll('canvas.rand').forEach(x => x.remove()); if (ebene.classList.contains('ebene')) ['handylicht', 'fenster'].forEach(i => { const e = document.getElementById(i); if (e) stelle(e, w); });
-      const bild = innen.querySelector('img,video'); if (!bild || !(bild.naturalWidth || bild.videoWidth)) return; const mx = ((1920 + 2 * rx) / w.f - 1920) / 2, my = ry;
+      const bild = innen.querySelector('img,video'); if (!bild) return;
+      if (!(bild.naturalWidth || bild.videoWidth)) { if (bild.tagName === 'IMG' && !bild.dataset.wartet) { bild.dataset.wartet = 1; bild.addEventListener('load', () => { if (ebene.isConnected) api.lege(ebene, datei, true); }, { once: true }); } return; }   // langsames Netz: Bild kommt erst nach dem Einblenden, dann den Rand nachholen (sonst blieb es links und rechts schwarz)
+      const mx = ((1920 + 2 * rx) / w.f - 1920) / 2, my = ry;
       try { (mx > 2 ? ['l', 'r'] : []).concat(my > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, s === 'l' || s === 'r' ? mx + 14 : my + 14, s === 'o' && (BREIT_KOEPFE[datei] || [1])[0] < .05); c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; innen.insertBefore(c, bild); }); } catch (_) { }
     },
   };
