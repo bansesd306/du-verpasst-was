@@ -2505,6 +2505,13 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .pr-buchfokus{position:absolute;inset:-12%;pointer-events:none;opacity:0;transition:opacity 2.6s ease;background:radial-gradient(ellipse 27% 25% at 51.4% 69%,rgba(3,6,16,0) 58%,rgba(3,6,16,.55) 100%,rgba(3,6,16,.93) 165%)}
 .pr-buchfokus.an{opacity:1;transition:opacity 8s ease}
 
+/* PROBE saal: Zeitraffer in der Prüfung, der Saal leert sich */
+.pr-saal{position:absolute;inset:0;pointer-events:none}
+.pr-saal>div{position:absolute;inset:0;transform:scaleX(1.0075)}
+.pr-saal canvas,.pr-saal img{position:absolute;opacity:0;will-change:opacity;filter:saturate(.94) contrast(1.03)}
+.pr-saal img{inset:0;width:100%;height:100%;object-fit:cover}
+.pr-saal svg{position:absolute;width:4.1667%;height:7.4074%;overflow:visible}
+
 </style>
 </head>
 <body>
@@ -7465,7 +7472,12 @@ Blau.
   … !1.5
   ~ Den ich nicht mal richtig gesehen hab.
 @ende
-@uhr laufen Mo 11:50
+# PROBE saal: Einer nach dem anderen gibt ab, die Uhr an der Wand läuft
+@wenn probe_saal
+  @saal 10 Mo 11:50
+@sonst
+  @uhr laufen Mo 11:50
+@ende
 @bild N25L langsam
 # Gemini Lynn (Philip 29.11.): erst das Bild (Senner steht sonst doppelt), dann der Text
 @warte 1.2
@@ -9449,6 +9461,21 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.2
 @zum_menue
 
+== PROBE_SAAL
+@raum aus
+@loop pruefung an
+@bild N25S
+… !1.5
+@saal 10 Mo 11:50
+@bild N25L langsam
+@warte 1.2
+Senner: „Noch zehn Minuten.“
+@warte 1.5
+@loop pruefung aus
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
 == PROBE_BUCH
 @raum nacht
 @bild K10P
@@ -10284,6 +10311,7 @@ const Probe = (() => {
     { k: 'tuerlicht', rat: 1, art: 'Idee', t: 'Licht unter der Tür', i: 'Zu Hause liegt man lange im Bett und schaut auf die Zimmertür. Jetzt brennt darunter Licht, solange Sophie da ist. Klopft sie, siehst du ihre Füße im Lichtspalt. Sagst du „Ich lern.“, gehen sie weg, und das Licht geht aus. Nachts kommt sie heim und bleibt kurz vor deiner Tür stehen. „Ich stell mich schlafend.“', los: 'tuerlicht' },
     { k: 'ueberlauf', rat: 1, art: 'Idee', t: 'Es passt nicht mehr aufs Handy', i: 'Freitag, 22:45, im Bett: Alle schreiben gleichzeitig. Bisher lösten sich die Meldungen oben im Handy ab. Jetzt fliegen sie heraus und legen sich über den ganzen Bildschirm, immer schneller. Dass Lynn nach dir gefragt hat, liegt kurz frei, dann wird es zugedeckt. Bis alles schwarz und still ist.', los: 'ueberlauf' },
     { k: 'buch', rat: 1, art: 'Idee', t: 'Das Buch füllt sich', i: 'Was er lernt, sieht man im Buch auf dem Schreibtisch: Zeilen werden angestrichen, Haken und Notizen kommen dazu, in Lila, mit Lynns Stift. Wer viel lernt, hat am Sonntag ein volles Buch. Im Flow wird um das Buch herum alles dunkel, auch das Handy, bis es vibriert.', los: 'buch' },
+    { k: 'saal', rat: 1, art: 'Idee', t: 'Der Saal leert sich', i: 'Drei Stunden Prüfung in zehn Sekunden: Die Uhr an der Wand rast, einer nach dem anderen gibt ab und ist weg. Am Ende sitzt du fast allein da. Bisher lief nur die Uhr oben rechts, dann war der Raum auf einmal leer.', los: 'saal' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -12907,6 +12935,60 @@ const Buch = (() => {
 })();
 
 // =====================================================================
+//  SAAL (Probe saal): Die drei Stunden Prüfung im Zeitraffer. Die Uhr an der Wand läuft, einer nach dem anderen gibt ab und ist weg, bis fast niemand mehr da ist.
+//  Kein neues Bild: Das volle Bild (N25S) wird stellenweise vom leeren (N25LS, gleiche schreibende Hand) ersetzt. Danach geht es weiter mit N25L.
+//  Skript: @saal SEKUNDEN Mo 11:50      Lagen in Bildpunkten von N25LS (1920 × 1080). N25S liegt um 0,75 % breiter im Bild, deshalb scaleX in probe.css
+// =====================================================================
+const Saal = (() => {
+  const LEER = 'img/N25LS.webp', ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // x, y, Breite, Höhe, ab wann (Anteil der Dauer), Geräusch
+  const ZONEN = [
+    [860, 440, 300, 230, .06, 'schritte_holz'], [1355, 440, 190, 220, .17], [0, 430, 235, 340, .27, 'tuer_klack'], [250, 440, 190, 170, .36],
+    [180, 430, 490, 560, .46, 'schritte_holz'], [585, 440, 305, 440, .57], [1060, 350, 300, 250, .66], [1540, 420, 380, 540, .76, 'tuer_klack'], [1455, 440, 270, 420, .81, 'blaettern'],
+  ], WEICH = 46, UHR = { x: 1258.7, y: 186.4 };
+  const bild = new Image(); let nr = 0;
+  const an = () => Probe.an('saal');
+  const zeiger = m => ({ h: (m % 720) * .5, m: (m % 60) * 6 });
+  function stelle(e, m) { const z = zeiger(m); e.querySelector('.sa-h').setAttribute('transform', `rotate(${z.h.toFixed(1)})`); e.querySelector('.sa-m').setAttribute('transform', `rotate(${z.m.toFixed(1)})`); }
+  function kachel([x, y, b, h]) {
+    const c = document.createElement('canvas'); c.width = b; c.height = h; const g = c.getContext('2d'); g.drawImage(bild, x, y, b, h, 0, 0, b, h); g.globalCompositeOperation = 'destination-in';
+    [[b, 0, x <= 0, x + b >= 1920], [0, h, y <= 0, y + h >= 1080]].forEach(([gx, gy, randA, randB]) => {
+      const l = g.createLinearGradient(0, 0, gx, gy), w = WEICH / (gx || gy); l.addColorStop(0, randA ? '#000' : 'transparent'); l.addColorStop(w, '#000'); l.addColorStop(1 - w, '#000'); l.addColorStop(1, randB ? '#000' : 'transparent'); g.fillStyle = l; g.fillRect(0, 0, b, h);
+    });
+    return c;
+  }
+  return {
+    an,
+    lege(innen, code, V) {
+      if (code !== 'N25S' || !an()) return; if (!bild.src) bild.src = LEER;
+      const e = document.createElement('div'); e.className = 'pr-saal'; const punkte = [...Array(12)].map((_, i) => `<path d="M0 -${i % 3 ? 30.5 : 31.5}V-${i % 3 ? 27 : 25}" transform="rotate(${i * 30})"/>`).join('');
+      e.innerHTML = `<div></div><svg viewBox="-40 -40 80 80" style="left:${(UHR.x - 40) / 19.2}%;top:${(UHR.y - 40) / 10.8}%"><circle r="34.5" fill="#53677a"/><circle r="34.5" fill="url(#saG)"/><defs><radialGradient id="saG" cx=".45" cy=".35"><stop offset="0" stop-color="#6d8296"/><stop offset="1" stop-color="#4c5f72"/></radialGradient></defs><g stroke="#1c2833" stroke-width="1.7">${punkte}</g><g stroke="#10171f" stroke-linecap="round"><path class="sa-h" d="M0 4V-18" stroke-width="3.4"/><path class="sa-m" d="M0 5V-28" stroke-width="2.2"/></g><circle r="2.2" fill="#10171f"/></svg>`;
+      stelle(e, V.uhr); innen.appendChild(e);
+    },
+    // Zeitraffer bis ziel (Minuten); uhr(m) stellt die Spieluhr. Steht mit, wenn das Spiel angehalten ist
+    async leeren(sek, ziel, V, uhr) {
+      const e = [...document.querySelectorAll('.ebene.an .pr-saal')].pop(), ich = ++nr; if (!e) { uhr(ziel); return; }
+      try { await Promise.race([bild.decode(), Spiel.sichtWarte(4000)]); } catch (_) {}
+      if (!bild.naturalWidth || !e.isConnected) { uhr(ziel); return; }
+      const flaeche = e.querySelector('div'), dauer = (ruhig ? 4 : sek) * 1000, von = V.uhr, BLENDE = 1000 / dauer; let letzte = -1;
+      const zonen = (ruhig ? [] : ZONEN).map(z => { const k = kachel(z); k.style.cssText = `left:${z[0] / 19.2}%;top:${z[1] / 10.8}%;width:${z[2] / 19.2}%;height:${z[3] / 10.8}%`; flaeche.appendChild(k); return { k, ab: z[4], ton: z[5], fertig: false }; });
+      const ganz = bild.cloneNode(); ganz.alt = ''; flaeche.appendChild(ganz);   // am Ende das ganze Bild, damit der Übergang zu N25L nicht springt
+      const start = Spiel.spielZeit();
+      await new Promise(r => { (function bildweise() {
+        if (ich !== nr || !e.isConnected) { r(); return; }
+        const a = Math.min(1, (Spiel.spielZeit() - start) / dauer), sanft = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2, m = Math.round(von + (ziel - von) * sanft);
+        if (typeof Tiefe !== 'undefined') Tiefe.stark(Math.max(0, 1 - a * 14));   // die Kamera kommt zur Ruhe, sonst passen die Bilder nicht aufeinander
+        stelle(e, von + (ziel - von) * sanft); if (m !== letzte) { letzte = m; uhr(m); }
+        zonen.forEach(z => { if (z.fertig || a < z.ab) return; if (z.ton) { Ton.spiele(z.ton, { vol: z.ton === 'blaettern' ? .3 : .22, dauer: 1.6, dumpf: z.ton !== 'blaettern' }); z.ton = null; } const d = Math.min(1, (a - z.ab) / BLENDE); z.k.style.opacity = (d * d * (3 - 2 * d)).toFixed(3); z.fertig = d >= 1; });
+        if (a > .9 || ruhig) ganz.style.opacity = (ruhig ? a : (a - .9) / .1).toFixed(3);
+        if (a >= 1) { r(); return; } requestAnimationFrame(bildweise);
+      })(); });
+    },
+    weiter() { nr++; if (typeof Tiefe !== 'undefined') Tiefe.stark(1); },
+  };
+})();
+
+// =====================================================================
 //  UEBERLAUF (Probe ueberlauf): Freitag, 22:45, im Bett (B_UEBER). Die Meldungen passen nicht mehr aufs Handy: Sie fliegen oben heraus
 //  und legen sich über das ganze Zimmer, immer schneller, bis man das Handy selbst nicht mehr sieht. Dann ist alles schwarz und still.
 //  Die eine wichtige Nachricht (Lynn hat nach dir gefragt) liegt kurz frei und wird dann zugedeckt, ebenso der Termin am Montag.
@@ -15255,7 +15337,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); } } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); } } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -15935,6 +16017,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
@@ -16815,6 +16898,7 @@ const Zurueck = (() => {
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
+    saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),

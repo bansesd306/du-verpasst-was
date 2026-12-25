@@ -181,6 +181,7 @@ html = f'''<!DOCTYPE html>
 {r('kraft.js')}
 {r('tuer.js')}
 {r('buch.js')}
+{r('saal.js')}
 {r('ueberlauf.js')}
 {r('herz.js')}
 {r('bescheid.js')}

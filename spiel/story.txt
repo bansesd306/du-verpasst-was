@@ -4950,7 +4950,12 @@ Blau.
   … !1.5
   ~ Den ich nicht mal richtig gesehen hab.
 @ende
-@uhr laufen Mo 11:50
+# PROBE saal: Einer nach dem anderen gibt ab, die Uhr an der Wand läuft
+@wenn probe_saal
+  @saal 10 Mo 11:50
+@sonst
+  @uhr laufen Mo 11:50
+@ende
 @bild N25L langsam
 # Gemini Lynn (Philip 29.11.): erst das Bild (Senner steht sonst doppelt), dann der Text
 @warte 1.2
@@ -6930,6 +6935,21 @@ Ich leg das Handy weg. Zwei Tage noch.
 … !2
 @leer
 @warte 1
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_SAAL
+@raum aus
+@loop pruefung an
+@bild N25S
+… !1.5
+@saal 10 Mo 11:50
+@bild N25L langsam
+@warte 1.2
+Senner: „Noch zehn Minuten.“
+@warte 1.5
+@loop pruefung aus
 @schwarz langsam
 @warte 1.2
 @zum_menue
