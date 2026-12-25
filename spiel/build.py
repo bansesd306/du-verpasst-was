@@ -83,7 +83,7 @@ buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="lesen" role="dialog" aria-modal="true" aria-labelledby="le-h"></div>
 </div></div>
 <button id="vollbildknopf" type="button" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" class="auf"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="zu"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-<div id="drehen"><div class="ic">📱</div><div>Bitte drehen – das Spiel läuft im Querformat.</div></div>
+<div id="drehen"><div class="ic">📱</div><div class="dr-a">Bitte drehen – das Spiel läuft im Querformat.</div><div class="dr-b">Handy weg. Dreh wieder quer.</div></div>
 <div id="vorspann"><div class="vs-in">
   <section class="vs-s1">
    <h2>Kurz vorweg</h2>
@@ -233,6 +233,7 @@ html = f'''<!DOCTYPE html>
 <script>
 const BREIT_KOEPFE = {(H / 'breit_koepfe.json').read_text(encoding='utf-8')};
 {r('breit.js')}
+{r('hochkant.js')}
 </script>
 <script>
 {r('hinter.js')}

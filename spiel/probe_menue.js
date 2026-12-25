@@ -91,6 +91,7 @@
     tiefe: () => Spiel._debug.neustart('PROBE_TIEFE', null, true),
     spuren: () => Rahmen.spurenVor(),
     glanz: () => Rahmen.glanzVor(),
+    hochkant: () => { Hochkant.vergiss(); Spiel._debug.neustart('PROBE_HOCHKANT', null, true); },
     schein: () => Spiel._debug.neustart('PROBE_SCHEIN', null, true),
     sog: () => Spiel._debug.neustart('PROBE_SOG', null, true),
     eilig: () => Spiel._debug.neustart('PROBE_EILIG', null, true),

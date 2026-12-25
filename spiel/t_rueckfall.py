@@ -15,6 +15,11 @@ def opt(n, d):
 PORT = int(opt('--port', '8765')); K = int(opt('--k', '3')); AUS = opt('--aus', str(H.parent / 'audit' / 'rueckfall' / time.strftime('%Y%m%d_%H%M')))
 SRC = pathlib.Path(opt('--src', str(H)))
 UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36'   # GERAET=android: Sparmodus an (Ton/Bilder werden dort anders geladen, 24.12.)
+# HOCH=1 (PROBE hochkant): dreht das Handy beim Spielen dauernd – bei jedem zweiten Handy in der Hand hoch, nach dem Weglegen zurück, zwischendurch mitten in der Szene
+HOCH_JS = '''(()=>{const alt=window.matchMedia.bind(window),hoch={matches:false,h:[],n:0,addEventListener(t,f){this.h.push(f)},removeEventListener(){}};window.__hoch=hoch;
+window.matchMedia=q=>/orientation: ?portrait/.test(q)?hoch:alt(q);const dreh=j=>{if(hoch.matches===j)return;hoch.matches=j;if(j)hoch.n++;hoch.h.forEach(f=>f({matches:j}))};
+let seit=0,war=false,mal=0;setInterval(()=>{const b=document.getElementById('buehne');if(!b)return;const o=b.classList.contains('handyoffen');if(o!==war){war=o;seit=0;if(o&&(++mal%2))setTimeout(()=>dreh(true),90);}else seit++;
+if(hoch.matches&&seit>3&&(!o||document.documentElement.classList.contains('hoch-blick')))dreh(false);else if(!o&&!hoch.matches&&seit===25){dreh(true);setTimeout(()=>dreh(false),700)}},100)})()'''
 GERAET = {'user_agent': UA_ANDROID} if os.environ.get('GERAET') == 'android' else {}
 ns = {}; exec(open(H / 't8.py').read().split('async def spiel')[0], ns); SZ = ns['SZ']; VERBOTEN = ns['VERBOTEN']; stelle = ns['stelle']
 # H30: Stellen, die t8 nie spielt (dort verboten): Live-Kommentar löschen, nachts „Augen zu.“ (SN_UMDREHEN)
@@ -212,6 +217,7 @@ async def lauf(b, namen, out, rec):
     for n in namen:
         ctx = await b.new_context(viewport={'width': W, 'height': Hh}, device_scale_factor=1, **GERAET)
         await ctx.add_init_script(rec)
+        if os.environ.get('HOCH'): await ctx.add_init_script(HOCH_JS)
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(f'PAGEERROR: {e}'))
         await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(500)

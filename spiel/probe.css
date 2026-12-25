@@ -1032,3 +1032,38 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 .vo-kopf svg{width:58px;height:58px}.vo-kopf b{min-width:84px;font-weight:600}.vo-kopf span{color:rgba(255,255,255,.62);font-weight:400;font-size:27px}
 #volumen.steht .vo-kopf svg path{opacity:.35}
 #volumen.da .vo-kopf{opacity:0}#volumen.dimmt .vo-kopf{opacity:.5}#volumen.aus .vo-kopf{opacity:.06}
+
+/* PROBE hochkant: sein Display ist deins. Die Bühne liegt so, dass nur das Display zu sehen ist (hochkant.js); --hh = Höhe des Bildschirms in Bühnen-Pixeln */
+.dr-b,#drehen.war-hoch .dr-a{display:none}#drehen.war-hoch .dr-b{display:block}
+.ist-hoch #drehen.aktiv{display:none}
+#buehne.hoch{overflow:visible;outline:none}
+#buehne.hoch>#kamera,#buehne.hoch>.ov,#buehne.hoch>#topbar,#buehne.hoch #spulknopf{visibility:hidden}
+#buehne.hoch #handy{left:-14px;top:-14px;height:calc(var(--hh) + 28px);animation:hochRein .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes hochRein{from{opacity:0;scale:.72;rotate:-24deg}to{opacity:1;scale:1;rotate:0deg}}
+#buehne.hoch #handy .geraet{animation:none;border-radius:0;box-shadow:none}
+#buehne.hoch #handy .screen{border-radius:0}
+#buehne.hoch #handy::before{display:none}
+#buehne.hoch #handy:not(.an),#buehne.hoch #handy.weg{transform:translate(0,calc(100% + 20px)) rotate(0deg)!important}
+#buehne.hoch #textbox,#buehne.hoch #wahl,#buehne.hoch #toast{z-index:12}
+#buehne.hoch #textbox{left:16px;right:auto;width:510px;top:auto;bottom:calc(1080px - var(--hh) + 128px + var(--wh,0px));min-height:0;padding:24px 28px 40px;border-radius:26px;background:rgba(14,17,28,.94)}
+#buehne.hoch:has(#handy [data-app=chat].an) #textbox{top:148px;bottom:auto}   /* im Chat stehen die neuen Nachrichten unten, also Gedanken oben */
+#buehne.hoch:has(#handy [data-app=anruf].an) #textbox{bottom:calc(1080px - var(--hh) + 330px)}   /* über den Knöpfen zum Rangehen und Auflegen */
+#buehne.hoch #text{font-size:33px}
+#buehne.hoch #weiter{right:26px;bottom:12px}
+#buehne.hoch #wahl{left:16px;right:auto;width:510px;bottom:calc(1080px - var(--hh) + 24px);gap:14px}
+#buehne.hoch #wahl button{min-width:0;max-width:none;width:100%;font-size:32px;background:rgba(18,23,38,.95)}
+#buehne.hoch #handy .app{transition:bottom .28s cubic-bezier(.2,.8,.3,1)}
+#buehne.hoch #handy [data-app=chat],#buehne.hoch #handy [data-app=liste]{bottom:var(--wh,0px)}   /* Antworten schieben den Chat hoch wie eine Tastatur */
+#buehne.hoch #toast{left:271px;top:110px;max-width:500px;font-size:27px}
+#hochweg{position:fixed;left:50%;bottom:0;width:190px;height:30px;margin-left:-95px;border:0;background:none;padding:0;display:none;z-index:60;cursor:pointer}
+.ist-hoch.hoch-blick #hochweg{display:block}
+#hochweg i{position:absolute;left:35px;right:35px;bottom:7px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(0,0,0,.6);animation:hochweg 2.4s ease-in-out 1s 2}
+@keyframes hochweg{0%,100%{translate:0 0}40%{translate:0 -7px}}
+#hochkantknopf{position:absolute;left:36px;top:330px;z-index:7;display:flex;align-items:center;gap:22px;padding:18px 34px 18px 24px;border-radius:26px;border:1px solid rgba(255,207,150,.4);background:rgba(16,20,34,.86);color:#cfd6e6;font:500 27px/1.3 'Bricolage Grotesque',system-ui;text-align:left;opacity:0;translate:-30px 0;pointer-events:none;transition:opacity .4s,translate .5s cubic-bezier(.2,.8,.3,1)}
+#hochkantknopf.an{opacity:1;translate:0 0;pointer-events:auto}
+#hochkantknopf b{display:block;color:#fff;font-size:33px;font-weight:650}
+#hochkantknopf i{width:38px;height:68px;border:4px solid #ffcf96;border-radius:9px;position:relative;rotate:-90deg;margin:0 14px}
+#hochkantknopf i::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:#ffcf96}
+#hochkantknopf.an i{animation:hochkipp 2.6s cubic-bezier(.5,0,.2,1) .6s infinite}
+@keyframes hochkipp{0%,12%{rotate:-90deg}42%,78%{rotate:0deg}100%{rotate:-90deg}}
+#buehne.hoch #hochkantknopf{display:none}

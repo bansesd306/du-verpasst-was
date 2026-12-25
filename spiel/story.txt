@@ -7234,6 +7234,32 @@ Bis ich einsetze, klatschen alle.
 … Ich krieg das hin.
 @zum_menue
 
+== PROBE_HOCHKANT
+@stille
+@setze typ = "zuhause"
+@uhr Fr 21:47
+@bild K10P
+@loop regen an
+@warte 1.4
+@handy chat Jonas
+@warte 1.8
+@nachricht Jonas: einer fehlt noch 👀
+Am Handy: Dreh deins jetzt hochkant.
+@leer
+@nachricht Jonas: lynn hat nach dir gefragt btw
+@nachricht Jonas: nur so
+Nur so.
+? „Noch hochkant bleiben.“ -> PROBE_HOCHKANT2
+? „Weglegen.“ -> PROBE_HOCHKANT3
+
+== PROBE_HOCHKANT2
+@handy story tim_k97 N28
+@warte 7
+== PROBE_HOCHKANT3
+@handy zu
+@warte 3
+@zum_menue
+
 == PROBE_SCHEIN
 @stille
 @setze typ = "zuhause"

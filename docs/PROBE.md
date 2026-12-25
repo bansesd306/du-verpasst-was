@@ -48,6 +48,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
 | spuren | am Ende alle Tipps des Durchgangs als Fingerabdrücke auf schwarzem Glas (nur auf dem Gerät gespeichert, `duverpasstwas_spuren`; mit Maus: Klicks) | glas.js, rahmen.js `spurenZeigen` |
+| hochkant | Echtes Handy hochkant = sein Display füllt den Bildschirm; mitten in der Szene hochdrehen = er schaut aufs Handy, zurückdrehen legt es weg. Einladung „Hochkant“ neben dem Handy (höchstens dreimal). Im Vollbild ist quer gesperrt, der Tipp auf die Einladung gibt das Drehen frei (gemerkt in `dvw-hochkant`) | hochkant.js (`passe`, `soll`), engine.js `unsichtbar`, `blickAuf(gedreht)`, `#buehne.hoch`; Test: `HOCH=1 python3 t_rueckfall.py …` dreht das Handy beim Spielen dauernd |
 | schein | Das Display beleuchtet das dunkle Zimmer in den Farben von Story, Feed oder Video (links/rechts getrennt, im Takt bei Party-Storys) | schein.js, `#schein`; hell/dunkel wird am Zimmerbild gemessen, aus bei „Daneben“ |
 | sog | Raum wird bei Story/Feed/Video langsam dunkel und dumpf | glas.js `sog`, audio.js `raumFilter`, `#sogrand` |
 | band | „Nochmal“ spult das eigene Wochenende rückwärts (`V.band` = welche Bilder wann, kleine Kopien entstehen auf den Endseiten) | band.js, engine.js `Band.merke`, rahmen.js `nochmal` |

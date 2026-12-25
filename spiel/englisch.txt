@@ -2629,3 +2629,11 @@ Lynn: „Eight o’clock.“
 ~ Now she’s stopped typing.
 = ~ Sie will nicht stören.
 ~ She doesn’t want to disturb me.
+= Am Handy: Dreh deins jetzt hochkant.
+On a phone: turn yours upright now.
+= Nur so.
+Just saying.
+= ? „Noch hochkant bleiben.“ -> PROBE_HOCHKANT2
+? „Stay upright.“ -> PROBE_HOCHKANT2
+= ? „Weglegen.“ -> PROBE_HOCHKANT3
+? „Put it away.“ -> PROBE_HOCHKANT3

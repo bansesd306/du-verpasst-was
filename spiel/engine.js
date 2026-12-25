@@ -157,7 +157,7 @@ const Spiel = (() => {
   // 24.12.: Man sieht das Spiel gerade nicht (andere App/Bildschirm aus, oder das Handy ist hochkant und der Dreh-Hinweis liegt darüber)
   // → Ablauf anhalten. Vorher lief er weiter, und man verpasste Nachrichten und Texte, die von selbst weitergehen.
   const hochkant = matchMedia('(orientation:portrait)');
-  const unsichtbar = () => document.hidden || hochkant.matches;
+  const unsichtbar = () => document.hidden || (hochkant.matches && !Hochkant.an);   // PROBE hochkant: mit dem Handy in der Hand läuft es auch hochkant
   const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   const sichtbar = async () => { while (unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   // Zwei Uhren in ms: sichtUhr steht, solange man das Spiel nicht sieht; spielUhr steht außerdem, solange es angehalten ist (Verlauf, Zurück, Handy-Blick).
@@ -285,13 +285,13 @@ const Spiel = (() => {
       && !B.classList.contains('traum') && aktBild && aktBild.code !== 'film'
       && !$('#schwarz').classList.contains('an') && !$('#karte').classList.contains('an');
   }
-  function blickAuf() {
+  function blickAuf(gedreht) {   // gedreht = PROBE hochkant: durch Hochdrehen geöffnet, zählt nicht als Unruhe-Blick
     // V8.9: „Unruhe-Blick“ = Knopf ist grau (keine rote Zahl), bevor etwas als gelesen markiert wird
     const unruhe = Handy.zahl() === 0;
     ganzDa(false); blick.offen = true; Daneben.auf(); Zugleich.griff(V); blick.zahl++; blick.neu = 0; V.knopf = (V.knopf || 0) + 1;   // V9.1 (E2)
     // Nur Unruhe-Blicke zählen (Bilanz „obwohl nichts Neues da war“ + Handy-Punkte): jeder zweite = 1 Punkt (höchstens 3).
     // Blicke bei roter Zahl geben nie einen Punkt (Elhai 2016: problematische, nicht häufige Nutzung).
-    if (unruhe) { blick.leer++; if (blick.leer % 2 === 0 && blick.leer <= 6) V.punkte = (V.punkte || 0) + 1; }
+    if (unruhe && !gedreht) { blick.leer++; if (blick.leer % 2 === 0 && blick.leer <= 6) V.punkte = (V.punkte || 0) + 1; }
     blickSeit = Date.now(); Ton.spiele('display_klick'); halt(true);   // V8.8 (G29): während des Blicks läuft nichts weiter
     haendeTausch('sperr'); Handy.sperr(); Handy.sperrUngelesen(); Handy.zuletzt(Probe.an('zuletzt') && blickEnde !== null ? Math.max(0, V.uhr - blickEnde) : null);   // PROBE zuletzt
     if (aktBild && aktBild.stimmung === 'pruefung' && aktBild.code !== 'N25V') Handy.aus();   // Prüfung: Handy ist aus (V8.8 G39: im Flur noch an)
@@ -350,7 +350,7 @@ const Spiel = (() => {
   let blickErstmals = true, blickZahl = -1;
   setInterval(() => {
     const an = blick.offen || blickMoeglich();
-    blickKnopf.classList.toggle('aus', !an);
+    blickKnopf.classList.toggle('aus', !an); Hochkant.moeglich(an);
     // V8.9: Zahl = ungelesene Nachrichten + Meldungen; 0 = grau und still, mehr als vorher = kurz pulsieren
     const z = Handy.zahl(); const ze = blickKnopf.querySelector('.zahl');
     if (z !== blickZahl) { ze.textContent = z > 99 ? '99+' : z || ''; blickKnopf.classList.toggle('leer', !z); if (z > blickZahl && !blick.offen) { blickKnopf.classList.remove('puls'); void blickKnopf.offsetWidth; blickKnopf.classList.add('puls'); setTimeout(() => blickKnopf.classList.remove('puls'), 4200); } blickZahl = z; }
@@ -1831,11 +1831,11 @@ const Spiel = (() => {
 
   // ---------------- Bühne skalieren, Start ----------------
   function passe() {
-    const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
+    const w = window.innerWidth, h = window.innerHeight; if (Hochkant.passe(w, h)) return; const s = Math.min(w / 1920, h / 1080);   // PROBE hochkant
     B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; B.style.setProperty('--px', (1 / s).toFixed(3)); Breit.passe(B, w, h, s);   // PROBE breit
   }
   addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
-  window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();
+  window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe(); Hochkant.start({ melde() { passe(); sichtWechsel(); }, blick: () => blick.offen, auf: () => { if (blickMoeglich()) blickAuf(true); }, zu: () => blickZu(), sag: t => toast(t) });   // PROBE hochkant
   if (window.visualViewport) visualViewport.addEventListener('resize', passe);
 
   // ---------------- Vollbild (V8.2) ----------------
@@ -1848,7 +1848,7 @@ const Spiel = (() => {
     if (fsEl() || !fsGeht()) return null;
     const d = document.documentElement; let p = null;
     try { p = d.requestFullscreen ? d.requestFullscreen({ navigationUI: 'hide' }) : d.webkitRequestFullscreen(); } catch (e) { }
-    const danach = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } setTimeout(passe, 250); };
+    const danach = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock(Hochkant.richtung()).catch(() => { }); } catch (e) { } setTimeout(passe, 250); };
     if (p && p.then) return p.then(danach).catch(() => { }); danach(); return null;
   }
   function vollbildAus() { try { if (document.exitFullscreen) document.exitFullscreen().catch(() => { }); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) { } }
