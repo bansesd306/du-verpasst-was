@@ -2588,6 +2588,29 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .einfrieren .fl-w,.einfrieren .fl-w b{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.fl-w b{animation:none}}
 
+/* PROBE hinterdir: das ausgeschaltete Display als Spiegel */
+.pr-hd{position:absolute;inset:0;z-index:29;border-radius:inherit;overflow:hidden;background:rgba(0,0,0,0);transition:background .9s ease}
+.pr-hd.dimmt{background:rgba(0,0,0,.62)}.pr-hd.aus{background:#04050a;transition:background .16s linear}
+.pr-hd.an{opacity:0;transition:opacity .2s ease-out}
+.pr-hd .hd-raum,.pr-hd .hd-ich{position:absolute;opacity:0;will-change:transform,opacity}
+.pr-hd .hd-raum{left:-40px;top:-20px;width:650px;height:660px;transition:opacity 1.7s ease;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,#000 60%,transparent 97%)}
+.pr-hd.spiegelt .hd-raum{opacity:.56}.pr-hd.spiegelt .hd-ich{opacity:1}
+.pr-hd .hd-party{position:absolute;inset:0;transform:scaleX(-1);overflow:hidden}
+.pr-hd .hd-party img{position:absolute;width:1075px;height:605px;left:-182px;top:34px;max-width:none;animation:hdlacht .5s ease-in-out infinite alternate,hdnah 9s ease-out forwards;transform-origin:44% 40%}
+@keyframes hdlacht{from{margin-top:0}to{margin-top:-5px}}@keyframes hdnah{from{transform:scale(1)}to{transform:scale(1.09)}}
+.pr-hd .hd-licht{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 22% 30%,rgba(255,60,190,.42),rgba(255,60,190,0) 100%);animation:hdlicht 1.9s ease-in-out infinite alternate}
+.pr-hd .hd-licht.zwei{background:radial-gradient(ellipse 65% 60% at 82% 24%,rgba(60,150,255,.42),rgba(60,150,255,0) 100%);animation-duration:1.3s;animation-delay:-.7s}
+@keyframes hdlicht{from{opacity:.15}to{opacity:1}}
+.pr-hd .hd-ich{left:-30px;bottom:-122px;width:630px;height:760px;transition:opacity 1.4s ease .3s;fill:none;stroke:url(#hdr)}.pr-hd .hd-ich .voll{fill:#04050b;stroke:none}
+.pr-hd .hd-blitz{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 90% 60% at 24% 16%,rgba(235,240,255,.95),rgba(200,215,255,.35) 45%,rgba(200,215,255,0) 100%)}
+.pr-hd.blitz .hd-blitz{animation:hdblitz 1s ease-out}.l-ohneblitz .pr-hd.blitz .hd-blitz{animation:none}
+@keyframes hdblitz{0%{opacity:0}6%{opacity:.85}22%{opacity:.4}100%{opacity:0}}
+.pr-hd .hd-glanz{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:linear-gradient(116deg,rgba(255,255,255,.07) 0 22%,rgba(255,255,255,.02) 22.4% 30%,transparent 30.4%)}
+.pr-hd.aus .hd-glanz{opacity:1}
+#handy.glasaus::before{opacity:0!important}#handy.glasaus .f-rolle.rollt{animation-play-state:paused}
+.einfrieren .pr-hd *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.pr-hd *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -5764,6 +5787,10 @@ Und eine ist ja keine. !3
 @handy feed
 @ton gelaechter leise
 Hinter mir lachen alle über irgendwas.
+# PROBE hinterdir: Das Display geht aus, im schwarzen Glas spiegelt sich, was hinter ihm passiert
+@wenn probe_hinterdir
+  @hinterdir
+@ende
 Ich scroll weiter.
 @warte 1.2
 @handy zu
@@ -9736,6 +9763,23 @@ Ich bin auf keinem Foto. !3
 @warte 1.2
 @zum_menue
 
+== PROBE_HINTERDIR
+@musik spaet dumpf
+@schwarz
+@uhr Sa 02:47
+@handy sperr
+@warte .8
+@handy feed
+@ton gelaechter leise
+Hinter mir lachen alle über irgendwas.
+@hinterdir
+Ich scroll weiter.
+@warte 1.2
+@handy zu
+@musik aus
+@warte 1
+@zum_menue
+
 == PROBE_FLUR
 @bild N25V
 @loop halle an
@@ -10605,6 +10649,7 @@ const Probe = (() => {
     { k: 'suche', rat: 1, art: 'Idee', t: 'Bin ich drauf?', i: 'Nach der Party zieht er die drei Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht, immer schneller. Auf dem Sofafoto bleibt er bei Lynn hängen und rutscht weiter: Neben ihr ist ein Platz frei. Dann erst: „Ich bin auf keinem Foto.“', los: 'suche' },
     { k: 'chatlog', rat: 1, art: 'Idee', t: 'Der Verlauf als Chat', i: 'Der Verlauf (Knopf oben links) war eine einfache Textliste. Jetzt sieht dein Wochenende aus wie ein Gruppenchat: Was er sagt, steht rechts. Was er nur denkt, bleibt ein Entwurf. Und was du bei einer Wahl nicht genommen hast, steht da als „Du hast diese Nachricht gelöscht.“ Antippen zeigt, was es gewesen wäre.', los: 'chatlog' },
     { k: 'flur', rat: 1, art: 'Idee', t: 'Was die anderen können', i: 'Montag, 08:40, vor der Prüfung: Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift. Was er gelernt hat, bekommt einen lila Haken und löst sich auf. Was ihm fehlt, bleibt hängen und kommt näher. Man sieht also, wie der Sonntag war. Bei „Bitte reinkommen“ fällt alles herunter.', los: 'flur' },
+    { k: 'hinterdir', rat: 1, art: 'Idee', t: 'Hinter dir', i: 'Auf Tims Feier scrollt er durch Insta, und hinter ihm lachen alle über irgendwas. Bisher sah man nur den Feed. Jetzt geht das Display aus, und im schwarzen Glas spiegelt sich, was hinter ihm passiert. Er müsste sich nur umdrehen. Dein Tipp macht das Display wieder an. Neigst du dein Handy, bewegt sich das Spiegelbild mit.', los: 'hinterdir' },
     { k: 'nachbild', rat: 1, art: 'Idee', t: 'Es brennt sich ein', i: 'Legt er nachts im dunklen Zimmer das Handy weg, sieht er es noch: Das helle Display bleibt ein paar Sekunden auf der Netzhaut, erst grünlich, dann violett, und springt mit dem Blick mit. Man kann die Uhrzeit noch lesen. Das Handy ist weg, aber es ist noch da.', los: 'nachbild' },
     { k: 'spalt', rat: 1, art: 'Idee', t: 'Unter der Badtür', i: 'Im Bad, als draußen der Feuerlöscher losgeht: Bisher steht das Bild 15 Sekunden still, man hört nur zu. Jetzt fährt die Kamera an die Tür. Du siehst nur den Spalt: Füße rennen vorbei, Löschnebel kriecht über die Fliesen, draußen hüpfen welche vor Lachen. Alles passiert, und du siehst zwei Zentimeter davon.', los: 'spalt' },
     { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
@@ -13571,6 +13616,38 @@ const Flur = (() => {
 })();
 
 // =====================================================================
+//  HINTER DIR (Probe hinterdir): Auf Tims Feier scrollt er weiter, während hinter ihm alle lachen. Das Display wird dunkel und geht aus.
+//  Im schwarzen Glas sieht man, was hinter ihm passiert: Tim trägt Mia kopfüber, einer blitzt ein Foto. Vorne im Glas ist nur sein eigener Umriss.
+//  Er müsste sich nur umdrehen. Ein Tipp macht das Display wieder an, sonst geht es von selbst an, und er scrollt weiter.
+//  Wer sein echtes Handy neigt, verschiebt das Spiegelbild (Glas.folge).
+//  Skript: @hinterdir     (Handy mit Feed muss offen sein)
+// =====================================================================
+const Hinterdir = (() => {
+  const BILD = 'TIM_FEIER_2'; let el = null, wach = null, nr = 0, halt = null;
+  const an = () => Probe.an('hinterdir'), klasse = (k, ja = true) => { if (el) el.classList.toggle(k, ja); };
+  function weg() { nr++; if (halt) halt(); halt = null; if (el) el.remove(); el = null; wach = null; const h = document.getElementById('handy'); if (h) h.classList.remove('glasaus'); }
+  return {
+    an, weg,
+    tipp() { if (!el) return false; if (wach) wach(); return true; },   // solange das Glas schwarz ist, macht jeder Tipp nur das Display an
+    async los() {
+      const h = document.getElementById('handy'), sc = h && h.querySelector('.screen'); if (!an() || !sc || !h.classList.contains('an')) return;
+      weg(); const n = nr, warte = ms => Spiel.spielWarte(ms); let e = el = document.createElement('div'); e.className = 'pr-hd'; e.setAttribute('aria-hidden', 'true');
+      e.innerHTML = `<div class="hd-raum"><div class="hd-party"><img src="${BILDER[BILD].datei}" alt=""></div><div class="hd-licht"></div><div class="hd-licht zwei"></div></div><svg class="hd-ich" viewBox="0 0 630 760"><defs><linearGradient id="hdr" x1="0" x2=".25" y1="0" y2="1"><stop offset="0" stop-color="#c79bff"/><stop offset=".55" stop-color="#6f8cff" stop-opacity=".5"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></linearGradient></defs><path d="M-10 770V640C20 560 110 520 205 486C238 473 246 452 243 420C226 398 214 372 207 340C196 338 188 322 187 304C186 288 192 278 200 277C193 240 196 214 204 196C198 176 206 150 226 138L216 121C236 124 244 114 262 106L257 88C276 97 292 92 306 88C322 78 346 82 356 91L374 82C374 96 388 104 400 112L420 111C414 124 424 138 428 152C436 170 434 190 428 204C434 226 436 250 430 277C438 278 444 288 443 304C442 322 434 338 423 340C416 372 404 398 387 420C384 452 392 473 425 486C520 520 610 560 640 640V770Z" stroke-width="22" stroke-opacity="0.05"/><path d="M-10 770V640C20 560 110 520 205 486C238 473 246 452 243 420C226 398 214 372 207 340C196 338 188 322 187 304C186 288 192 278 200 277C193 240 196 214 204 196C198 176 206 150 226 138L216 121C236 124 244 114 262 106L257 88C276 97 292 92 306 88C322 78 346 82 356 91L374 82C374 96 388 104 400 112L420 111C414 124 424 138 428 152C436 170 434 190 428 204C434 226 436 250 430 277C438 278 444 288 443 304C442 322 434 338 423 340C416 372 404 398 387 420C384 452 392 473 425 486C520 520 610 560 640 640V770Z" stroke-width="12" stroke-opacity="0.07"/><path d="M-10 770V640C20 560 110 520 205 486C238 473 246 452 243 420C226 398 214 372 207 340C196 338 188 322 187 304C186 288 192 278 200 277C193 240 196 214 204 196C198 176 206 150 226 138L216 121C236 124 244 114 262 106L257 88C276 97 292 92 306 88C322 78 346 82 356 91L374 82C374 96 388 104 400 112L420 111C414 124 424 138 428 152C436 170 434 190 428 204C434 226 436 250 430 277C438 278 444 288 443 304C442 322 434 338 423 340C416 372 404 398 387 420C384 452 392 473 425 486C520 520 610 560 640 640V770Z" stroke-width="5" stroke-opacity="0.12"/><path class="voll" d="M-10 770V640C20 560 110 520 205 486C238 473 246 452 243 420C226 398 214 372 207 340C196 338 188 322 187 304C186 288 192 278 200 277C193 240 196 214 204 196C198 176 206 150 226 138L216 121C236 124 244 114 262 106L257 88C276 97 292 92 306 88C322 78 346 82 356 91L374 82C374 96 388 104 400 112L420 111C414 124 424 138 428 152C436 170 434 190 428 204C434 226 436 250 430 277C438 278 444 288 443 304C442 322 434 338 423 340C416 372 404 398 387 420C384 452 392 473 425 486C520 520 610 560 640 640V770Z"/></svg><i class="hd-blitz"></i><i class="hd-glanz"></i>`;
+      sc.appendChild(e); await e.querySelector('img').decode().catch(() => {}); if (n !== nr) return;
+      await warte(900); if (n !== nr) return; klasse('dimmt');   // wie jedes Handy: erst wird es dunkler, dann geht es aus
+      await warte(1500); if (n !== nr) return; klasse('aus'); h.classList.add('glasaus'); Glas.sog(null);
+      const raum = e.querySelector('.hd-raum'), ich = e.querySelector('.hd-ich'); halt = Glas.folge((x, y) => { raum.style.transform = `translate(${(x * 20).toFixed(1)}px,${(y * 12).toFixed(1)}px)`; ich.style.transform = `translate(${(x * -7).toFixed(1)}px,${(y * -5).toFixed(1)}px)`; });
+      await warte(700); if (n !== nr) return; klasse('spiegelt'); Ton.spiele('gelaechter', { vol: .3 });
+      const tipp = new Promise(r => { wach = () => { wach = null; r(); }; });
+      warte(3400).then(() => { if (n === nr && wach) { klasse('blitz'); } });   // das Foto, das er später im Handy findet
+      await Promise.race([tipp, warte(8200)]); if (n !== nr) return; wach = null;
+      klasse('an'); h.classList.remove('glasaus'); Ton.spiele('display_klick', { vol: .4 }); Glas.sog('feed');
+      await warte(260); if (n !== nr) return; weg(); await warte(500);
+    },
+  };
+})();
+
+// =====================================================================
 //  CHATLOG (Probe chatlog): Der Verlauf sieht aus wie ein Gruppenchat. Was er sagt, steht rechts; was er nur denkt, bleibt ein Entwurf;
 //  was du bei einer Wahl nicht genommen hast, steht da als gelöschte Nachricht (antippen zeigt, was es gewesen wäre).
 //  Nachrichten vom Handy stehen dazwischen, mit kleinem Handy-Zeichen neben der Uhrzeit.
@@ -15582,6 +15659,7 @@ const Spiel = (() => {
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
     if (Kraft.tipp()) return;   // PROBE kraft: Leertaste ruckt am Handy
     if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
+    if (Hinterdir.tipp()) return;   // PROBE hinterdir: Das Display ist aus, der Tipp macht es an
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
     if (tippWarter) tippWarter();
@@ -16671,6 +16749,7 @@ const Spiel = (() => {
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
+      case 'hinterdir': if (!schnell) { zeigeTextbox(false); const g = gen; await Hinterdir.los(); pruef(g); } break;   // PROBE hinterdir
       case 'hefte': if (!schnell) Flur.los(teile[0], V); break;   // PROBE flur
       case 'daneben': Daneben.stelle(teile[0] === 'an' && !schnell); break;   // PROBE daneben
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
@@ -16992,7 +17071,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -17567,6 +17646,7 @@ const Zurueck = (() => {
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
+    hinterdir: () => Spiel._debug.neustart('PROBE_HINTERDIR', null, true),
     flur: () => Spiel._debug.neustart('PROBE_FLUR', V => { V.uhr = 4840; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = 'B'; V.lernstand = V.LERN_MITTEL; }, true),
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),

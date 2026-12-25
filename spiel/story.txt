@@ -3166,6 +3166,10 @@ Und eine ist ja keine. !3
 @handy feed
 @ton gelaechter leise
 Hinter mir lachen alle über irgendwas.
+# PROBE hinterdir: Das Display geht aus, im schwarzen Glas spiegelt sich, was hinter ihm passiert
+@wenn probe_hinterdir
+  @hinterdir
+@ende
 Ich scroll weiter.
 @warte 1.2
 @handy zu
@@ -7136,6 +7140,23 @@ Ich bin auf keinem Foto. !3
 @handy zu
 @schwarz langsam
 @warte 1.2
+@zum_menue
+
+== PROBE_HINTERDIR
+@musik spaet dumpf
+@schwarz
+@uhr Sa 02:47
+@handy sperr
+@warte .8
+@handy feed
+@ton gelaechter leise
+Hinter mir lachen alle über irgendwas.
+@hinterdir
+Ich scroll weiter.
+@warte 1.2
+@handy zu
+@musik aus
+@warte 1
 @zum_menue
 
 == PROBE_FLUR
