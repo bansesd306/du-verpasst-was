@@ -43,6 +43,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | lesen | „Lesen und Hören“: Tempo, Schrift, Geräusche als Text, Blitze aus | lesen.js, Hooks in audio.js (`Lesen.ton/schleife/musik`) und engine.js (`Lesen.faktor/sofort`) |
 | tiefe | Bilder mit Tiefe: Kamerafahrt, Neigen, wanderndes Partylicht. Rechnet hinter Schwarz nicht, wird auf langsamen Geräten gröber und schaltet sich dann ab | tiefe.js, `proc/v105_tiefe.py`, `dist/app/tiefe.json` (Depth Anything V2 Small, Apache 2.0) |
 | breit | Nur die Ränder neben dem Spiel werden gefüllt: Bildkante gespiegelt, sofort weich, nach außen dunkler (`Breit.lege` für Szenen, `Breit.saeume` für Titelkarten und „Bild lädt“). Philip, 25.12.: Bilder **nie** vergrößern („sieht kacke aus“, „geht viel verloren“). `breit_koepfe.json` sagt nur noch, wo auf Tablets der obere Rand schnell dunkel wird | breit.js, probe.css, band.js (Rücklauf) |
+| doppelpunkt | Nach „Spielen“ blinkt im leeren Bild schon der Doppelpunkt der Uhr (der Song läuft dort 5,5 s allein) | bewegung.js, engine.js `karte` |
 | uhrwerk | Uhr rollt auf den Kapitelkarten, Wochenend-Leiste | bewegung.js, engine.js `karte` |
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |

@@ -318,6 +318,12 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #karte .k-leiste .kl-punkt{position:absolute;left:var(--weg);top:4px;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff3df;box-shadow:0 0 0 7px rgba(255,170,90,.28),0 0 44px 10px rgba(255,150,60,.65)}
 #karte .k-leiste i{position:absolute;top:-6px;width:3px;height:20px;margin-left:-1.5px;background:#0b1121}
 #karte .k-leiste span{position:absolute;top:28px;transform:translateX(-50%);font:600 26px/1 'Bricolage Grotesque',system-ui;letter-spacing:3px;color:#7f8cab}
+/* PROBE doppelpunkt: Uhrentakt (1 s an, 1 s aus), beim letzten Mal bleibt er stehen und geht in die echte Uhr über */
+#karte .k-inhalt.k-dp{opacity:1;visibility:hidden}
+#karte.an .k-inhalt.k-dp{opacity:0;transition:opacity 3.2s ease}
+#karte .k-dp .k-uhr .dp{visibility:visible;opacity:0;transform:none;filter:none;animation:dptakt 5.5s linear both}
+@keyframes dptakt{0%,18%{opacity:0}21%,36%{opacity:1}39%,54%{opacity:0}57%,72%{opacity:1}75%,90%{opacity:0}93%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#karte .k-dp .k-uhr .dp{animation:none;opacity:1}}
 /* PROBE zerfall */
 #wahlgeist{position:absolute;inset:0;z-index:30;pointer-events:none}
 #wahlgeist>div{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}

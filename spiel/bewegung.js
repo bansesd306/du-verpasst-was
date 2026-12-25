@@ -44,6 +44,16 @@ const Bewegung = (() => {
     weg(karte) { const l = karte.querySelector('.k-leiste'); if (l) l.hidden = true; },
   };
 
+  // Vor der allerersten Karte läuft nur der Song. Eine Kopie des Kartentexts liegt genau über dem echten, davon ist nur der Doppelpunkt der Uhr zu sehen.
+  const doppelpunkt = {
+    an(karte) {
+      this.weg(karte); if (!an('doppelpunkt')) return;
+      const d = karte.querySelector('.k-inhalt').cloneNode(true); d.classList.add('k-dp'); d.setAttribute('aria-hidden', 'true');
+      const p = [...d.querySelectorAll('.k-uhr > *')].find(e => e.textContent === ':'); if (!p) return; p.className = 'dp'; p.style.animationDelay = ''; karte.appendChild(d);
+    },
+    weg(karte) { karte.querySelectorAll('.k-dp').forEach(e => e.remove()); },
+  };
+
   // ---------------- Entscheidungen ----------------
   function zerfall(knoepfe, gewaehlt, immer) {
     if (RUHIG || !immer && (!Probe.an('zerfall') || knoepfe.length < 2)) return; const buehne = document.getElementById('buehne'), br = buehne.getBoundingClientRect(), m = br.width / 1920; if (!m) return;
@@ -82,5 +92,5 @@ const Bewegung = (() => {
     if (gedanke) huelle.classList.add('ts-denk'); el.appendChild(huelle); let da = 0;
     return { zeige(n) { for (; da < n && da < z.length; da++) { const x = z[da]; if (!x) continue; x.e.classList.add('da'); if (x.wort) x.wort.classList.add('fertig'); } }, alles() { huelle.classList.add('ts-alle'); this.zeige(z.length); } };
   }
-  return { uhrwerk, zerfall, satz };
+  return { uhrwerk, doppelpunkt, zerfall, satz };
 })();

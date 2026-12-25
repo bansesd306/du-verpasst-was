@@ -2022,6 +2022,12 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #karte .k-leiste .kl-punkt{position:absolute;left:var(--weg);top:4px;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff3df;box-shadow:0 0 0 7px rgba(255,170,90,.28),0 0 44px 10px rgba(255,150,60,.65)}
 #karte .k-leiste i{position:absolute;top:-6px;width:3px;height:20px;margin-left:-1.5px;background:#0b1121}
 #karte .k-leiste span{position:absolute;top:28px;transform:translateX(-50%);font:600 26px/1 'Bricolage Grotesque',system-ui;letter-spacing:3px;color:#7f8cab}
+/* PROBE doppelpunkt: Uhrentakt (1 s an, 1 s aus), beim letzten Mal bleibt er stehen und geht in die echte Uhr über */
+#karte .k-inhalt.k-dp{opacity:1;visibility:hidden}
+#karte.an .k-inhalt.k-dp{opacity:0;transition:opacity 3.2s ease}
+#karte .k-dp .k-uhr .dp{visibility:visible;opacity:0;transform:none;filter:none;animation:dptakt 5.5s linear both}
+@keyframes dptakt{0%,18%{opacity:0}21%,36%{opacity:1}39%,54%{opacity:0}57%,72%{opacity:1}75%,90%{opacity:0}93%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#karte .k-dp .k-uhr .dp{animation:none;opacity:1}}
 /* PROBE zerfall */
 #wahlgeist{position:absolute;inset:0;z-index:30;pointer-events:none}
 #wahlgeist>div{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
@@ -11692,6 +11698,7 @@ const Probe = (() => {
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
     { k: 'album', rat: 1, art: 'Idee', t: 'Die Fotowand', i: 'Alle Szenenbilder hängen als kleine Fotos an Leinen, in der Reihenfolge der Geschichte. Was du gesehen hast, ist zu sehen, alles andere bleibt schwarz: „43 von 82 Bildern. Den Rest hast du verpasst.“ Die Wand lässt sich ziehen, die Fotos schwingen mit. Antippen macht ein Bild groß, ohne Text und Knöpfe davor. Zu finden nach dem ersten Ende bei den Abzeichen und über die Fotos im Zimmer. Das Spiel merkt sich die Bilder ab jetzt, dein alter Stand fängt also schwarz an.', los: 'album' },
     { k: 'licht', rat: 1, art: 'Idee', t: 'Text im Licht des Bildes', i: 'Der Rand um Textkasten und Antworten nimmt die Farben an, die gerade im Bild sind: am Schreibtisch warm von der Lampe, auf der Party pink und blau, auf dem Balkon wie die Stadt. Wechselt das Bild, wandern die Farben weich mit. Läuft Partymusik, pulsiert der Rand mit dem Bass.', los: 'licht' },
+    { k: 'doppelpunkt', rat: 1, art: 'Idee', t: 'Der Doppelpunkt blinkt schon', i: 'Nach „Spielen“ läuft der Song erst gut fünf Sekunden allein, und der Bildschirm ist leer. Mit stummem Handy sieht das aus, als hinge das Spiel. Jetzt blinkt dort schon der Doppelpunkt der Uhr, dann kommen die Zahlen um ihn herum dazu.', los: 'doppelpunkt' },
     { k: 'uhrwerk', rat: 1, art: 'Idee', t: 'Die Zeit läuft sichtbar weg', i: 'Auf den Kapitelkarten rollt die Uhr vom letzten Zeitpunkt zum neuen, „Noch … Stunden“ läuft mit. Darunter liegt das ganze Wochenende als Leiste, und der Rest bis zur Prüfung wird jedes Mal kürzer.', los: 'uhrwerk' },
     { k: 'zerfall', rat: 1, art: 'Idee', t: 'Was du nicht nimmst, zerfällt', i: 'Bei jeder Entscheidung leuchtet deine Antwort kurz auf. Die anderen zerfallen in Buchstaben und fallen aus dem Bild. Man sieht, was man gerade verpasst.', los: 'zerfall' },
     { k: 'textspiel', rat: 1, art: 'Idee', t: 'Text, der mitspielt', i: 'Großgeschriebenes wird laut, laaange Wörter schwingen, Gedanken tauchen auf, statt getippt zu werden. Außerdem springt beim Tippen kein Wort mehr in die nächste Zeile.', los: 'textspiel' },
@@ -16058,6 +16065,16 @@ const Bewegung = (() => {
     weg(karte) { const l = karte.querySelector('.k-leiste'); if (l) l.hidden = true; },
   };
 
+  // Vor der allerersten Karte läuft nur der Song. Eine Kopie des Kartentexts liegt genau über dem echten, davon ist nur der Doppelpunkt der Uhr zu sehen.
+  const doppelpunkt = {
+    an(karte) {
+      this.weg(karte); if (!an('doppelpunkt')) return;
+      const d = karte.querySelector('.k-inhalt').cloneNode(true); d.classList.add('k-dp'); d.setAttribute('aria-hidden', 'true');
+      const p = [...d.querySelectorAll('.k-uhr > *')].find(e => e.textContent === ':'); if (!p) return; p.className = 'dp'; p.style.animationDelay = ''; karte.appendChild(d);
+    },
+    weg(karte) { karte.querySelectorAll('.k-dp').forEach(e => e.remove()); },
+  };
+
   // ---------------- Entscheidungen ----------------
   function zerfall(knoepfe, gewaehlt, immer) {
     if (RUHIG || !immer && (!Probe.an('zerfall') || knoepfe.length < 2)) return; const buehne = document.getElementById('buehne'), br = buehne.getBoundingClientRect(), m = br.width / 1920; if (!m) return;
@@ -16096,7 +16113,7 @@ const Bewegung = (() => {
     if (gedanke) huelle.classList.add('ts-denk'); el.appendChild(huelle); let da = 0;
     return { zeige(n) { for (; da < n && da < z.length; da++) { const x = z[da]; if (!x) continue; x.e.classList.add('da'); if (x.wort) x.wort.classList.add('fertig'); } }, alles() { huelle.classList.add('ts-alle'); this.zeige(z.length); } };
   }
-  return { uhrwerk, zerfall, satz };
+  return { uhrwerk, doppelpunkt, zerfall, satz };
 })();
 
 // =====================================================================
@@ -18360,7 +18377,7 @@ const Spiel = (() => {
     if (erste && schnell) vz += 5.5;
     if (erste && !schnell) {
       // Vorspann: der Hauptsong läuft erst eine Weile allein, dann kommt die erste Karte ganz langsam
-      Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
+      Ton.intro(); k.classList.add('vorspann'); if (m) Bewegung.doppelpunkt.an(k); await warte(5.5); k.classList.add('langsam');
     }
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
     if (rollt) { if (nach > von) { const g = gen; await Bewegung.uhrwerk.rolle(k, uhr, noch, von, nach, () => Ton.spiele('uhr', { dauer: .12, vol: .25 }), () => g === gen); pruef(g); await warte(.3); } }
@@ -18375,7 +18392,7 @@ const Spiel = (() => {
     // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
     // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
     { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
-    k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8);
+    k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8); Bewegung.doppelpunkt.weg(k);
   }
   function abzeichen(name) { if (!S.abz.includes(name)) { S.abz.push(name); speichere(S); abzQueue.push(name); if (!abzNeu.includes(name)) abzNeu.push(name); } }
   function abzeichenSofort(n, unter) {
@@ -18823,7 +18840,7 @@ const Spiel = (() => {
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
-    $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
+    $('#karte').classList.remove('vorspann', 'langsam'); Bewegung.doppelpunkt.weg($('#karte')); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; wahlEl.classList.remove('schonneu'); zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
@@ -19360,6 +19377,7 @@ const Zurueck = (() => {
     zuspaet: () => Spiel._debug.neustart('PROBE_ZUSPAET', null, true),
     erinnerung: () => Spiel._debug.neustart('PROBE_ERINNERUNG', null, true),
     breit: () => Spiel._debug.neustart('PROBE_BREIT', null, true),
+    doppelpunkt: () => Spiel._debug.neustart('PROLOG', null, true),
     uhrwerk: () => Spiel._debug.neustart('PROBE_UHRWERK', null, true),
     zerfall: () => Spiel._debug.neustart('PROBE_ZERFALL', null, true),
     textspiel: () => Spiel._debug.neustart('PROBE_TEXT', null, true),

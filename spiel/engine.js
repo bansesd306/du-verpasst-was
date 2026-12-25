@@ -1248,7 +1248,7 @@ const Spiel = (() => {
     if (erste && schnell) vz += 5.5;
     if (erste && !schnell) {
       // Vorspann: der Hauptsong läuft erst eine Weile allein, dann kommt die erste Karte ganz langsam
-      Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
+      Ton.intro(); k.classList.add('vorspann'); if (m) Bewegung.doppelpunkt.an(k); await warte(5.5); k.classList.add('langsam');
     }
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
     if (rollt) { if (nach > von) { const g = gen; await Bewegung.uhrwerk.rolle(k, uhr, noch, von, nach, () => Ton.spiele('uhr', { dauer: .12, vol: .25 }), () => g === gen); pruef(g); await warte(.3); } }
@@ -1263,7 +1263,7 @@ const Spiel = (() => {
     // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
     // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
     { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
-    k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8);
+    k.classList.remove('an', 'vorspann'); await warte(erste ? 1.6 : .8); Bewegung.doppelpunkt.weg(k);
   }
   function abzeichen(name) { if (!S.abz.includes(name)) { S.abz.push(name); speichere(S); abzQueue.push(name); if (!abzNeu.includes(name)) abzNeu.push(name); } }
   function abzeichenSofort(n, unter) {
@@ -1711,7 +1711,7 @@ const Spiel = (() => {
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
-    $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
+    $('#karte').classList.remove('vorspann', 'langsam'); Bewegung.doppelpunkt.weg($('#karte')); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; wahlEl.classList.remove('schonneu'); zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }

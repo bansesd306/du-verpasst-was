@@ -104,6 +104,7 @@
     zuspaet: () => Spiel._debug.neustart('PROBE_ZUSPAET', null, true),
     erinnerung: () => Spiel._debug.neustart('PROBE_ERINNERUNG', null, true),
     breit: () => Spiel._debug.neustart('PROBE_BREIT', null, true),
+    doppelpunkt: () => Spiel._debug.neustart('PROLOG', null, true),
     uhrwerk: () => Spiel._debug.neustart('PROBE_UHRWERK', null, true),
     zerfall: () => Spiel._debug.neustart('PROBE_ZERFALL', null, true),
     textspiel: () => Spiel._debug.neustart('PROBE_TEXT', null, true),
