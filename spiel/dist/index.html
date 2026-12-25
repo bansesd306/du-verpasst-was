@@ -7497,7 +7497,7 @@ Ich schau nur, wie spät es ist.
 … !2
 Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 # PROBE flur: ab hier steigen die Stichworte der anderen auf
-@flur an
+@hefte an
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   # V8.7 (Philip): statt „Das hab ich durchgestrichen.“
   …
@@ -7550,7 +7550,7 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @handy zu
 …
 # V8.6 (Philip): statt „Taschen nach vorne“ – rein, hinsetzen, warten
-@flur aus
+@hefte aus
 Senner: „Bitte reinkommen.“
 @ton schritte_holz leise
 @loop halle aus
@@ -9741,10 +9741,10 @@ Ich bin auf keinem Foto. !3
 @loop halle an
 @warte 1.2
 Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
-@flur an
+@hefte an
 @leer
 @warte 21
-@flur aus
+@hefte aus
 Senner: „Bitte reinkommen.“
 @loop halle aus
 @schwarz langsam
@@ -13538,7 +13538,7 @@ const Nachbild = (() => {
 //  FLUR (Probe flur): Montag, zwanzig Minuten vor der Prüfung. Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift.
 //  Was er selbst gelernt hat, bekommt einen lila Haken (Lynns Stift) und löst sich auf. Was ihm fehlt, bleibt hängen und kommt langsam näher.
 //  Wer am Sonntag gelernt hat, steht am Ende in einem leeren Gang. Wer nicht, steht in einer Wolke aus Wörtern. Bei „Bitte reinkommen“ fällt alles herunter.
-//  Skript: @flur an | aus      Themen wie auf dem Lernplan vom Sonntag: 1 Schuldrecht AT, 2 BGB AT, 3 Deliktsrecht, 4 Bereicherungsrecht. Lage in Bildpunkten von N25V (1920 × 1080)
+//  Skript: @hefte an | aus      Themen wie auf dem Lernplan vom Sonntag: 1 Schuldrecht AT, 2 BGB AT, 3 Deliktsrecht, 4 Bereicherungsrecht. Lage in Bildpunkten von N25V (1920 × 1080)
 // =====================================================================
 const Flur = (() => {
   // Heft im Bild (x, y) und die Handschrift dazu
@@ -16671,7 +16671,7 @@ const Spiel = (() => {
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
-      case 'flur': if (!schnell) Flur.los(teile[0], V); break;   // PROBE flur
+      case 'hefte': if (!schnell) Flur.los(teile[0], V); break;   // PROBE flur
       case 'daneben': Daneben.stelle(teile[0] === 'an' && !schnell); break;   // PROBE daneben
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht

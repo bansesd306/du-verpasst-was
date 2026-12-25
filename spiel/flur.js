@@ -2,7 +2,7 @@
 //  FLUR (Probe flur): Montag, zwanzig Minuten vor der Prüfung. Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift.
 //  Was er selbst gelernt hat, bekommt einen lila Haken (Lynns Stift) und löst sich auf. Was ihm fehlt, bleibt hängen und kommt langsam näher.
 //  Wer am Sonntag gelernt hat, steht am Ende in einem leeren Gang. Wer nicht, steht in einer Wolke aus Wörtern. Bei „Bitte reinkommen“ fällt alles herunter.
-//  Skript: @flur an | aus      Themen wie auf dem Lernplan vom Sonntag: 1 Schuldrecht AT, 2 BGB AT, 3 Deliktsrecht, 4 Bereicherungsrecht. Lage in Bildpunkten von N25V (1920 × 1080)
+//  Skript: @hefte an | aus      Themen wie auf dem Lernplan vom Sonntag: 1 Schuldrecht AT, 2 BGB AT, 3 Deliktsrecht, 4 Bereicherungsrecht. Lage in Bildpunkten von N25V (1920 × 1080)
 // =====================================================================
 const Flur = (() => {
   // Heft im Bild (x, y) und die Handschrift dazu

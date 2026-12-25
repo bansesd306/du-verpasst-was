@@ -4899,7 +4899,7 @@ Ich schau nur, wie spät es ist.
 … !2
 Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 # PROBE flur: ab hier steigen die Stichworte der anderen auf
-@flur an
+@hefte an
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   # V8.7 (Philip): statt „Das hab ich durchgestrichen.“
   …
@@ -4952,7 +4952,7 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @handy zu
 …
 # V8.6 (Philip): statt „Taschen nach vorne“ – rein, hinsetzen, warten
-@flur aus
+@hefte aus
 Senner: „Bitte reinkommen.“
 @ton schritte_holz leise
 @loop halle aus
@@ -7143,10 +7143,10 @@ Ich bin auf keinem Foto. !3
 @loop halle an
 @warte 1.2
 Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
-@flur an
+@hefte an
 @leer
 @warte 21
-@flur aus
+@hefte aus
 Senner: „Bitte reinkommen.“
 @loop halle aus
 @schwarz langsam
