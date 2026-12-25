@@ -45,6 +45,7 @@ REGELN = {
  'L01': 'Handy, Tablet und Safari (Sparmodus): jeder Ton, den das Skript oder der Code mit spiele() abspielt, ist höchstens 300 KB groß – größere lädt der Sparmodus nicht vor, sie bleiben dort stumm (24.12.: Treppe, Teller, Aufräumen, Straße)',
  'L06': 'Kapitelkarten: das unscharfe Bild dahinter füllt die ganze Karte, ohne Kante (25.12.: „#karte div“ begrenzte auch das Hintergrundbild auf 1400 von 2000 px, rechts blieb ein Drittel leer)',
  'L07': 'Schwarzblende: das Bild bleibt stehen, bis das Schwarz ganz da ist, auch nach „@effekt farbe“ (25.12.: dessen Übergang blieb am Bild stehen, danach war jedes @schwarz ein harter Schnitt, ab dem Balkon mit Lynn 11 von 18)',
+ 'L08': 'Ruck, Wackeln und Zittern sind jedes Mal zu sehen, und kein Lichtblitz kommt von selbst (25.12.: Die Klassen blieben nach der Bewegung stehen. Nach dem ersten Ruck war jedes Zittern beim Vibrieren unsichtbar, und beim Verlassen der Tanzfläche blitzte es noch einmal weiß)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',

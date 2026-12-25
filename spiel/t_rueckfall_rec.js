@@ -195,4 +195,13 @@
     if (blinks.length >= 3) verstoss('W04', '3× Blinzeln in 1,5 s (' + (RF.bild || '') + ')', RF.bild); } });
   const starteMO = () => { const w = document.querySelector('#welt'); if (w) mo.observe(w, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true }); else setTimeout(starteMO, 100); };
   starteMO();
+
+  // ---------- L08 (25.12.): Ruck, Wackeln, Zittern sind zu sehen, wenn sie ausgelöst werden; kein Lichtblitz von selbst ----------
+  const BEWEGT = { ruck: 'kruck', wackeln: 'wackelbild', zittern: 'zittern' }, laeuftNoch = k => k.getAnimations().some(a => a.playState === 'running' && Object.values(BEWEGT).includes(a.animationName));
+  const starteL08 = () => { const k = document.querySelector('#kamera'), w = document.querySelector('#weiss'); if (!k || !w) return setTimeout(starteL08, 100);
+    new MutationObserver(ms => { const neu = new Set(); for (const m of ms) { const alt = (m.oldValue || '').split(/\s+/); for (const c of Object.keys(BEWEGT)) if (k.classList.contains(c) && !alt.includes(c)) neu.add(c); }
+      for (const c of neu) { zaehle('bewegt'); if (!getComputedStyle(k).animationName.split(', ').includes(BEWEGT[c]) && !laeuftNoch(k)) verstoss('L08', c + ' ausgelöst, aber nicht zu sehen (Klassen: ' + k.className + ')', c); } }).observe(k, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+    let gewollt = -1e9; new MutationObserver(ms => { for (const m of ms) if (w.classList.contains('an') && !(m.oldValue || '').split(/\s+/).includes('an')) gewollt = performance.now(); }).observe(w, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+    w.addEventListener('animationstart', e => { if (/blitz$/.test(e.animationName) && performance.now() - gewollt > 900) verstoss('L08', 'Lichtblitz ' + e.animationName + ' ohne Auslöser', e.animationName); }); };
+  starteL08();
 })();
