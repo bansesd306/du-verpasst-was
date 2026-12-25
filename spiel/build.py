@@ -4,6 +4,9 @@ import ohne_notizen
 H = pathlib.Path(__file__).parent
 import os
 D = H / os.environ.get('DIST', 'dist')   # DIST=anderer Ordner: daneben bauen, solange ein Test noch auf dist läuft
+if not D.exists():   # neuer Ordner: Bilder, Ton, Videos und Schriften aus dist nur verlinken
+    D.mkdir(parents=True)
+    for o in ('img', 'ton', 'vid', 'fonts', 'app'): (D / o).symlink_to((H / 'dist' / o).resolve())
 SEITE = 'https://bansesd306.github.io/du-verpasst-was/'   # öffentliche Adresse (Vorschaubild beim Teilen braucht sie vollständig)
 NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Kommentare bauen (für die öffentliche Fassung, siehe ohne_notizen.py)
 # PROBE_FEST=regen,name: nur diese Vorschläge sind fest an, ohne Schalter („linkbild“ = Vorschau beim Teilen). Die öffentliche Fassung ohne Angabe: alles aus, nichts Unentschiedenes kommt mit.

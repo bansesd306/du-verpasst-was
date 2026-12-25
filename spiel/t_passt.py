@@ -1,6 +1,6 @@
 # Passt jeder Text? Sucht beim Schnelllauf nach Texten, die aus dem Bild ragen, von einem Kasten abgeschnitten werden oder auf einem anderen Kasten liegen.
-#   python3 t_passt.py [--port 8765] [--gr 833x385] A2_flow_handyweg …
-import asyncio, sys, pathlib
+#   [PROBE=an|kürzel,…] [GROSS=1 = „Schrift: groß“] python3 t_passt.py [--port 8765] [--gr 833x385] A2_flow_handyweg …
+import asyncio, sys, pathlib, os
 from playwright.async_api import async_playwright
 H = pathlib.Path(__file__).parent; args = sys.argv[1:]
 def opt(n, d):
@@ -19,8 +19,9 @@ REC = r"""()=>{ const F=window.__PF={}; const merk=(art,el,t,d)=>{ const k=art+'
     for(const w of wa) if(w.scrollWidth>w.clientWidth+2) merk('KNOPF ZU SCHMAL',w,w.textContent,w.scrollWidth-w.clientWidth);
   },180); }"""
 async def einer(b, weg):
-    pg = await b.new_page(viewport={'width': GR[0], 'height': GR[1]}); await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(500); await pg.mouse.click(GR[0] / 2, GR[1] / 2); await pg.wait_for_timeout(300)
+    pg = await b.new_page(viewport={'width': GR[0], 'height': GR[1]}); await pg.goto(f'http://localhost:{PORT}/index.html' + (f"?probe={os.environ['PROBE']}&vorspann=aus" if os.environ.get('PROBE') else '')); await pg.wait_for_timeout(500); await pg.mouse.click(GR[0] / 2, GR[1] / 2); await pg.wait_for_timeout(300)
     await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1200); await pg.evaluate(REC)
+    if os.environ.get('GROSS'): await pg.evaluate("setInterval(()=>document.documentElement.classList.add('l-gross'),50)")
     r = await ns['spiel'](pg, weg, ns['SZ'][weg]); print(weg, r.get('pfad'), flush=True); return await pg.evaluate('window.__PF')
 async def main():
     async with async_playwright() as p:
