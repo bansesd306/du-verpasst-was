@@ -44,6 +44,7 @@ REGELN = {
  'G01': 'Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm',
  'L01': 'Handy, Tablet und Safari (Sparmodus): jeder Ton, den das Skript oder der Code mit spiele() abspielt, ist höchstens 300 KB groß – größere lädt der Sparmodus nicht vor, sie bleiben dort stumm (24.12.: Treppe, Teller, Aufräumen, Straße)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
+ 'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
  'L03': 'Lern-Flow (Weg A): das Lern-Lied beginnt um 22:20 (L4) und endet erst mit dem Vibrieren um 23:40 (L5); der Partybass bleibt so lange aus (⚑ Philip 30.11.)',
  'DATEIEN': 'Jedes Bild, jeder Ton und jede Schleife im Skript existiert und hat eine Datei (T08 Treppe stumm, T23 Bügel leer)',
@@ -111,6 +112,11 @@ def statisch():
     ej = (SRC / 'engine.js').read_text(encoding='utf-8'); muster = re.findall(r'x\.match\(/(\^[^/]+\$)/\)', ej[ej.index("case 'ton': case 'ton!'"):ej.index("case 'raum': Ton.loop")])
     fremd = [(nr, x) for nr, z in enumerate(st.split('\n'), 1) for m in [re.match(r'\s*@ton!?\s+\S+\s+(.*)', z)] if m for x in m.group(1).split() if x not in ('aus', 'leise', 'dumpf', 'fenster') and not any(re.match(p, x) for p in muster)]
     r['L04'] = (bool(muster) and not fremd, f'{len(muster)} Muster aus engine.js' + (f', nicht verstanden: {fremd}' if fremd else ', alle Angaben verstanden'))
+    # L05 (25.12.): beide Muster kommen aus engine.js; nur die drei weiten Bilder dürfen die Gestalt haben
+    flaeche = re.search(r"toggle\('tanzflaeche', /(.+?)/\.test", ej); nah = re.search(r"toggle\('tanznah', (!?)/(.+?)/\.test", ej)
+    codes = {m.group(1) for m in re.finditer(r'^\s*@bild\s+(\S+)', st, re.M)}
+    auf = [c for c in codes if flaeche and re.search(flaeche.group(1), c)]; offen = sorted(c for c in auf if not nah or bool(re.search(nah.group(2), c)) == bool(nah.group(1)))
+    r['L05'] = (bool(auf) and set(offen) <= {'N35M1', 'N35M2', 'N35w'}, f'{len(auf)} Tanzbilder im Skript, Gestalt nur in {", ".join(offen) or "keinem"}')
     # L02/L03 (24.12.): offene ⚑-Meldungen vom 29./30.11.
     from PIL import Image, ImageStat
     def mittel(k, box):

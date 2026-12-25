@@ -540,7 +540,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 #buehne.tanzflaeche #kamera.ruck{animation:kruck .45s cubic-bezier(.2,.9,.3,1),wippen .66s ease-in-out infinite}
 @keyframes wippen{0%,100%{translate:0 0}50%{translate:0 4px}}
 #buehne.tanzflaeche #welt::before{content:'';position:absolute;z-index:3;left:-30%;bottom:-25%;width:30%;height:95%;border-radius:45% 45% 10% 10%;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,12,.92),rgba(5,5,12,.6) 55%,transparent 72%);filter:blur(18px);animation:gestalt 11s linear infinite;pointer-events:none}
-#buehne.tanzflaeche.tanznah #welt::before{display:none}
+#buehne.tanzflaeche.tanznah #welt::before{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}   /* blendet aus, statt mitten im Bild zu verschwinden */
 @keyframes gestalt{0%{left:-35%}38%{left:115%}100%{left:115%}}
 #welt.spiegel .ebene.an{transform:scaleX(-1)}
 #weiss.kurz.an{animation:weissblitz .22s ease-out}
@@ -14101,6 +14101,7 @@ const Tiefe = (() => {
       x.benutzt = true; bereit.delete(datei); x.b.close(); if (o.karteBild) o.karteBild.close(); o.karteBild = x.t; o.lampe = null;
     } catch (e) { o.belegt = false; return; }
     o.c.className = 'tiefe ' + img.className; o.c.style.cssText = img.style.cssText; img.after(o.c); o.innen = innen; if (party) { anknipsen(o); if (o.lampe) o.lampe.party = true; } o.mit = null; o.belegt = false; if (!da.includes(o)) da.push(o);
+    wache = wache || setInterval(ruhen, 2000);
     fensterAb = 0; o.jung = performance.now(); male(o, performance.now()); if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
   }
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
@@ -14144,6 +14145,17 @@ const Tiefe = (() => {
     schlecht = kriecht ? 2 : fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
     if (!stufe++) { BREITE = 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
   }
+  // Eine Fläche, die gerade kein Bild zeigt, gibt nach vier Sekunden ihren Grafikspeicher zurück (rund 20 MB je Fläche; auf Handys knapp). Das nächste `lege` legt ihn neu an.
+  // Eigener Zeitgeber, weil `takt` aufhört, sobald kein Bild mit Tiefe mehr da ist
+  let wache = 0;
+  function ruhen() {
+    const t = performance.now(); let offen = false;
+    vorrat.forEach(o => {
+      if (o.weg || o.c.width === 16) return; offen = true; if (o.c.isConnected || o.belegt) { o.leerAb = 0; return; } o.leerAb = o.leerAb || t; if (t - o.leerAb < 4000) return;
+      const { gl, c } = o; c.width = 16; c.height = 9; o.leerAb = 0; [gl.TEXTURE0, gl.TEXTURE1].forEach(x => { gl.activeTexture(x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 1, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, new Uint8Array(1)); });
+    });
+    if (!offen) { clearInterval(wache); wache = 0; }
+  }
   let verdecktAb = 0; const verdeckt = t => { if (!document.getElementById('schwarz').classList.contains('an')) { verdecktAb = 0; return false; } verdecktAb = verdecktAb || t; return t - verdecktAb > 3600; };   // hinter Schwarz nichts rechnen
   function takt(t) {
     da = da.filter(o => !o.weg && o.c.isConnected || t - o.jung < 1500 && !o.weg); if (!da.length) { laeuft = false; return; }
@@ -14161,7 +14173,7 @@ const Tiefe = (() => {
     ruheB += (a - ruheB) * .006; ruheG += (b - ruheG) * .006; zielX = grenze((a - ruheB) / 14); zielY = grenze((b - ruheG) / 14);
   });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { zielX = -(e.clientX / innerWidth - .5) * 1.6; zielY = -(e.clientY / innerHeight - .5) * 1.6; } }, { passive: true });
-  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
+  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ breiten: vorrat.map(o => o.c.width), da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
 })();
 
 </script>
@@ -15814,7 +15826,7 @@ const Spiel = (() => {
     // Patrick 27.11.: kleines Wackeln beim Lachen und wenn Mia näher rankommt
     if (!schnell && (/^(N14b|N14lb|N14la|N14rz|MIA_GRINST)/.test(code) || (/^(MIA|N35)/.test(code) && (modus === 'ran' || modus === 'ruck')))) { kamera.classList.remove('lachwackeln'); void kamera.offsetWidth; kamera.classList.add('lachwackeln'); setTimeout(() => kamera.classList.remove('lachwackeln'), 700); }
     B.classList.toggle('tanzflaeche', /^(N35|MM|MK|N32b|MIA_(?!HANDY_LEER))/.test(code));
-    B.classList.toggle('tanznah', /^(N35f|MM|MK)/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht)
+    B.classList.toggle('tanznah', !/^N35(M1|M2|w)$/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht). Seit 25.12. in allen Bildern mit Mias Gesicht vorn, vorher nur N35f, MM, MK; in den drei weiten Bildern gehört die Gestalt zur Menge
     // Patrick 26.11.: beim Überblenden wurde es zwischen zwei Bildern kurz dunkler (beide halb durchsichtig über Schwarz).
     // Jetzt bleibt das alte Bild voll stehen, das neue blendet darüber ein, danach wird das alte entfernt.
     alt.forEach((a, idx) => { if (ausSchwarz) { a.remove(); return; } const op = idx === 0 ? '1' : getComputedStyle(a).opacity; a.style.transition = 'none'; a.style.opacity = op; a.style.zIndex = 0; if (modus === 'halb') { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform 1.6s ease-in'; h.style.transform = 'scale(1.18)'; } } a.classList.remove('an'); setTimeout(() => a.remove(), dauer * 1000 + 120); });

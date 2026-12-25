@@ -126,6 +126,11 @@ Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGL
 
 Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
 
+## Fehler, die hier ohne Schalter behoben sind (fehlen noch in `verbesserungen`)
+- 25.12.: Dunkler Fleck über Mias Gesicht beim Tanzen (⚑2 vom 29.11.). War nur in N35f, MM und MK abgestellt, lief aber in 23 weiteren Bildern mit ihrem Gesicht vorn alle elf Sekunden durch. `tanznah` in engine.js, Regel L05.
+- 25.12.: `tiefe.js` gibt den Grafikspeicher unbenutzter Flächen nach vier Sekunden zurück (`ruhen`).
+- Früher: Tonlader fragt am Listenende eine Datei an, die es nicht gibt (404); gedrückte Handytaste bleibt hell; ✕ im Verlauf liegt bei 16:9-Handys unter dem Vollbild-Knopf.
+
 ## Ideenfilm
 `tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILME`; mit `FILM=neu` entsteht der zweite Film „Sieben neue Ideen“, ohne Angabe der erste). Vorschau mit `NUR=.5 DT=100`.
 

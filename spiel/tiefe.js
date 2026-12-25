@@ -78,6 +78,7 @@ const Tiefe = (() => {
       x.benutzt = true; bereit.delete(datei); x.b.close(); if (o.karteBild) o.karteBild.close(); o.karteBild = x.t; o.lampe = null;
     } catch (e) { o.belegt = false; return; }
     o.c.className = 'tiefe ' + img.className; o.c.style.cssText = img.style.cssText; img.after(o.c); o.innen = innen; if (party) { anknipsen(o); if (o.lampe) o.lampe.party = true; } o.mit = null; o.belegt = false; if (!da.includes(o)) da.push(o);
+    wache = wache || setInterval(ruhen, 2000);
     fensterAb = 0; o.jung = performance.now(); male(o, performance.now()); if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
   }
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
@@ -121,6 +122,17 @@ const Tiefe = (() => {
     schlecht = kriecht ? 2 : fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
     if (!stufe++) { BREITE = 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
   }
+  // Eine Fläche, die gerade kein Bild zeigt, gibt nach vier Sekunden ihren Grafikspeicher zurück (rund 20 MB je Fläche; auf Handys knapp). Das nächste `lege` legt ihn neu an.
+  // Eigener Zeitgeber, weil `takt` aufhört, sobald kein Bild mit Tiefe mehr da ist
+  let wache = 0;
+  function ruhen() {
+    const t = performance.now(); let offen = false;
+    vorrat.forEach(o => {
+      if (o.weg || o.c.width === 16) return; offen = true; if (o.c.isConnected || o.belegt) { o.leerAb = 0; return; } o.leerAb = o.leerAb || t; if (t - o.leerAb < 4000) return;
+      const { gl, c } = o; c.width = 16; c.height = 9; o.leerAb = 0; [gl.TEXTURE0, gl.TEXTURE1].forEach(x => { gl.activeTexture(x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 1, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, new Uint8Array(1)); });
+    });
+    if (!offen) { clearInterval(wache); wache = 0; }
+  }
   let verdecktAb = 0; const verdeckt = t => { if (!document.getElementById('schwarz').classList.contains('an')) { verdecktAb = 0; return false; } verdecktAb = verdecktAb || t; return t - verdecktAb > 3600; };   // hinter Schwarz nichts rechnen
   function takt(t) {
     da = da.filter(o => !o.weg && o.c.isConnected || t - o.jung < 1500 && !o.weg); if (!da.length) { laeuft = false; return; }
@@ -138,5 +150,5 @@ const Tiefe = (() => {
     ruheB += (a - ruheB) * .006; ruheG += (b - ruheG) * .006; zielX = grenze((a - ruheB) / 14); zielY = grenze((b - ruheG) / 14);
   });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { zielX = -(e.clientX / innerWidth - .5) * 1.6; zielY = -(e.clientY / innerHeight - .5) * 1.6; } }, { passive: true });
-  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
+  return { lege, leuchten, vorbereiten, holen, an, _dbg: () => ({ breiten: vorrat.map(o => o.c.width), da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
 })();

@@ -660,7 +660,7 @@ const Spiel = (() => {
     // Patrick 27.11.: kleines Wackeln beim Lachen und wenn Mia näher rankommt
     if (!schnell && (/^(N14b|N14lb|N14la|N14rz|MIA_GRINST)/.test(code) || (/^(MIA|N35)/.test(code) && (modus === 'ran' || modus === 'ruck')))) { kamera.classList.remove('lachwackeln'); void kamera.offsetWidth; kamera.classList.add('lachwackeln'); setTimeout(() => kamera.classList.remove('lachwackeln'), 700); }
     B.classList.toggle('tanzflaeche', /^(N35|MM|MK|N32b|MIA_(?!HANDY_LEER))/.test(code));
-    B.classList.toggle('tanznah', /^(N35f|MM|MK)/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht)
+    B.classList.toggle('tanznah', !/^N35(M1|M2|w)$/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht). Seit 25.12. in allen Bildern mit Mias Gesicht vorn, vorher nur N35f, MM, MK; in den drei weiten Bildern gehört die Gestalt zur Menge
     // Patrick 26.11.: beim Überblenden wurde es zwischen zwei Bildern kurz dunkler (beide halb durchsichtig über Schwarz).
     // Jetzt bleibt das alte Bild voll stehen, das neue blendet darüber ein, danach wird das alte entfernt.
     alt.forEach((a, idx) => { if (ausSchwarz) { a.remove(); return; } const op = idx === 0 ? '1' : getComputedStyle(a).opacity; a.style.transition = 'none'; a.style.opacity = op; a.style.zIndex = 0; if (modus === 'halb') { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform 1.6s ease-in'; h.style.transform = 'scale(1.18)'; } } a.classList.remove('an'); setTimeout(() => a.remove(), dauer * 1000 + 120); });
