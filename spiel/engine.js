@@ -196,7 +196,7 @@ const Spiel = (() => {
   function spulKnopf() { $('#spulknopf').classList.toggle('da', spul.bekannt && !spul.an && !wahlEl.children.length && Probe.an('vorspulen')); }
   function spulAn() {
     if (spul.an || !spul.bekannt || !Probe.an('vorspulen')) return; if (blick.offen) blickZu(); if (rueckPos >= 0) rueckZu();
-    spul.an = schnell = true; B.classList.add('spult'); Ton.daempfe(.04); spulKnopf(); ueberspringen = true; if (tippWarter) tippWarter();
+    spul.an = schnell = true; Dran.alles(); B.classList.add('spult'); Ton.daempfe(.04); spulKnopf(); ueberspringen = true; if (tippWarter) tippWarter();
   }
   async function spulAus(leise) {
     if (!spul.an) return; spul.an = schnell = false; B.classList.remove('spult'); Ton.daempfe(1, leise ? .05 : .4); spulKnopf();
@@ -1009,15 +1009,17 @@ const Spiel = (() => {
   // ---------------- Prüfungsschema zum Mitmachen ----------------
   async function schema(arg) {
     const el = $('#schema');
-    if (arg === 'aus') { el.classList.remove('an', 'wartet'); return; }
+    if (arg === 'aus') { el.classList.remove('an', 'wartet'); Dran.weg(); return; }
+    const selbst = /dran/.test(arg) && Probe.an('dran') && !schnell && !spul.an; if (/dran/.test(arg) && !selbst) V.dran = 1;   // PROBE dran
     const still = /still/.test(arg); const n = parseInt(arg) || 5; const lis = [...el.querySelectorAll('li')];
     zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
     await warte(.4);
-    for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
+    if (selbst) { const g = gen; V.dran = (V.dran || 0) + await Dran.los(n, warte); pruef(g); }
+    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
     if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
     if (n < lis.length) {
       await warte(.6); if (/phantom/.test(arg)) bzzz({ dumpf: true, phantom: true }); else bzzz(); await warte(1.3);
-      lis.forEach(l => l.classList.add('blass')); await warte(1.1); lis.forEach(l => l.classList.remove('ok', 'blass'));
+      lis.forEach(l => l.classList.add('blass')); await warte(1.1); lis.forEach(l => l.classList.remove('ok', 'blass')); if (selbst) Dran.leeren();
     } else await warte(.7);
   }
 
@@ -1681,7 +1683,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;

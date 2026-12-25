@@ -5005,10 +5005,11 @@ Blau.
   ~ Freitag konnt ich das noch.
   … !2
 @ende
+# PROBE dran: Der Spieler füllt das Schema selbst aus (ohne den Punkt läuft @schema wie bisher)
 @wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"
-  @schema 5
+  @schema 5 dran
 @sonst
-  @schema 2 phantom
+  @schema 2 phantom dran
   # Gemini-Prüfung Montag (Philip 29.11.): er schaut kurz nach vorne, wo das Handy liegt
   @schema aus
   @bild N25 weich
@@ -5017,9 +5018,16 @@ Blau.
   … !2
   @bild N25Sa weich
   ~ … Wo war ich?
-  @schema 5
+  @schema 5 dran
 @ende
 @schema aus
+@wenn probe_dran && dran==0 && ((typ=="zuhause" && weg=="A") || typ=="gluecklich")
+  ~ Sitzt.
+@ende
+@wenn probe_dran && dran>3
+  ~ Geraten.
+  … !1.5
+@ende
 # B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
 @bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
@@ -6532,6 +6540,34 @@ Aufgabe 1.
 … !2
 ~ Das liegt da vorne. Aus.
 … !2
+@loop pruefung aus
+@zum_menue
+
+== PROBE_DRAN
+@stille
+@raum tag
+@bild N25B langsam
+@warte 1
+Aufgabe 1.
+@raum aus
+@loop pruefung an
+@bild N25Sa weich
+@ton PR3_stift 3s
+„L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+@schema 2 phantom dran
+@schema aus
+@bild N25 weich
+… !2
+~ Das liegt da vorne. Aus.
+… !2
+@bild N25Sa weich
+~ … Wo war ich?
+@schema 5 dran
+@schema aus
+@wenn dran>3
+  ~ Geraten.
+  … !1.5
+@ende
 @loop pruefung aus
 @zum_menue
 

@@ -2647,6 +2647,22 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @keyframes krzugh{0%,100%{opacity:.2}35%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#endloshin.an i{animation:none;opacity:.8}}
 
+/* PROBE dran: In der Prüfung füllt der Spieler das Schema selbst aus. Links das Blatt mit leeren Zeilen, rechts die Zettel */
+#schema.dran{left:30%}
+#schema.dran li span{color:transparent}
+#schema.dran li:not(.neu){background:linear-gradient(rgba(34,34,34,.28),rgba(34,34,34,.28)) 0 88%/100% 3px no-repeat}
+#schema.dran li.jetzt{background:linear-gradient(#1b4fd1,#1b4fd1) 0 88%/100% 4px no-repeat}
+#schema.dran li.neu span{background:linear-gradient(90deg,#222 0 50%,transparent 50.1%) 0/200% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:dranschreibt .5s linear both}
+@keyframes dranschreibt{from{background-position:100% 0}to{background-position:0 0}}
+#drankarten{position:absolute;left:1020px;top:96px;width:780px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;opacity:0;pointer-events:none;transition:opacity .45s}
+#drankarten.da{opacity:1;pointer-events:auto}
+#drankarten p{grid-column:1/-1;order:-1;margin:0 0 4px;font:600 44px/1.2 'Bricolage Grotesque',system-ui;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+#drankarten button{min-height:112px;padding:18px 20px;border:0;border-radius:5px;background:#fdf8e6;color:#222;font:500 42px/1.15 'Patrick Hand',"Segoe Print",cursive;box-shadow:0 12px 30px rgba(0,0,0,.42);rotate:var(--dreh);cursor:pointer;transition:opacity .3s,scale .3s}
+#drankarten button:active{scale:.96}
+#drankarten button.weg{opacity:0;scale:.8;pointer-events:none}
+#drankarten button.nein{animation:nein .5s}
+#drankarten button.tipp{box-shadow:0 0 0 5px #ffb469,0 12px 40px rgba(255,170,90,.6)}
+
 </style>
 </head>
 <body>
@@ -7662,10 +7678,11 @@ Blau.
   ~ Freitag konnt ich das noch.
   … !2
 @ende
+# PROBE dran: Der Spieler füllt das Schema selbst aus (ohne den Punkt läuft @schema wie bisher)
 @wenn (typ=="zuhause" && weg=="A") || typ=="gluecklich"
-  @schema 5
+  @schema 5 dran
 @sonst
-  @schema 2 phantom
+  @schema 2 phantom dran
   # Gemini-Prüfung Montag (Philip 29.11.): er schaut kurz nach vorne, wo das Handy liegt
   @schema aus
   @bild N25 weich
@@ -7674,9 +7691,16 @@ Blau.
   … !2
   @bild N25Sa weich
   ~ … Wo war ich?
-  @schema 5
+  @schema 5 dran
 @ende
 @schema aus
+@wenn probe_dran && dran==0 && ((typ=="zuhause" && weg=="A") || typ=="gluecklich")
+  ~ Sitzt.
+@ende
+@wenn probe_dran && dran>3
+  ~ Geraten.
+  … !1.5
+@ende
 # B29 (Philip 28.11.): er schreibt – Lynns Stift ist in seiner Hand, nicht mehr auf dem Tisch
 @bild N25S weich
 @wenn typ=="party" || typ=="afterparty"
@@ -9189,6 +9213,34 @@ Aufgabe 1.
 … !2
 ~ Das liegt da vorne. Aus.
 … !2
+@loop pruefung aus
+@zum_menue
+
+== PROBE_DRAN
+@stille
+@raum tag
+@bild N25B langsam
+@warte 1
+Aufgabe 1.
+@raum aus
+@loop pruefung an
+@bild N25Sa weich
+@ton PR3_stift 3s
+„L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+@schema 2 phantom dran
+@schema aus
+@bild N25 weich
+… !2
+~ Das liegt da vorne. Aus.
+… !2
+@bild N25Sa weich
+~ … Wo war ich?
+@schema 5 dran
+@schema aus
+@wenn dran>3
+  ~ Geraten.
+  … !1.5
+@ende
 @loop pruefung aus
 @zum_menue
 
@@ -10746,6 +10798,7 @@ const Probe = (() => {
     { k: 'tuerlicht', rat: 1, art: 'Idee', t: 'Licht unter der Tür', i: 'Zu Hause liegt man lange im Bett und schaut auf die Zimmertür. Jetzt brennt darunter Licht, solange Sophie da ist. Klopft sie, siehst du ihre Füße im Lichtspalt. Sagst du „Ich lern.“, gehen sie weg, und das Licht geht aus. Nachts kommt sie heim und bleibt kurz vor deiner Tür stehen. „Ich stell mich schlafend.“', los: 'tuerlicht' },
     { k: 'ueberlauf', rat: 1, art: 'Idee', t: 'Es passt nicht mehr aufs Handy', i: 'Freitag, 22:45, im Bett: Alle schreiben gleichzeitig. Bisher lösten sich die Meldungen oben im Handy ab. Jetzt fliegen sie heraus und legen sich über den ganzen Bildschirm, immer schneller. Dass Lynn nach dir gefragt hat, liegt kurz frei, dann wird es zugedeckt. Bis alles schwarz und still ist.', los: 'ueberlauf' },
     { k: 'buch', rat: 1, art: 'Idee', t: 'Das Buch füllt sich', i: 'Was er lernt, sieht man im Buch auf dem Schreibtisch: Zeilen werden angestrichen, Haken und Notizen kommen dazu, in Lila, mit Lynns Stift. Wer viel lernt, hat am Sonntag ein volles Buch. Im Flow wird um das Buch herum alles dunkel, auch das Handy, bis es vibriert.', los: 'buch' },
+    { k: 'dran', rat: 1, art: 'Idee', t: 'Jetzt bist du dran', i: 'In der Prüfung am Montag sind die fünf Zeilen zu § 823 leer, und du legst die Punkte selbst in die richtige Reihenfolge. Wer Freitag gelernt hat, hat sie gesehen. Wer am Handy war, muss raten, genau wie er. Auf den Handy-Wegen vibriert es mittendrin in seiner Einbildung: Alles ist wieder weg, und du fängst von vorne an. Am Ergebnis ändert es nichts.', los: 'dran' },
     { k: 'saal', rat: 1, art: 'Idee', t: 'Der Saal leert sich', i: 'Drei Stunden Prüfung in zehn Sekunden: Die Uhr an der Wand rast, einer nach dem anderen gibt ab und ist weg. Am Ende sitzt du fast allein da. Bisher lief nur die Uhr oben rechts, dann war der Raum auf einmal leer.', los: 'saal' },
     { k: 'suche', rat: 1, art: 'Idee', t: 'Bin ich drauf?', i: 'Nach der Party zieht er die drei Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht, immer schneller. Auf dem Sofafoto bleibt er bei Lynn hängen und rutscht weiter: Neben ihr ist ein Platz frei. Dann erst: „Ich bin auf keinem Foto.“', los: 'suche' },
     { k: 'chatlog', rat: 1, art: 'Idee', t: 'Der Verlauf als Chat', i: 'Der Verlauf (Knopf oben links) war eine einfache Textliste. Jetzt sieht dein Wochenende aus wie ein Gruppenchat: Was er sagt, steht rechts. Was er nur denkt, bleibt ein Entwurf. Und was du bei einer Wahl nicht genommen hast, steht da als „Du hast diese Nachricht gelöscht.“ Antippen zeigt, was es gewesen wäre.', los: 'chatlog' },
@@ -13805,6 +13858,44 @@ const Endlos = (() => {
 })();
 
 // =====================================================================
+//  DRAN (Probe dran): „Jetzt bist du dran.“ – @schema N dran in der Prüfung: Die fünf Zeilen sind leer, und der Spieler legt die Punkte selbst in die richtige
+//  Reihenfolge. Zwei Zettel gehören nicht dazu. Wer am Freitag gelernt hat, hat das Schema gesehen; wer am Handy war, muss raten. Falsch = Zettel wackelt,
+//  nach zwei Fehlern in derselben Zeile leuchtet der richtige. Beim eingebildeten Vibrieren (phantom) ist alles wieder weg, und man fängt von vorne an.
+// =====================================================================
+const Dran = (() => {
+  const FALSCH = ['Irrtum', 'Frist gesetzt'], PLATZ = [3, 0, 5, 1, 6, 2, 4];   // PLATZ: wo die Zettel liegen (fünf richtige, dann zwei falsche), immer gleich
+  let feld = null, lauf = 0, frei = null, alles = false;
+  const id = s => document.getElementById(s);
+  function weg() { lauf++; frei = null; alles = false; if (feld) feld.remove(); feld = null; const el = id('schema'); el.classList.remove('dran'); el.querySelectorAll('li').forEach(l => l.classList.remove('jetzt', 'neu')); }
+  return {
+    weg,
+    // Vorspulen: der Rest füllt sich von selbst
+    alles() { if (feld) { alles = true; if (frei) frei(); } },
+    // n Zeilen ausfüllen · warte = Pause in Sekunden, die beim Szenenwechsel abbricht · gibt die Zahl der Fehler zurück
+    async los(n, warte) {
+      const el = id('schema'), lis = [...el.querySelectorAll('li')], worte = [...lis.map(l => l.textContent), ...FALSCH]; weg(); const l0 = lauf; let fehler = 0; lis.forEach(l => { if (!l.firstElementChild) { const x = document.createElement('span'); x.textContent = l.textContent; l.replaceChildren(x); } });
+      feld = document.createElement('div'); feld.id = 'drankarten'; feld.setAttribute('role', 'group'); feld.setAttribute('aria-label', '§ 823 I BGB: Was kommt als Nächstes?');
+      const b = worte.map((w, i) => { const k = document.createElement('button'); k.type = 'button'; k.textContent = w; k.style.order = PLATZ[i]; k.style.setProperty('--dreh', [-1.6, 1.1, -.7, 1.8, -1.2, .8, -1.9][i] + 'deg'); return k; });
+      const frage = document.createElement('p'); frage.textContent = 'Was kommt zuerst?'; feld.append(frage, ...b); el.after(feld); el.classList.add('dran', 'an'); await warte(.5); if (l0 !== lauf) return fehler; feld.classList.add('da');
+      for (let i = 0; i < n; i++) {
+        let hier = 0; lis[i].classList.add('jetzt'); Spiel.sichtWarte(14000).then(() => { if (l0 === lauf && lis[i].classList.contains('jetzt')) b[i].classList.add('tipp'); });   // wer gar nicht weiterweiß, bekommt nach 14 s den Hinweis
+        if (!alles) await new Promise(r => { frei = r; feld.onclick = ev => {
+          const k = ev.target.closest('button'); if (!k || k.classList.contains('weg')) return; ev.stopPropagation(); const w = b.indexOf(k);
+          if (w === i) { k.classList.remove('tipp'); r(); return; }
+          fehler++; hier++; k.classList.remove('nein'); void k.offsetWidth; k.classList.add('nein'); Ton.spiele('klick', { vol: .5, rate: .7 }); if (hier >= 2) b[i].classList.add('tipp');
+        }; });
+        if (l0 !== lauf) return fehler; feld.onclick = frei = null; b[i].classList.add('weg'); if (!i) frage.textContent = 'Und dann?';
+        lis[i].classList.remove('jetzt'); lis[i].classList.add('neu'); Ton.spiele('PR3_stift', { dauer: .5, vol: .9 }); await warte(.5); if (l0 !== lauf) return fehler;
+        lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.25);
+      }
+      if (feld && l0 === lauf) feld.classList.remove('da'); return fehler;
+    },
+    // eingebildetes Vibrieren: alles wieder leer
+    leeren() { id('schema').querySelectorAll('li').forEach(l => l.classList.remove('ok', 'dick', 'blass', 'neu')); },
+  };
+})();
+
+// =====================================================================
 //  CHATLOG (Probe chatlog): Der Verlauf sieht aus wie ein Gruppenchat. Was er sagt, steht rechts; was er nur denkt, bleibt ein Entwurf;
 //  was du bei einer Wahl nicht genommen hast, steht da als gelöschte Nachricht (antippen zeigt, was es gewesen wäre).
 //  Nachrichten vom Handy stehen dazwischen, mit kleinem Handy-Zeichen neben der Uhrzeit.
@@ -15780,7 +15871,7 @@ const Spiel = (() => {
   function spulKnopf() { $('#spulknopf').classList.toggle('da', spul.bekannt && !spul.an && !wahlEl.children.length && Probe.an('vorspulen')); }
   function spulAn() {
     if (spul.an || !spul.bekannt || !Probe.an('vorspulen')) return; if (blick.offen) blickZu(); if (rueckPos >= 0) rueckZu();
-    spul.an = schnell = true; B.classList.add('spult'); Ton.daempfe(.04); spulKnopf(); ueberspringen = true; if (tippWarter) tippWarter();
+    spul.an = schnell = true; Dran.alles(); B.classList.add('spult'); Ton.daempfe(.04); spulKnopf(); ueberspringen = true; if (tippWarter) tippWarter();
   }
   async function spulAus(leise) {
     if (!spul.an) return; spul.an = schnell = false; B.classList.remove('spult'); Ton.daempfe(1, leise ? .05 : .4); spulKnopf();
@@ -16593,15 +16684,17 @@ const Spiel = (() => {
   // ---------------- Prüfungsschema zum Mitmachen ----------------
   async function schema(arg) {
     const el = $('#schema');
-    if (arg === 'aus') { el.classList.remove('an', 'wartet'); return; }
+    if (arg === 'aus') { el.classList.remove('an', 'wartet'); Dran.weg(); return; }
+    const selbst = /dran/.test(arg) && Probe.an('dran') && !schnell && !spul.an; if (/dran/.test(arg) && !selbst) V.dran = 1;   // PROBE dran
     const still = /still/.test(arg); const n = parseInt(arg) || 5; const lis = [...el.querySelectorAll('li')];
     zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
     await warte(.4);
-    for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
+    if (selbst) { const g = gen; V.dran = (V.dran || 0) + await Dran.los(n, warte); pruef(g); }
+    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
     if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
     if (n < lis.length) {
       await warte(.6); if (/phantom/.test(arg)) bzzz({ dumpf: true, phantom: true }); else bzzz(); await warte(1.3);
-      lis.forEach(l => l.classList.add('blass')); await warte(1.1); lis.forEach(l => l.classList.remove('ok', 'blass'));
+      lis.forEach(l => l.classList.add('blass')); await warte(1.1); lis.forEach(l => l.classList.remove('ok', 'blass')); if (selbst) Dran.leeren();
     } else await warte(.7);
   }
 
@@ -17265,7 +17358,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -17716,7 +17809,7 @@ const Zurueck = (() => {
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
-    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz" data-tour="zwoelf">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-kurz" data-tour="neu">Die zehn neuen</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
+    <p class="pm-info">Das hier ist nur zum Ausprobieren. Das Spiel selbst ist unverändert. Mit „Nehmen“ oder „Weglassen“ entscheidest du, was fest ins Spiel kommt. Umentscheiden geht jederzeit.</p><div class="pm-rund"><button type="button" class="pm-los2 pm-kurz" data-tour="zwoelf">Die zwölf stärksten</button><button type="button" class="pm-los2 pm-kurz" data-tour="neu">Die zehn neuen</button><button type="button" class="pm-los2 pm-kurz" data-tour="danach">Neu seit dem Film</button><button type="button" class="pm-los2 pm-lang">Alles</button><span>Rundgang: ein Punkt nach dem anderen. Du nimmst es oder lässt es weg, aufhören geht jederzeit.</span></div><div class="pm-rat"><p class="pm-stand" role="status"></p><button type="button" class="pm-ja">Alle empfohlenen nehmen</button></div>
     <div class="pm-fass" role="group" aria-label="So spielt das Spiel gerade"><b>So spielt es gerade:</b><button type="button" data-f="aus">Wie bisher</button><button type="button" data-f="fuenf">Mit den fünf wichtigsten</button><button type="button" data-f="rat">Mit den empfohlenen</button><button type="button" data-f="alles">Mit allem</button><button type="button" data-f="ich">Mit meiner Auswahl</button></div>
     <h3>Vorschläge aus dem Bericht</h3>${liste('Vorschlag')}<h3>Neue Ideen</h3>${liste('Idee')}<h3>Neue Szenen</h3><p class="pm-info">Die Texte sind Entwürfe. Diese Punkte nimmst du einzeln, der Knopf oben lässt sie aus.</p>${liste('Inhalt')}
     <h3>Noch etwas?</h3><textarea class="pm-notiz" rows="4" aria-label="Notiz" placeholder="Was soll anders sein? Tippen oder sprechen."></textarea>`;
@@ -17842,6 +17935,7 @@ const Zurueck = (() => {
         n('Lynn', '„Na, der Stift.“', 1404, 'N14'), n('Ich', '„Ach so. Klar hab ich den noch.“', 1404, 'N14'), n('Lynn', '„Und? Schon alle vier Farben durch?“', 1405, 'N14'), n('Ich', '„Rot ist fast leer.“', 1405, 'N14'), { w: ['„Ignorieren.“', '„Nur kurz schauen.“'], i: 1, u: 1406, b: 'N14' }]);
       const w = setInterval(() => { if (nr !== Spiel._debug.verlauf()) return clearInterval(w); if (!document.querySelector('#weiter.an')) return; clearInterval(w); document.getElementById('verlaufknopf').click(); }, 200);
     },
+    dran: () => Spiel._debug.neustart('PROBE_DRAN', V => { V.uhr = 4865; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     endlos: () => Spiel._debug.neustart('PROBE_ENDLOS', V => { V.uhr = 1518; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     nachbild: () => Spiel._debug.neustart('PROBE_NACHBILD', V => { V.uhr = 4427; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
@@ -17903,7 +17997,7 @@ const Zurueck = (() => {
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
   // Die beiden kurzen Rundgänge zeigen dasselbe wie die zwei Ideenfilme
-  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')] };
+  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'endlos groesser dran eilig'.split(' ')] };
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? TOUR[kurz][1].map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

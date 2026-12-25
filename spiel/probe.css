@@ -952,3 +952,19 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #endloshin.an i{animation:krzugh 1.35s infinite}#endloshin.an i:nth-child(2){animation-delay:-.16s}#endloshin.an i:nth-child(1){animation-delay:.16s}
 @keyframes krzugh{0%,100%{opacity:.2}35%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#endloshin.an i{animation:none;opacity:.8}}
+
+/* PROBE dran: In der Prüfung füllt der Spieler das Schema selbst aus. Links das Blatt mit leeren Zeilen, rechts die Zettel */
+#schema.dran{left:30%}
+#schema.dran li span{color:transparent}
+#schema.dran li:not(.neu){background:linear-gradient(rgba(34,34,34,.28),rgba(34,34,34,.28)) 0 88%/100% 3px no-repeat}
+#schema.dran li.jetzt{background:linear-gradient(#1b4fd1,#1b4fd1) 0 88%/100% 4px no-repeat}
+#schema.dran li.neu span{background:linear-gradient(90deg,#222 0 50%,transparent 50.1%) 0/200% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:dranschreibt .5s linear both}
+@keyframes dranschreibt{from{background-position:100% 0}to{background-position:0 0}}
+#drankarten{position:absolute;left:1020px;top:96px;width:780px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;opacity:0;pointer-events:none;transition:opacity .45s}
+#drankarten.da{opacity:1;pointer-events:auto}
+#drankarten p{grid-column:1/-1;order:-1;margin:0 0 4px;font:600 44px/1.2 'Bricolage Grotesque',system-ui;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+#drankarten button{min-height:112px;padding:18px 20px;border:0;border-radius:5px;background:#fdf8e6;color:#222;font:500 42px/1.15 'Patrick Hand',"Segoe Print",cursive;box-shadow:0 12px 30px rgba(0,0,0,.42);rotate:var(--dreh);cursor:pointer;transition:opacity .3s,scale .3s}
+#drankarten button:active{scale:.96}
+#drankarten button.weg{opacity:0;scale:.8;pointer-events:none}
+#drankarten button.nein{animation:nein .5s}
+#drankarten button.tipp{box-shadow:0 0 0 5px #ffb469,0 12px 40px rgba(255,170,90,.6)}
