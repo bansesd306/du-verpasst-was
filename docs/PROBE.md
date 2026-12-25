@@ -48,6 +48,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
 | spuren | am Ende alle Tipps des Durchgangs als Fingerabdrücke auf schwarzem Glas (nur auf dem Gerät gespeichert, `duverpasstwas_spuren`; mit Maus: Klicks) | glas.js, rahmen.js `spurenZeigen` |
+| schein | Das Display beleuchtet das dunkle Zimmer in den Farben von Story, Feed oder Video (links/rechts getrennt, im Takt bei Party-Storys) | schein.js, `#schein`; hell/dunkel wird am Zimmerbild gemessen, aus bei „Daneben“ |
 | sog | Raum wird bei Story/Feed/Video langsam dunkel und dumpf | glas.js `sog`, audio.js `raumFilter`, `#sogrand` |
 | band | „Nochmal“ spult das eigene Wochenende rückwärts (`V.band` = welche Bilder wann, kleine Kopien entstehen auf den Endseiten) | band.js, engine.js `Band.merke`, rahmen.js `nochmal` |
 | ganzda | Auf dem Balkon bei Lynn gehen nach fünf Sätzen Uhr und Knöpfe aus, bis es vibriert | engine.js `ganzDa`, probe.css `.ganzda` |

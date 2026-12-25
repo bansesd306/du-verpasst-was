@@ -7234,6 +7234,23 @@ Bis ich einsetze, klatschen alle.
 … Ich krieg das hin.
 @zum_menue
 
+== PROBE_SCHEIN
+@stille
+@setze typ = "zuhause"
+@uhr Fr 22:40
+@bild K10P langsam
+@loop regen an
+@warte 2
+@handy chat Jonas
+@warte 1.6
+@nachricht Jonas: wo bist du
+@warte 3
+@handy story tim_k97 N28
+@warte 7
+@handy zu
+@warte 3
+@zum_menue
+
 == PROBE_SOG
 @stille
 @setze typ = "zuhause"

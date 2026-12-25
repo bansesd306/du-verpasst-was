@@ -280,7 +280,7 @@ const Handy = (() => {
     el.querySelectorAll('.app').forEach(a => a.classList.toggle('an', a.dataset.app === name)); app = name;
     const dauer = mitAnim ? appUebergang(name, alt, famAlt) : 0;
     el.classList.toggle('dunkelstatus', name === 'story' || name === 'video');
-    aktualisiereZeit(); displayFarbe(); Glas.sog(offen && app);   // PROBE sog
+    aktualisiereZeit(); displayFarbe(); Glas.sog(offen && app); if (offen) Schein.wach();   // PROBE sog, schein
     return dauer;
   }
   // V8.9 (Patrick 24.11., Animation 2): das Handylicht im Raum nimmt die Farbe dessen an, was gerade auf dem Display ist
@@ -482,7 +482,7 @@ const Handy = (() => {
       uebergang.forEach(clearTimeout); uebergang = []; el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter'));
     },
     weg() { hzeit.an(false); Sprachi.halt(); Glas.sog(null); el.classList.add('weg'); document.getElementById('buehne').classList.remove('handyoffen'); },
-    her() { if (offen) { hzeit.an(true); Glas.sog(app); } el.classList.remove('weg'); if (offen) document.getElementById('buehne').classList.add('handyoffen'); },
+    her() { if (offen) { hzeit.an(true); Glas.sog(app); } el.classList.remove('weg'); if (offen) { document.getElementById('buehne').classList.add('handyoffen'); Schein.wach(); } },
     sperr() { oeffne(); zeige('sperr'); this.sperrUngelesen(); },
     merkeNachricht(titel, text, zeit) { const k = chatKey(titel); if (k) speichere(k, text, zeit); return k; },
     benachrichtigung(appName, titel, text, zeit) {

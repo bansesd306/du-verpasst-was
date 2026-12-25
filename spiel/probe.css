@@ -352,7 +352,7 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
 #buehne.breit>#schwarz{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))}
-#buehne.breit #partikel{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
+#buehne.breit #partikel,#buehne.breit>#schein{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
 canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
 .ebene canvas.rand{max-width:none}
 /* breit im Menü: Wand, Boden und Licht gehen seitlich weiter; Fenster, Tisch und Texte bleiben stehen */
@@ -390,6 +390,8 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 .rueck .st-bild{bottom:0}
 .rueck .st-text-story{left:34px;right:34px;bottom:120px;margin:0;width:auto;max-width:none;padding:0;background:none;text-align:left;font:600 58px/1.1 system-ui;text-shadow:0 2px 18px rgba(0,0,0,.8)}
 
+/* PROBE schein: das Display beleuchtet das Zimmer */
+#schein{width:100%;height:100%;opacity:0;pointer-events:none}
 /* PROBE sog: Raum um das Handy wird dunkel, solange eine Story läuft */
 #sogrand{opacity:0;transition:opacity .7s ease-out;background:radial-gradient(ellipse 58% 104% at 50% 50%,rgba(0,0,6,0) 34%,rgba(0,0,6,.72) 66%,rgba(0,0,6,.96) 100%)}
 #buehne.sogt #sogrand{opacity:1;transition:opacity 9s 1s cubic-bezier(.4,0,.7,1)}

@@ -205,6 +205,7 @@ html = f'''<!DOCTYPE html>
 {r('nachbild.js')}
 {r('flur.js')}
 {r('hinterdir.js')}
+{r('schein.js')}
 {r('endlos.js')}
 {r('gehen.js')}
 {r('dran.js')}
