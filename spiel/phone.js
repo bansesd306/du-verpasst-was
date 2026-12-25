@@ -298,6 +298,7 @@ const Handy = (() => {
   // PROBE handyzeit: wie lange das Handy im Spiel zu sehen war (Uhr steht, wenn das Spiel im Hintergrund ist)
   const hzeit = { ms: 0, seit: null, an(j) { const t = Spiel.sichtZeit(); if (this.seit !== null) this.ms += t - this.seit; this.seit = j ? t : null; }, stand() { return this.ms + (this.seit === null ? 0 : Spiel.sichtZeit() - this.seit); } };
   function oeffne() {
+    if (!offen) Nachbild.auf();
     hzeit.an(true); if (!offen) { offen = true; frischAuf = true; el.classList.add('an', 'aufwachen'); document.getElementById('buehne').classList.add('handyoffen');
       // Display geht an, kurz nachdem das Handy in der Hand ist (nicht schon unterwegs)
       clearTimeout(el.tw); void el.offsetWidth; el.tw = setTimeout(() => el.classList.remove('aufwachen'), Spiel.schnell ? 0 : 260); }
@@ -462,7 +463,7 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
-      Suche.weg();
+      Suche.weg(); Nachbild.knips();
       hzeit.an(false); Sprachi.halt(); offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       Serie.zu(); $('.akkuleer').className = 'akkuleer'; notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');

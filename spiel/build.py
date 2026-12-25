@@ -186,6 +186,7 @@ html = f'''<!DOCTYPE html>
 {r('beide.js')}
 {r('daneben.js')}
 {r('spalt.js')}
+{r('nachbild.js')}
 {r('ueberlauf.js')}
 {r('herz.js')}
 {r('bescheid.js')}

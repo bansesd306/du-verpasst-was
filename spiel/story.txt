@@ -7039,6 +7039,20 @@ Morgen 4 Grad.
 @warte 1.2
 @zum_menue
 
+== PROBE_NACHBILD
+@uhr Mo 01:47
+@bild N02D
+@warte 1
+@handy sperr
+Ich schau nur, wie spät es ist.
+@warte 1.5
+@handy zu
+… !5
+~ Noch fünf Stunden.
+~ Wenn ich jetzt einschlafe.
+… !3
+@zum_menue
+
 == PROBE_SPALT
 @uhr Fr 23:35
 @musik party dumpf
