@@ -1688,14 +1688,14 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
     $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
-    $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
+    $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; wahlEl.classList.remove('schonneu'); zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;

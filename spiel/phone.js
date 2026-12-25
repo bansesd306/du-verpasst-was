@@ -1005,7 +1005,7 @@ const Handy = (() => {
     zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; el.classList.remove('zittert', 'dunkelstatus'); Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();

@@ -136,6 +136,9 @@ Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGL
 
 Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
 
+## Reste nach einem Neustart
+`spiel/t_reste.py [--teil 0/3] [KÜRZEL …]` bricht jede Vorführung mittendrin ab, startet neu und vergleicht mit einer frischen Seite. Neue Punkte dort einmal laufen lassen. `lesen` meldet sich immer (das Fenster schließt nur der Spieler). Verzögerte Schritte in Vorführungen (`VOR` in probe_menue.js) mit `dann(f, ms)` statt `setTimeout`, dann verfallen sie beim Weiterklicken.
+
 ## Fehler, die hier ohne Schalter behoben sind (fehlen noch in `verbesserungen`)
 - 25.12.: Dunkler Fleck über Mias Gesicht beim Tanzen (⚑2 vom 29.11.). War nur in N35f, MM und MK abgestellt, lief aber in 23 weiteren Bildern mit ihrem Gesicht vorn alle elf Sekunden durch. `tanznah` in engine.js, Regel L05.
 - 25.12.: `tiefe.js` gibt den Grafikspeicher unbenutzter Flächen nach vier Sekunden zurück (`ruhen`).

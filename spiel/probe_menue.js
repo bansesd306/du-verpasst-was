@@ -74,6 +74,8 @@
   notiz.addEventListener('blur', () => { if (notiz.value.trim() !== ((e.notiz || {}).w || '')) { clearTimeout(tippt); entscheide('notiz', notiz.value.trim()); } });
   panel.addEventListener('keydown', ev => { if (ev.key !== 'Escape') ev.stopPropagation(); });   // Leertaste in der Notiz soll das Spiel nicht weiterschalten
   // Vorführungen, für die es keine passende Szene zum Hinspringen gibt
+  // Verzögerte Schritte einer Vorführung (dann statt setTimeout) verfallen, sobald die nächste anfängt oder das Spiel neu startet. Sonst ging z. B. der Verlauf mitten in der nächsten auf
+  let schritte = []; const dann = (f, ms) => { const nr = Spiel._debug.verlauf(); schritte.push(setTimeout(() => { if (nr === Spiel._debug.verlauf()) f(); }, ms)); }, vorfuehren = k => { schritte.forEach(clearTimeout); schritte = []; VOR[k](); };
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),
@@ -105,8 +107,8 @@
     nachhall: () => Spiel._debug.neustart('PROBE_NACHHALL', null, true),
     feed: () => Spiel._debug.neustart('PROBE_FEED', null, true),
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
-    abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
-    auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
+    abspann: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
+    auftakt: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue .spielen').click(), 1600); },
     uhrzeit: () => Rahmen.echtzeitVor(),
     woanders: () => Rahmen.echtzeitVor({ woanders: 3 }),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
@@ -116,7 +118,7 @@
     falle: () => Rahmen.falleVor(),
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
-    lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
+    lesen: () => { Rahmen.start(false); dann(Lesen.oeffnen, 900); },
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),
     lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die Handys auf dem Tisch, dort eins antippen
     jonashandy: () => Spiel._debug.neustart('EPILOG_JONAS', null, true),
@@ -127,7 +129,7 @@
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
-    aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
+    aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); dann(() => { document.getElementById('verlaufknopf').click(); dann(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
     daneben: () => Spiel._debug.neustart('PROBE_DANEBEN', V => { V.uhr = 1355; V.uhr_zeigen = true; V.typ = 'party'; V.balkon = true; V.ankunft = 1300; }, true),
@@ -168,7 +170,7 @@
   };
   panel.addEventListener('click', e => {
     const b = e.target.closest('.pm-los'); if (!b) return; const k = b.closest('.pm-z').dataset.k, x = Probe.LISTE.find(y => y.k === k);
-    Ton.init(); panel.classList.remove('an'); VOR[x.los]();
+    Ton.init(); panel.classList.remove('an'); vorfuehren(x.los);
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
@@ -191,7 +193,7 @@
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
   }
   const gibZurueck = () => { if (rund && rund.geliehen) { setze(rund.geliehen, false); const z = panel.querySelector(`.pm-z[data-k="${rund.geliehen}"] input`); if (z) z.checked = false; delete rund.geliehen; } };   // war der Punkt ausgeschaltet, ist er nur für die Vorführung an
-  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); vorfuehren(ding().los); };
   function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
   const TUN = {
     schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,

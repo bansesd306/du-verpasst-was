@@ -33,6 +33,7 @@ const Nachbild = (() => {
   function weg() { nr++; if (el) el.remove(); el = null; }
   return {
     an, lege(innen, c) { code = c; }, weg,
+    neu() { code = ''; weg(); },   // Neustart: Das Handy geht erst danach zu, sonst hinge sein Bild über der nächsten Szene
     auf() { ab = Spiel.spielZeit(); weg(); },   // Handy geht auf
     knips() {
       const h = document.getElementById('handy'); if (!an() || !DUNKEL[code] || !h.classList.contains('an') || h.classList.contains('weg') || Spiel.spielZeit() - ab < 1100) return;   // erst wer hinschaut, dem brennt es sich ein

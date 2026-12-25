@@ -12744,7 +12744,7 @@ const Handy = (() => {
     zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; el.classList.remove('zittert', 'dunkelstatus'); Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();
@@ -13854,6 +13854,7 @@ const Nachbild = (() => {
   function weg() { nr++; if (el) el.remove(); el = null; }
   return {
     an, lege(innen, c) { code = c; }, weg,
+    neu() { code = ''; weg(); },   // Neustart: Das Handy geht erst danach zu, sonst hinge sein Bild über der nächsten Szene
     auf() { ab = Spiel.spielZeit(); weg(); },   // Handy geht auf
     knips() {
       const h = document.getElementById('handy'); if (!an() || !DUNKEL[code] || !h.classList.contains('an') || h.classList.contains('weg') || Spiel.spielZeit() - ab < 1100) return;   // erst wer hinschaut, dem brennt es sich ein
@@ -15752,7 +15753,7 @@ const Rahmen = (() => {
     zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
       startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
-      if (akt !== 's-wusst') return; await Band.zurueck(bw); startZeigen(true); Band.schliessen();
+      if (akt !== 's-wusst') return; await Band.zurueck(bw); if (!aktiv) return; startZeigen(true); Band.schliessen();
     },
     async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
       zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
@@ -17494,14 +17495,14 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
     $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
     { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
-    $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
+    $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; wahlEl.classList.remove('schonneu'); zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
@@ -18006,6 +18007,8 @@ const Zurueck = (() => {
   notiz.addEventListener('blur', () => { if (notiz.value.trim() !== ((e.notiz || {}).w || '')) { clearTimeout(tippt); entscheide('notiz', notiz.value.trim()); } });
   panel.addEventListener('keydown', ev => { if (ev.key !== 'Escape') ev.stopPropagation(); });   // Leertaste in der Notiz soll das Spiel nicht weiterschalten
   // Vorführungen, für die es keine passende Szene zum Hinspringen gibt
+  // Verzögerte Schritte einer Vorführung (dann statt setTimeout) verfallen, sobald die nächste anfängt oder das Spiel neu startet. Sonst ging z. B. der Verlauf mitten in der nächsten auf
+  let schritte = []; const dann = (f, ms) => { const nr = Spiel._debug.verlauf(); schritte.push(setTimeout(() => { if (nr === Spiel._debug.verlauf()) f(); }, ms)); }, vorfuehren = k => { schritte.forEach(clearTimeout); schritte = []; VOR[k](); };
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),
@@ -18037,8 +18040,8 @@ const Zurueck = (() => {
     nachhall: () => Spiel._debug.neustart('PROBE_NACHHALL', null, true),
     feed: () => Spiel._debug.neustart('PROBE_FEED', null, true),
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
-    abspann: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
-    auftakt: () => { Rahmen.start(false); setTimeout(() => document.querySelector('#z-menue .spielen').click(), 1600); },
+    abspann: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
+    auftakt: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue .spielen').click(), 1600); },
     uhrzeit: () => Rahmen.echtzeitVor(),
     woanders: () => Rahmen.echtzeitVor({ woanders: 3 }),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
@@ -18048,7 +18051,7 @@ const Zurueck = (() => {
     falle: () => Rahmen.falleVor(),
     haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
-    lesen: () => { Rahmen.start(false); setTimeout(Lesen.oeffnen, 900); },
+    lesen: () => { Rahmen.start(false); dann(Lesen.oeffnen, 900); },
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),
     lenahandy: () => { Rahmen.start(false); Rahmen.handysZeigen('alle'); },   // erst die Handys auf dem Tisch, dort eins antippen
     jonashandy: () => Spiel._debug.neustart('EPILOG_JONAS', null, true),
@@ -18059,7 +18062,7 @@ const Zurueck = (() => {
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
-    aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
+    aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); dann(() => { document.getElementById('verlaufknopf').click(); dann(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
     daneben: () => Spiel._debug.neustart('PROBE_DANEBEN', V => { V.uhr = 1355; V.uhr_zeigen = true; V.typ = 'party'; V.balkon = true; V.ankunft = 1300; }, true),
@@ -18100,7 +18103,7 @@ const Zurueck = (() => {
   };
   panel.addEventListener('click', e => {
     const b = e.target.closest('.pm-los'); if (!b) return; const k = b.closest('.pm-z').dataset.k, x = Probe.LISTE.find(y => y.k === k);
-    Ton.init(); panel.classList.remove('an'); VOR[x.los]();
+    Ton.init(); panel.classList.remove('an'); vorfuehren(x.los);
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
@@ -18123,7 +18126,7 @@ const Zurueck = (() => {
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
   }
   const gibZurueck = () => { if (rund && rund.geliehen) { setze(rund.geliehen, false); const z = panel.querySelector(`.pm-z[data-k="${rund.geliehen}"] input`); if (z) z.checked = false; delete rund.geliehen; } };   // war der Punkt ausgeschaltet, ist er nur für die Vorführung an
-  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); VOR[ding().los](); };
+  const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); vorfuehren(ding().los); };
   function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
   const TUN = {
     schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
