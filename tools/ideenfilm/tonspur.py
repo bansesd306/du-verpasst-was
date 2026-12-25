@@ -21,5 +21,6 @@ def menue(von,bis,ab,db,ein=.8,aus=.6):
 S={}
 for n,a,e,b,i in ST: S.setdefault(n,[]).append((b,b+e-a))
 if WAS=='zwoelf': menue(S['bescheid'][1][0],S['bescheid'][1][1],4,-3); menue(S['band'][0][1]-1.2,S['zugleich'][0][1],8,-3); menue(S['freitag'][-1][1]-.6,ENDE,12,-3,1.2,1.5)
+if WAS=='neu': menue(*S['chatlog'][0],20,-9)   # der Verlauf ist im Spiel still
 sp=np.abs(m).max(); m*=min(1,.89/sp) if sp else 1
 m[:int(ENDE*SR)].tofile(f'{A}/ton.f32'); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i',f'{A}/ton.f32','-c:a','aac','-b:a','192k',f'{A}/ton.m4a'],check=True); print('ok',round(ENDE,1))

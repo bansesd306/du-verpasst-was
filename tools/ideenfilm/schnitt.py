@@ -17,13 +17,16 @@ FILME={'zwoelf':dict(vor=('Die zwölf stärksten Ideen','Alle spielbar. Eingebau
  ('Jonas’ Handy','Derselbe Freitag von der anderen Seite: was er schreibt und wieder löscht.',[('jonashandy',18.2,27.0)]),
  ('Nächster Freitag','Nach jedem Ende dieselbe Frage. Nur ohne Klausur.',[('freitag',25.7,28.2),('freitag',32.0,34.2),('freitag',36.6,44.6)]),
 ]),
-'neu':dict(vor=('Sieben neue Ideen','Dazugekommen seit dem ersten Film. Kein Text geändert.'),nach=('Was kommt rein?','Im Test-Link rechts auf „Probe“. Jede Idee hat ihren eigenen Schalter.<br>Eingebaut wird nur, was du nimmst.'),teile=[
+'neu':dict(vor=('Zehn neue Ideen','Dazugekommen seit dem ersten Film. Kein Text geändert.'),nach=('Was kommt rein?','Im Test-Link rechts auf „Probe“, dann „Die zehn neuen“.<br>Eingebaut wird nur, was du nimmst.'),teile=[
  ('Es passt nicht mehr aufs Handy','Freitag, 22:45, im Bett. Alle schreiben gleichzeitig.',[('ueberlauf',11.2,21.4)]),
  ('Daneben','Er schaut nur kurz aufs Wetter. Lynn steht daneben.',[('daneben',6.6,14.2),('daneben',16.8,23.0)]),
  ('Unter der Badtür','Draußen geht der Feuerlöscher los. Er sieht nur den Spalt.',[('spalt',3.2,13.4)]),
  ('An beiden Orten','Tims Wohnzimmer oder die Party hier. Er sitzt im Bad.',[('beide',12.9,24.2)]),
+ ('Hinter dir','Bei Tim lachen alle hinter ihm. Er sieht es nur im schwarzen Display.',[('hinterdir',3.8,17.0)]),
  ('Bin ich drauf?','Nach der Party sucht er sich auf den Fotos, Gesicht für Gesicht.',[('suche',19.4,37.2)]),
  ('Es brennt sich ein','Nachts legt er das Handy weg. Und sieht es immer noch.',[('nachbild',5.6,13.0)]),
+ ('Der Verlauf als Chat','Was du nicht gesagt hast, steht da als gelöscht. Antippen zeigt es.',[('chatlog',2.6,12.2)]),
+ ('Was die anderen können','Montag vor der Prüfung. Haken heißt: gelernt. Der Rest bleibt hängen.',[('flur',5.8,11.4),('flur',20.6,28.8)]),
  ('Der Saal leert sich','Drei Stunden Prüfung in zehn Sekunden.',[('saal',4.0,14.6)]),
 ])}
 WAS=os.environ.get('FILM','zwoelf'); FILM=FILME[WAS]['teile']

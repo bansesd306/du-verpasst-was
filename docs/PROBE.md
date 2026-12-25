@@ -125,7 +125,7 @@ Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale 
 `tools/trailer/` (Reihenfolge: `fang.py`, `texte.py`, `ton.py`, `film.py`; hochkant mit `HOCH=1` und `texte.py hoch`). Fertige Videos im Projektordner unter `trailer/`.
 
 ## Rundgang im Probe-Menü
-Zwei kurze Rundgänge („Die zwölf stärksten“, „Die sieben neuen“, Listen in `TOUR`, gleich mit den zwei Ideenfilmen) und einer durch alles.
+Zwei kurze Rundgänge („Die zwölf stärksten“, „Die zehn neuen“, Listen in `TOUR`) und einer durch alles.
 Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGLEICH` in probe_menue.js), nehmen oder weglassen, nächste Karte. Zeigt nur, was noch nicht entschieden ist. Stand in `sessionStorage` (`dvw-rundgang`), weil manche Vorführungen neu laden. Neue Schalter mit sinnvollem Vorher in `VERGLEICH` eintragen.
 
 Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
