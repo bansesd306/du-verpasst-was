@@ -19,6 +19,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | aufhoeren | „Aufhören“ oben im Verlauf, Rückfrage „Klar. Leg’s weg.“, dann Hauptmenü mit „Weiter: …“ | aufhoeren.js, engine.js (verlaufknopf), Label `AUFHOEREN` in story.txt, zurueck.js |
 | zurueck | Zurück-Taste schließt erst, was offen ist, und fragt vor dem Verlassen nach | zurueck.js, `zurueck()` in engine.js und rahmen.js |
 | schnellstart | Laden wartet nur auf den Anfang | engine.js `ersteDateien` |
+| eilig | Gruppenchats: ein Tipp (auch Leertaste) überspringt Lese- und Schreibpause vor der nächsten Nachricht. `eilAn`/`eilAus` um die Pausen in `nachricht()` und `foto()`, `warte()` gibt dann beim Tipp frei, `Handy.eile()` in `aufTippen`. Danach bleiben die 450 ms. Nicht in Chats zu zweit, nicht nach einer eigenen Nachricht | phone.js, engine.js `aufTippen`, probe.css `.c-runter`, Vorführung `PROBE_EILIG` |
 | texte | drei Textstellen aus der Textliste (Schuldrecht BT, 30 Minuten, Punkt bei zwei Auswahltexten) | probe.js `WORTE` |
 | feed | Insta-Feed ohne die sieben selbst gebauten Beiträge | phone.js `feed`, `FREMD` |
 | live | „marv.zockt.nachts“ statt „drachenlordofficial“ | probe.js `WORTE` |

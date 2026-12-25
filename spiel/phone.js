@@ -132,9 +132,15 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    return Spiel.spielWarte(ms * (Spiel.schnell ? .15 : 1))
+    const w = Spiel.spielWarte(ms * (Spiel.schnell ? .15 : 1));
+    return (!eil.an || Spiel.schnell ? w : eil.flott ? Promise.resolve() : Promise.race([w, new Promise(r => { eil.los = r; })]))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
+  // PROBE eilig: Im Gruppenchat holt ein Tipp die nächste Nachricht sofort. Nur die Pausen vor einer Nachricht fallen weg, danach bleibt immer eine kleine.
+  // Nicht zu zweit und nicht, wenn er selbst gerade etwas geschrieben hat: Da gehört das Warten zur Geschichte.
+  const eil = { an: false, flott: false, los: null, aus: 0 };
+  function eilAn() { eil.flott = false; eil.los = null; eil.an = !Spiel.schnell && app === 'chat' && istGruppe(aktChat) && Probe.an('eilig'); if (eil.an) { clearTimeout(eil.aus); $('.c-runter').classList.add('da'); } }
+  function eilAus() { if (!eil.an) return; eil.an = eil.flott = false; eil.los = null; clearTimeout(eil.aus); eil.aus = setTimeout(() => $('.c-runter').classList.remove('da', 'druck'), 1900); }
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
   const TAKT = [.33, .26, .23, .15, .19, .10, .18, .35, .18, .16, .11, .18, .22, .18, .14, .10, .13, .13, .15, .17, .14, .24, .22, .22, .14, .16, .12, .14, .16, .20, .27];
 
@@ -150,7 +156,7 @@ const Handy = (() => {
     ${HOME_HTML}
     <div class="app" data-app="chat">
       <div class="c-kopf"><span class="zur"><svg viewBox="0 0 24 24" class="ico"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></span><span class="av"></span><div class="c-name"><b></b><small></small></div><span class="c-ic"><svg viewBox="0 0 24 24" class="ico"><path d="M15 8.5V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1.5l5.2 3.4c.5.3 1.8.1 1.8-.9V6c0-1-1.3-1.2-1.8-.9z"/></svg><svg viewBox="0 0 24 24" class="ico"><path d="M19.9 15.4l-3.2-.4a1.7 1.7 0 0 0-1.4.5l-2.3 2.3a14 14 0 0 1-6.8-6.8L8.5 8.7a1.7 1.7 0 0 0 .5-1.4l-.4-3.2A1.7 1.7 0 0 0 6.9 2.6H4.6c-1 0-1.8.8-1.7 1.8A17.4 17.4 0 0 0 19.6 21c1 .1 1.8-.7 1.8-1.7v-2.2a1.7 1.7 0 0 0-1.5-1.7z"/></svg><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div>
-      <div class="c-msgs"></div>
+      <div class="c-msgs"></div><div class="c-runter"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg></div>
       <div class="c-eingabe"><div class="pille"><span class="smi"><svg viewBox="0 0 24 24" class="ico o"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" class="f"/><circle cx="15" cy="10" r=".9" class="f"/><path d="M8.3 14.2a4.4 4.4 0 0 0 7.4 0"/></svg></span><div class="feld"><span class="plh">Nachricht</span><span class="txt"></span><i class="cursor"></i></div><span class="clip"><svg viewBox="0 0 24 24" class="ico o"><path d="M16.5 7.5 9 15a2.1 2.1 0 0 1-3-3l7.8-7.8a3.6 3.6 0 0 1 5.1 5.1l-8.2 8.2a5.1 5.1 0 0 1-7.2-7.2L11 2.8" transform="rotate(45 12 12)"/></svg></span><span class="cam"><svg viewBox="0 0 24 24" class="ico o"><path d="M4 7.5h3l1.6-2.2h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></span></div><div class="mic"><svg viewBox="0 0 24 24" class="ico mi"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg></div></div>
       <div class="tastatur"></div>
       <div class="c-menue"><div>Gruppeninfo</div><div>Gruppenmedien</div><div>Suchen</div><div class="stummpunkt">Benachr. stummschalten</div><div>Selbstlöschende Nachrichten</div><div>Chatdesign</div><div class="mehr">Mehr <span>›</span></div></div>
@@ -700,10 +706,11 @@ const Handy = (() => {
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');
         if (offeneHaken.length) { await warteZ(20, 1200 + Math.random() * 1200); offeneHaken.forEach(x => setHaken(x, 'blau')); await warteZ(20, 900 + Math.random() * 700); }
-        else await warteZ(20, 800 + Math.random() * 900);
+        else { eilAn(); await warteZ(20, 800 + Math.random() * 900); }
         const lang = Math.min(4.5, 1.1 + text.length * .05);
         if (text.length > 18 && Math.random() < .35) { await schreibt(von, lang * .45); await warte(700 + Math.random() * 700); await schreibt(von, lang * .65); }
         else await schreibt(von, lang);
+        eilAus();
       }
       const m = anhaengen({ von, text, zeit: uhrText() });
       /* Patrick 26.11. (A14): kein Mini-Ton mehr im offenen Chat */   // V8.8 (G2): offener Chat vibriert nicht
@@ -713,12 +720,13 @@ const Handy = (() => {
       await warte(450);
     },
     async ich(text, haken) { await this.rein(); if (app !== 'chat') return; anhaengen({ von: 'Ich', text, zeit: uhrText(), haken: haken || 'grau2' }); },
-    async foto(code, von, typ = 'foto') { if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); await warte(400); await schreibt(von, 1.3); }
+    async foto(code, von, typ = 'foto') { if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); eilAn(); await warte(400); await schreibt(von, 1.3); eilAus(); }
       // V8.8: der Platzhalter aus der Benachrichtigung („🎥 Video“) wird durch das echte Foto/Video ersetzt
       { const l = chatListe(aktChat); const i = l.findIndex(x => x.vorab && x.von === von && /^(📷|🎥)/.test(x.text)); if (i >= 0) { const alt = l.splice(i, 1)[0]; if (alt.el) alt.el.remove(); } }
       anhaengen({ von, typ, bild: code, zeit: uhrText() });  await warte(500); },
     // PROBE sprachi: Sprachnachricht kommt an; fertig wird gerufen, wenn sie ganz gelaufen ist. Gibt die Nachricht zurück (lang = gehörte Sekunden)
     async sprachi(von, dauer, ton, fertig) { if (app !== 'chat') await this.chat(von); await warte(500); await schreibt(von, 3.2, true); const m = { von, typ: 'sprachi', text: '', dauer, ton, fertig, zeit: uhrText() }; anhaengen(m); await warte(400); return m; },
+    eile() { if (!eil.los) return; eil.flott = true; const r = eil.los; eil.los = null; const k = $('.c-runter'); k.classList.remove('druck'); void k.offsetWidth; k.classList.add('druck'); r(); },   // PROBE eilig
     chatTipp(ziel) { return app === 'chat' && Sprachi.tipp(ziel, chatListe(aktChat)); },
     // PROBE reaktion: an der letzten Nachricht im offenen Chat (nr = vorletzte usw.)
     reaktion(paare, nr = 1) { if (app !== 'chat') return; const g = hGen, l = chatListe(aktChat); Sprachi.reagiere(l[l.length - nr], paare, () => g === hGen); },
@@ -996,7 +1004,7 @@ const Handy = (() => {
     zeitAn: () => hzeit.stand(),
     reset() {
       Object.keys(storyArchiv).forEach(k => delete storyArchiv[k]); Object.keys(storyListe).forEach(k => delete storyListe[k]); storyGesehen.clear(); this._blaetterListe = null;
-      hGen++; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
+      hGen++; eil.an = eil.flott = false; eil.los = null; $('.c-runter').className = 'c-runter'; Sprachi.halt(); Selbst.weg(); hzeit.ms = 0; hzeit.seit = null; if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       for (const k in chats) delete chats[k];
       aktChat = null; this._lesenAlt = undefined; this._umfrage = null; this._pdf = null; this._live = null; clearTimeout(this._sofortT);
       $('.sp-stumm').classList.remove('an'); el.classList.remove('handy-stumm'); $('[data-app=chat]').classList.remove('chatstumm', 'menue', 'dialog'); for (const k in meta) delete meta[k]; sonst = []; warteAuf = null; $('.n-titel').innerHTML = 'Lernplan <span class="n-tag">Samstag</span><i class="cursor"></i>'; $('.n-liste').innerHTML = Probe.wort('<div>☐ 9:00 Schuldrecht AT</div><div>☐ 10:00 BGB AT</div><div>☐ 14:00 Fälle 1–5</div>'); this.fotozoomWeg(); this._feedNr = 0; this.zu();

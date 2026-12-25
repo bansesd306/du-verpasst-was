@@ -254,7 +254,7 @@ const Spiel = (() => {
     if (Hinterdir.tipp()) return;   // PROBE hinterdir: Das Display ist aus, der Tipp macht es an
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
-    if (tippWarter) tippWarter();
+    if (tippWarter) tippWarter(); else Handy.eile();   // PROBE eilig
   }
   B.addEventListener('pointerdown', aufTippen);
   // V8.8 (G66): am Laptop mit Leertaste/Enter weitertippen

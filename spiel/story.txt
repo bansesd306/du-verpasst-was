@@ -6639,6 +6639,25 @@ Mia!: „DAS IST MEIN LIED!“
 Lynn: „Sooo schlimm war es jetzt auch nicht.“
 @zum_menue
 
+== PROBE_EILIG
+@stille
+@raum tag
+@uhr Sa 10:40
+@bild SO_ICH langsam
+@handy gruppe
+@handy flut 214
+214 neue Nachrichten.
+@nachricht Jonas: leute gestern 😭😭
+@foto BALKON_GRUPPE Lena
+@nachricht Lena: feuerlöscher-mann 🧯😂
+@nachricht Tim: legendär. einfach legendär
+@nachricht Mia: ich hab immer noch bauchschmerzen vom lachen
+@nachricht Mia: ich weiß nicht mehr was gestern passiert ist
+@nachricht Jonas: du warst dabei 😭
+@nachricht Mia: ja genau das ist ja das problem
+@tipp
+@zum_menue
+
 == PROBE_KEINER
 @stille
 @raum tag

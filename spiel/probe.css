@@ -916,3 +916,10 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #handy.glasaus::before{opacity:0!important}#handy.glasaus .f-rolle.rollt{animation-play-state:paused}
 .einfrieren .pr-hd *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.pr-hd *{animation:none!important}}
+
+/* PROBE eilig: der Knopf „nach unten“ wie in WhatsApp, solange im Gruppenchat noch etwas kommt */
+.c-runter{position:absolute;right:22px;bottom:118px;width:66px;height:66px;border-radius:50%;background:#1f2c34;box-shadow:0 3px 12px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;pointer-events:none;cursor:pointer;z-index:4}
+.c-runter.da{opacity:1;transform:none;pointer-events:auto}.c-runter svg{width:38px;height:38px;fill:none;stroke:#aebac1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:crwink 1.8s ease-in-out infinite}
+.c-runter.druck{animation:crdruck .28s ease-out}
+@keyframes crwink{0%,55%,100%{transform:none}75%{transform:translateY(5px)}}@keyframes crdruck{40%{transform:scale(.82);background:#2f4350}}
+@media (prefers-reduced-motion:reduce){.c-runter svg{animation:none}}

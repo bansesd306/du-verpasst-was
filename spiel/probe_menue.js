@@ -85,6 +85,7 @@
     spuren: () => Rahmen.spurenVor(),
     glanz: () => Rahmen.glanzVor(),
     sog: () => Spiel._debug.neustart('PROBE_SOG', null, true),
+    eilig: () => Spiel._debug.neustart('PROBE_EILIG', null, true),
     keiner: () => Spiel._debug.neustart('PROBE_KEINER', null, true),
     zuletzt: () => Spiel._debug.neustart('PROBE_ZULETZT', null, true),
     nudeln: () => Spiel._debug.neustart('PROBE_NUDELN', null, true),
