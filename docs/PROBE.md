@@ -16,6 +16,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | zittern | Handy ruckelt beim Vibrieren | probe.css |
 | blitzhinweis | Zeile zu Lichtblitzen im Vorspann | build.py, probe.css |
 | rascheln | Decke statt Schritte beim Wegnicken | engine.js `wegnicken` |
+| aufhoeren | „Aufhören“ oben im Verlauf, Rückfrage „Klar. Leg’s weg.“, dann Hauptmenü mit „Weiter: …“ | aufhoeren.js, engine.js (verlaufknopf), Label `AUFHOEREN` in story.txt, zurueck.js |
 | zurueck | Zurück-Taste schließt erst, was offen ist, und fragt vor dem Verlassen nach | zurueck.js, `zurueck()` in engine.js und rahmen.js |
 | schnellstart | Laden wartet nur auf den Anfang | engine.js `ersteDateien` |
 | texte | drei Textstellen aus der Textliste (Schuldrecht BT, 30 Minuten, Punkt bei zwei Auswahltexten) | probe.js `WORTE` |
@@ -41,7 +42,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | leben | Fernseher, Schatten, Nebel im Fenster gegenüber | probe.js |
 | lesen | „Lesen und Hören“: Tempo, Schrift, Geräusche als Text, Blitze aus | lesen.js, Hooks in audio.js (`Lesen.ton/schleife/musik`) und engine.js (`Lesen.faktor/sofort`) |
 | tiefe | Bilder mit Tiefe: Kamerafahrt, Neigen, wanderndes Partylicht. Rechnet hinter Schwarz nicht, wird auf langsamen Geräten gröber und schaltet sich dann ab | tiefe.js, `proc/v105_tiefe.py`, `dist/app/tiefe.json` (Depth Anything V2 Small, Apache 2.0) |
-| breit | Bild füllt das ganze Handy, Köpfe bleiben ganz (Philip 24.12.: „keine abgeschnittenen Köpfe“), sonst weicher Rand | breit.js, `breit_koepfe.json`, `proc/v106_breit.py` (Kopfmessung mit MediaPipe, HAND-Liste überstimmt sie), probe.css |
+| breit | Bild füllt das ganze Handy, Köpfe bleiben ganz (Philip 24.12.: „keine abgeschnittenen Köpfe“), sonst weicher Rand. Angesehen bei 833×385, 844×340 und 1024×768; auf Tablets wird es über Köpfen am oberen Bildrand schnell dunkel (sonst Spiegelbild wie ein Hut) | breit.js, `breit_koepfe.json`, `proc/v106_breit.py` (Kopfmessung mit MediaPipe, HAND-Liste überstimmt sie), probe.css |
 | uhrwerk | Uhr rollt auf den Kapitelkarten, Wochenend-Leiste | bewegung.js, engine.js `karte` |
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
@@ -56,10 +57,11 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | handyzeit | „Davon 13 an einem Handy, das es nicht gibt.“ (Zeile unter `uhrzeit`, braucht diesen Schalter) | phone.js `hzeit`, rahmen.js `echtzeitZeigen` |
 | reaktion | Reaktionen unter Nachrichten: `@handy reaktion 😂 5 ❤️ 2`, zählen beim Hinschauen hoch, antippen setzt die eigene dazu | sprachi.js `reagiere`, phone.js `bubble`, `flut` |
 | atem | Atem in der Kälte: Lynn (und er) atmen auf dem Balkon sichtbar aus, Mundstellen je Bild in `MUND` | atem.js, engine.js `Atem.redet` in `text`, `Atem.schritt` in `pSchritt` |
-| lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
+| lenahandy | Epilog „Lenas Handy“ und die Seite mit den Handys auf dem Tisch (Menüpunkt „Andere Handys“, nach jedem Ende; ist nur eins der vier Handys eingebaut, heißt der Punkt z. B. „Jonas’ Handy“ und startet direkt, `Handys.einziges`). Schluss je nach `S.warDa` (letzter Durchgang auf der Party?) | story.txt `EPILOG_LENA`, handys.js, rahmen.js `handysZeigen`, phone.js `BESITZER` |
 | selbst | `@handy selbst` vor `@tippe`/`@entwurf`: die nächste Nachricht tippt der Spieler selbst (K1 Absage an Jonas, M4B alle Entwürfe an Lynn, dreimal „lern grad“). Ohne Tippen schreibt es sich nach 5 s von allein | selbst.js, phone.js `tippeUndSende`/`entwurf`, engine.js `aufTippen` |
 | tanzen | „Mittanzen.“ (`V.mittanzen`): im Aufbau vor der Lichtshow (Mias Lied 29,2 bis 36,6 s) macht jeder Tipp einen Schritt, Ringe im Takt | tanzen.js, engine.js `montage` und `aufTippen`, probe.css |
 | zimmer | Das Zimmer im Hauptmenü merkt sich alles: je Ende ein Foto an der Wand (`S.wand` = schon entwickelt), Lynns Stift (SEMINAR_FLASHBACK), Becher (KUECHE, zweiter: GM_STECKEN), Pizzakarton (Leiser). Das Angebot aus `falle` rückt dann ans Fenster | zimmer.js, rahmen.js `startZeigen`/`zumMenue`, probe.css |
+| tuerlicht | Licht unter der Zimmertür (Bilder N02, N02D) bis Sophie geht, ihre Füße beim Klopfen (`S3_SCHLUMMER`), nachts kommt sie noch einmal vorbei (`NACHT_ZUHAUSE`, nur nach „Ich lern.“). Skript: `@flur an/aus`, `@flur fuesse von-rechts`, `@flur weg nach-links`, Stand `V.flur` | tuer.js, engine.js `flur`, probe.css, Vorführung `PROBE_TUER` |
 | kraft | Handy selbst aus dem Bild ziehen, Gummiband nach Handy-Punkten (`@handy wehrt`, `@handy wehrt zurueck` = rutscht wieder hoch). Stellen: L5, B_SCHLUSS2, NP_WEG, SN_LESEN (2× zurück). Läuft nicht im Schnelldurchlauf, einzeln prüfen: Ansehen → PROBE_KRAFT | kraft.js, engine.js `case 'wehrt'`, story.txt, probe.css |
 | herz | Herzschlag als echtes Vibrieren (`Ton.puls`, überdeckt nie eine Meldung) und Pochen im Bild, im Takt der Schleife `herzschlag` (L10, SONNTAGNACHT). Schlagabstand in ton/herzschlag.mp3 gemessen: neue Datei = Zahlen in herz.js anpassen | herz.js, audio.js `loopEcht`/`puls`, probe.css |
 | strom | Zeile „Und 9 % von deinem echten Akku.“ in der echten Uhrzeit (nur mit `uhrzeit`; `navigator.getBattery`, nie geladen, mind. 1 %) | strom.js, engine.js `neustart`/`stromWeg`, rahmen.js `echtzeitZeigen` |

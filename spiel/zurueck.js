@@ -18,6 +18,7 @@ const Zurueck = (() => {
   // Offenes schließen; true = es war etwas offen
   function schliesse() {
     if (Lesen.offen()) { Lesen.zu(); return true; }
+    if (Aufhoeren.offen()) { Aufhoeren.zu(); return true; }
     const pm = document.querySelector('#probemenue.an .pm-zu'); if (pm) { pm.click(); return true; }
     return Spiel.zurueck() || Rahmen.zurueck() === 'zu';
   }

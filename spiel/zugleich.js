@@ -26,7 +26,7 @@ const Zugleich = (() => {
     { ab: 1325, b: 'B05', aus: 1, x: 40, t: '§ 823 liegt aufgeschlagen da. Der läuft nicht weg.' },
     { ab: 1365, b: 'K12', x: 50, t: 'Vom Fenster aus hört man den Bass. Ganz leise.' },
     { ab: 1420, b: 'N1L', aus: 1, x: 60, t: 'Dein Bett. Sieben Stunden Schlaf würden jetzt noch passen.' },
-    { ab: 1510, b: 'N09', aus: 1, x: 60, t: 'Sophie kommt heim. Sie hat viel zu erzählen.' },
+    { ab: 1530, b: 'N09', aus: 1, x: 60, t: 'Sophie kommt heim. Sie hat viel zu erzählen.' },
   ];
   const HIER = { zuhause: 'Du bist zu Hause.', weg: 'Du bist unterwegs.', party: 'Du bist bei Lena.', balkon: 'Du bist auf dem Balkon.', tim: 'Du bist bei Tim.' };
   const ORT = { zuhause: 'Dein Zimmer', party: 'Bei Lena', balkon: 'Bei Lena', weg: 'Draußen', tim: 'Bei Tim' };

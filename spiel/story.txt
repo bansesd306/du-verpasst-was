@@ -714,7 +714,17 @@ Das meiste kann ich eh.
 # ---- ca. 22:05 – Sophie (nur durch die Tür) ----
 # V8.7 (D9): nicht rückwärts (Schlummern ist schon bei ~22:18)
 @uhr mind 22:05
+# PROBE tuerlicht: Unter der Tür brennt Licht, solange Sophie da ist. Man sieht ihre Füße, und wie das Licht ausgeht
+@wenn probe_tuerlicht
+  @flur an
+@ende
 @bild N02
+@wenn probe_tuerlicht
+  @leer
+  @warte 1.6
+  @flur fuesse von-rechts
+  @warte .7
+@ende
 @ton klopfen
 @warte 1
 Sophie: „Bist du da?“
@@ -725,7 +735,16 @@ Ich: „Ich lern.“
 … !1.5
 Sophie: „Aha.“
 @ton schritte_holz leise
-@warte 2.2
+@wenn probe_tuerlicht
+  @leer
+  @flur weg nach-links
+  @warte .9
+  @ton lichtschalter leise dumpf
+  @flur aus
+  @warte .7
+@sonst
+  @warte 2.2
+@ende
 @ton haustuer leise dumpf
 @warte .4
 @ton treppe leise dumpf 5s
@@ -3209,6 +3228,28 @@ Stumm.
 @handy zu
 @bild N02D
 … !3
+# PROBE tuerlicht: Sophie kommt heim (mit „nachhall“ hat man sie da schon gehört). Sie bleibt kurz vor seiner Tür stehen.
+@wenn probe_tuerlicht && sophieGefragt
+  @leer
+  @wenn !probe_nachhall
+    @ton haustuer leise dumpf
+    @warte 1.2
+  @ende
+  @ton lichtschalter leise dumpf
+  @flur an
+  @warte 1.2
+  @ton schritte_holz leise 1.6s
+  @flur fuesse von-links
+  @warte 1.4
+  Ich stell mich schlafend.
+  … !2
+  @leer
+  @flur weg nach-rechts
+  @warte 1.1
+  @ton lichtschalter leise dumpf
+  @flur aus
+  @warte 1.5
+@ende
 @warte 4
 @ton bzzz_dumpf
 @warte 2
@@ -6128,6 +6169,11 @@ Klingt gut von hier.
 @warte 1.8
 @zum_menue still
 
+# PROBE aufhoeren: „Zum Menü“ oben im Verlauf springt hierher (räumt alles ab, der Zwischenstand bleibt)
+== AUFHOEREN
+@schwarz
+@zum_menue
+
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
 == PROBE_LEER
 # nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
@@ -6828,4 +6874,52 @@ Ich: „Rot ist fast leer.“
 @effekt wackeln
 @warte 3
 @loop wind aus
+@zum_menue
+
+== PROBE_TUER
+@setze sophieGefragt
+@uhr Fr 22:05
+@flur an
+@bild N02
+@warte 2.4
+@flur fuesse von-rechts
+@warte .7
+@ton klopfen
+@warte 1
+Sophie: „Ich geh jetzt rüber zu Lena. Kommst du mit?“
+Ich: „Ich lern.“
+… !1.5
+Sophie: „Aha.“
+@leer
+@ton schritte_holz leise
+@flur weg nach-links
+@warte .9
+@ton lichtschalter leise dumpf
+@flur aus
+@warte .7
+@ton haustuer leise dumpf
+@warte 2.4
+@schwarz
+@uhr Sa 01:52
+@warte 1
+@bild N02D langsam
+@warte 1.6
+@ton haustuer leise dumpf
+@warte 1.2
+@ton lichtschalter leise dumpf
+@flur an
+@warte 1.2
+@ton schritte_holz leise 1.6s
+@flur fuesse von-links
+@warte 1.4
+Ich stell mich schlafend.
+… !2
+@leer
+@flur weg nach-rechts
+@warte 1.1
+@ton lichtschalter leise dumpf
+@flur aus
+@warte 2
+@schwarz langsam
+@warte 1.6
 @zum_menue

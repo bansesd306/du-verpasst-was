@@ -10,7 +10,7 @@ const Handys = (() => {
     { k: 'lynnhandy', n: 'Lynn', label: 'EPILOG_LYNN', uhr: '02:31', tag: 'Samstag', von: 'Schwesterherz', was: 'und??', frei: S => S.enden.includes('Montagabend'), zu: 'Geht an, wenn du das Ende mit ihr gefunden hast.' },
   ];
   const reduziert = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const dabei = () => LISTE.filter(x => Probe.an(x.k)), mehr = () => dabei().some(x => x.k !== 'lynnhandy');
+  const dabei = () => LISTE.filter(x => Probe.an(x.k)), mehr = () => dabei().length > 1, wem = x => x.n + (x.n.endsWith('s') ? '’' : 's') + ' Handy';
   let el = null, api = null, zeit = [], alleFrei = false, laeuft = false;
   const spaeter = (fn, ms) => zeit.push(setTimeout(fn, ms)), frei = x => alleFrei || x.frei(api.S());
   const klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
@@ -27,16 +27,18 @@ const Handys = (() => {
   }
   return {
     LISTE, mehr,
+    // ist nur eins dabei, steht im Menü gleich der Name, und Antippen startet es direkt
+    einziges() { const x = dabei()[0]; return x && { name: wem(x), label: x.label }; },
     // im Menü nur, wenn es etwas zu sehen gibt
     punkt: S => dabei().some(x => x.frei(S)) && S.enden.length > 0,
     oeffnen(ziel, schnitt, alle) {
       el = ziel; api = schnitt; alleFrei = !!alle; laeuft = false; zeit.forEach(clearTimeout); zeit = []; el.classList.remove('geht'); const da = dabei(), S = api.S(), gelesen = S.handys || {};
-      el.innerHTML = `<div class="hy-tisch"></div><div class="hy-reihe">${da.map(x => `<button type="button" class="hy-h hy-${x.n.toLowerCase()}${frei(x) ? ' frei' : ''}" aria-label="${x.n}s Handy${frei(x) ? '' : ', noch dunkel'}"><span class="hy-schein"></span><span class="hy-geraet"><span class="hy-schirm"><b class="hy-uhr">${x.uhr}</b><i class="hy-tag">${x.tag}</i><span class="hy-karte"><b>${x.von}</b><span>${x.was}</span></span></span></span><span class="hy-name">${x.n}${gelesen[x.n] ? '<svg viewBox="0 0 26 16"><path d="M1.5 8.5 6 13 15 3M10 11.8l1.4 1.2L21 3"/></svg>' : ''}</span></button>`).join('')}</div>
+      el.innerHTML = `<div class="hy-tisch"></div><div class="hy-reihe">${da.map(x => `<button type="button" class="hy-h hy-${x.n.toLowerCase()}${frei(x) ? ' frei' : ''}" aria-label="${wem(x)}${frei(x) ? '' : ', noch dunkel'}"><span class="hy-schein"></span><span class="hy-geraet"><span class="hy-schirm"><b class="hy-uhr">${x.uhr}</b><i class="hy-tag">${x.tag}</i><span class="hy-karte"><b>${x.von}</b><span>${x.was}</span></span></span></span><span class="hy-name">${x.n}${gelesen[x.n] ? '<svg viewBox="0 0 26 16"><path d="M1.5 8.5 6 13 15 3M10 11.8l1.4 1.2L21 3"/></svg>' : ''}</span></button>`).join('')}</div>
         <div class="hy-unten"><button class="knopf hy-zurueck" type="button">Zurück</button><div class="hy-sag" aria-live="polite">${da.length > 1 ? 'Andere Handys. Derselbe Freitag.' : 'Derselbe Freitag.'}</div></div>`;
       el.querySelectorAll('.hy-h').forEach((b, i) => {
         const x = da[i]; b.style.setProperty('--i', i);
         b.onclick = ev => { ev.stopPropagation(); if (frei(x)) return oeffne(b, x); sag(x.zu); b.classList.remove('nein'); void b.offsetWidth; b.classList.add('nein'); };
-        b.onmouseenter = b.onfocus = () => { if (laeuft) return; if (frei(x)) b.classList.add('hell'); sag(frei(x) ? `${x.n}s Handy.` : x.zu); };
+        b.onmouseenter = b.onfocus = () => { if (laeuft) return; if (frei(x)) b.classList.add('hell'); sag(frei(x) ? wem(x) + '.' : x.zu); };
       });
       el.querySelector('.hy-zurueck').onclick = ev => { ev.stopPropagation(); this.schliessen(); api.zurueck(ev); };
       spaeter(() => runde(0), 1500);

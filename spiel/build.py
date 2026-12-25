@@ -12,6 +12,10 @@ NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Komme
 # PROBE_FEST=regen,name: nur diese Vorschläge sind fest an, ohne Schalter („linkbild“ = Vorschau beim Teilen). Die öffentliche Fassung ohne Angabe: alles aus, nichts Unentschiedenes kommt mit.
 import json, re
 PROBE_FEST = os.environ.get('PROBE_FEST', '' if os.environ.get('ABGABE') == '1' else None)
+# Jeder Punkt der Probe-Liste sagt mit los, womit man ihn ansieht (Name in VOR in probe_menue.js), oder ausdrücklich null. Fehlt das, gäbe es im Menü still keinen Knopf „Ansehen“
+VOR = (H / 'probe_menue.js').read_text(encoding='utf-8')
+for zeile in re.findall(r"^\s*\{ k: '.*$", (H / 'probe.js').read_text(encoding='utf-8'), re.M):
+    los = re.search(r", los: (null|'(\w+)')", zeile); assert los and (los[1] == 'null' or re.search(rf"\b{los[2]}(:|\()", VOR)), 'probe.js: kein los oder keine Vorführung: ' + zeile[:60]
 def r(n, ersetze=None):
     t = (H / n).read_text(encoding='utf-8')
     if ersetze: assert ersetze[0] in t; t = t.replace(*ersetze)
@@ -143,6 +147,7 @@ html = f'''<!DOCTYPE html>
 </script>
 <script>
 {r('lesen.js')}
+{r('aufhoeren.js')}
 </script>
 <script>
 {r('audio.js')}
@@ -174,6 +179,7 @@ html = f'''<!DOCTYPE html>
 {r('zimmer.js')}
 {r('hinlegen.js')}
 {r('kraft.js')}
+{r('tuer.js')}
 {r('herz.js')}
 {r('bescheid.js')}
 {r('strom.js')}

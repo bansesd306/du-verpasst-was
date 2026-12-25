@@ -1954,7 +1954,8 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 @keyframes gerein{from{opacity:0;transform:translateY(8px)}}
 .handyoffen #geraeusche{right:auto;left:36px;align-items:flex-start;max-width:620px;bottom:300px}
 .l-gross #geraeusche{bottom:306px}.l-gross #geraeusche div{font-size:42px}
-#verlauf .v-kopf{position:sticky;top:0;align-self:flex-end;display:flex;align-items:center;gap:22px;z-index:1}
+/* rechts Platz für den Vollbild-Knopf (40 px breit, feste Größe, --px = ein Bildschirmpunkt in Bühnen-Pixeln): der lag auf kleinen und auf ganz gefüllten Bildschirmen über dem ✕ */
+#verlauf .v-kopf{position:sticky;top:0;align-self:flex-end;margin-right:max(0px,calc((max(8px,env(safe-area-inset-right)) + 48px)*var(--px,1) - 60px));display:flex;align-items:center;gap:22px;z-index:1}
 #verlauf .v-kopf .zu{position:static}
 #verlauf .v-lesen{height:72px;padding:0 32px;border:1px solid rgba(159,179,255,.35);border-radius:36px;background:#141a2c;color:#dfe6ff;font:500 32px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #z-lesenk{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
@@ -1974,7 +1975,18 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 .l-gross #lesen .le-satz{font-size:60px;line-height:1.2}
 #lesen .le-zu{align-self:flex-end;height:84px;padding:0 48px;border:none;border-radius:42px;background:#f0b35a;color:#20180a;font:600 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #lesen button:focus-visible{outline:4px solid #7fb0ff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){#lesen.an,#geraeusche div{animation:none}}
+/* PROBE aufhoeren */
+#verlauf .v-auf{border-color:rgba(240,179,90,.45);color:#ffe2b4}
+#aufhoeren{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.86);text-align:center}
+#aufhoeren.an{display:flex;animation:gerein .25s ease-out}
+#aufhoeren h2{margin:0 0 26px;font:600 104px/1.05 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
+#aufhoeren p{margin:0 auto 66px;max-width:1240px;font:400 44px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:#c3cbe0;text-wrap:balance}
+.l-gross #aufhoeren p{font-size:56px}
+#aufhoeren button{height:100px;padding:0 58px;margin:0 14px;border-radius:50px;font:600 42px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+#aufhoeren .ah-weiter{border:1px solid rgba(159,179,255,.35);background:none;color:#dfe6ff}
+#aufhoeren .ah-weg{border:none;background:#f0b35a;color:#20180a}
+#aufhoeren button:focus-visible{outline:4px solid #7fb0ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#lesen.an,#aufhoeren.an,#geraeusche div{animation:none}}
 
 /* Auftakt: Fahrt vom Partyfenster an den Schreibtisch, solange das Lied allein läuft (rahmen.js los/auftaktEnde) */
 #zimmer.auftakt{transform-origin:873px 752px;animation:auftakt 7.6s cubic-bezier(.45,0,.3,1) both;pointer-events:none}
@@ -2029,7 +2041,7 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 
 /* PROBE breit: Bild bis an den Rand des Handys; --rx/--ry = wie viel neben bzw. über der Bühne frei ist (in Bühnen-Pixeln) */
 #buehne.breit{overflow:visible;outline:none}
-#buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen,#buehne.breit #aufhoeren{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
 #buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
@@ -2456,6 +2468,14 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #bescheid.an{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 #bescheid img{border-radius:22px;flex:none}#bescheid span{display:block}#bescheid small{display:block;font-size:24px;color:#aab2c5}#bescheid b{display:block;font-weight:650;font-size:34px}#bescheid i{display:block;font-style:normal;color:#dfe4f0}
 @media (prefers-reduced-motion:reduce){#bescheid{transition:none}}
+
+/* PROBE tuerlicht: Licht unter der Zimmertür */
+.pr-tuer{position:absolute;left:42.708%;top:52.239%;width:15.625%;height:9.328%;pointer-events:none}
+.pr-tuer svg{display:block;width:100%;height:100%;overflow:visible}
+.tu-licht{opacity:0;transition:opacity .16s}
+.pr-tuer.an .tu-licht{opacity:1;transition-duration:.1s}
+.pr-tuer.dunkel.an .tu-licht{opacity:.86}
+.tu-fuss{opacity:0}
 
 </style>
 </head>
@@ -3181,7 +3201,17 @@ Das meiste kann ich eh.
 # ---- ca. 22:05 – Sophie (nur durch die Tür) ----
 # V8.7 (D9): nicht rückwärts (Schlummern ist schon bei ~22:18)
 @uhr mind 22:05
+# PROBE tuerlicht: Unter der Tür brennt Licht, solange Sophie da ist. Man sieht ihre Füße, und wie das Licht ausgeht
+@wenn probe_tuerlicht
+  @flur an
+@ende
 @bild N02
+@wenn probe_tuerlicht
+  @leer
+  @warte 1.6
+  @flur fuesse von-rechts
+  @warte .7
+@ende
 @ton klopfen
 @warte 1
 Sophie: „Bist du da?“
@@ -3192,7 +3222,16 @@ Ich: „Ich lern.“
 … !1.5
 Sophie: „Aha.“
 @ton schritte_holz leise
-@warte 2.2
+@wenn probe_tuerlicht
+  @leer
+  @flur weg nach-links
+  @warte .9
+  @ton lichtschalter leise dumpf
+  @flur aus
+  @warte .7
+@sonst
+  @warte 2.2
+@ende
 @ton haustuer leise dumpf
 @warte .4
 @ton treppe leise dumpf 5s
@@ -5676,6 +5715,28 @@ Stumm.
 @handy zu
 @bild N02D
 … !3
+# PROBE tuerlicht: Sophie kommt heim (mit „nachhall“ hat man sie da schon gehört). Sie bleibt kurz vor seiner Tür stehen.
+@wenn probe_tuerlicht && sophieGefragt
+  @leer
+  @wenn !probe_nachhall
+    @ton haustuer leise dumpf
+    @warte 1.2
+  @ende
+  @ton lichtschalter leise dumpf
+  @flur an
+  @warte 1.2
+  @ton schritte_holz leise 1.6s
+  @flur fuesse von-links
+  @warte 1.4
+  Ich stell mich schlafend.
+  … !2
+  @leer
+  @flur weg nach-rechts
+  @warte 1.1
+  @ton lichtschalter leise dumpf
+  @flur aus
+  @warte 1.5
+@ende
 @warte 4
 @ton bzzz_dumpf
 @warte 2
@@ -8595,6 +8656,11 @@ Klingt gut von hier.
 @warte 1.8
 @zum_menue still
 
+# PROBE aufhoeren: „Zum Menü“ oben im Verlauf springt hierher (räumt alles ab, der Zwischenstand bleibt)
+== AUFHOEREN
+@schwarz
+@zum_menue
+
 # ---------------- PROBE: kurze Vorführungen für das Probe-Menü (nur Testversion, im Spiel führt kein Weg hierher) ----------------
 == PROBE_LEER
 # nur für den Rundgang im Probe-Menü: räumt die letzte Vorführung weg, Schwarz bleibt stehen
@@ -9295,6 +9361,54 @@ Ich: „Rot ist fast leer.“
 @effekt wackeln
 @warte 3
 @loop wind aus
+@zum_menue
+
+== PROBE_TUER
+@setze sophieGefragt
+@uhr Fr 22:05
+@flur an
+@bild N02
+@warte 2.4
+@flur fuesse von-rechts
+@warte .7
+@ton klopfen
+@warte 1
+Sophie: „Ich geh jetzt rüber zu Lena. Kommst du mit?“
+Ich: „Ich lern.“
+… !1.5
+Sophie: „Aha.“
+@leer
+@ton schritte_holz leise
+@flur weg nach-links
+@warte .9
+@ton lichtschalter leise dumpf
+@flur aus
+@warte .7
+@ton haustuer leise dumpf
+@warte 2.4
+@schwarz
+@uhr Sa 01:52
+@warte 1
+@bild N02D langsam
+@warte 1.6
+@ton haustuer leise dumpf
+@warte 1.2
+@ton lichtschalter leise dumpf
+@flur an
+@warte 1.2
+@ton schritte_holz leise 1.6s
+@flur fuesse von-links
+@warte 1.4
+Ich stell mich schlafend.
+… !2
+@leer
+@flur weg nach-rechts
+@warte 1.1
+@ton lichtschalter leise dumpf
+@flur aus
+@warte 2
+@schwarz langsam
+@warte 1.6
 @zum_menue
 
 </script>
@@ -10027,6 +10141,7 @@ const Probe = (() => {
     { k: 'blitzhinweis', rat: 1, art: 'Vorschlag', t: 'Hinweis auf Lichtblitze', i: 'Eine Zeile mehr auf der ersten Seite: „Eine Partyszene enthält Lichtblitze.“', los: 'vorspann' },
     { k: 'rascheln', art: 'Vorschlag', t: 'Rascheln statt Schritte', i: 'Wenn er am Schreibtisch wegnickt und hochschreckt, war ein Schritt zu hören. Jetzt raschelt Stoff.', los: 'wegnicken' },
     { k: 'zurueck', rat: 1, art: 'Vorschlag', t: 'Zurück-Taste am Handy', i: 'Wer im Spiel die Zurück-Taste drückt oder zurückwischt, war sofort draußen. Jetzt schließt es erst das Handy im Spiel, den Verlauf oder die Seite im Menü. Mitten in der Szene fragt es nach: „Noch mal zurück beendet das Spiel.“', los: null },
+    { k: 'aufhoeren', rat: 1, art: 'Vorschlag', t: 'Aufhören ist erlaubt', i: 'Mitten im Spiel kam man nur durch Neuladen ins Hauptmenü. Jetzt steht oben im Verlauf (die drei Striche) „Aufhören“. Das Spiel hält dich nicht fest: „Klar. Leg’s weg. Du verpasst nichts. Später geht es weiter ab Samstag.“ Im Menü steht dann „Weiter: Samstag“.', los: 'aufhoeren' },
     { k: 'schnellstart', rat: 1, art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
     { k: 'texte', rat: 1, art: 'Vorschlag', t: 'Drei Textstellen', i: '„Schuldrecht AT“ heißt „Schuldrecht BT“ (gelernt wird Delikt und Bereicherung), „ca. 20 Minuten“ heißt „ca. 30 Minuten“ (gemessen 24 bis 39), „Nach vorne gehen“ und „Umdrehen“ bekommen einen Punkt.', los: 'vorspann' },
     { k: 'folgen', rat: 1, art: 'Vorschlag', t: 'Was auf dem Spiel steht', i: 'Nach „Alles hängt an Montag.“ zwei Sätze: „Klappt’s wieder nicht, war’s das.“ „Dann darf ich das nirgends mehr studieren.“ So wiegt jeder Griff zum Handy schwerer.', los: 'folgen' },
@@ -10043,6 +10158,7 @@ const Probe = (() => {
     { k: 'selbst', rat: 1, art: 'Idee', t: 'Du tippst selbst', i: 'Drei Nachrichten schreibst du mit dem eigenen Daumen. Jeder Tipp setzt die nächsten Buchstaben, die nächste Taste leuchtet: freitags deine Absage an Jonas, sonntags „lern grad“. Und samstags die Nachricht an Lynn: Du tippst sie, drückst auf Senden, und sie geht nicht raus. Dann löschst du sie selbst wieder, Tipp für Tipp. Wer nichts tut, dem schreibt es sich von allein.', los: 'selbst' },
     { k: 'tanzen', rat: 1, art: 'Idee', t: 'Mittanzen heißt mittanzen', i: 'Wer bei Mias Lied „Mittanzen.“ wählt, tanzt mit dem Daumen: Ringe laufen im Takt auf einen Punkt zu, und jeder Tipp ist ein Schritt. Triffst du den Takt, wird das Licht jedes Mal kräftiger. Tanzt du daneben, wackelt es. Nach sieben Sekunden kommt der Refrain, und die Lichtshow läuft wie bisher. Wer nicht tippt, verpasst nichts.', los: 'tanzen' },
     { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur am Handy, am Laptop fehlt die Stelle einfach. iPhones fragen vorher einmal um Erlaubnis, und das Brummen hört man dort nur. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
+    { k: 'tuerlicht', rat: 1, art: 'Idee', t: 'Licht unter der Tür', i: 'Zu Hause liegt man lange im Bett und schaut auf die Zimmertür. Jetzt brennt darunter Licht, solange Sophie da ist. Klopft sie, siehst du ihre Füße im Lichtspalt. Sagst du „Ich lern.“, gehen sie weg, und das Licht geht aus. Nachts kommt sie heim und bleibt kurz vor deiner Tür stehen. „Ich stell mich schlafend.“', los: 'tuerlicht' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -10317,6 +10433,35 @@ const Lesen = (() => {
   const faktor = () => dabei() ? FAKTOR[wahl.tempo] : 1, sofort = () => dabei() && wahl.tempo === 'sofort';
   klassen();
   return { oeffnen, zu, offen, faktor, sofort, ton, schleife, musik, klassen, dabei, wahl };
+})();
+
+// =====================================================================
+//  AUFHÖREN (Probe aufhoeren): Mitten im Spiel gab es keinen Weg ins Hauptmenü, nur Neuladen. Jetzt steht oben im Verlauf (die drei Striche) „Aufhören“.
+//  Das Spiel hält einen nicht fest, das ist der Witz daran: „Klar. Leg’s weg.“ Der Zwischenstand ist ohnehin gesichert (engine.js standSichern), im Menü steht dann „Weiter: …“.
+// =====================================================================
+const Aufhoeren = (() => {
+  let el = null, api = null, vorher = null;
+  const an = () => Probe.an('aufhoeren'), offen = () => !!el && el.classList.contains('an');
+  const ab = t => t === 'Party' ? 'der Party' : t;
+  function zu() { if (!offen()) return; el.classList.remove('an'); if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
+  function baue() {
+    el = document.createElement('div'); el.id = 'aufhoeren'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ah-h');
+    el.innerHTML = '<div class="ah-karte"><h2 id="ah-h">Klar. Leg’s weg.</h2><p></p><div><button type="button" class="ah-weiter">Doch weiter</button><button type="button" class="ah-weg">Zum Menü</button></div></div>'; document.getElementById('lesen').after(el);
+    el.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.ah-weg')) { el.classList.remove('an'); api.weg(); } else if (e.target === el) zu(); else if (e.target.closest('.ah-weiter')) { zu(); api.weiter(); } });
+    addEventListener('keydown', e => {
+      if (!offen()) return; const k = [...el.querySelectorAll('button')]; if (e.key === 'Escape') { e.preventDefault(); zu(); } else if (e.key === 'Tab') { e.preventDefault(); k[k.indexOf(document.activeElement) === 0 ? 1 : 0].focus(); }
+      e.stopImmediatePropagation();
+    }, true);
+  }
+  return {
+    offen, zu, knopf: () => an() ? '<button class="v-lesen v-auf" type="button">Aufhören</button>' : '',
+    // schnitt: { stand, vorn, weiter, weg } – stand = Zwischenstand oder nichts, vorn = im Spiel vor dem ersten Zwischenstand
+    frage(schnitt) {
+      api = schnitt; if (!el) baue(); vorher = document.activeElement;
+      el.querySelector('p').textContent = api.stand ? `Du verpasst nichts. Später geht es weiter ab ${ab(api.stand.titel)}.` : api.vorn ? 'Du hast erst angefangen. Nächstes Mal geht es von vorn los.' : 'Du verpasst nichts.';
+      el.classList.add('an'); el.querySelector('.ah-weg').focus({ preventScroll: true });
+    },
+  };
 })();
 
 </script>
@@ -12529,6 +12674,52 @@ const Kraft = (() => {
 })();
 
 // =====================================================================
+//  TUER (Probe tuerlicht): Licht unter der Zimmertür. Zu Hause liegt man lange mit Blick auf die Tür (N02, N02D). Solange Sophie da ist, brennt im Flur Licht.
+//  Klopft sie, stehen ihre Füße davor. Geht sie, geht das Licht aus. In der Nacht kommt sie noch einmal vorbei.
+//  Skript: @flur an | aus | fuesse von-rechts | fuesse von-links | weg nach-links | weg nach-rechts      Stand: V.flur (1/0), ohne Angabe gilt bis Fr 22:05 „an“
+//  Lage in Bildpunkten der gemalten Bilder (1920 × 1072): Unterkante der Tür bei y = 580, x = 868 bis 1067
+// =====================================================================
+const Tuer = (() => {
+  const BILD = { N02: 1, N02D: 1 }, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches; let nr = 0, stehtDa = false;
+  const an = () => Probe.an('tuerlicht'), brennt = V => V.flur !== undefined ? !!V.flur : (V.uhr || 0) < 22 * 60 + 5;
+  function bauen(V, code) {
+    const i = ++nr, e = document.createElement('div'); e.className = 'pr-tuer' + (brennt(V) ? ' an' : '') + (code === 'N02D' ? ' dunkel' : '');
+    // Der Boden ohne Schuh, Decke und Bettkante: nur dahin fällt das Licht
+    e.innerHTML = `<svg viewBox="820 560 300 100" preserveAspectRatio="none"><defs>
+      <linearGradient id="tuB${i}" gradientUnits="userSpaceOnUse" x1="0" y1="581" x2="0" y2="643"><stop offset="0" stop-color="#ffd494" stop-opacity=".5"/><stop offset=".25" stop-color="#ffca84" stop-opacity=".24"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="tuO${i}" gradientUnits="userSpaceOnUse" x1="0" y1="579" x2="0" y2="566"><stop offset="0" stop-color="#ffd494" stop-opacity=".26"/><stop offset="1" stop-color="#ffd494" stop-opacity="0"/></linearGradient>
+      <linearGradient id="tuS${i}" gradientUnits="userSpaceOnUse" x1="0" y1="580" x2="0" y2="636"><stop offset="0" stop-color="#0b0f1a" stop-opacity=".95"/><stop offset=".3" stop-color="#0b0f1a" stop-opacity=".5"/><stop offset="1" stop-color="#0b0f1a" stop-opacity="0"/></linearGradient>
+      <clipPath id="tuK${i}"><path clip-rule="evenodd" d="M868 560H1067V579L1118 643L1088 643L1072 634L1050 630L1030 631L1000 635L962 641L822 642ZM865 602L872 595L884 591L920 590L933 595L939 607L933 618L920 622L883 618L867 612Z"/></clipPath></defs>
+      <g class="tu-licht" clip-path="url(#tuK${i})"><path d="M868 566H1067V579H868Z" fill="url(#tuO${i})"/><path d="M868 581H1067L1118 643H822Z" fill="url(#tuB${i})"/><rect x="868.5" y="578.6" width="198" height="3.4" rx="1" fill="#ffdca6"/>
+        <g class="tu-fuss"><path d="M946 577.6H969V582.4L976 640H933L946 582.4Z" fill="url(#tuS${i})"/></g><g class="tu-fuss"><path d="M984 577.6H1007V582.4L1021 640H978L984 582.4Z" fill="url(#tuS${i})"/></g></g></svg>`;
+    if (stehtDa) e.querySelectorAll('.tu-fuss').forEach(f => { f.style.opacity = 1; });
+    return e;
+  }
+  const da = () => [...document.querySelectorAll('.ebene.an .pr-tuer')].pop();
+  // zwei Schritte, die Füße abwechselnd; seite: 1 = rechts, -1 = links
+  function gehe(seite, rein) {
+    const e = da(); if (!e) return 0; const f = [...e.querySelectorAll('.tu-fuss')]; if (seite < 0) f.reverse(); if (!rein) f.reverse();   // wer kommt, setzt zuerst den Fuß, der am weitesten hat
+    const dauer = ruhig ? 300 : 1500, weit = 165 * seite;
+    f.forEach((x, i) => {
+      const s = i * .22; x.style.opacity = 1; let w = ruhig ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateX(${weit}px)`, offset: 0 }, { transform: `translateX(${weit}px)`, offset: s }, { transform: `translateX(${weit * .48}px)`, offset: s + .22 }, { transform: `translateX(${weit * .48}px)`, offset: s + .44 }, { transform: 'none', offset: Math.min(1, s + .72) }, { transform: 'none', offset: 1 }];
+      if (!rein) w = w.map(k => Object.assign({}, k, 'offset' in k ? { offset: 1 - k.offset } : {})).reverse();
+      x.getAnimations().forEach(a => a.cancel()); const a = x.animate(w, { duration: dauer, easing: 'linear', fill: rein ? 'none' : 'forwards' }); if (!rein) a.onfinish = () => { x.style.opacity = 0; a.cancel(); };
+    });
+    return dauer;
+  }
+  return {
+    an, neu() { stehtDa = false; },
+    lege(innen, code, V) { if (an() && BILD[code]) innen.appendChild(bauen(V, code)); },
+    // engine.js: @flur …; gibt die Dauer in ms zurück
+    los(was, wohin, V) {
+      if (!an()) return 0; const e = da();
+      if (was === 'an' || was === 'aus') { V.flur = was === 'an' ? 1 : 0; if (was === 'aus') stehtDa = false; if (e) e.classList.toggle('an', was === 'an'); return 0; }
+      const seite = /links/.test(wohin || '') ? -1 : 1; stehtDa = was === 'fuesse'; return gehe(seite, was === 'fuesse');
+    },
+  };
+})();
+
+// =====================================================================
 //  HERZ (Probe): Läuft der Herzschlag, spürt man ihn in der Hand (Android) und das Bild pocht mit. Es ist derselbe Motor, der sonst Nachrichten meldet.
 //  Kommt eine Nachricht, setzt das Herz kurz aus. audio.js sagt, wann die Schleife an welcher Stelle begonnen hat.
 // =====================================================================
@@ -12698,7 +12889,7 @@ const Handys = (() => {
     { k: 'lynnhandy', n: 'Lynn', label: 'EPILOG_LYNN', uhr: '02:31', tag: 'Samstag', von: 'Schwesterherz', was: 'und??', frei: S => S.enden.includes('Montagabend'), zu: 'Geht an, wenn du das Ende mit ihr gefunden hast.' },
   ];
   const reduziert = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const dabei = () => LISTE.filter(x => Probe.an(x.k)), mehr = () => dabei().some(x => x.k !== 'lynnhandy');
+  const dabei = () => LISTE.filter(x => Probe.an(x.k)), mehr = () => dabei().length > 1, wem = x => x.n + (x.n.endsWith('s') ? '’' : 's') + ' Handy';
   let el = null, api = null, zeit = [], alleFrei = false, laeuft = false;
   const spaeter = (fn, ms) => zeit.push(setTimeout(fn, ms)), frei = x => alleFrei || x.frei(api.S());
   const klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
@@ -12715,16 +12906,18 @@ const Handys = (() => {
   }
   return {
     LISTE, mehr,
+    // ist nur eins dabei, steht im Menü gleich der Name, und Antippen startet es direkt
+    einziges() { const x = dabei()[0]; return x && { name: wem(x), label: x.label }; },
     // im Menü nur, wenn es etwas zu sehen gibt
     punkt: S => dabei().some(x => x.frei(S)) && S.enden.length > 0,
     oeffnen(ziel, schnitt, alle) {
       el = ziel; api = schnitt; alleFrei = !!alle; laeuft = false; zeit.forEach(clearTimeout); zeit = []; el.classList.remove('geht'); const da = dabei(), S = api.S(), gelesen = S.handys || {};
-      el.innerHTML = `<div class="hy-tisch"></div><div class="hy-reihe">${da.map(x => `<button type="button" class="hy-h hy-${x.n.toLowerCase()}${frei(x) ? ' frei' : ''}" aria-label="${x.n}s Handy${frei(x) ? '' : ', noch dunkel'}"><span class="hy-schein"></span><span class="hy-geraet"><span class="hy-schirm"><b class="hy-uhr">${x.uhr}</b><i class="hy-tag">${x.tag}</i><span class="hy-karte"><b>${x.von}</b><span>${x.was}</span></span></span></span><span class="hy-name">${x.n}${gelesen[x.n] ? '<svg viewBox="0 0 26 16"><path d="M1.5 8.5 6 13 15 3M10 11.8l1.4 1.2L21 3"/></svg>' : ''}</span></button>`).join('')}</div>
+      el.innerHTML = `<div class="hy-tisch"></div><div class="hy-reihe">${da.map(x => `<button type="button" class="hy-h hy-${x.n.toLowerCase()}${frei(x) ? ' frei' : ''}" aria-label="${wem(x)}${frei(x) ? '' : ', noch dunkel'}"><span class="hy-schein"></span><span class="hy-geraet"><span class="hy-schirm"><b class="hy-uhr">${x.uhr}</b><i class="hy-tag">${x.tag}</i><span class="hy-karte"><b>${x.von}</b><span>${x.was}</span></span></span></span><span class="hy-name">${x.n}${gelesen[x.n] ? '<svg viewBox="0 0 26 16"><path d="M1.5 8.5 6 13 15 3M10 11.8l1.4 1.2L21 3"/></svg>' : ''}</span></button>`).join('')}</div>
         <div class="hy-unten"><button class="knopf hy-zurueck" type="button">Zurück</button><div class="hy-sag" aria-live="polite">${da.length > 1 ? 'Andere Handys. Derselbe Freitag.' : 'Derselbe Freitag.'}</div></div>`;
       el.querySelectorAll('.hy-h').forEach((b, i) => {
         const x = da[i]; b.style.setProperty('--i', i);
         b.onclick = ev => { ev.stopPropagation(); if (frei(x)) return oeffne(b, x); sag(x.zu); b.classList.remove('nein'); void b.offsetWidth; b.classList.add('nein'); };
-        b.onmouseenter = b.onfocus = () => { if (laeuft) return; if (frei(x)) b.classList.add('hell'); sag(frei(x) ? `${x.n}s Handy.` : x.zu); };
+        b.onmouseenter = b.onfocus = () => { if (laeuft) return; if (frei(x)) b.classList.add('hell'); sag(frei(x) ? wem(x) + '.' : x.zu); };
       });
       el.querySelector('.hy-zurueck').onclick = ev => { ev.stopPropagation(); this.schliessen(); api.zurueck(ev); };
       spaeter(() => runde(0), 1500);
@@ -12761,7 +12954,7 @@ const Zugleich = (() => {
     { ab: 1325, b: 'B05', aus: 1, x: 40, t: '§ 823 liegt aufgeschlagen da. Der läuft nicht weg.' },
     { ab: 1365, b: 'K12', x: 50, t: 'Vom Fenster aus hört man den Bass. Ganz leise.' },
     { ab: 1420, b: 'N1L', aus: 1, x: 60, t: 'Dein Bett. Sieben Stunden Schlaf würden jetzt noch passen.' },
-    { ab: 1510, b: 'N09', aus: 1, x: 60, t: 'Sophie kommt heim. Sie hat viel zu erzählen.' },
+    { ab: 1530, b: 'N09', aus: 1, x: 60, t: 'Sophie kommt heim. Sie hat viel zu erzählen.' },
   ];
   const HIER = { zuhause: 'Du bist zu Hause.', weg: 'Du bist unterwegs.', party: 'Du bist bei Lena.', balkon: 'Du bist auf dem Balkon.', tim: 'Du bist bei Tim.' };
   const ORT = { zuhause: 'Dein Zimmer', party: 'Bei Lena', balkon: 'Bei Lena', weg: 'Draußen', tim: 'Bei Tim' };
@@ -13114,7 +13307,7 @@ const Tiefe = (() => {
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
   function mitlaufen(o) {
     const r = o.innen, w = r.clientWidth, h = r.clientHeight; o.mit = []; if (!w) return;
-    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel').forEach(e => {
+    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel, .pr-tuer').forEach(e => {
       let x = e.offsetLeft + e.offsetWidth / 2, y = e.offsetTop + e.offsetHeight / 2; if (e.classList.contains('fw')) return;
       const i = (Math.min(53, Math.max(0, Math.round(y / h * 54))) * 96 + Math.min(95, Math.max(0, Math.round(x / w * 96)))) * 4, k = o.karte[i] / 255 - o.fokus; if (Math.abs(k) > .05 && !e.classList.contains('ov-v')) o.mit.push([e, k, x / w - .5, y / h - .5]);
     });
@@ -13763,7 +13956,7 @@ const Rahmen = (() => {
   function probeKnoepfe() {
     // „Zur selben Zeit“ und „Der Freitag von allen“ liegen sonst auf den Seiten „Was du verpasst hast“ und „Hinter der Geschichte“; ohne die Seiten stehen sie selbst im Menü
     hk.style.display = (Probe.an('hinter') || nurAlle()) && S().enden.length ? '' : 'none'; hk.querySelector('.mt').textContent = Probe.an('hinter') ? T('menue_hinter', 'Hinter der Geschichte') : 'Der Freitag von allen';
-    lk.style.display = Handys.punkt(S()) ? '' : 'none'; lk.querySelector('.mt').textContent = Handys.mehr() ? T('menue_handys', 'Andere Handys') : T('menue_lynn', 'Lynns Handy');
+    lk.style.display = Handys.punkt(S()) ? '' : 'none'; lk.querySelector('.mt').textContent = Handys.mehr() ? T('menue_handys', 'Andere Handys') : (Handys.einziges() || {}).name || '';
     fk.style.display = (Probe.an('fenster') || nurZeit()) && S().enden.length ? '' : 'none'; fk.querySelector('.mt').textContent = Probe.an('fenster') ? T('menue_fenster', 'Was du verpasst hast') : 'Zur selben Zeit';
     bw.classList.toggle('pr-voll', [hk, lk, fk].some(k => k.style.display === ''));
   }
@@ -14061,14 +14254,14 @@ const Rahmen = (() => {
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   // PROBE lenahandy, miahandy: gibt es mehr als Lynns Handy, liegen sie erst nebeneinander auf dem Tisch; nach dem Epilog liegt man wieder dort
-  let vonHandys = false; const lynnLos = los(lk, () => api.epilog('EPILOG_LYNN'));
+  let vonHandys = false; const stand = V => { V.warDa = !!S().warDa; V.jonaslag = !!S().jonaslag; }, einsLos = los(lk, () => api.epilog(Handys.einziges().label, stand));
   function handysZeigen(alle) {
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige('s-handys');
     Handys.oeffnen($('s-handys'), { S, sichern, zurueck: zurueckInsMenue, los(label) {
-      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, V => { V.warDa = !!S().warDa; V.jonaslag = !!S().jonaslag; }); }, 0);
+      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, stand); }, 0);
     } }, alle);
   }
-  lk.addEventListener('click', ev => { if (!Handys.mehr()) return lynnLos(ev); ev.stopPropagation(); handysZeigen(); });
+  lk.addEventListener('click', ev => { if (!Handys.mehr()) return einsLos(ev); ev.stopPropagation(); handysZeigen(); });
   // PROBE storykarte: Zahlen des letzten Durchgangs als Bild
   function storyDaten() {
     const VT = { geburtstag: 'Lenas Party des Jahres', lied: 'Lena heult bei Happy Birthday', feuerloescher: 'Die Feuerlöscher-Eskalation', mia: 'Mias Crashout auf der Tanzfläche', tim: 'Tims Absturz auf Lenas Teppich', afterparty: 'Tims Afterparty bis 3 Uhr' };
@@ -14803,7 +14996,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) Probe.belebe(innen, code, modus); void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') Tuer.lege(innen, code, V); } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -15481,6 +15674,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
       case 'stille': Ton.stille(); break;
@@ -15797,7 +15991,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -15867,7 +16061,8 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); }; };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf)'), va = v.querySelector('.v-auf'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
+    if (va) va.onclick = ev => { ev.stopPropagation(); const neben = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_)/.test(szeneJetzt); Aufhoeren.frage({ stand: neben ? null : standDa(), vorn: !neben, weiter: verlaufZu, weg: () => neustart('AUFHOEREN', null, true) }); }; };   // PROBE aufhoeren
   function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
@@ -15923,7 +16118,7 @@ const Spiel = (() => {
   // ---------------- Bühne skalieren, Start ----------------
   function passe() {
     const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
-    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; Breit.passe(B, w, h, s);   // PROBE breit
+    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; B.style.setProperty('--px', (1 / s).toFixed(3)); Breit.passe(B, w, h, s);   // PROBE breit
   }
   addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
   window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();
@@ -16010,7 +16205,7 @@ const Spiel = (() => {
     if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
     else Vorspann.zeigen({
       stand: () => LADEN.ende || ersteDa() ? 1 : Math.min(.99, LADEN.erste ? LADEN.ersteFertig / LADEN.ersteGesamt : LADEN.fertig / LADEN.gesamt),
-      ende: () => LADEN.ende || ersteDa(),   // PROBE schnellstart warten: f => LADEN.warten.push(f),
+      ende: () => LADEN.ende || ersteDa(), warten: f => LADEN.warten.push(f),   // PROBE schnellstart
       ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
       los: () => { LADEN.eilig = false; Rahmen.start(false); },
     });
@@ -16054,6 +16249,7 @@ const Zurueck = (() => {
   // Offenes schließen; true = es war etwas offen
   function schliesse() {
     if (Lesen.offen()) { Lesen.zu(); return true; }
+    if (Aufhoeren.offen()) { Aufhoeren.zu(); return true; }
     const pm = document.querySelector('#probemenue.an .pm-zu'); if (pm) { pm.click(); return true; }
     return Spiel.zurueck() || Rahmen.zurueck() === 'zu';
   }
@@ -16354,6 +16550,8 @@ const Zurueck = (() => {
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
+    aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
+    tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),

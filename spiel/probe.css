@@ -260,7 +260,8 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 @keyframes gerein{from{opacity:0;transform:translateY(8px)}}
 .handyoffen #geraeusche{right:auto;left:36px;align-items:flex-start;max-width:620px;bottom:300px}
 .l-gross #geraeusche{bottom:306px}.l-gross #geraeusche div{font-size:42px}
-#verlauf .v-kopf{position:sticky;top:0;align-self:flex-end;display:flex;align-items:center;gap:22px;z-index:1}
+/* rechts Platz für den Vollbild-Knopf (40 px breit, feste Größe, --px = ein Bildschirmpunkt in Bühnen-Pixeln): der lag auf kleinen und auf ganz gefüllten Bildschirmen über dem ✕ */
+#verlauf .v-kopf{position:sticky;top:0;align-self:flex-end;margin-right:max(0px,calc((max(8px,env(safe-area-inset-right)) + 48px)*var(--px,1) - 60px));display:flex;align-items:center;gap:22px;z-index:1}
 #verlauf .v-kopf .zu{position:static}
 #verlauf .v-lesen{height:72px;padding:0 32px;border:1px solid rgba(159,179,255,.35);border-radius:36px;background:#141a2c;color:#dfe6ff;font:500 32px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #z-lesenk{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
@@ -280,7 +281,18 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 .l-gross #lesen .le-satz{font-size:60px;line-height:1.2}
 #lesen .le-zu{align-self:flex-end;height:84px;padding:0 48px;border:none;border-radius:42px;background:#f0b35a;color:#20180a;font:600 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #lesen button:focus-visible{outline:4px solid #7fb0ff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){#lesen.an,#geraeusche div{animation:none}}
+/* PROBE aufhoeren */
+#verlauf .v-auf{border-color:rgba(240,179,90,.45);color:#ffe2b4}
+#aufhoeren{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.86);text-align:center}
+#aufhoeren.an{display:flex;animation:gerein .25s ease-out}
+#aufhoeren h2{margin:0 0 26px;font:600 104px/1.05 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
+#aufhoeren p{margin:0 auto 66px;max-width:1240px;font:400 44px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:#c3cbe0;text-wrap:balance}
+.l-gross #aufhoeren p{font-size:56px}
+#aufhoeren button{height:100px;padding:0 58px;margin:0 14px;border-radius:50px;font:600 42px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+#aufhoeren .ah-weiter{border:1px solid rgba(159,179,255,.35);background:none;color:#dfe6ff}
+#aufhoeren .ah-weg{border:none;background:#f0b35a;color:#20180a}
+#aufhoeren button:focus-visible{outline:4px solid #7fb0ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#lesen.an,#aufhoeren.an,#geraeusche div{animation:none}}
 
 /* Auftakt: Fahrt vom Partyfenster an den Schreibtisch, solange das Lied allein läuft (rahmen.js los/auftaktEnde) */
 #zimmer.auftakt{transform-origin:873px 752px;animation:auftakt 7.6s cubic-bezier(.45,0,.3,1) both;pointer-events:none}
@@ -335,7 +347,7 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 
 /* PROBE breit: Bild bis an den Rand des Handys; --rx/--ry = wie viel neben bzw. über der Bühne frei ist (in Bühnen-Pixeln) */
 #buehne.breit{overflow:visible;outline:none}
-#buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
+#buehne.breit>.ov:not(#lichtshow):not(#rufe),#buehne.breit #partikel,#buehne.breit #autolicht,#buehne.breit>#lichtshow,#buehne.breit>#karte,#buehne.breit>.schirm,#buehne.breit>#rueckbild::before,#buehne.breit #lesen,#buehne.breit #aufhoeren{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
 #buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
@@ -762,3 +774,11 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #bescheid.an{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 #bescheid img{border-radius:22px;flex:none}#bescheid span{display:block}#bescheid small{display:block;font-size:24px;color:#aab2c5}#bescheid b{display:block;font-weight:650;font-size:34px}#bescheid i{display:block;font-style:normal;color:#dfe4f0}
 @media (prefers-reduced-motion:reduce){#bescheid{transition:none}}
+
+/* PROBE tuerlicht: Licht unter der Zimmertür */
+.pr-tuer{position:absolute;left:42.708%;top:52.239%;width:15.625%;height:9.328%;pointer-events:none}
+.pr-tuer svg{display:block;width:100%;height:100%;overflow:visible}
+.tu-licht{opacity:0;transition:opacity .16s}
+.pr-tuer.an .tu-licht{opacity:1;transition-duration:.1s}
+.pr-tuer.dunkel.an .tu-licht{opacity:.86}
+.tu-fuss{opacity:0}

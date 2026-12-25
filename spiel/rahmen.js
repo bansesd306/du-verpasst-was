@@ -268,7 +268,7 @@ const Rahmen = (() => {
   function probeKnoepfe() {
     // „Zur selben Zeit“ und „Der Freitag von allen“ liegen sonst auf den Seiten „Was du verpasst hast“ und „Hinter der Geschichte“; ohne die Seiten stehen sie selbst im Menü
     hk.style.display = (Probe.an('hinter') || nurAlle()) && S().enden.length ? '' : 'none'; hk.querySelector('.mt').textContent = Probe.an('hinter') ? T('menue_hinter', 'Hinter der Geschichte') : 'Der Freitag von allen';
-    lk.style.display = Handys.punkt(S()) ? '' : 'none'; lk.querySelector('.mt').textContent = Handys.mehr() ? T('menue_handys', 'Andere Handys') : T('menue_lynn', 'Lynns Handy');
+    lk.style.display = Handys.punkt(S()) ? '' : 'none'; lk.querySelector('.mt').textContent = Handys.mehr() ? T('menue_handys', 'Andere Handys') : (Handys.einziges() || {}).name || '';
     fk.style.display = (Probe.an('fenster') || nurZeit()) && S().enden.length ? '' : 'none'; fk.querySelector('.mt').textContent = Probe.an('fenster') ? T('menue_fenster', 'Was du verpasst hast') : 'Zur selben Zeit';
     bw.classList.toggle('pr-voll', [hk, lk, fk].some(k => k.style.display === ''));
   }
@@ -566,14 +566,14 @@ const Rahmen = (() => {
   $('k-zurueck').addEventListener('click', zurueckInsMenue);
   $('c-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.hi-zurueck').addEventListener('click', zurueckInsMenue); bw.querySelector('.fe-zurueck').addEventListener('click', ev => { Fenster.schliessen(); zurueckInsMenue(ev); });
   // PROBE lenahandy, miahandy: gibt es mehr als Lynns Handy, liegen sie erst nebeneinander auf dem Tisch; nach dem Epilog liegt man wieder dort
-  let vonHandys = false; const lynnLos = los(lk, () => api.epilog('EPILOG_LYNN'));
+  let vonHandys = false; const stand = V => { V.warDa = !!S().warDa; V.jonaslag = !!S().jonaslag; }, einsLos = los(lk, () => api.epilog(Handys.einziges().label, stand));
   function handysZeigen(alle) {
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige('s-handys');
     Handys.oeffnen($('s-handys'), { S, sichern, zurueck: zurueckInsMenue, los(label) {
-      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, V => { V.warDa = !!S().warDa; V.jonaslag = !!S().jonaslag; }); }, 0);
+      plan(() => { vonHandys = !alle; weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); api.epilog(label, stand); }, 0);
     } }, alle);
   }
-  lk.addEventListener('click', ev => { if (!Handys.mehr()) return lynnLos(ev); ev.stopPropagation(); handysZeigen(); });
+  lk.addEventListener('click', ev => { if (!Handys.mehr()) return einsLos(ev); ev.stopPropagation(); handysZeigen(); });
   // PROBE storykarte: Zahlen des letzten Durchgangs als Bild
   function storyDaten() {
     const VT = { geburtstag: 'Lenas Party des Jahres', lied: 'Lena heult bei Happy Birthday', feuerloescher: 'Die Feuerlöscher-Eskalation', mia: 'Mias Crashout auf der Tanzfläche', tim: 'Tims Absturz auf Lenas Teppich', afterparty: 'Tims Afterparty bis 3 Uhr' };
