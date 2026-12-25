@@ -1433,6 +1433,7 @@ const Spiel = (() => {
           }
           console.warn('@zurueck ohne @rufe'); return 'stopp'; }
         pc = stack.pop(); return 'sprung';
+      case 'balkontuer': await Tuerauf.los(teile, warte, schnell); break;   // PROBE tuerauf
       case 'titel': await titel(a); break;
       case 'endsong': if (a === 'leise') Ton.outroLeise(); else if (a === 'aus') Ton.outroAus(); break;   // 28.11.: leiser Endsong schon im Tagtraum
       case 'laehmung': await laehmung(a.split('|').map(x => x.trim().replace(/^„|“$/g, ''))); break;
@@ -1707,7 +1708,7 @@ const Spiel = (() => {
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
     welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Volumen.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Gehen.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
-    B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
+    B.classList.remove('tanzflaeche', 'handyoffen'); Tuerauf.ende(); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));

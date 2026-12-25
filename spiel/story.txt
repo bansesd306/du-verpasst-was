@@ -2080,11 +2080,14 @@ Mia: „Party Nummer vieeer.“
 @bild N36Z
 @warte 1.6
 @ton tuer_auf leise
+# PROBE tuerauf: er kommt mit dem Partylicht heraus, hinter ihm geht die Tür zu
+@balkontuer auf offen
 @bild N14
 @loop wind an
 @setze knopfB = knopf
 # Gemini-Prüfung 28.11. (Punkt 14): kurz auf dem Balkon ankommen, bevor sie redet
 @warte .7
+@balkontuer zu
 Lynn: „Du bist ja doch gekommen.“
 …
 Lynn: „Jetzt bin ich ’nen Zehner reicher.“
@@ -2192,8 +2195,11 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @bild N14g3 sanft
   @warte .3
   @ton tuer_auf leise
+  @balkontuer auf schatten still
   @bild N15 sanft
-  @warte 2
+  @warte .8
+  @balkontuer zu
+  @warte 1.2
   @handy zu
   @daneben aus
   @warte 1.2
@@ -2213,7 +2219,9 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
   @bild N14g3 sanft
   @warte .3
   @ton tuer_auf leise
+  @balkontuer auf schatten still
   @bild N15 langsam
+  @balkontuer zu
 @ende
 …
 Morgen 4 Grad.
@@ -2449,6 +2457,8 @@ Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“
 Lynn: „… Naja.“
 … !4
 # V8.9 (Philip 24.11.): Lynn verpasst Tims Afterparty mit Absicht; Tim ruft nur sie
+# PROBE tuerauf: die Tür geht auf, Tims Schatten steht im Licht
+@balkontuer auf schatten
 Tim!: „Lynn! Wir gehen!“
 … !1.5
 # V9.1 (Patrick 25.11.): sie winkt drinnen ab
@@ -2457,6 +2467,7 @@ Lynn: „Geht schon mal.“
 # Gemini-Prüfung 28.11. (Punkt 9): Hand nicht 7 s oben eingefroren
 @warte .8
 @bild N14d gesicht
+@balkontuer zu
 … !3
 # V8.8 (7c): Balkonboden mit großem Fenster, drinnen bewegt sich die Party (Video-Schleife)
 @effekt waermer
@@ -7332,6 +7343,31 @@ Nur so.
 @warte 7
 @handy zu
 @warte 3
+@zum_menue
+
+== PROBE_TUERAUF
+@stille
+@setze handyweit = 1
+@uhr Fr 23:40
+@loop wind an
+@musik party tuer
+@bild N14d langsam
+@warte 1.5
+Lynn: „… Naja.“
+… !2.5
+@balkontuer auf schatten
+Tim!: „Lynn! Wir gehen!“
+… !1.5
+@bild N14w gesicht
+Lynn: „Geht schon mal.“
+@warte .8
+@bild N14d gesicht
+@balkontuer zu
+… !3
+@leer
+@warte 1.5
+@schwarz langsam
+@musik aus langsam
 @zum_menue
 
 == PROBE_NURDU

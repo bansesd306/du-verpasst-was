@@ -351,6 +351,9 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
+/* Am breiten Handy ist das Bild schon größer: weniger Zoom, sonst rutscht der Scheitel oben hinaus oder das Kinn unter den Textkasten */
+#buehne.breit .drift:not([class*="fahrt-"]){animation-name:driftBreit;transform-origin:50% 22%}#buehne.breit .drift.balkonfigur:not([class*="fahrt-"]){animation-name:driftBreit2}#buehne.breit .schwenk:not([class*="fahrt-"]){animation-name:schwenk;transform-origin:50% 15%}
+@keyframes driftBreit{0%{transform:scale(1.012) translate(-8px,2px)}100%{transform:scale(1.04) translate(10px,-3px)}}@keyframes driftBreit2{0%{transform:scale(1.012) translate(-6px,2px)}100%{transform:scale(1.06) translate(8px,-3px)}}
 #buehne.breit>#schwarz.ov{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))!important}
 #buehne.breit #partikel,#buehne.breit>#schein{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
 canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
@@ -1099,3 +1102,6 @@ html[lang=en] .bk-t{font-size:22px}
 .bk-apps{margin:18px 22px 0;padding:8px 26px;border-radius:34px;background:#1a1d23}
 .bk-apps div{display:flex;justify-content:space-between;align-items:center;height:62px;font-size:27px}.bk-apps b{font-weight:500}.bk-apps span{color:#aeb6c4;font-variant-numeric:tabular-nums}
 .bk-apps div+div{border-top:2px solid #2b3039}
+/* PROBE tuerauf: Ersatz ohne Tiefe, ein Farbschein von links */
+.pr-tuerschein{position:absolute;inset:calc(-40px - var(--ry,0px)) calc(-40px - var(--rx,0px));z-index:20;pointer-events:none;opacity:0;transition:opacity .8s ease;background:linear-gradient(96deg,rgba(255,120,190,.34) 0,rgba(255,165,110,.2) 34%,rgba(255,150,120,.06) 62%,transparent 80%)}
+.pr-tuerschein.an{opacity:1}

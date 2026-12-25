@@ -51,6 +51,7 @@ REGELN = {
  'L06': 'Kapitelkarten: das unscharfe Bild dahinter füllt die ganze Karte, ohne Kante (25.12.: „#karte div“ begrenzte auch das Hintergrundbild auf 1400 von 2000 px, rechts blieb ein Drittel leer)',
  'L07': 'Schwarzblende: das Bild bleibt stehen, bis das Schwarz ganz da ist, auch nach „@effekt farbe“ (25.12.: dessen Übergang blieb am Bild stehen, danach war jedes @schwarz ein harter Schnitt, ab dem Balkon mit Lynn 11 von 18)',
  'L08': 'Ruck, Wackeln und Zittern sind jedes Mal zu sehen, und kein Lichtblitz kommt von selbst (25.12.: Die Klassen blieben nach der Bewegung stehen. Nach dem ersten Ruck war jedes Zittern beim Vibrieren unsichtbar, und beim Verlassen der Tanzfläche blitzte es noch einmal weiß)',
+ 'L09': 'Der langsame Zoom schiebt keinen Kopf oben aus dem Bild (Philip 24.12.: „keine abgeschnittenen Köpfe“; 25.12.: Er ging von der Bildmitte aus, bei rund 100 Bildern verschwanden am Ende bis 34 px Scheitel, am stärksten bei Lynn auf dem Balkon)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -124,6 +125,13 @@ def statisch():
     r['L06'] = ('max-width:none' in hg or not schranke, 'Hintergrundbild ohne Breitengrenze' if 'max-width:none' in hg else 'Hintergrundbild erbt max-width aus „#karte div“')
     sb = ' '.join(re.findall(r'#buehne:has\(#schwarz\.an\) #welt\{([^}]*)\}', css)); haelt = re.search(r'visibility 0s var\(--schwarzzeit,\s*([\d.]+)s\)[^;}]*!important', sb); direkt = [nr for nr, z in enumerate(ej.split('\n'), 1) if re.search(r"welt\.style\.transition = 'visibility", z)]
     r['L07'] = (bool(haelt) and float(haelt.group(1)) >= 1.8 and not direkt, ('Bild wartet ' + haelt.group(1) + ' s unter dem Schwarz, fester Vorrang' if haelt else 'Übergang am Bild kann die Wartezeit überschreiben') + (f', noch von Hand gesetzt in engine.js Zeile {direkt}' if direkt else ''))
+    # L09 (25.12.): höchster Scheitel in den Bildern liegt 32 px unter der Oberkante; am Ende jeder Bewegung nachrechnen, samt Atmen
+    def scheitel(klasse, film):
+        ort = [float(x) for sel, x in re.findall(r'(?m)^([^{}\n]*)\{transform-origin:50% ([\d.]+)%\}', css) if f'.{klasse}:not(' in sel]; o = (ort[-1] if ort else 45) / 100 * 1080
+        k = css[css.index('@keyframes ' + film + '{'):]; k = k[:k.index('}}')]; stufen = [(float(a), float(re.search(r'translate\([^,]+,(-?[\d.]+)px', t).group(1)) if 'translate(' in t else 0) for a, t in re.findall(r'scale\(([\d.]+)\)([^}]*)', k)]
+        kopf = 486 + (32.4 - 2 - 486) * 1.009; return min(o + (kopf + y - o) * a for a, y in stufen)
+    hoch = {n: round(scheitel(k, n), 1) for k, n in (('drift', 'drift'), ('drift', 'drift2'), ('schwenk', 'schwenk'))}
+    r['L09'] = (min(hoch.values()) >= 0, 'Scheitel am Ende der Bewegung, px unter der Oberkante: ' + ', '.join(f'{k} {v}' for k, v in hoch.items()))
     # L05 (25.12.): beide Muster kommen aus engine.js; nur die drei weiten Bilder dürfen die Gestalt haben
     flaeche = re.search(r"toggle\('tanzflaeche', /(.+?)/\.test", ej); nah = re.search(r"toggle\('tanznah', (!?)/(.+?)/\.test", ej)
     codes = {m.group(1) for m in re.finditer(r'^\s*@bild\s+(\S+)', st, re.M)}

@@ -6,7 +6,7 @@
 const Atem = (() => {
   // Mund als Anteil von Breite und Höhe des Bilds, g = Größe der Wolke, dazu wohin sie schaut (−1 links, 1 rechts)
   const TOTALE = { x: .66, y: .392, g: 1, r: -1 }, NAH = { x: .515, y: .528, g: 1.4, r: -1 }, SITZT = { x: .575, y: .472, g: 1.15, r: -1 };
-  const MUND = { N14w: { x: .65, y: .39, g: 1, r: -.8 }, N14be: { x: .565, y: .47, g: 1.2, r: -.5 }, N14c: { x: .525, y: .52, g: 1.4, r: -1 }, N14d: { x: .525, y: .52, g: 1.4, r: -1 }, N14e: { x: .655, y: .48, g: 1.35, r: -1 }, N34Ls: { x: .54, y: .475, g: 1.15, r: -.9 }, N34S5: { x: .437, y: .505, g: .5, r: .5 } };
+  const MUND = { N14w: { x: .473, y: .512, g: 1.4, r: -1 }, N14be: { x: .565, y: .47, g: 1.2, r: -.5 }, N14c: { x: .525, y: .52, g: 1.4, r: -1 }, N14d: { x: .525, y: .52, g: 1.4, r: -1 }, N14e: { x: .655, y: .48, g: 1.35, r: -1 }, N34Ls: { x: .54, y: .475, g: 1.15, r: -.9 }, N34S5: { x: .437, y: .505, g: .5, r: .5 } };
   'N14 N14hh N14gr N14ru N14zg N14zb N14r N14m N14h N14rz N14b N14t N14s N14k N14lb N14la'.split(' ').forEach(k => { MUND[k] = TOTALE; });
   'LNS LNSt LNSl1 LNSl2 LNSn LNSe'.split(' ').forEach(k => { MUND[k] = NAH; }); 'N34L N34Ll N34Lm'.split(' ').forEach(k => { MUND[k] = SITZT; });
   const ICH = { x: .47, y: 1.03, g: 2.6, r: 0 };   // er selbst: von unten herein, man sieht ja durch seine Augen

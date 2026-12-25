@@ -30,6 +30,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 .atmen{animation:atmen 4.6s ease-in-out infinite}
 @keyframes atmen{0%,100%{transform:scale(1)}50%{transform:scale(1.009) translateY(-2px)}}
 .drift{animation:drift 26s ease-in-out infinite alternate}
+/* 25.12. (Philip: „keine abgeschnittenen Köpfe“): Der langsame Zoom ging von der Bildmitte aus und schob bei rund 100 Bildern den Scheitel bis 34 px über den oberen Rand. Jetzt wächst das Bild vom Kopf aus nach unten (Regel L09) */
+.drift:not([class*="fahrt-"]),.schwenk:not([class*="fahrt-"]){transform-origin:50% 14%}
 @keyframes drift{0%{transform:scale(1.04) translate(-10px,4px)}100%{transform:scale(1.07) translate(12px,-6px)}}
 .schwenk{animation:schwenk 14s ease-in-out infinite alternate}
 @keyframes schwenk{0%{transform:scale(1.12) translateX(-60px)}100%{transform:scale(1.12) translateX(60px)}}

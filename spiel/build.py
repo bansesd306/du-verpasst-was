@@ -226,6 +226,7 @@ html = f'''<!DOCTYPE html>
 {r('falle.js')}
 </script>
 <script>
+{r('tuerauf.js')}
 {r('tiefe.js')}
 </script>
 <script>

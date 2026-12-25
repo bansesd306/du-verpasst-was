@@ -58,5 +58,10 @@ for g in gruppen:
         im = Image.fromarray((fertig[d] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.7))   # Vordergrund minimal breiter: gedehnt wird dann der Hintergrund, nie das Gesicht
         b = io.BytesIO(); im.save(b, 'WEBP', quality=78, method=6); (ZIEL / (pathlib.Path(d).stem + '.webp')).write_bytes(b.getvalue())
         aus[d] = [round(fokus, 3), base64.b64encode(b.getvalue()).decode()]
+# N14wz (Lynn dreht den Kopf, steht nur als Zwischenbild in bilder.js, nicht in der Geschichte): links ohne Hand wie LNL2, sonst wie N14w2. Ohne Karte ging die Lampe dort kurz aus
+if 'img/N14w2.webp' in aus and 'img/LNL2.webp' in aus:
+    a, b = (np.asarray(Image.open(ZIEL / f'{n}.webp').convert('L'), dtype=np.uint16) for n in ('LNL2', 'N14w2')); m = np.zeros((HH, W), np.uint8); m[:, :int(W * .285)] = 255
+    m = np.asarray(Image.fromarray(m).filter(ImageFilter.GaussianBlur(5)), dtype=np.uint16); f = io.BytesIO(); Image.fromarray(((a * m + b * (255 - m)) // 255).astype(np.uint8)).save(f, 'WEBP', quality=60, method=6)
+    (ZIEL / 'N14wz.webp').write_bytes(f.getvalue()); aus['img/N14wz.webp'] = [aus['img/N14w2.webp'][0], base64.b64encode(f.getvalue()).decode()]
 (H / 'dist' / 'app' / 'tiefe.json').write_text(json.dumps(aus, separators=(',', ':')))
 print(len(aus), 'Karten,', len(gruppen), 'Einstellungen,', round((H / 'dist' / 'app' / 'tiefe.json').stat().st_size / 1e6, 2), 'MB'); print(max(gruppen, key=len)[:6], [round(aus[g[0]][0], 2) for g in gruppen][:20])
