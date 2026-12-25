@@ -5,6 +5,10 @@ const Spiel = (() => {
   const B = document.getElementById('buehne');
   const $ = s => document.querySelector(s);
   const welt = $('#welt'), kamera = $('#kamera');
+  // 25.12.: Bewegung zu Ende → Klasse weg. Vorher blieb sie stehen: Nach dem ersten Ruck verdeckte er jedes spätere Wackeln und das Zittern beim Vibrieren (G62),
+  // und beim Verlassen der Tanzfläche sprang der letzte Lichtblitz noch einmal an (dort heißt er tanzblitz, sonst weissblitz). Regel L08
+  { const ENDE = { kruck: ['ruck'], wackelbild: ['wackeln'], zittern: ['zittern'], weissblitz: ['an', 'kurz'], tanzblitz: ['an', 'kurz'] };
+    [kamera, $('#weiss')].forEach(e => e.addEventListener('animationend', ev => { if (ev.target === e && ENDE[ev.animationName]) e.classList.remove(...ENDE[ev.animationName]); })); }
   const textbox = $('#textbox'), textEl = $('#text'), nameEl = $('#name'), weiterEl = $('#weiter'), sperreEl = $('#sperre');
   const wahlEl = $('#wahl'), uhrEl = $('#uhr');
   const TEXTE = {}; let ABZ = [];
@@ -794,7 +798,7 @@ const Spiel = (() => {
         await warte(1.5); Ton.musikStufe('laut'); sw.classList.remove('schnell');
         break;
       }
-      case 'blitz': { const b = $('#weiss'); b.classList.remove('an'); void b.offsetWidth; b.classList.add('an'); break; }
+      case 'blitz': { const b = $('#weiss'); b.classList.remove('an', 'kurz'); void b.offsetWidth; b.classList.add('an'); break; }
       case 'schnittgewitter': await schnittgewitter(arg.split(/\s+/)); break;
       case 'alles_aus': B.classList.remove('traum', 'vorstellung', 'waermer', 'einfrieren', 'tanzen'); welt.style.filter = ''; kamera.classList.remove('zoomrein', 'kurz', 'wackeln', 'ruck', 'zittern'); kamera.style.transition = ''; kamera.style.transform = ''; $('#tunnel').style.opacity = 0; $('#tasche').classList.remove('an'); $('#handylicht').classList.remove('an'); lider.classList.remove('zu', 'halb'); party(false); lichtshowAus(); Ton.lautMaster(.9); break;
       default: console.warn('Effekt?', name);

@@ -60,6 +60,8 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N36 | Verlauf: Auf kleinen 16:9-Handys lag der Vollbild-Knopf über dem ✕ | fester Knopf über skalierter Bühne → Platz rechts nach Bildschirmgröße (`--px`) | fünf Bildschirmgrößen, ✕ überall frei |
 | N37 | Nach dem Treppenhaus war es vor dem Haus drei Sekunden völlig still | Wind begann erst eine Szene später → beginnt jetzt mit dem Haus | story.txt, nur Ton |
 | N38 | Eine Anfrage nach einer Tondatei „undefined“ (404) bei jedem Start | drei Tonlader griffen gleichzeitig hinter das Listenende | audio.js `naechste` |
+| N39 | Das Bild zitterte beim Vibrieren (G62) und wackelte bei `@effekt wackeln` nur bis zum ersten Ruck, danach nie mehr: Freitagabend zu Hause, auf dem Balkon („Bzzz. Nochmal.“), in der Nacht | Klasse `ruck`/`wackeln` blieb nach der Bewegung an `#kamera` stehen und verdeckte jede spätere → `animationend` räumt sie weg (engine.js, Anfang) | neue Regel L08: alte Fassung 21 Verstöße auf zwei Wegen, neue 0 |
+| N40 | Beim Verlassen der Tanzfläche blitzte es noch einmal weiß, ohne Auslöser | Klasse `an kurz` blieb an `#weiss`; ohne `tanzflaeche` heißt die Bewegung anders und startet neu → gleiche Stelle | Regel L08 |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 
