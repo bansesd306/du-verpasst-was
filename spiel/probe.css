@@ -351,7 +351,7 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
-#buehne.breit>#schwarz{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))}
+#buehne.breit>#schwarz.ov{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))!important}
 #buehne.breit #partikel,#buehne.breit>#schein{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
 canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
 .ebene canvas.rand{max-width:none}
@@ -1067,3 +1067,13 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 #hochkantknopf.an i{animation:hochkipp 2.6s cubic-bezier(.5,0,.2,1) .6s infinite}
 @keyframes hochkipp{0%,12%{rotate:-90deg}42%,78%{rotate:0deg}100%{rotate:-90deg}}
 #buehne.hoch #hochkantknopf{display:none}
+/* PROBE nurdu: „Du verpasst was“ → „Du“. Drumherum echtes Schwarz, damit das Glas spiegelt */
+#titel span b,#titel span u{font:inherit;text-decoration:none;display:inline-block;white-space:pre}
+#titel span u{transition:opacity 1.5s ease}
+#titel span.nurdu u{opacity:0}
+#titel span.durch::after{transition:width .75s cubic-bezier(.5,0,.3,1),opacity 1.5s ease}
+#titel span.nurdu::after{opacity:0}
+#titel span b{transition:transform 2.6s cubic-bezier(.45,0,.2,1),opacity 2.6s ease,text-shadow 2.6s ease}
+#titel span b.leise{opacity:.62;text-shadow:none}
+#titel span b.aus{opacity:0;transition:opacity 1.8s ease}
+#buehne.nurdu #koernung,#buehne.nurdu #topbar,html:has(#buehne.nurdu) #vollbildknopf{opacity:0!important;pointer-events:none;transition:opacity 1.2s ease}

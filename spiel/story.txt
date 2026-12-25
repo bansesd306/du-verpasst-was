@@ -7277,6 +7277,21 @@ Nur so.
 @warte 3
 @zum_menue
 
+== PROBE_NURDU
+@stille
+@uhr Mo 12:35
+@uhr aus
+@setze handyweit = 1
+@bild N09T langsam
+@warte 1.5
+@handy chat Jonas
+@warte 1.5
+@schreibt Jonas 2
+@nachricht! Jonas: du verpasst was.
+@warte 2
+@titel blase
+@zum_menue
+
 == PROBE_SOG
 @stille
 @setze typ = "zuhause"

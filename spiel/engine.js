@@ -1586,7 +1586,7 @@ const Spiel = (() => {
     const ti = $('#titel'), sp = ti.querySelector('span');
     let von = { x: 960, y: 900, s: .3 };
     if (art === 'blase') { const bl = [...document.querySelectorAll('#handy .msg .blase')].pop(); if (bl) { const r = bl.getBoundingClientRect(), rb = B.getBoundingClientRect(), sk = rb.width / 1920; von = { x: (r.left + r.width / 2 - rb.left) / sk, y: (r.top + r.height / 2 - rb.top) / sk, s: .22 }; } }
-    sp.innerHTML = 'Du <i>verpasst</i> was'; sp.classList.remove('durch', 'zieh'); sp.style.transition = 'none'; sp.style.transform = `translate(${von.x - 960}px,${von.y - 540}px) scale(${von.s})`; sp.style.opacity = .9;
+    sp.innerHTML = 'Du <i>verpasst</i> was'; sp.classList.remove('durch', 'zieh'); NurDu.weg(); sp.style.transition = 'none'; sp.style.transform = `translate(${von.x - 960}px,${von.y - 540}px) scale(${von.s})`; sp.style.opacity = .9;
     if (art === 'durchbild') {
       // Philip 29.11.: Lynn-Ende – Titel groß über Lynns Lächeln (kein Schwarz vorher), wird durchgestrichen, die Endmusik setzt ein,
       // dann wird das Bild ganz langsam dunkel; die Musik läuft in den Endbildschirm weiter
@@ -1604,7 +1604,7 @@ const Spiel = (() => {
       sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
       { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
       await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.removeProperty('--schwarzzeit');
-      await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
+      await tipp(); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
     }
     if (art === 'durch') {
       // Lynn-Ende: Titel blendet ein, ein Rotstift streicht ihn durch, 2 s Stille, dann erst die Musik
@@ -1617,7 +1617,7 @@ const Spiel = (() => {
       await warte(2.4);
       sp.classList.add('zieh'); Ton.spiele('haken', { vol: 1.1 }); await warte(.9);   // Patrick 26.11.: Check-Ton statt Schreiben
       await warte(2); if (!Ton.outroLauter(.57, 4)) Ton.outro('warm');
-      await warte(4); await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
+      await warte(4); await tipp(); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
     }
     ti.classList.add('an'); void sp.offsetWidth;
     zeigeTextbox(false); Ton.outro(); Ton.ausklingen(5);
@@ -1625,7 +1625,7 @@ const Spiel = (() => {
     { const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity .5s'; sw.classList.add('an'); }
     await warte(.2); sp.style.transition = ''; sp.style.transform = 'none';
     { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); $('#schwarz').style.transition = ''; }, 700); }
-    await warte(3.4); sp.style.transition = 'opacity 1.4s ease'; sp.style.opacity = 0; await warte(1.6);
+    await warte(3.4); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.4s ease'; sp.style.opacity = 0; await warte(1.6);   // PROBE nurdu
   }
 
   // ---------------- Ablauf ----------------
@@ -1750,7 +1750,7 @@ const Spiel = (() => {
     pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; S.warDa = !!V.ankunft; S.jonaslag = !!V.jonasliegen; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs; lenahandy: war er auf der Party?
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
-    await warte(.6); $('#titel').classList.remove('an');
+    await warte(.6); $('#titel').classList.remove('an'); NurDu.weg();
     // ⚑11 (Philip 29.11.): am Handy blitzten am Ende kurz zwei alte Bilder auf – Schwarz festhalten, Bildebenen weg, bevor der Endbildschirm kommt
     { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.style.opacity = ''; sw.classList.add('an'); welt.querySelectorAll('.ebene').forEach(e => e.remove()); aktBild = null; }
     const testUhr = TESTMODUS ? async () => { stoppuhrZeigen(ende); const su = $('#stoppuhr'); su.classList.add('an'); await knopfWarten(su.querySelector('button')); su.classList.remove('an'); } : null;
