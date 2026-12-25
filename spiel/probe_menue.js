@@ -113,7 +113,6 @@
     feed: () => Spiel._debug.neustart('PROBE_FEED', null, true),
     live: () => Spiel._debug.neustart('PROBE_LIVE', null, true),
     abspann: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue [data-t="Mitwirkende"]').click(), 900); },
-    auftakt: () => { Rahmen.start(false); dann(() => document.querySelector('#z-menue .spielen').click(), 1600); },
     uhrzeit: () => Rahmen.echtzeitVor(),
     woanders: () => Rahmen.echtzeitVor({ woanders: 3 }),
     hinter: () => { Rahmen.start(false); Rahmen.hinterZeigen(); },
@@ -187,7 +186,7 @@
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('gehen umdrehen chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog schein nurdu tuerauf glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('gehen umdrehen chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog schein nurdu tuerauf glanz raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });

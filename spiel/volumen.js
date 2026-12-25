@@ -51,8 +51,8 @@ const Volumen = (() => {
     async zeige(code) {
       this.weg(); const ich = nr, bild = await holen(code); if (ich !== nr || !bild) return;
       const e = el = document.createElement('div'); e.id = 'volumen'; e.className = 'ov'; e.bild = bild; e.halt = 64; e.proz = -1;
-      e.innerHTML = '<canvas width="1920" height="1080"></canvas><div class="vo-kopf"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.9155"/><circle class="vo-voll" cx="20" cy="20" r="15.9155" pathLength="100"/><path d="M20 12.5v13M14.5 20.5l5.5 5.5 5.5-5.5"/></svg><b>0 %</b><span>Mobile Daten · 32 kbit/s</span></div>';
-      ctx = e.firstChild.getContext('2d', { alpha: false }); klein = stufen(bild); p = 0; raster(); male();
+      e.innerHTML = '<canvas width="1920" height="1080"></canvas><div class="vo-saum"></div><div class="vo-kopf"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.9155"/><circle class="vo-voll" cx="20" cy="20" r="15.9155" pathLength="100"/><path d="M20 12.5v13M14.5 20.5l5.5 5.5 5.5-5.5"/></svg><b>0 %</b><span>Mobile Daten · 32 kbit/s</span></div>';
+      ctx = e.firstChild.getContext('2d', { alpha: false }); Breit.saeume(e.firstChild.nextSibling, bild.src); klein = stufen(bild); p = 0; raster(); male();
       { const v = document.getElementById('vignette'); v.parentNode.insertBefore(e, v); } void e.offsetWidth; e.classList.add('an'); await Spiel.spielWarte(500);
     },
     // lädt mit Stocken bis kurz vor Lynn; kommt sofort zurück, @volumen halt wartet auf das Ende

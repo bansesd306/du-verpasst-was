@@ -706,3 +706,6 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #lichtshow i:nth-child(4){background:radial-gradient(circle closest-side,rgba(150,90,255,.85),rgba(150,90,255,.35) 55%,rgba(150,90,255,0))}
 #lichtshow i.an{animation:lsblitz .42s ease-out}
 @keyframes lsblitz{0%{opacity:0}12%{opacity:.62}100%{opacity:0}}
+/* 25.12.: Solange das Menü davor steht (undurchsichtig, z 52), zeichnet das Handy das Spiel dahinter nicht mit. Spart Grafikspeicher: Wird er knapp, fehlen sonst Tisch oder Fenster (t_knapp.py) */
+#buehne:has(>#zimmer.an:not(.weg))>:is(#koernung,#lichtshow,#vignette,#strobo,#rufe,#blitz,#textbox,#topbar,#handy,#analoguhr,#klausur,#karte){visibility:hidden}
+#buehne:has(>#zimmer.an:not(.weg))>#koernung{animation:none}

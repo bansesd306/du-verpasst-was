@@ -225,15 +225,7 @@ const Rahmen = (() => {
     bw.classList.remove('weg'); bw.classList.add('an');
     if (!aktiv) { aktiv = true; feuer.an(); clearTimeout(vorbeiT); if (!reduziert) vorbeiT = setTimeout(vorbei, 6000); }
   }
-  // PROBE auftakt: solange der Song am Anfang allein läuft, bleibt der Homescreen stehen und die Kamera fährt vom Partyfenster an den Schreibtisch.
-  // Der erste weg() (aus neustart) räumt nur auf, das Bild geht erst mit auftaktEnde() (engine.js karte). Ein zweiter weg() (Sprung, Neustart) räumt sofort ganz auf.
-  let auftakt = 0, auftaktT = null;
-  function auftaktEnde() {
-    if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
-  }
   function weg() { zeitVor = null; still = false; Album.schliessen(); Storykarte.zu(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
-    if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
-    clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
     aktiv = false; bw.classList.remove('an', 'weg'); laeuft = false; fern.stopp(700);
   }
@@ -547,7 +539,6 @@ const Rahmen = (() => {
     ev.stopPropagation();
     if (laeuft) return; laeuft = true;
     knopf.classList.add('gelesen'); knopf.blur(); sog(false);
-    if (knopf === sp && !reduziert && Probe.an('auftakt')) { auftakt = 1; bw.classList.add('auftakt'); plan(start, 1000); return; }
     plan(() => bw.classList.add('weg'), 260);
     plan(() => { weg(); start(); }, 1000);
   };
@@ -654,11 +645,11 @@ const Rahmen = (() => {
       zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await spurenZeigen(bil, $('k-bweiter')); bil.style.display = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
     },
     storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
-    weg, auftaktEnde,
+    weg,
     get sichtbar() { return bw.classList.contains('an'); },
     imMenue: () => bw.classList.contains('an') && bw.classList.contains('menue-an') && !bw.classList.contains('ende-an') && !istStill(),   // PROBE bescheid
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
-      if (!bw.classList.contains('an') || bw.classList.contains('auftakt')) return 'spiel';
+      if (!bw.classList.contains('an')) return 'spiel';
       if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album
       const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === 'Zurück' && x.offsetParent);
       if (b) { if (!nurFragen) b.click(); return 'zu'; }

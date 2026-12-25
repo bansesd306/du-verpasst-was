@@ -2419,16 +2419,16 @@ On the mattress, far right.
 Tilt your phone a little.
 = So sieht es bisher aus.
 This is what it looks like now.
-= Lynn: „So, bis an den Rand.“
-Lynn: „There, right to the edge.“
+= Lynn: „So geht es am Rand weiter.“
+Lynn: „This is how the edges go on.“
 = Lynn: „So sieht es bisher aus.“
 Lynn: „This is what it looks like now.“
-= Ganze Köpfe, keine Streifen.
-Whole heads, no black bars.
+= Alles so groß wie vorher. Nur die Streifen sind weg.
+Everything the same size as before. Just no more black bars.
 = Jonas: „Und wenn einer ganz nah kommt?“
 Jonas: „And if someone gets really close?“
-= Mia: „Dann läuft nur der Hintergrund weiter.“
-Mia: „Then only the background goes on.“
+= Mia: „Bleibt auch genau so.“
+Mia: „Stays exactly the same.“
 = Freitagabend.
 Friday night.
 = ? „Zur Party gehen.“ -> PROBE_ZERFALL_2

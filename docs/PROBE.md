@@ -31,7 +31,6 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `kreis` | Prüfung, nur wer Deliktsrecht sonntags durchgestrichen hat: drei Gedanken, dass genau das drankommt | story.txt `probe_kreis` |
 | `nachhall` | Drei Echos: Lynn neben ihm bei Tim (nach „Okay. Ich komm mit.“), Sophie kommt heim und „Ich lern.“, „Auf keinem bin ich.“ bei Lenas Fotos | story.txt `probe_nachhall` |
 | `linkbild` | Vorschaubild und Text beim Teilen des Links, Symbol im Browser-Tab (kein An/Aus, nur Nehmen/Weglassen) | build.py `og:`, `proc/v104_linkbild.py`, `dist/app/vorschau.jpg` |
-| `auftakt` | Fahrt vom Partyfenster an den Schreibtisch, solange das Lied am Anfang allein läuft (vorher 5 s leeres Bild) | rahmen.js `auftakt`, `auftaktEnde`, engine.js `karte`, probe.css |
 | hinter | „Hinter der Geschichte“: zwölf Karten (mit Seminartext Elhai 2016), Selbsttest, fünf Fragen zum Weiterreden, Quellen | hinter.js |
 | fenster | „Was du verpasst hast“, Haus mit 24 Fenstern | fenster.js |
 | vorspulen | Gelesenes vorspulen (▶▶) | engine.js `spul…` |
@@ -43,7 +42,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | leben | Fernseher, Schatten, Nebel im Fenster gegenüber | probe.js |
 | lesen | „Lesen und Hören“: Tempo, Schrift, Geräusche als Text, Blitze aus | lesen.js, Hooks in audio.js (`Lesen.ton/schleife/musik`) und engine.js (`Lesen.faktor/sofort`) |
 | tiefe | Bilder mit Tiefe: Kamerafahrt, Neigen, wanderndes Partylicht. Rechnet hinter Schwarz nicht, wird auf langsamen Geräten gröber und schaltet sich dann ab | tiefe.js, `proc/v105_tiefe.py`, `dist/app/tiefe.json` (Depth Anything V2 Small, Apache 2.0) |
-| breit | Bild füllt das ganze Handy, Köpfe bleiben ganz (Philip 24.12.: „keine abgeschnittenen Köpfe“), sonst weicher Rand. Angesehen bei 833×385, 844×340 und 1024×768; auf Tablets wird es über Köpfen am oberen Bildrand schnell dunkel (sonst Spiegelbild wie ein Hut) | breit.js, `breit_koepfe.json`, `proc/v106_breit.py` (Kopfmessung mit MediaPipe, HAND-Liste überstimmt sie), probe.css |
+| breit | Nur die Ränder neben dem Spiel werden gefüllt: Bildkante gespiegelt, sofort weich, nach außen dunkler (`Breit.lege` für Szenen, `Breit.saeume` für Titelkarten und „Bild lädt“). Philip, 25.12.: Bilder **nie** vergrößern („sieht kacke aus“, „geht viel verloren“). `breit_koepfe.json` sagt nur noch, wo auf Tablets der obere Rand schnell dunkel wird | breit.js, probe.css, band.js (Rücklauf) |
 | uhrwerk | Uhr rollt auf den Kapitelkarten, Wochenend-Leiste | bewegung.js, engine.js `karte` |
 | zerfall | nicht gewählte Antwort zerfällt in Buchstaben | bewegung.js `zerfall`, engine.js `knoepfe` |
 | textspiel | GROSSES, laaange Wörter, Gedanken; kein Zeilensprung beim Tippen | bewegung.js `satz` |
@@ -175,3 +174,4 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 ## Andere Browser
 `spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.
 Fallen in WebKit (24.12.): `mix-blend-mode` auf einer WebGL-Fläche und `preserve-3d` mit Animation stehen riesig in der Ecke. Deshalb rechnet das Partylicht dort selbst (`SUMME` in tiefe.js) und die zwei Seiten des Handys bei `hinlegen` drehen sich einzeln.
+- 25.12.: Idee `auftakt` (Kamerafahrt vom Fenster an den Schreibtisch nach „Spielen“) ausgebaut. Philip am echten Handy: Bereiche schwarz, Dinge verschwinden. Ursache: Das Zimmer besteht aus über 100 Ebenen, auf 1,95-fache Größe gezogen braucht das fast das Vierfache an Grafikspeicher, leere Kacheln bleiben schwarz. Nachgestellt und ab jetzt prüfbar mit `t_knapp.py`. Regel: Im Menü nie das ganze Zimmer zoomen.

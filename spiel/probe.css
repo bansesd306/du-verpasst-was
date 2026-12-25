@@ -294,11 +294,6 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #aufhoeren button:focus-visible{outline:4px solid #7fb0ff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#lesen.an,#aufhoeren.an,#geraeusche div{animation:none}}
 
-/* Auftakt: Fahrt vom Partyfenster an den Schreibtisch, solange das Lied allein läuft (rahmen.js los/auftaktEnde) */
-#zimmer.auftakt{transform-origin:873px 752px;animation:auftakt 7.6s cubic-bezier(.45,0,.3,1) both;pointer-events:none}
-#zimmer.auftakt #z-startui,#zimmer.auftakt #z-handy,#zimmer.auftakt #z-handyglow{opacity:0!important;transition:opacity .8s;animation:none!important}
-#zimmer.auftakt-aus{opacity:0;transition:opacity 1.6s ease}
-@keyframes auftakt{to{transform:translate(87px,-110px) scale(1.95)}}
 
 /* PROBE zurueck: Hinweis nach dem ersten Zurück, über allem, auch über Menü und Endkarten */
 #zurueckhinweis{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:120;transform:translate(-50%,16px);max-width:88vw;padding:11px 22px;border-radius:24px;background:rgba(20,22,30,.96);color:#fff;font:500 16px/1.3 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 26px rgba(0,0,0,.5)}
@@ -351,13 +346,15 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #buehne.breit>#koernung.ov{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))!important}
 #buehne.breit #handy:not(.an):not(.schnapp){transform:translate(7%,calc(112% + var(--ry))) rotate(6deg)}
 #buehne.breit #handy.weg{transform:translate(5%,calc(112% + var(--ry))) rotate(4deg)!important}
-/* Am breiten Handy ist das Bild schon größer: weniger Zoom, sonst rutscht der Scheitel oben hinaus oder das Kinn unter den Textkasten */
-#buehne.breit .drift:not([class*="fahrt-"]){animation-name:driftBreit;transform-origin:50% 22%}#buehne.breit .drift.balkonfigur:not([class*="fahrt-"]){animation-name:driftBreit2}#buehne.breit .schwenk:not([class*="fahrt-"]){animation-name:schwenk;transform-origin:50% 15%}
-@keyframes driftBreit{0%{transform:scale(1.012) translate(-8px,2px)}100%{transform:scale(1.04) translate(10px,-3px)}}@keyframes driftBreit2{0%{transform:scale(1.012) translate(-6px,2px)}100%{transform:scale(1.06) translate(8px,-3px)}}
 #buehne.breit>#schwarz.ov{inset:calc(-6px - var(--ry)) calc(-6px - var(--rx))!important}
 #buehne.breit #partikel,#buehne.breit>#schein{width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
 canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events:none}
 .ebene canvas.rand{max-width:none}
+.saum{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px}
+#buehne.breit #karte .k-hg{inset:calc(var(--ry) - 40px) calc(var(--rx) - 40px)}.k-hg .saum{transform:scale(1.0741)}.k-hg canvas.rand{filter:none}
+#buehne.breit #volumen>canvas,#buehne.breit #volumen>.vo-saum{inset:auto;left:var(--rx);top:var(--ry);width:1920px;height:1080px}.vo-saum{position:absolute;opacity:0;transition:opacity .9s}#volumen.da .vo-saum{opacity:1}#volumen .vo-saum canvas{inset:auto;object-fit:fill;opacity:1!important}
+#buehne.breit .bandlauf canvas{inset:auto;left:var(--rx);top:var(--ry);width:1920px;height:1080px}.bandlauf canvas.ba-rand{display:none}#buehne.breit .bandlauf canvas.ba-rand{display:block;left:0;width:calc(var(--rx) + 2px);object-fit:fill}#buehne.breit .bandlauf canvas.ba-rand.r{left:auto;right:0}
+#buehne.breit #beide img{width:1920px;height:1080px;top:var(--ry)}#buehne.breit #beide>div:nth-child(1) img{left:calc(var(--rx)/2 - 365px)}#buehne.breit #beide>div:nth-child(2) img{left:calc(var(--rx)*1.5 + 365px)}
 /* breit im Menü: Wand, Boden und Licht gehen seitlich weiter; Fenster, Tisch und Texte bleiben stehen */
 #buehne.breit #zimmer{overflow:visible}
 #buehne.breit #zimmer .raum,#buehne.breit #zimmer .zdeckel,#buehne.breit #zimmer .zov,#buehne.breit #z-toenung,#buehne.breit #z-scrim,#buehne.breit #z-nacht{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}

@@ -1232,7 +1232,7 @@ const Spiel = (() => {
     // Aufbau: Tag/Datum klein · Uhrzeit groß · „Noch … Stunden“ zählt herunter. Dahinter ahnt man den nächsten Ort.
     const m = t.match(/^(.*?)\.\s*(\d{1,2}:\d{2})\.?\s*(Noch\s+(\d+)\s+(\S+?)\.?)?$/);
     const k = $('#karte'), tag = k.querySelector('.k-tag'), uhr = k.querySelector('.k-uhr'), noch = k.querySelector('.k-noch'), hg = k.querySelector('.k-hg');
-    const nb = naechstesBild(), ne = nb && eintrag(nb); hg.style.backgroundImage = ne && ne.datei ? `url(${ne.datei})` : 'none';
+    const nb = naechstesBild(), ne = nb && eintrag(nb); hg.style.backgroundImage = ne && ne.datei ? `url(${ne.datei})` : 'none'; Breit.saeume(hg, ne && ne.datei);
     tag.textContent = m ? m[1] : t; uhr.innerHTML = m ? [...m[2]].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('') : '';
     const zahl = m && m[4] ? +m[4] : null, einheit = m && m[5] ? m[5] : '';
     // Gemini Samstag 5 (Philip 29.11.): zählt die Karte herunter, steht anfangs schon der alte Wert da (nicht erst der Zielwert, der dann hochspringt)
@@ -1250,7 +1250,6 @@ const Spiel = (() => {
       // Vorspann: der Hauptsong läuft erst eine Weile allein, dann kommt die erste Karte ganz langsam
       Ton.intro(); k.classList.add('vorspann'); await warte(5.5); k.classList.add('langsam');
     }
-    if (erste) Rahmen.auftaktEnde();   // PROBE auftakt
     k.classList.add('an'); await warte(erste ? 2.4 : 1);
     if (rollt) { if (nach > von) { const g = gen; await Bewegung.uhrwerk.rolle(k, uhr, noch, von, nach, () => Ton.spiele('uhr', { dauer: .12, vol: .25 }), () => g === gen); pruef(g); await warte(.3); } }
     else if (zaehlt) {
@@ -1573,7 +1572,7 @@ const Spiel = (() => {
     Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
     await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
     // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
-    const hg = k.querySelector('.k-hg'), e = eintrag('LD1'); hg.style.backgroundImage = e && e.datei ? `url(${e.datei})` : 'none'; hg.style.filter = 'blur(10px) brightness(.62) saturate(.9)';   // Philip: Restaurant hinter der Uhrzeit schon gut zu ahnen
+    const hg = k.querySelector('.k-hg'), e = eintrag('LD1'); hg.style.backgroundImage = e && e.datei ? `url(${e.datei})` : 'none'; hg.style.filter = 'blur(10px) brightness(.62) saturate(.9)'; Breit.saeume(hg, e && e.datei);   // Philip: Restaurant hinter der Uhrzeit schon gut zu ahnen
     k.querySelector('.k-tag').textContent = 'Montag'; k.querySelector('.k-noch').textContent = '';
     k.querySelector('.k-uhr').innerHTML = [...'19:30'].map((c, i) => `<span style="animation-delay:${.25 + i * .07}s">${c}</span>`).join('');
     k.classList.remove('an', 'langsam', 'vorspann'); void k.offsetWidth; k.classList.add('langsam', 'an');

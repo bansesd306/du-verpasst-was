@@ -7136,16 +7136,16 @@ Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
 @musik party tuer
 @bild N14 langsam
 @wenn probe_breit
-  Lynn: „So, bis an den Rand.“
+  Lynn: „So geht es am Rand weiter.“
 @sonst
   Lynn: „So sieht es bisher aus.“
 @ende
 @bild N36 langsam
-Ganze Köpfe, keine Streifen.
+Alles so groß wie vorher. Nur die Streifen sind weg.
 @bild B12 langsam
 Jonas: „Und wenn einer ganz nah kommt?“
 @bild N35f langsam
-Mia: „Dann läuft nur der Hintergrund weiter.“
+Mia: „Bleibt auch genau so.“
 @bild K10P langsam
 @leer
 @warte 3
