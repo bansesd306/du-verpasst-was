@@ -215,7 +215,7 @@
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
   // Die beiden kurzen Rundgänge zeigen dasselbe wie die zwei Ideenfilme
-  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'gehen volumen zwei neid umdrehen endlos groesser dran schon eilig'.split(' ')] };
+  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'hochkant gehen schein volumen zwei zehn dienstag neid umdrehen endlos groesser dran schon eilig'.split(' ')] };
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? TOUR[kurz][1].map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }

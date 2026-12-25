@@ -304,7 +304,7 @@ const Spiel = (() => {
   blickKnopf.addEventListener('click', e => { e.stopPropagation(); if (blick.offen) blickZu(); else if (blickMoeglich()) blickAuf(); });
   // Solange man selbst nachschaut: Tippen aufs Handy blättert zu den Chats, Tippen daneben legt es weg (die Story läuft nicht weiter)
   B.addEventListener('pointerdown', e => {
-    if (!blick.offen || e.target.closest('#handyknopf')) return;
+    if (!blick.offen || e.target.closest('#handyknopf,#hochweg')) return;
     e.stopPropagation(); e.preventDefault();
     if (e.target.closest('#handy') && !(aktBild && aktBild.stimmung === 'pruefung' && aktBild.code !== 'N25V')) {
       // V8.9 (Patrick 24.11.): Sperrbildschirm – wischen = Meldungen durchscrollen, Tippen auf einen Chat = lesen, sonst = WhatsApp
@@ -324,7 +324,7 @@ const Spiel = (() => {
     }
     blickZu();
   }, true);
-  B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf,#hochweg')) { e.stopPropagation(); e.preventDefault(); } }, true);
   // Philip 29.11. nachts: beim Jonas-Anruf auch die grünen/roten Knöpfe im Handy antippbar (lösen „Rangehen.“/„Ablehnen.“ aus)
   document.addEventListener('click', ev => {
     const k = ev.target && ev.target.closest && ev.target.closest('.a-gruen, .a-rot'); if (!k) return;
@@ -1835,7 +1835,7 @@ const Spiel = (() => {
     B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; B.style.setProperty('--px', (1 / s).toFixed(3)); Breit.passe(B, w, h, s);   // PROBE breit
   }
   addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
-  window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe(); Hochkant.start({ melde() { passe(); sichtWechsel(); }, blick: () => blick.offen, auf: () => { if (blickMoeglich()) blickAuf(true); }, zu: () => blickZu(), sag: t => toast(t) });   // PROBE hochkant
+  window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe(); Hochkant.start({ melde() { passe(); sichtWechsel(); }, blick: () => blick.offen, auf: () => { if (blickMoeglich()) blickAuf(true); }, zu: () => blickZu() });   // PROBE hochkant
   if (window.visualViewport) visualViewport.addEventListener('resize', passe);
 
   // ---------------- Vollbild (V8.2) ----------------
@@ -1848,7 +1848,7 @@ const Spiel = (() => {
     if (fsEl() || !fsGeht()) return null;
     const d = document.documentElement; let p = null;
     try { p = d.requestFullscreen ? d.requestFullscreen({ navigationUI: 'hide' }) : d.webkitRequestFullscreen(); } catch (e) { }
-    const danach = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock(Hochkant.richtung()).catch(() => { }); } catch (e) { } setTimeout(passe, 250); };
+    const danach = () => { try { if (screen.orientation && screen.orientation.lock && !Hochkant.an) screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } setTimeout(passe, 250); };
     if (p && p.then) return p.then(danach).catch(() => { }); danach(); return null;
   }
   function vollbildAus() { try { if (document.exitFullscreen) document.exitFullscreen().catch(() => { }); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) { } }

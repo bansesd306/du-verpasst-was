@@ -1035,7 +1035,7 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 
 /* PROBE hochkant: sein Display ist deins. Die Bühne liegt so, dass nur das Display zu sehen ist (hochkant.js); --hh = Höhe des Bildschirms in Bühnen-Pixeln */
 .dr-b,#drehen.war-hoch .dr-a{display:none}#drehen.war-hoch .dr-b{display:block}
-.ist-hoch #drehen.aktiv{display:none}
+.ist-hoch #drehen.aktiv,.ist-hoch #probeknopf,.ist-hoch #vollbildknopf,.ist-hoch #sprungknopf,.ist-hoch #fehlerknopf{display:none}
 #buehne.hoch{overflow:visible;outline:none}
 #buehne.hoch>#kamera,#buehne.hoch>.ov,#buehne.hoch>#topbar,#buehne.hoch #spulknopf{visibility:hidden}
 #buehne.hoch #handy{left:-14px;top:-14px;height:calc(var(--hh) + 28px);animation:hochRein .45s cubic-bezier(.2,.8,.3,1) both}
@@ -1055,9 +1055,9 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 #buehne.hoch #handy .app{transition:bottom .28s cubic-bezier(.2,.8,.3,1)}
 #buehne.hoch #handy [data-app=chat],#buehne.hoch #handy [data-app=liste]{bottom:var(--wh,0px)}   /* Antworten schieben den Chat hoch wie eine Tastatur */
 #buehne.hoch #toast{left:271px;top:110px;max-width:500px;font-size:27px}
-#hochweg{position:fixed;left:50%;bottom:0;width:190px;height:30px;margin-left:-95px;border:0;background:none;padding:0;display:none;z-index:60;cursor:pointer}
+#hochweg{position:absolute;left:136px;top:calc(var(--hh) - 44px);width:270px;height:44px;border:0;background:none;padding:0;display:none;z-index:60;cursor:pointer}
 .ist-hoch.hoch-blick #hochweg{display:block}
-#hochweg i{position:absolute;left:35px;right:35px;bottom:7px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(0,0,0,.6);animation:hochweg 2.4s ease-in-out 1s 2}
+#hochweg i{position:absolute;left:50px;right:50px;bottom:10px;height:7px;border-radius:4px;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(0,0,0,.6);animation:hochweg 2.4s ease-in-out 1s 2}
 @keyframes hochweg{0%,100%{translate:0 0}40%{translate:0 -7px}}
 #hochkantknopf{position:absolute;left:36px;top:330px;z-index:7;display:flex;align-items:center;gap:22px;padding:18px 34px 18px 24px;border-radius:26px;border:1px solid rgba(255,207,150,.4);background:rgba(16,20,34,.86);color:#cfd6e6;font:500 27px/1.3 'Bricolage Grotesque',system-ui;text-align:left;opacity:0;translate:-30px 0;pointer-events:none;transition:opacity .4s,translate .5s cubic-bezier(.2,.8,.3,1)}
 #hochkantknopf.an{opacity:1;translate:0 0;pointer-events:auto}
