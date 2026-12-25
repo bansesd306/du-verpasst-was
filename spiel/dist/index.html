@@ -2529,6 +2529,12 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #beide s{position:absolute;top:0;height:100%;box-shadow:inset 0 0 44px 6px rgba(0,0,0,.8);background:rgba(4,6,12,.18)}
 #beide i{position:absolute;inset:0;background:#05060c}
 
+/* PROBE daneben: das Bild rückt nach rechts, damit Lynn neben dem Handy zu sehen ist (und bleibt dort ohne Weichzeichner) */
+#welt{transition:filter 1.5s ease,transform 1.4s cubic-bezier(.4,0,.2,1)}
+#welt{transform-origin:50% 0}
+#buehne.pr-daneben #welt{transform:translateX(13%) scale(1.26)}
+#buehne.pr-daneben.handyoffen #welt{filter:brightness(.78)!important}
+
 </style>
 </head>
 <body>
@@ -4709,22 +4715,50 @@ Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
 
 == BALKON_SCHAUEN
 @setze lynn = "geschaut"
-@handy sperr
-@benachrichtigung Wetter | Wetter · Morgen 4 °C |
-@warte 1.2
-# V9.1 (Patrick 26.11., B1): sie sagt es, während er noch aufs Handy starrt
-Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
-@handy zu
-# V9.2: erst halb wegdrehen
-@bild N14dw geste
-# ⚑9 (Philip 28.11.): mehr Zwischenbilder beim Reingehen (Gemini)
-@bild N14g0 geste
-@bild N14g sanft
-@bild N14g2 sanft
-@bild N14g3 sanft
-@warte .3
-@ton tuer_auf leise
-@bild N15 langsam
+# PROBE daneben: Lynn steht neben dem Handy im Bild. Er schaut aufs Wetter, sie hört auf zu lächeln und geht hinter dem Handy vorbei
+@wenn probe_daneben
+  @daneben an
+  @handy sperr
+  @benachrichtigung Wetter | Wetter · Morgen 4 °C |
+  @warte 1.8
+  @bild N14ru gesicht
+  @warte 1.5
+  @bild N14k gesicht
+  Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
+  @leer
+  @bild N14dw geste
+  @bild N14g0 geste
+  @bild N14g sanft
+  # dazwischen leer: da ist sie hinter dem Handy
+  @bild N15 sanft
+  @warte .35
+  @bild N14g2 sanft
+  @bild N14g3 sanft
+  @warte .3
+  @ton tuer_auf leise
+  @bild N15 sanft
+  @warte 2
+  @handy zu
+  @daneben aus
+  @warte 1.2
+@sonst
+  @handy sperr
+  @benachrichtigung Wetter | Wetter · Morgen 4 °C |
+  @warte 1.2
+  # V9.1 (Patrick 26.11., B1): sie sagt es, während er noch aufs Handy starrt
+  Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
+  @handy zu
+  # V9.2: erst halb wegdrehen
+  @bild N14dw geste
+  # ⚑9 (Philip 28.11.): mehr Zwischenbilder beim Reingehen (Gemini)
+  @bild N14g0 geste
+  @bild N14g sanft
+  @bild N14g2 sanft
+  @bild N14g3 sanft
+  @warte .3
+  @ton tuer_auf leise
+  @bild N15 langsam
+@ende
 …
 Morgen 4 Grad.
 …
@@ -9499,6 +9533,48 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.2
 @zum_menue
 
+== PROBE_DANEBEN
+@uhr Fr 22:35
+@musik party tuer
+@loop wind an
+@bild N14
+@warte 1.5
+@ton bzzz
+@effekt wackeln
+@warte 1
+@daneben an
+@handy sperr
+@benachrichtigung Wetter | Wetter · Morgen 4 °C |
+@warte 1.8
+@bild N14ru gesicht
+@warte 1.5
+@bild N14k gesicht
+Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
+@leer
+@bild N14dw geste
+@bild N14g0 geste
+@bild N14g sanft
+# dazwischen leer: da ist sie hinter dem Handy
+@bild N15 sanft
+@warte .35
+@bild N14g2 sanft
+@bild N14g3 sanft
+@warte .3
+@ton tuer_auf leise
+@bild N15 sanft
+@warte 2
+@handy zu
+@daneben aus
+@warte 1.2
+…
+Morgen 4 Grad.
+… !2
+@loop wind aus
+@musik aus langsam
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
 == PROBE_BEIDE
 @uhr Fr 23:35
 @musik party dumpf
@@ -10401,6 +10477,7 @@ const Probe = (() => {
     { k: 'saal', rat: 1, art: 'Idee', t: 'Der Saal leert sich', i: 'Drei Stunden Prüfung in zehn Sekunden: Die Uhr an der Wand rast, einer nach dem anderen gibt ab und ist weg. Am Ende sitzt du fast allein da. Bisher lief nur die Uhr oben rechts, dann war der Raum auf einmal leer.', los: 'saal' },
     { k: 'suche', rat: 1, art: 'Idee', t: 'Bin ich drauf?', i: 'Nach der Party zieht er die drei Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht, immer schneller. Auf dem Sofafoto bleibt er bei Lynn hängen und rutscht weiter: Neben ihr ist ein Platz frei. Dann erst: „Ich bin auf keinem Foto.“', los: 'suche' },
     { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
+    { k: 'daneben', rat: 1, art: 'Idee', t: 'Daneben', i: 'Balkon, „Nur kurz schauen“: Das Bild rückt zur Seite, Lynn steht neben dem Handy. Er schaut auf die Wettermeldung, und daneben hört sie auf zu lächeln, dreht sich um und geht hinter dem Handy vorbei. Erst wenn er es weglegt, sieht er den leeren Balkon. Bisher geht sie erst, wenn das Handy schon weg ist.', los: 'daneben' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -16194,6 +16271,7 @@ const Spiel = (() => {
       }
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
+      case 'daneben': B.classList.toggle('pr-daneben', teile[0] === 'an' && !schnell); break;   // PROBE daneben
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
@@ -16513,7 +16591,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); B.classList.remove('pr-daneben'); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -17075,6 +17153,7 @@ const Zurueck = (() => {
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
+    daneben: () => Spiel._debug.neustart('PROBE_DANEBEN', V => { V.uhr = 1355; V.uhr_zeigen = true; V.typ = 'party'; V.balkon = true; V.ankunft = 1300; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),

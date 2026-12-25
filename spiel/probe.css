@@ -834,3 +834,9 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #beide>div:nth-child(1) img{left:-19%}#beide>div:nth-child(2) img{left:19%}
 #beide s{position:absolute;top:0;height:100%;box-shadow:inset 0 0 44px 6px rgba(0,0,0,.8);background:rgba(4,6,12,.18)}
 #beide i{position:absolute;inset:0;background:#05060c}
+
+/* PROBE daneben: das Bild rückt nach rechts, damit Lynn neben dem Handy zu sehen ist (und bleibt dort ohne Weichzeichner) */
+#welt{transition:filter 1.5s ease,transform 1.4s cubic-bezier(.4,0,.2,1)}
+#welt{transform-origin:50% 0}
+#buehne.pr-daneben #welt{transform:translateX(13%) scale(1.26)}
+#buehne.pr-daneben.handyoffen #welt{filter:brightness(.78)!important}
