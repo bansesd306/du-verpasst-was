@@ -18,7 +18,7 @@ const Breit = (() => {
   }
   function stelle(el, w) { el.style.scale = w.f === 1 ? '' : String(w.f); el.style.translate = w.f === 1 ? '' : `0 ${(540 * w.f - 540 - w.y * 1080 * w.f).toFixed(1)}px`; }
   // Rand: Spiegelbild der Kante, nach außen weicher
-  function rand(bild, seite, breite) {
+  function rand(bild, seite, breite, dunkel) {
     const quer = seite === 'l' || seite === 'r', W = quer ? breite : 1920, H = quer ? 1080 : breite, m = .4, c = document.createElement('canvas'), w = c.width = Math.max(2, Math.round(W * m)), h = c.height = Math.max(2, Math.round(H * m)), x = c.getContext('2d');
     c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + 4}px;top:0` : seite === 'r' ? 'left:1916px;top:0' : seite === 'o' ? `left:0;top:${-H + 4}px` : 'left:0;top:1076px');   // 4 px unter das Bild: weniger wäre auf kleinen Bildschirmen kein ganzer Pixel, dann bliebe an der Kante eine dunkle Linie
     const nw = bild.naturalWidth || bild.videoWidth, nh = bild.naturalHeight || bild.videoHeight, zeichne = (z, w, h) => {
@@ -30,7 +30,9 @@ const Breit = (() => {
       const k = document.createElement('canvas'); k.width = Math.max(2, Math.round(w / teil)); k.height = Math.max(2, Math.round(h / teil)); zeichne(k.getContext('2d'), k.width, k.height);
       const z = document.createElement('canvas'); z.width = w; z.height = h; const q = z.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(k, 0, 0, w, h); q.globalCompositeOperation = 'destination-in'; q.fillStyle = lauf(q, w, h, a, b, 'rgba(0,0,0,0)', '#000'); q.fillRect(0, 0, w, h); x.drawImage(z, 0, 0);
     }
-    x.fillStyle = lauf(x, w, h, .05, 1, 'rgba(0,0,0,0)', 'rgba(0,0,0,.42)'); x.fillRect(0, 0, w, h); return c;
+    x.fillStyle = lauf(x, w, h, .05, 1, 'rgba(0,0,0,0)', 'rgba(0,0,0,.42)'); x.fillRect(0, 0, w, h);
+    if (dunkel) for (const bis of [.45, .7]) { x.fillStyle = lauf(x, w, h, 0, bis, 'rgba(0,0,0,0)', '#000'); x.fillRect(0, 0, w, h); }   // Tablet: Reicht ein Kopf bis an die Oberkante, stünde sein Spiegelbild wie ein Hut darauf. Dann geht es dort schnell ins Dunkle.
+    return c;
   }
   const api = {
     an, get rx() { return rx; }, get ry() { return ry; }, rechne,
@@ -46,7 +48,7 @@ const Breit = (() => {
       if (!an() && !neu) return; ebene.dataset.breit = datei; const innen = ebene.querySelector('.innen .innen') || ebene, w = rechne(datei); stelle(ebene, w);
       innen.querySelectorAll('canvas.rand').forEach(x => x.remove()); if (ebene.classList.contains('ebene')) ['handylicht', 'fenster'].forEach(i => { const e = document.getElementById(i); if (e) stelle(e, w); });
       const bild = innen.querySelector('img,video'); if (!bild || !(bild.naturalWidth || bild.videoWidth)) return; const mx = ((1920 + 2 * rx) / w.f - 1920) / 2, my = ry;
-      try { (mx > 2 ? ['l', 'r'] : []).concat(my > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, s === 'l' || s === 'r' ? mx + 14 : my + 14); c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; innen.insertBefore(c, bild); }); } catch (_) { }
+      try { (mx > 2 ? ['l', 'r'] : []).concat(my > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, s === 'l' || s === 'r' ? mx + 14 : my + 14, s === 'o' && (BREIT_KOEPFE[datei] || [1])[0] < .05); c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; innen.insertBefore(c, bild); }); } catch (_) { }
     },
   };
   return api;

@@ -1,6 +1,6 @@
 # Echtzeit-Mitschnitt: spielt einen Weg aus t8.py im normalen Tempo (liest wie ein Mensch, tippt weiter) und schreibt Pegel, Töne, Ereignisse
 # und jede Sekunde ein kleines Bild mit. Auswertung: t_mitschnitt_aus.py.
-#   python3 t_mitschnitt.py WEG [--port 8765] [--aus /tmp/ms] [--start LABEL '{"typ":"party"}'] [--max SEK] [--bilder 1]
+#   [PROBE=an|kürzel,…] python3 t_mitschnitt.py WEG [--port 8765] [--aus /tmp/ms] [--start LABEL '{"typ":"party"}'] [--max SEK] [--bilder 1]
 import asyncio, sys, json, os, random, time, pathlib
 from playwright.async_api import async_playwright
 H = pathlib.Path(__file__).parent; args = sys.argv[1:]
@@ -17,7 +17,7 @@ async def main(weg):
         b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
         c = await b.new_context(viewport={'width': 833, 'height': 385}, device_scale_factor=1, **GERAET); await c.add_init_script((H / 't_mitschnitt.js').read_text(encoding='utf-8'))
         pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto(f'http://localhost:{PORT}/index.html'); await pg.wait_for_timeout(600); await pg.mouse.click(416, 190); await pg.wait_for_timeout(300)
+        await pg.goto(f'http://localhost:{PORT}/index.html' + (f"?probe={os.environ['PROBE']}&vorspann=aus" if os.environ.get('PROBE') else '')); await pg.wait_for_timeout(600); await pg.mouse.click(416, 190); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1500)
         await pg.evaluate("a=>{ if(a) Spiel._debug.neustart(a[0], V=>Object.assign(V, JSON.parse(a[1]))); }", START)
         prefs = list(SZ.get(weg, [])); rnd = random.Random(7); t0 = time.time(); lb = 0; seit = None; nr = 0; schluss = 0
