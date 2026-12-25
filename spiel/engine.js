@@ -652,7 +652,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') Tuer.lege(innen, code, V); } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); } } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -1255,7 +1255,7 @@ const Spiel = (() => {
       case 'setze': {
         const m = a.match(/^([\wÄÖÜäöüß]+)\s*(=|\+|-)?\s*(.*)$/); if (!m) break;
         if (!m[2]) V[m[1]] = true; else if (m[2] === '=') V[m[1]] = wert(m[3]); else V[m[1]] = (V[m[1]] || 0) + (m[2] === '+' ? 1 : -1) * (m[3] ? wert(m[3]) : 1);
-        if (m[1] === 'uhr_zeigen') zeigeUhr(); break;
+        if (m[1] === 'uhr_zeigen') zeigeUhr(); if (m[1] === 'lernstand' && !schnell) Buch.stand(V); break;   // PROBE buch
       }
       case 'text': { const m = ins.arg.match(/^(\w+)\s*=\s*(.*)$/); if (m) TEXTE[m[1]] = m[2]; break; }
       case 'abzeichenliste': ABZ = ins.arg.split('|').map(s => s.trim()); break;
@@ -1332,6 +1332,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]

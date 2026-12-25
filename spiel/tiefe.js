@@ -83,7 +83,7 @@ const Tiefe = (() => {
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
   function mitlaufen(o) {
     const r = o.innen, w = r.clientWidth, h = r.clientHeight; o.mit = []; if (!w) return;
-    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel, .pr-tuer').forEach(e => {
+    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel, .pr-tuer, .pr-buch').forEach(e => {
       let x = e.offsetLeft + e.offsetWidth / 2, y = e.offsetTop + e.offsetHeight / 2; if (e.classList.contains('fw')) return;
       const i = (Math.min(53, Math.max(0, Math.round(y / h * 54))) * 96 + Math.min(95, Math.max(0, Math.round(x / w * 96)))) * 4, k = o.karte[i] / 255 - o.fokus; if (Math.abs(k) > .05 && !e.classList.contains('ov-v')) o.mit.push([e, k, x / w - .5, y / h - .5]);
     });

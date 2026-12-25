@@ -794,3 +794,19 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #ueberlauf.aus{opacity:0}
 #ueberlauf .pr-ue{position:absolute;width:510px;min-height:134px;box-sizing:border-box;animation:none;background:#22252d;border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 34px rgba(0,0,0,.55);font-family:var(--hf,system-ui),system-ui;color:#eef0f5}
 #ueberlauf .pr-ue.wichtig{z-index:50;background:#2b303b;border-color:rgba(255,255,255,.2)}
+
+/* PROBE buch: Angestrichenes im Buch auf dem Schreibtisch, im Flow wird alles andere dunkel */
+.pr-buch{position:absolute;left:36.458%;top:61.111%;width:34.375%;height:21.296%;pointer-events:none}
+.pr-buch svg{display:block;width:100%;height:100%;overflow:visible}
+.pr-buch path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pr-buch path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.pr-buch .bu-marker{stroke:#ffd91f;stroke-width:9;stroke-linecap:butt;stroke-opacity:.42}
+.pr-buch .bu-haken{stroke:#5a1f96;stroke-width:3.4}
+.pr-buch .bu-notiz{stroke:#5a1f96;stroke-width:1.9}
+.pr-buch .bu-fahne{stroke:none;fill-opacity:.92}
+.pr-buch.nacht .bu-fahne{fill-opacity:.74}
+.pr-buch.nacht .bu-haken,.pr-buch.nacht .bu-notiz{stroke:#4a2183;stroke-opacity:.9}
+.pr-buch.tag .bu-marker{stroke-opacity:.5}
+.pr-buch.dunkel{opacity:.34}
+.pr-buchfokus{position:absolute;inset:-12%;pointer-events:none;opacity:0;transition:opacity 2.6s ease;background:radial-gradient(ellipse 27% 25% at 51.4% 69%,rgba(3,6,16,0) 58%,rgba(3,6,16,.55) 100%,rgba(3,6,16,.93) 165%)}
+.pr-buchfokus.an{opacity:1;transition:opacity 8s ease}

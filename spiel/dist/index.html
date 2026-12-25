@@ -2489,6 +2489,22 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #ueberlauf .pr-ue{position:absolute;width:510px;min-height:134px;box-sizing:border-box;animation:none;background:#22252d;border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 34px rgba(0,0,0,.55);font-family:var(--hf,system-ui),system-ui;color:#eef0f5}
 #ueberlauf .pr-ue.wichtig{z-index:50;background:#2b303b;border-color:rgba(255,255,255,.2)}
 
+/* PROBE buch: Angestrichenes im Buch auf dem Schreibtisch, im Flow wird alles andere dunkel */
+.pr-buch{position:absolute;left:36.458%;top:61.111%;width:34.375%;height:21.296%;pointer-events:none}
+.pr-buch svg{display:block;width:100%;height:100%;overflow:visible}
+.pr-buch path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pr-buch path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.pr-buch .bu-marker{stroke:#ffd91f;stroke-width:9;stroke-linecap:butt;stroke-opacity:.42}
+.pr-buch .bu-haken{stroke:#5a1f96;stroke-width:3.4}
+.pr-buch .bu-notiz{stroke:#5a1f96;stroke-width:1.9}
+.pr-buch .bu-fahne{stroke:none;fill-opacity:.92}
+.pr-buch.nacht .bu-fahne{fill-opacity:.74}
+.pr-buch.nacht .bu-haken,.pr-buch.nacht .bu-notiz{stroke:#4a2183;stroke-opacity:.9}
+.pr-buch.tag .bu-marker{stroke-opacity:.5}
+.pr-buch.dunkel{opacity:.34}
+.pr-buchfokus{position:absolute;inset:-12%;pointer-events:none;opacity:0;transition:opacity 2.6s ease;background:radial-gradient(ellipse 27% 25% at 51.4% 69%,rgba(3,6,16,0) 58%,rgba(3,6,16,.55) 100%,rgba(3,6,16,.93) 165%)}
+.pr-buchfokus.an{opacity:1;transition:opacity 8s ease}
+
 </style>
 </head>
 <body>
@@ -3470,6 +3486,10 @@ Lena: „Leute, gleich kommt die Torte!“
 „V verkauft K ein Auto und verschweigt den Unfall …“
 # V9.1 (Patrick 26.11., D1): Flow klingt und sieht aus wie der Balkon – warmes Licht, ruhiges Lied ganz leise
 @effekt waermer
+# PROBE buch: Um das Buch herum wird alles dunkel, auch das Handy
+@wenn probe_buch
+  @buch flow an
+@ende
 # Patrick 26.11. abends: eigenes Lied für den Flow (läuft seit 22:20, siehe L4; nach dem warmen Licht wieder auf „sanft“)
 @musik flow sanft
 @loop bass_fern aus
@@ -3490,6 +3510,9 @@ So fühlt sich das also an.
 @ton tasse
 … !1.5
 ~ Wann hab ich den gemacht?
+@wenn probe_buch
+  @buch mehr 8 3.4
+@ende
 @uhr laufen 23:38
 … !2
 @uhr laufen 23:40
@@ -3703,6 +3726,9 @@ Aber auch nicht nichts.
 # ⚑ (Philip 30.11.): erst das Vibrieren holt ihn aus dem Flow – Lied und warmes Licht gehen, die Party oben ist wieder zu hören
 @musik aus langsam
 @effekt waermer aus
+@wenn probe_buch
+  @buch flow aus
+@ende
 @loop bass_leiser an
 @tipp
 Natürlich.
@@ -9423,6 +9449,43 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.2
 @zum_menue
 
+== PROBE_BUCH
+@raum nacht
+@bild K10P
+@warte 1.2
+@setze lernstand + 1
+„V stellt einen Kühlschrank online, tippt aber 9 statt 900 Euro …“
+Irrtum. Anfechtung. § 119.
+@setze lernstand + 1
+@warte 2.6
+@uhr 22:45
+„V verkauft K ein Auto und verschweigt den Unfall …“
+@effekt waermer
+@buch flow an
+@musik flow sanft
+@warte 5
+Easy.
+@leer
+@buch mehr 8 3.4
+@uhr laufen 23:38
+… !2
+@uhr laufen 23:40
+@ton bzzz
+@musik aus langsam
+@effekt waermer aus
+@buch flow aus
+@warte 3
+@leer
+@schwarz langsam
+@uhr So 15:50
+@setze lernstand + 3
+@warte 1
+@bild TAG1 langsam
+@warte 6
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
 == PROBE_TUER
 @setze sophieGefragt
 @uhr Fr 22:05
@@ -10220,6 +10283,7 @@ const Probe = (() => {
     { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur am Handy, am Laptop fehlt die Stelle einfach. iPhones fragen vorher einmal um Erlaubnis, und das Brummen hört man dort nur. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
     { k: 'tuerlicht', rat: 1, art: 'Idee', t: 'Licht unter der Tür', i: 'Zu Hause liegt man lange im Bett und schaut auf die Zimmertür. Jetzt brennt darunter Licht, solange Sophie da ist. Klopft sie, siehst du ihre Füße im Lichtspalt. Sagst du „Ich lern.“, gehen sie weg, und das Licht geht aus. Nachts kommt sie heim und bleibt kurz vor deiner Tür stehen. „Ich stell mich schlafend.“', los: 'tuerlicht' },
     { k: 'ueberlauf', rat: 1, art: 'Idee', t: 'Es passt nicht mehr aufs Handy', i: 'Freitag, 22:45, im Bett: Alle schreiben gleichzeitig. Bisher lösten sich die Meldungen oben im Handy ab. Jetzt fliegen sie heraus und legen sich über den ganzen Bildschirm, immer schneller. Dass Lynn nach dir gefragt hat, liegt kurz frei, dann wird es zugedeckt. Bis alles schwarz und still ist.', los: 'ueberlauf' },
+    { k: 'buch', rat: 1, art: 'Idee', t: 'Das Buch füllt sich', i: 'Was er lernt, sieht man im Buch auf dem Schreibtisch: Zeilen werden angestrichen, Haken und Notizen kommen dazu, in Lila, mit Lynns Stift. Wer viel lernt, hat am Sonntag ein volles Buch. Im Flow wird um das Buch herum alles dunkel, auch das Handy, bis es vibriert.', los: 'buch' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -12784,6 +12848,65 @@ const Tuer = (() => {
 })();
 
 // =====================================================================
+//  BUCH (Probe buch): Was er lernt, sieht man im Buch auf dem Schreibtisch. Mit jedem Lernschritt (lernstand) zieht sich ein Textmarker über die Zeilen,
+//  Haken und Randnotizen kommen dazu, in Lila: Er schreibt mit Lynns Stift. Angestrichenes bleibt bis zur Prüfung stehen.
+//  Im Flow (Weg A, 22:45) wird alles um das Buch herum dunkel, auch das Handy. Erst das Vibrieren holt das Zimmer zurück.
+//  Skript: @buch flow an | aus, @buch mehr ANZAHL SEKUNDEN      Stand: V.buch (höchster lernstand), V.buchPlus, V.buchDa (schon gezeichnet), V.imFlow
+//  Alle Lagen in Bildpunkten der gemalten Bilder (1920 × 1080). K10P, K10H, K10O, TAG1 und L7 zeigen denselben Tisch aus derselben Sicht
+// =====================================================================
+const Buch = (() => {
+  const BILD = { K10P: 'nacht', K10H: 'nacht', K10O: 'nacht', TAG1: 'tag', L7: 'dunkel' }, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const M = 'marker', H = 'haken', N = 'notiz', F = 'fahne';
+  // links = 1: auf der linken Seite (dort liegt in L7 das Handy)
+  const STRICHE = [
+    [M, 'M753 797Q808 793 863 784', 1], [M, 'M871 779Q941 764 981 781', 1], [H, 'M731 795l5 8 11-19', 1],
+    [M, 'M752 820Q806 816 857 806', 1], [M, 'M1010 805Q1040 791 1098 794'],
+    [M, 'M869 815Q941 800 980 818', 1], [H, 'M1236 756l6 9 13-21'], [M, 'M1161 764Q1191 763 1219 766'],
+    [F, 'M1247 714l27-2 6 13-27 2z', 0, '#e8c437'], [M, 'M749 843Q803 838 853 827', 1], [M, 'M1012 779Q1040 768 1086 770'],
+    [N, 'M1229 781q4-7 7 0t7 0 7-1 7 1 7-1M1233 791q4-6 7 0t7 0 7 0 7-1'], [M, 'M1137 818Q1160 820 1186 825'],
+    [H, 'M729 832l5 8 12-20', 1], [M, 'M892 742Q935 735 968 745', 1], [M, 'M1017 831Q1050 824 1104 829'], [F, 'M1267 756l28-2 6 14-28 2z', 0, '#dc6f98'],
+    [M, 'M761 761Q815 757 865 747', 1], [H, 'M1106 806l5 8 11-18'], [M, 'M1156 688Q1180 687 1200 690'], [N, 'M736 760q3-6 6 0t6 0 6-1', 1], [M, 'M893 712Q930 706 958 711', 1],
+    [F, 'M1287 799l29-2 6 15-29 2z', 0, '#5fae7c'], [M, 'M1138 838Q1170 842 1204 848'], [H, 'M1218 727l5 8 11-18'],
+  ], STUFE = [0, 3, 5, 8, 10, 13, 15, 17, 18];
+  const an = () => Probe.an('buch'); let nr = 0;
+  const soll = V => Math.min(STRICHE.length, STUFE[Math.min(STUFE.length - 1, Math.max(0, V.buch || 0))] + (V.buchPlus || 0));
+  function strich(i) {
+    const [art, d, , farbe] = STRICHE[i];
+    return art === F ? `<path class="bu-${art}" data-i="${i}" d="${d}" style="fill:${farbe}"/>` : `<path class="bu-${art}" data-i="${i}" d="${d}" pathLength="1"/>`;
+  }
+  function zeichne(p, dauer, nach) {
+    if (p.classList.contains('bu-fahne')) p.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: nach, easing: 'ease-out', fill: 'backwards' });
+    else if (ruhig) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: nach, fill: 'backwards' });
+    else p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dauer, delay: nach, easing: p.classList.contains('bu-marker') ? 'cubic-bezier(.4,.1,.5,1)' : 'linear', fill: 'backwards' });
+  }
+  // die noch fehlenden Striche nacheinander ziehen; gesamt = über so viele ms verteilt (sonst in Lesetempo)
+  function ergaenze(e, V, gesamt, nach) {
+    const g = e.querySelector('g'), da = g.children.length ? 1 + Math.max(...[...g.children].map(x => +x.dataset.i)) : 0, ziel = soll(V); if (ziel <= da) { V.buchDa = Math.max(V.buchDa || 0, ziel); return; }
+    const schritt = gesamt ? gesamt / (ziel - da) : 900; g.insertAdjacentHTML('beforeend', STRICHE.slice(da, ziel).map((s, j) => e.dataset.licht === 'dunkel' && s[2] ? '' : strich(da + j)).join(''));
+    [...g.children].filter(p => +p.dataset.i >= da).forEach(p => zeichne(p, Math.min(640, schritt * .85), nach + (+p.dataset.i - da) * schritt)); V.buchDa = ziel;
+  }
+  const da = () => [...document.querySelectorAll('.ebene.an .pr-buch')].pop();
+  return {
+    an,
+    lege(innen, code, V) {
+      const licht = an() && BILD[code]; if (!licht) return; V.buch = Math.max(V.buch || 0, V.lernstand || 0);
+      const f = document.createElement('div'); f.className = 'pr-buchfokus' + (V.imFlow ? ' an' : ''); innen.appendChild(f);
+      const i = ++nr, e = document.createElement('div'), schon = Math.min(V.buchDa || 0, soll(V)); e.className = 'pr-buch ' + licht; e.dataset.licht = licht;
+      // Der Stift liegt auf der rechten Seite: Da geht kein Strich drüber
+      e.innerHTML = `<svg viewBox="700 660 660 230" preserveAspectRatio="none"><defs><clipPath id="bu${i}"><path clip-rule="evenodd" d="M700 660H1360V890H700ZM1048 688L1084 685L1106 716L1198 787L1254 852L1238 857L1184 819L1100 757L1049 709Z"/></clipPath></defs><g clip-path="url(#bu${i})">${STRICHE.slice(0, schon).map((s, j) => licht === 'dunkel' && s[2] ? '' : strich(j)).join('')}</g></svg>`;
+      innen.appendChild(e); ergaenze(e, V, 0, 1300);
+    },
+    // engine.js: nach @setze lernstand, wenn das Buch schon zu sehen ist
+    stand(V) { if (!an()) return; V.buch = Math.max(V.buch || 0, V.lernstand || 0); const e = da(); if (e) ergaenze(e, V, 0, 500); },
+    los(was, x, sek, V) {
+      if (!an()) return;
+      if (was === 'flow') { V.imFlow = x === 'aus' ? 0 : 1; document.querySelectorAll('.pr-buchfokus').forEach(f => f.classList.toggle('an', !!V.imFlow)); return; }
+      if (was === 'mehr') { V.buchPlus = (V.buchPlus || 0) + (+x || 1); const e = da(); if (e) ergaenze(e, V, (+sek || 3) * 1000, 200); }
+    },
+  };
+})();
+
+// =====================================================================
 //  UEBERLAUF (Probe ueberlauf): Freitag, 22:45, im Bett (B_UEBER). Die Meldungen passen nicht mehr aufs Handy: Sie fliegen oben heraus
 //  und legen sich über das ganze Zimmer, immer schneller, bis man das Handy selbst nicht mehr sieht. Dann ist alles schwarz und still.
 //  Die eine wichtige Nachricht (Lynn hat nach dir gefragt) liegt kurz frei und wird dann zugedeckt, ebenso der Termin am Montag.
@@ -13432,7 +13555,7 @@ const Tiefe = (() => {
   // Was sonst auf dem Bild liegt (Lichterkette, Funken, Tropfen), wandert mit seiner Stelle mit
   function mitlaufen(o) {
     const r = o.innen, w = r.clientWidth, h = r.clientHeight; o.mit = []; if (!w) return;
-    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel, .pr-tuer').forEach(e => {
+    r.querySelectorAll('.ov > i, .funken > i, .ov-v, .fw, .pr-regen, .pr-tv, .pr-geht, .pr-nebel, .pr-tuer, .pr-buch').forEach(e => {
       let x = e.offsetLeft + e.offsetWidth / 2, y = e.offsetTop + e.offsetHeight / 2; if (e.classList.contains('fw')) return;
       const i = (Math.min(53, Math.max(0, Math.round(y / h * 54))) * 96 + Math.min(95, Math.max(0, Math.round(x / w * 96)))) * 4, k = o.karte[i] / 255 - o.fokus; if (Math.abs(k) > .05 && !e.classList.contains('ov-v')) o.mit.push([e, k, x / w - .5, y / h - .5]);
     });
@@ -15132,7 +15255,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') Tuer.lege(innen, code, V); } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); } } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -15735,7 +15858,7 @@ const Spiel = (() => {
       case 'setze': {
         const m = a.match(/^([\wÄÖÜäöüß]+)\s*(=|\+|-)?\s*(.*)$/); if (!m) break;
         if (!m[2]) V[m[1]] = true; else if (m[2] === '=') V[m[1]] = wert(m[3]); else V[m[1]] = (V[m[1]] || 0) + (m[2] === '+' ? 1 : -1) * (m[3] ? wert(m[3]) : 1);
-        if (m[1] === 'uhr_zeigen') zeigeUhr(); break;
+        if (m[1] === 'uhr_zeigen') zeigeUhr(); if (m[1] === 'lernstand' && !schnell) Buch.stand(V); break;   // PROBE buch
       }
       case 'text': { const m = ins.arg.match(/^(\w+)\s*=\s*(.*)$/); if (m) TEXTE[m[1]] = m[2]; break; }
       case 'abzeichenliste': ABZ = ins.arg.split('|').map(s => s.trim()); break;
@@ -15812,6 +15935,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
       case 'loop': if (teile[1] === 'laut') { Ton.loopLaut && Ton.loopLaut(teile[0], +teile[2] || 1, +teile[3] || 1.5); break; } Ton.loop(teile[0], teile[1] !== 'aus'); break;   // @loop NAME laut 0.8 [SEK]
@@ -16690,6 +16814,7 @@ const Zurueck = (() => {
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
+    buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),

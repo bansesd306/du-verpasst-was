@@ -971,6 +971,10 @@ Lena: „Leute, gleich kommt die Torte!“
 „V verkauft K ein Auto und verschweigt den Unfall …“
 # V9.1 (Patrick 26.11., D1): Flow klingt und sieht aus wie der Balkon – warmes Licht, ruhiges Lied ganz leise
 @effekt waermer
+# PROBE buch: Um das Buch herum wird alles dunkel, auch das Handy
+@wenn probe_buch
+  @buch flow an
+@ende
 # Patrick 26.11. abends: eigenes Lied für den Flow (läuft seit 22:20, siehe L4; nach dem warmen Licht wieder auf „sanft“)
 @musik flow sanft
 @loop bass_fern aus
@@ -991,6 +995,9 @@ So fühlt sich das also an.
 @ton tasse
 … !1.5
 ~ Wann hab ich den gemacht?
+@wenn probe_buch
+  @buch mehr 8 3.4
+@ende
 @uhr laufen 23:38
 … !2
 @uhr laufen 23:40
@@ -1204,6 +1211,9 @@ Aber auch nicht nichts.
 # ⚑ (Philip 30.11.): erst das Vibrieren holt ihn aus dem Flow – Lied und warmes Licht gehen, die Party oben ist wieder zu hören
 @musik aus langsam
 @effekt waermer aus
+@wenn probe_buch
+  @buch flow aus
+@ende
 @loop bass_leiser an
 @tipp
 Natürlich.
@@ -6920,6 +6930,43 @@ Ich leg das Handy weg. Zwei Tage noch.
 … !2
 @leer
 @warte 1
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_BUCH
+@raum nacht
+@bild K10P
+@warte 1.2
+@setze lernstand + 1
+„V stellt einen Kühlschrank online, tippt aber 9 statt 900 Euro …“
+Irrtum. Anfechtung. § 119.
+@setze lernstand + 1
+@warte 2.6
+@uhr 22:45
+„V verkauft K ein Auto und verschweigt den Unfall …“
+@effekt waermer
+@buch flow an
+@musik flow sanft
+@warte 5
+Easy.
+@leer
+@buch mehr 8 3.4
+@uhr laufen 23:38
+… !2
+@uhr laufen 23:40
+@ton bzzz
+@musik aus langsam
+@effekt waermer aus
+@buch flow aus
+@warte 3
+@leer
+@schwarz langsam
+@uhr So 15:50
+@setze lernstand + 3
+@warte 1
+@bild TAG1 langsam
+@warte 6
 @schwarz langsam
 @warte 1.2
 @zum_menue
