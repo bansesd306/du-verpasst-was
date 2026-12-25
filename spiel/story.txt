@@ -1124,6 +1124,7 @@ Aber auch nicht nichts.
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Lena: 🎂🎂🎂
 @warte 0.3
 @benachrichtigung System | Datennutzung | 95 % deines Datenvolumens verbraucht
+@setze volumen = 1
 @warte 0.3
 @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Foto
 @warte 0.3
@@ -3463,6 +3464,11 @@ Ich hab doch …
 == N_NACHSCHAUEN
 @ton decke1
 @handy sperr
+# PROBE volumen: Inhaltsvorschlag 25.12., Entwurf von Claude. Löst „90 %“ und „95 % deines Datenvolumens verbraucht“ ein
+@wenn probe_volumen && volumen
+  @rufe N_VOLUMEN
+  -> NACHT_ZUHAUSE_ENDE
+@ende
 Keine neue Nachricht.
 @handy gruppe
 @foto N27 Lena
@@ -3472,6 +3478,47 @@ Keine neue Nachricht.
 Lynn ganz außen. !2
 @handy zu
 -> NACHT_ZUHAUSE_ENDE
+
+# PROBE volumen: Das Gruppenfoto lädt von links nach rechts und bleibt vor Lynn stehen
+== N_VOLUMEN
+@benachrichtigung System | Datennutzung | 100 % deines Datenvolumens verbraucht
+@warte 1.4
+Keine neue Nachricht.
+@handy gruppe
+@foto N27 Lena klotz
+@handy reaktion ❤️ 4 😍 2
+@warte 1.6
+@handy hinein
+@volumen an N27
+@handy zu
+@volumen bis 64 13
+@warte 1.2
+Es lädt.
+@volumen halt
+@warte 1.4
+~ Schwarz und lila. Ganz außen.
+… !2
+~ Das könnte sie sein.
+… !2
+~ Könnte auch ein Kissen sein.
+? „Warten.“ -> NV_WARTEN
+? „Handy weglegen.“ -> NV_WEG
+
+== NV_WARTEN
+@volumen warten 24
+Lynn ganz außen. !3
+~ Vierundzwanzig Minuten. Für ein Foto.
+… !2
+~ Das WLAN war aus.
+@warte 0.6
+@volumen aus
+@zurueck
+
+== NV_WEG
+@volumen aus
+@warte 1.5
+~ Ich weiß nicht mal, ob sie’s war.
+@zurueck
 
 == N_LIEGEN
 Ich schlafe nicht. Ich warte.
@@ -3723,6 +3770,8 @@ Ich bin auf keinem Foto. !3
 @ende
 # V8.8 (G19): das Stumm-Symbol vom Freitag ist weg (Wecker/neuer Tag)
 @handy laut
+# PROBE volumen
+@handy geladen
 # M1
 @schwarz
 # V8.9: Vögel blenden leise ein – Etappe 2: sanft ins Morgenlicht statt 0-ms-Schnitt
@@ -7357,6 +7406,22 @@ Lynn: „Schon gut.“
 @spalt zurueck
 Was war das? !3
 @tipp
+@zum_menue
+
+== PROBE_VOLUMEN
+@raum nacht
+@uhr Sa 02:20
+@bild N02D
+@warte 1
+@ton bzzz
+@effekt handylicht kurz
+@warte 1.4
+@ton decke1
+@handy sperr
+@rufe N_VOLUMEN
+@warte 1
+@schwarz langsam
+@warte 1.2
 @zum_menue
 
 == PROBE_NEID

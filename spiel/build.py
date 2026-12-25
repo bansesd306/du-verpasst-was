@@ -198,6 +198,7 @@ html = f'''<!DOCTYPE html>
 {r('buch.js')}
 {r('saal.js')}
 {r('suche.js')}
+{r('volumen.js')}
 {r('beide.js')}
 {r('daneben.js')}
 {r('spalt.js')}

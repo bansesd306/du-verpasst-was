@@ -355,7 +355,7 @@ const Handy = (() => {
     let kopf = '';
     if (istGruppe(aktChat) && !ich && !reihe) kopf = `<div class="absender" style="color:${GRUPPENFARBE[m.von] || '#aaa'}">${m.von}</div>`;
     let inhalt = '', davor = '';
-    if (m.typ === 'foto' || m.typ === 'video') inhalt = `<div class="mfoto">${Spiel.bildHTML(m.bild, true)}${m.typ === 'video' ? '<div class="play">▶</div><div class="vdauer">0:12</div>' : ''}</div>`;
+    if (m.typ === 'foto' || m.typ === 'video') inhalt = `<div class="mfoto">${m.klotz ? `<img class="klotz" src="${m.klotz}" alt="" draggable="false"><svg class="mladen" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.9155"/><circle class="ml-l" cx="20" cy="20" r="15.9155" pathLength="100"/><path d="M20 12.5v13M14.5 20.5l5.5 5.5 5.5-5.5"/></svg>` : Spiel.bildHTML(m.bild, true)}${m.typ === 'video' ? '<div class="play">▶</div><div class="vdauer">0:12</div>' : ''}</div>`;
     else if (m.typ === 'sprachi') inhalt = Sprachi.html(m, avatar(m.von));   // PROBE sprachi
     else if (Probe.an('sprachi') && /^🎤 Sprachnachricht \(\d+:\d\d\)$/.test(m.text)) { const d0 = m.text.match(/(\d+):(\d\d)/); inhalt = Sprachi.html({ von: m.von, dauer: +d0[1] * 60 + +d0[2] }, avatar(m.von)); }   // PROBE sprachi: sieht aus wie eine, noch nicht heruntergeladen
     else if (/^📄 .+\.pdf \(\d+ Seiten\)$/.test(m.text)) { const d0 = m.text.match(/^📄 (.+\.pdf) \((\d+) Seiten\)$/); inhalt = `<div class="mdoc"><span class="md-ic"><i>PDF</i></span><div><b>${esc(d0[1]).replace(/_/g, '_&#8203;')}</b><small>${d0[2]} Seiten • 2,1 MB • PDF</small></div></div>`; }   // V9.1 (A21): wie bei WhatsApp
@@ -473,7 +473,7 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
-      Suche.weg(); Nachbild.knips();
+      Suche.weg(); if (!Volumen.offen) Nachbild.knips();
       hzeit.an(false); Sprachi.halt(); offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       Serie.zu(); $('.akkuleer').className = 'akkuleer'; notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');
@@ -724,10 +724,11 @@ const Handy = (() => {
       await warte(450);
     },
     async ich(text, haken) { await this.rein(); if (app !== 'chat') return; anhaengen({ von: 'Ich', text, zeit: uhrText(), haken: haken || 'grau2' }); },
-    async foto(code, von, typ = 'foto') { if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); eilAn(); await warte(400); await schreibt(von, 1.3); eilAus(); }
+    async foto(code, von, typ = 'foto', klotz = '') { if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); eilAn(); await warte(400); await schreibt(von, 1.3); eilAus(); }
       // V8.8: der Platzhalter aus der Benachrichtigung („🎥 Video“) wird durch das echte Foto/Video ersetzt
       { const l = chatListe(aktChat); const i = l.findIndex(x => x.vorab && x.von === von && /^(📷|🎥)/.test(x.text)); if (i >= 0) { const alt = l.splice(i, 1)[0]; if (alt.el) alt.el.remove(); } }
-      anhaengen({ von, typ, bild: code, zeit: uhrText() });  await warte(500); },
+      anhaengen({ von, typ, bild: code, klotz, zeit: uhrText() });  await warte(500); },   // PROBE volumen: klotz = grob, noch nicht geladen
+    geladen() { let neu = false; chatListe('gruppe').forEach(m => { if (m.klotz) { m.klotz = ''; neu = true; } }); return neu; },   // PROBE volumen: ab jetzt steht das Foto auch im Chat scharf da
     // PROBE sprachi: Sprachnachricht kommt an; fertig wird gerufen, wenn sie ganz gelaufen ist. Gibt die Nachricht zurück (lang = gehörte Sekunden)
     async sprachi(von, dauer, ton, fertig) { if (app !== 'chat') await this.chat(von); await warte(500); await schreibt(von, 3.2, true); const m = { von, typ: 'sprachi', text: '', dauer, ton, fertig, zeit: uhrText() }; anhaengen(m); await warte(400); return m; },
     eile() { if (!eil.los) return; eil.flott = true; const r = eil.los; eil.los = null; const k = $('.c-runter'); k.classList.remove('druck'); void k.offsetWidth; k.classList.add('druck'); r(); },   // PROBE eilig

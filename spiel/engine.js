@@ -253,6 +253,7 @@ const Spiel = (() => {
     if (Kraft.tipp()) return;   // PROBE kraft: Leertaste ruckt am Handy
     if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
     if (Endlos.tipp()) return;   // PROBE endlos: Leertaste holt den nächsten Beitrag
+    if (Volumen.tipp()) return;   // PROBE volumen: solange er wartet, hält der Tipp nur das Display wach
     if (Hinterdir.tipp()) return;   // PROBE hinterdir: Das Display ist aus, der Tipp macht es an
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
@@ -1370,6 +1371,10 @@ const Spiel = (() => {
       case 'groesser': if (V.mehr) { Rahmen.mehrVor(V.mehr); await tipp(); } break;   // PROBE groesser: nur Vorführung
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
+      case 'volumen': {   // PROBE volumen: das Foto lädt Stück für Stück
+        const w = teile[0], n = +teile[1] || 0, ab = V.uhr, g = gen; if (schnell) { if (w === 'warten') { V.uhr = ab + n; zeigeUhr(); } if (w === 'aus') Volumen.weg(); break; }
+        if (w === 'an') await Volumen.zeige(teile[1]); else if (w === 'bis') Volumen.bis(n, +teile[2] || 13); else if (w === 'halt') { zeigeTextbox(false); await Volumen.halt(); }
+        else if (w === 'warten') { zeigeTextbox(false); await Volumen.warten(n, m => { if (g !== gen) return; V.uhr = ab + m; zeigeUhr(); }); pruef(g); V.uhr = ab + n; zeigeUhr(); } else { zeigeTextbox(false); await Volumen.zu(); } pruef(g); break; }
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
       case 'hinterdir': if (!schnell) { zeigeTextbox(false); const g = gen; await Hinterdir.los(); pruef(g); } break;   // PROBE hinterdir
       case 'hefte': if (!schnell) Flur.los(teile[0], V); break;   // PROBE flur
@@ -1409,7 +1414,7 @@ const Spiel = (() => {
       case 'tippe': zeigeTextbox(false); await Handy.rein(); await Handy.tippeUndSende(a); amHandy('Ich', a); await warte(.5); break;
       case 'schreibt': await Handy.schreibt(teile[0], +teile[1] || 2); break;
       case 'haken': Handy.haken(a); break;
-      case 'foto': await Handy.foto(teile[0], teile[1] || 'Mia'); break;
+      case 'foto': await Handy.foto(teile[0], teile[1] || 'Mia', 'foto', teile[2] === 'klotz' && Volumen.an() ? await Volumen.klotz(teile[0]) : ''); break;
       case 'video': await Handy.foto(teile[0], teile[1] || 'Mia', 'video'); break;
       case 'entwurf': zeigeTextbox(false); await Handy.entwurf(a); break;
       case 'aufrufe': Handy.aufrufe(a); Ton.spiele('tipp', { vol: .3, rate: 1.3 }); break;
@@ -1456,6 +1461,7 @@ const Spiel = (() => {
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
       case 'sprachi': {   // PROBE sprachi: kommt an und wartet. Antippen spielt sie ab, Tippen daneben geht weiter. V.gehoert = 1, wenn man mindestens vier Sekunden gehört hat
         if (!Probe.an('sprachi')) break; zeigeTextbox(false); const m = await Handy.sprachi(t[1], +t[2], t[3], () => { if (tippWarter) tippWarter(); }); pruef(gen); await tipp(); V.gehoert = (m.lang || 0) >= 4 ? 1 : 0; Sprachi.halt(); break; }
+      case 'geladen': Handy.geladen(); break;   // PROBE volumen: über Nacht im WLAN fertig geladen
       case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
       case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
         if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
@@ -1694,7 +1700,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Gehen.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Volumen.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Gehen.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;

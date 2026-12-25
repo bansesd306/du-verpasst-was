@@ -26,7 +26,7 @@ const Hinein = (() => {
     // oben bündig: was nicht passt, fällt unten weg, nie an den Köpfen
     const F = Math.max((1920 + 2 * rx) / iw, (1080 + 2 * ry) / ih) * (lang ? 1.42 : 1), w = iw * F, h = ih * F, grenze = (v, von, bis) => Math.min(bis, Math.max(von, v));
     const fx = grenze(960 - mx * w, 1920 + rx - w, -rx), fy = -ry, k = c / F, P = v => v.toFixed(1) + 'px';
-    box = document.createElement('div'); box.className = 'hinein'; box.style.cssText = `left:${P(fx)};top:${P(fy)};width:${P(w)};height:${P(h)}`; const bild = document.createElement('img'); bild.alt = ''; bild.src = img.currentSrc || img.src; box.appendChild(bild);
+    box = document.createElement('div'); box.className = 'hinein'; box.style.cssText = `left:${P(fx)};top:${P(fy)};width:${P(w)};height:${P(h)}`; const bild = document.createElement('img'); bild.alt = ''; bild.src = img.currentSrc || img.src; if (img.classList.contains('klotz')) bild.className = 'klotz'; box.appendChild(bild);
     try { await bild.decode(); } catch (e) { } if (!box) return false; document.getElementById('handy').after(box);
     const ein = `inset(${P((sicht.y - oy) / k)} ${P((ox + iw * c - sicht.x - sicht.w) / k)} ${P((oy + ih * c - sicht.y - sicht.h) / k)} ${P((sicht.x - ox) / k)} round ${P((img.closest('.mfoto') ? 13 : 40) / k)})`;
     const dauer = lang ? 2600 : 1700, mein = box, kurve = lang ? 'cubic-bezier(.55,0,.6,1)' : 'cubic-bezier(.6,0,.15,1)';

@@ -1609,3 +1609,5 @@ ACTUALLY
 Hold to walk
 = Hat auf deine Story geantwortet
 Replied to your story
+= Mobile Daten · 32 kbit/s
+Mobile data · 32 kbit/s

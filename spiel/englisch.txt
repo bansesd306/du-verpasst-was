@@ -2541,3 +2541,23 @@ Paul: „I finished case 12 after all. Thanks to you.“
 Three days later.
 = @tippe ja
 @tippe yeah
+= @benachrichtigung System | Datennutzung | 100 % deines Datenvolumens verbraucht
+@benachrichtigung System | Data usage | 100% of your mobile data used
+= Es lädt.
+It’s loading.
+= ~ Schwarz und lila. Ganz außen.
+~ Black and purple. All the way at the edge.
+= ~ Das könnte sie sein.
+~ That could be her.
+= ~ Könnte auch ein Kissen sein.
+~ Could also be a cushion.
+= ? „Warten.“ -> NV_WARTEN
+? „Wait.“ -> NV_WARTEN
+= ? „Handy weglegen.“ -> NV_WEG
+? „Put the phone down.“ -> NV_WEG
+= ~ Vierundzwanzig Minuten. Für ein Foto.
+~ Twenty-four minutes. For one photo.
+= ~ Das WLAN war aus.
+~ The Wi-Fi was off.
+= ~ Ich weiß nicht mal, ob sie’s war.
+~ I don’t even know if it was her.

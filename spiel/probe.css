@@ -1015,3 +1015,18 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 .mstory div{position:relative;width:196px;height:330px;margin-left:16px;border-radius:24px;overflow:hidden}
 .mstory{position:relative}.mstory::before{content:'';position:absolute;left:0;top:42px;bottom:0;width:5px;border-radius:3px;background:#3a4048}
 .mstory div>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* PROBE volumen: das Gruppenfoto lädt in Klötzchen */
+.klotz{image-rendering:pixelated}
+.mfoto .mladen{inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:rgba(0,0,0,.5);object-fit:contain}
+.mladen,.vo-kopf svg{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mladen circle,.vo-kopf circle{stroke:rgba(255,255,255,.22)}
+.mladen .ml-l,.vo-kopf .vo-voll{stroke:#fff;stroke-dasharray:100;stroke-dashoffset:78;transform:rotate(-90deg);transform-origin:50% 50%}
+.mladen .ml-l{animation:ml-dreh 1.3s linear infinite}@keyframes ml-dreh{to{transform:rotate(270deg)}}
+#volumen{inset:calc(var(--ry,0px)*-1) calc(var(--rx,0px)*-1);opacity:0;transition:opacity .9s ease;background:#07070b;overflow:hidden}
+#volumen.an{opacity:1}
+#volumen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity 1.2s ease}
+#volumen.dimmt canvas{opacity:.42}#volumen.aus canvas{opacity:.03;transition-duration:.35s}#volumen canvas{transition-duration:.3s}#volumen.dimmt canvas{transition-duration:1.4s}
+.vo-kopf{position:absolute;left:50%;top:calc(var(--ry,0px) + 34px);transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:13px 32px 13px 16px;border-radius:44px;background:rgba(8,9,14,.72);color:#fff;font:600 32px/1 system-ui;font-variant-numeric:tabular-nums;transition:opacity .8s ease}
+.vo-kopf svg{width:58px;height:58px}.vo-kopf b{min-width:84px;font-weight:600}.vo-kopf span{color:rgba(255,255,255,.62);font-weight:400;font-size:27px}
+#volumen.steht .vo-kopf svg path{opacity:.35}
+#volumen.da .vo-kopf{opacity:0}#volumen.dimmt .vo-kopf{opacity:.5}#volumen.aus .vo-kopf{opacity:.06}
