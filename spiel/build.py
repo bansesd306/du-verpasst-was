@@ -40,6 +40,17 @@ def spieldateien():
     # Töne und Videos nur, wenn das Spiel sie nennt; gibt es eine kleinere Fassung l_<Name> (PROBE leicht), nur die
     def noetig(f): return f.parent.name not in ('ton', 'vid') or f.name.startswith('l_') or f'{f.parent.name}/{f.name}' in QUELLEN and not f.with_name('l_' + f.name).exists()
     return sorted(f for o in ('img', 'ton', 'vid', 'fonts', 'app') for f in (D / o).rglob('*') if f.is_file() and f.stem not in TOT and noetig(f))
+# PROBE englisch: Paare aus englisch.txt (Zeile in story.txt) und englisch_ui.txt (alles andere). Ohne den Punkt kommt nichts davon ins Spiel
+def paare(n):
+    z = (H / n).read_text(encoding='utf-8').splitlines(); return {a[2:]: b for a, b in zip(z, z[1:]) if a.startswith('= ')}
+def sprache_js():
+    t = r('sprache.js')
+    if PROBE_FEST is not None and 'englisch' not in PROBE_FEST.split(','): return t
+    p, u, zeilen = paare('englisch.txt'), paare('englisch_ui.txt'), geschichte().split('\n'); da = {z.strip() for z in zeilen}
+    for w in [a for a in p if a not in da][:20]: print('ACHTUNG: englisch.txt, die deutsche Zeile gibt es nicht mehr:', w[:90])
+    kurz = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    # +1: im gebauten Skript steht vor der ersten Zeile ein Umbruch
+    return t.replace('/*EN_ZEILEN*/{}', kurz({i + 1: p[z.strip()] for i, z in enumerate(zeilen) if z.strip() in p})).replace('/*EN_UI*/{}', kurz(u))
 rahmen_html = rahmen_build.html(r('rahmen.html'))
 buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="kamera"><div id="welt"></div><div id="fenster" class="ov"></div><div id="handylicht" class="ov"><div class="g"></div><div class="raum"></div></div><div id="autolicht" class="ov"><i></i></div><canvas id="partikel" class="ov"></canvas></div>
@@ -144,6 +155,7 @@ html = f'''<!DOCTYPE html>
 {buehne}
 <script>
 {probe_js()}
+{sprache_js()}
 </script>
 <script>
 {r('lesen.js')}

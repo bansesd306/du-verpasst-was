@@ -1,0 +1,2475 @@
+# Englische Fassung (Probe englisch): je zwei Zeilen, „= “ und die Zeile aus story.txt, darunter die englische. Übersetzt von Claude, 25.12.2026.
+# Ändert sich eine deutsche Zeile, meldet build.py sie als fehlend, und das Spiel zeigt dort so lange Deutsch.
+
+= @text start_hinweis = Kopfhörer, Ton an, Querformat · ca. 20 Minuten
+@text start_hinweis = Headphones, sound on, landscape · about 20 minutes
+= @text start_tippen = Tippen zum Starten
+@text start_tippen = Tap to start
+= @text zurueck = Hättest du wohl gern, oder?
+@text zurueck = You wish.
+= @text senden_frage = Senden?
+@text senden_frage = Send?
+= @text senden_nein = … oder doch nicht.
+@text senden_nein = … or maybe not.
+= @text gefuehl_frage = Wie hast du dich gerade gefühlt?
+@text gefuehl_frage = How did you feel just now?
+= @text gefuehl_1 = Als hätte ich was verpasst.
+@text gefuehl_1 = Like I'd missed something.
+= @text gefuehl_2 = Erleichtert.
+@text gefuehl_2 = Relieved.
+= @text gefuehl_3 = Weiß nicht.
+@text gefuehl_3 = Not sure.
+= @text enden_verpasst = Du hast {n} von 3 Enden verpasst. Schade.
+@text enden_verpasst = You missed <b>{n} of 3 endings</b>. Shame.
+= @text entscheidungen = Du hast {x} von {y} Entscheidungen nie getroffen.
+@text entscheidungen = You never made <b>{x} of {y} decisions</b>.
+= @text verpasst_liste = Du hast verpasst:
+@text verpasst_liste = You missed:
+= @text verpasst_geburtstag = Lenas Party des Jahres
+@text verpasst_geburtstag = Lena’s party of the year
+= @text verpasst_lied = Lena heult bei Happy Birthday
+@text verpasst_lied = Lena crying at Happy Birthday
+= @text verpasst_feuerloescher = Die Feuerlöscher-Eskalation
+@text verpasst_feuerloescher = The fire extinguisher incident
+= @text verpasst_mia = Mias Crashout auf der Tanzfläche
+@text verpasst_mia = Mia’s meltdown on the dance floor
+= @text verpasst_tim = Tims Absturz auf Lenas Teppich
+@text verpasst_tim = Tim’s downfall on Lena’s carpet
+= @text verpasst_afterparty = Tims Afterparty bis 3 Uhr
+@text verpasst_afterparty = Tim’s afterparty until 3 a.m.
+= @text beenden = Beenden
+@text beenden = Quit
+= @text nochmal_knopf = Nochmal
+@text nochmal_knopf = Again
+= @text beenden_1 = Sicher, dass du nichts verpasst hast?
+@text beenden_1 = Sure you didn’t miss anything?
+= @text beenden_1_ja = Ja … glaub schon
+@text beenden_1_ja = Yeah … I think so
+= @text beenden_1_nein = Nein, nochmal
+@text beenden_1_nein = No, again
+= @text beenden_2 = Ganz sicher? Da waren noch {n} Enden. Und Lynn.
+@text beenden_2 = Really sure? There were {n} more endings. And Lynn.
+= @text beenden_2_ja = Ja. Ich hoff’s.
+@text beenden_2_ja = Yes. I hope so.
+= @text beenden_2_nein = Okay, nochmal
+@text beenden_2_nein = Okay, again
+= @text beenden_3 = Glaub mir.
+@text beenden_3 = Trust me.
+= @text nochmal = Wusst ich’s doch.
+@text nochmal = Knew it.
+= @text menue_spielen = Spielen
+@text menue_spielen = Play
+= @text menue_abzeichen = Abzeichen
+@text menue_abzeichen = Badges
+= @text menue_credits = Mitwirkende
+@text menue_credits = Credits
+= @text menue_enden = Enden gefunden: {n} von 3
+@text menue_enden = Endings found: {n} of 3
+= @text ende_nr = Ende {x} von 3
+@text ende_nr = Ending {x} of 3
+= @text credits = <b>Idee und Story:</b> Philip // <b>Lernbaustein:</b> Psychologie der Digitalisierung, KSH München // <b>Bilder:</b> KI-generiert (Gemini, Perchance), bearbeitet und hochskaliert // <b>Musik:</b> „Lost in FOMO“ (Royect), „Dance Until Dark“ (DJDoblina), „Club Trance“ (HumanStudioed), „Club Party Dance“ (mondamusic), „Melancholy Lofi“ (zephiramusic), „Lofi Restaurant“ (Alex Morgan), „Warm“ (Andrii G.), „Muffled Party“ (mccrunchy) – Pixabay // <b>Mias Lied:</b> KI-generiert // <b>Geräusche:</b> Pixabay (freesound_community u. a.), Besen, schiefer Gesang und Jonas’ Lachen: ElevenLabs (elevenlabs.io) // <b>Schriften:</b> Bricolage Grotesque, Caveat, Patrick Hand, Reenie Beanie (SIL Open Font License), Permanent Marker (Apache 2.0) – Google Fonts // <b>Umsetzung:</b> mit Claude
+@text credits = <b>Idea and story:</b> Philip // <b>Course module:</b> Psychology of Digitalisation, KSH Munich // <b>Images:</b> AI-generated (Gemini, Perchance), edited and upscaled // <b>Music:</b> „Lost in FOMO“ (Royect), „Dance Until Dark“ (DJDoblina), „Club Trance“ (HumanStudioed), „Club Party Dance“ (mondamusic), „Melancholy Lofi“ (zephiramusic), „Lofi Restaurant“ (Alex Morgan), „Warm“ (Andrii G.), „Muffled Party“ (mccrunchy) – Pixabay // <b>Mia’s song:</b> AI-generated // <b>Sounds:</b> Pixabay (freesound_community and others), broom, off-key singing and Jonas’ laugh: ElevenLabs (elevenlabs.io) // <b>Fonts:</b> Bricolage Grotesque, Caveat, Patrick Hand, Reenie Beanie (SIL Open Font License), Permanent Marker (Apache 2.0) – Google Fonts // <b>Made with:</b> Claude
+= @verlauf Kleinanzeigen Fahrrad | 02.12. | 14:11 | Ich: Ist das noch da?
+@verlauf Kleinanzeigen Fahrrad | 02.12. | 14:11 | Ich: is this still available?
+= @verlauf Seminar Schuldrecht AT | 18.12. | 10:02 | Tutor: Folien sind hochgeladen.
+@verlauf Seminar Schuldrecht AT | 18.12. | 10:02 | Tutor: Slides are online.
+= @verlauf Tim | 28.12. | 20:11 | Tim: silvester bei mir? 🎆
+@verlauf Tim | 28.12. | 20:11 | Tim: new year's at mine? 🎆
+= @verlauf Tim | 28.12. | 20:30 | Ich: bin bei meinen eltern
+@verlauf Tim | 28.12. | 20:30 | Ich: i'm at my parents'
+= @verlauf Tim | 28.12. | 20:30 | Tim: schwach 😤
+@verlauf Tim | 28.12. | 20:30 | Tim: weak 😤
+= @verlauf Jonas | 12.07. | 19:48 | Jonas: bin unten. mach auf 🍕
+@verlauf Jonas | 12.07. | 19:48 | Jonas: i'm downstairs. open up 🍕
+= @verlauf Felix | 04.01. | 22:15 | Felix: bro hast du noch mein ladekabel
+@verlauf Felix | 04.01. | 22:15 | Felix: bro do you still have my charger
+= @verlauf Oma | 06.01. | 11:30 | Oma: Gott segne dich mein Junge ❤️
+@verlauf Oma | 06.01. | 11:30 | Oma: God bless you my boy ❤️
+= @verlauf Lena | Dienstag | 16:20 | Lena: heyy 🥰 hab gehört montag ist dein großer tag??
+@verlauf Lena | Dienstag | 16:20 | Lena: heyy 🥰 heard monday is your big day??
+= @verlauf Lena | Dienstag | 16:20 | Lena: du schaffst das 🍀💪
+@verlauf Lena | Dienstag | 16:20 | Lena: you got this 🍀💪
+= @verlauf Lena | Dienstag | 17:02 | Ich: danke 🙈
+@verlauf Lena | Dienstag | 17:02 | Ich: thanks 🙈
+= @verlauf Lena | Dienstag | 17:03 | Lena: und freitag feierst du trotzdem ein bisschen mit, ja? 🎂🫶
+@verlauf Lena | Dienstag | 17:03 | Lena: but you'll still come celebrate a little on friday, right? 🎂🫶
+= @verlauf Lena | Dienstag | 17:40 | Ich: mal schauen 😅
+@verlauf Lena | Dienstag | 17:40 | Ich: we'll see 😅
+= @verlauf Lena | Dienstag | 17:41 | Lena: okiii 🥺❤️
+@verlauf Lena | Dienstag | 17:41 | Lena: okayyy 🥺❤️
+= @verlauf Papa | Dienstag | 18:05 | Ich: Klausur ist Montag um 9
+@verlauf Papa | Dienstag | 18:05 | Ich: Exam is Monday at 9
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:12 | Lena: Freitag bei mir!! 🎂🎉
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:12 | Lena: Friday at mine!! 🎂🎉
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:15 | Tim: ich bring boxen mit
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:15 | Tim: i'll bring speakers
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:16 | Mia: ICH BIN DABEI
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:16 | Mia: I'M IN
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:20 | Jonas: wer bringt kuchen
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:20 | Jonas: who's bringing cake
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:22 | Lena: ich back selber 🥹
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:22 | Lena: i'm baking it myself 🥹
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:22 | Mia: lena wir lieben dich
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:22 | Mia: lena we love you
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:30 | Ben: ich bring eis
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:30 | Ben: i'll bring ice
+= @verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:31 | Lena: ihr seid die besten 🫶
+@verlauf Lenas Geburtstag 🎂 | Mittwoch | 17:31 | Lena: you guys are the best 🫶
+= @verlauf WG 🏠 | Gestern | 09:20 | Sophie: Wer hat meinen Joghurt gegessen
+@verlauf WG 🏠 | Gestern | 09:20 | Sophie: Who ate my yoghurt
+= @verlauf Mama | Gestern | 19:02 | Mama: Hast du genug zu essen da?
+@verlauf Mama | Gestern | 19:02 | Mama: Do you have enough food?
+= @verlauf Mama | Gestern | 19:30 | Ich: Ja Mama 😅
+@verlauf Mama | Gestern | 19:30 | Ich: Yes Mum 😅
+= @verlauf Lerngruppe Schuldrecht | Gestern | 21:47 | Paul: Wer hat die Lösung zu Fall 12?
+@verlauf Lerngruppe Schuldrecht | Gestern | 21:47 | Paul: Who has the solution to case 12?
+= @verlauf Jonas | Gestern | 23:41 | Jonas: bist du immer noch jede nacht in dem game drin 😭
+@verlauf Jonas | Gestern | 23:41 | Jonas: are you still in that game every single night 😭
+= @verlauf Jonas | Gestern | 23:50 | Ich: junge ich hab so lang auf das game gewartet
+@verlauf Jonas | Gestern | 23:50 | Ich: dude i waited so long for that game
+= @verlauf Jonas | Gestern | 23:51 | Jonas: das ist 2 monate her 💀
+@verlauf Jonas | Gestern | 23:51 | Jonas: that was 2 months ago 💀
+= @verlauf Jonas | Gestern | 23:51 | Jonas: nur weil du nix besseres zu tun hast
+@verlauf Jonas | Gestern | 23:51 | Jonas: only cause you've got nothing better to do
+= @verlauf Jonas | Gestern | 23:58 | Ich: ich hab montag klausur. ich zock gar nicht mehr
+@verlauf Jonas | Gestern | 23:58 | Ich: i've got an exam monday. i don't even play anymore
+= @verlauf Jonas | Gestern | 23:58 | Jonas: ja klar 😂
+@verlauf Jonas | Gestern | 23:58 | Jonas: yeah right 😂
+= @kapitel Prolog
+@kapitel Prologue
+= Seit zehn Uhr morgens sitze ich hier. >>
+I’ve been sitting here since ten this morning. >>
+= … Okay. Seit zehn Uhr morgens bin ich wach.
+… Okay. I’ve been awake since ten this morning.
+= … Aber seit einer Stunde läuft’s.
+… But for the last hour it’s actually been working.
+= Und das Verrückte ist: Ich versteh’s langsam.
+And the crazy thing is: I’m slowly getting it.
+= Deliktsrecht. Ergibt plötzlich alles Sinn.
+Tort law. Suddenly it all makes sense.
+= „A schießt im Hinterhof einen Ball gegen das Küchenfenster von B. Die Scheibe zerbricht.“
+„A kicks a ball in the back yard and hits B’s kitchen window. The pane shatters.“
+= {schreib}Fremdes Eigentum verletzt. {haken}Check.
+{schreib}Someone else’s property, damaged. {haken}Check.
+= {schreib}Durch sein Handeln. Kausal. {haken}Check.
+{schreib}By his own action. Causation. {haken}Check.
+= {schreib}Rechtswidrig. Fahrlässig. {haken}Check, {haken}check.
+{schreib}Unlawful. Negligent. {haken}Check, {haken}check.
+= Schaden: eine Scheibe.
+Damage: one window pane.
+= § 823 Absatz 1.
+Section 823, paragraph 1.
+= Ich musste nicht mal nachschauen.
+Didn’t even have to look it up.
+= Ich glaub wirklich, diesmal wird’s was.
+I really think it’s going to work this time.
+= Es macht fast schon Spaß.
+It’s almost fun.
+= Ja. Natürlich macht es Spaß. Ich könnte mir nichts Besseres vorstellen.
+Yes. Of course it’s fun. I couldn’t imagine anything better.
+= Der erste Versuch war schon lustig.
+The first attempt was already hilarious.
+= Beim zweiten konnte ich mich gar nicht mehr einkriegen vor Lachen.
+On the second one I just couldn’t stop laughing.
+= Besonders nach dem Ergebnis.
+Especially after the result.
+= ~ Zeit.
+~ Time.
+= ~ Kausalität.
+~ Causation.
+= ~ Partys.
+~ Parties.
+= Irgendwas war halt immer.
+There was always something.
+= Aber klar.
+But sure.
+= Alle guten Dinge sind drei.
+Third time’s the charm.
+= Wer’s glaubt.
+If you believe that.
+= @zettel Dritter und letzter Versuch. Mo, 14.01., 9:00 Uhr · Prüfer: Herr Senner
+@zettel Third and final attempt. Mon, 14 Jan, 9:00 a.m. · Examiner: Mr Senner
+= Fast drei Jahre Studium. Alles hängt an Montag.
+Almost three years of law school. It all comes down to Monday.
+= Klappt’s wieder nicht, war’s das.
+If I fail again, that’s it.
+= Dann darf ich das nirgends mehr studieren.
+Then I’m not allowed to study law anywhere. Ever.
+= Zehn Minuten Pause. Hab ich mir verdient.
+Ten-minute break. I’ve earned it.
+= ? „Handy mitnehmen.“ -> PROLOG_MIT
+? „Take the phone.“ -> PROLOG_MIT
+= ? „Handy liegen lassen.“ -> PROLOG_LIEGEN
+? „Leave the phone.“ -> PROLOG_LIEGEN
+= Na gut. Zehn Minuten.
+Fine. Ten minutes.
+= @kapitel Kapitel 1
+@kapitel Chapter 1
+= Das war vor einer Stunde.
+That was an hour ago.
+= @benachrichtigung WhatsApp | Jonas | ey, lena feiert doch heute!! 🎉
+@benachrichtigung WhatsApp | Jonas | hey, it's lena's birthday party today!! 🎉
+= Mein bester Freund. Manchmal zumindest.
+My best friend. Sometimes, at least.
+= Seit der Fünften. Nach beiden 5,0ern stand er mit Pizza vor meiner Tür. Ungefragt.
+Since fifth grade. After both fails he stood at my door with pizza. Uninvited.
+= Der hält es halt nicht lange ohne seine große Liebe aus.
+Guess he can’t stand being away from the love of his life for long.
+= @nachricht! Jonas: ey, lena feiert doch heute!! 🎉
+@nachricht! Jonas: hey, it's lena's birthday party today!! 🎉
+= @nachricht Jonas: alle kommen. echt alle
+@nachricht Jonas: everyone's coming. like everyone
+= @nachricht Jonas: bist du dabei??
+@nachricht Jonas: you in??
+= @tippe junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+@tippe dude. you know perfectly well i have to study. get off my back 😂
+= @nachricht Jonas: klar
+@nachricht Jonas: sure
+= @nachricht Jonas: so wie die letzten 2 male? 😂
+@nachricht Jonas: like the last 2 times? 😂
+= @nachricht Jonas: EINE stunde. du kommst eh nicht weiter heute. glaub mir, du verpasst was
+@nachricht Jonas: ONE hour. you're not getting anything else done today anyway. trust me, you're missing out
+= @handy meldung Instagram | x.mia.x | x.mia.x hat ein Reel geteilt
+@handy meldung Instagram | x.mia.x | x.mia.x shared a reel
+= Auf dem Schreibtisch liegen noch die zwei 5,0. Ganz oben.
+The two fails are still lying on my desk. Right on top.
+= Und draußen …
+And outside …
+= Ich weiß, das ist nur die Stadt. Aber irgendwie sieht sie lebendiger aus als ich.
+I know it’s just the city. But somehow it looks more alive than me.
+= Jonas ist natürlich schon da. Roter Becher.
+Jonas is already there, of course. Red cup.
+= An der Küchentür …
+By the kitchen door …
+= Ist sie das wirklich?
+Is that really her?
+= ~ Wieder perfekt vorbereitet.
+~ Perfectly prepared, as always.
+= ~ Gesprächsführung. Ausgerechnet.
+~ Communication skills. Of all things.
+= Lynn: „Behalt ihn.“ !2
+Lynn: „Keep it.“ !2
+= Die Frau muss wirklich viel von mir halten.
+She must think the world of me.
+= … Der hat sogar einen Laserpointer.
+… It even has a laser pointer.
+= Lynn: „Pass auf. Gleich isser wieder weg.“
+Lynn: „Watch. It’ll be gone again in a second.“
+= Ich: „Schenkung ist Schenkung.“
+Ich: „A gift is a gift.“
+= Lynn: „Spar dir deine Jura-Scheiße.“
+Lynn: „Spare me your law-school crap.“
+= Lynn: „Kannst gleich mit deinem Finger weiterschreiben.“
+Lynn: „You can go on writing with your finger.“
+= ?? „nee, ich glaub ich bin raus. muss echt noch lernen 😕“ -> S18_A
+?? „nah, i think i'm out. really gotta study 😕“ -> S18_A
+= ?? „weiß noch nicht… mal schauen“ -> S18_B
+?? „don't know yet… we'll see“ -> S18_B
+= ?? „okay. ich komm!“ -> S18_C
+?? „okay. i'm coming!“ -> S18_C
+= @nachricht Jonas: schwach 😕
+@nachricht Jonas: weak 😕
+= @nachricht Jonas: JAAAA 🔥
+@nachricht Jonas: YESSSS 🔥
+= @kapitel Kapitel 2
+@kapitel Chapter 2
+= Okay. Kapitel vier.
+Okay. Chapter four.
+= ? „Kurz aufs Handy.“ -> L1B_HANDY +handy
+? „Quick look at my phone.“ -> L1B_HANDY +handy
+= ? „Nein.“ -> L1B_NEIN
+? „No.“ -> L1B_NEIN
+= Ich bleib erst mal liegen. Ich entscheide später.
+I’ll stay in bed for now. I’ll decide later.
+= @benachrichtigung Galerie | Erinnerungen | Heute vor einem Jahr 🎂
+@benachrichtigung Galerie | Memories | One year ago today 🎂
+= @banner WhatsApp | Jonas | wo bleibst du?? 😂
+@banner WhatsApp | Jonas | where are you?? 😂
+= @handy meldung Kleinanzeigen | Suchauftrag: Rennrad mit Sportsattel | 3 neue Anzeigen
+@handy meldung Kleinanzeigen | Saved search: road bike with sports saddle | 3 new ads
+= „V stellt einen Kühlschrank online, tippt aber 9 statt 900 Euro …“
+„V puts a fridge up for sale online, but types 9 instead of 900 euros …“
+= Irrtum. Anfechtung. § 119.
+Mistake. Rescission. Section 119.
+= Keine Sorge, V. Ich hab dich.
+Don’t worry, V. I got you.
+= Ich schieb das Handy ein Stück weiter weg.
+I push the phone a little further away.
+= Drei von drei.
+Three out of three.
+= Gleich fang ich an.
+I’ll start in a minute.
+= ~ Sogar die von oben.
+~ Even the ones from upstairs.
+= ? „Aufstehen und lernen.“ -> S2_AUF
+? „Get up and study.“ -> S2_AUF
+= ? „Noch fünf Minuten.“ -> S2_SCHLUMMER +handy
+? „Five more minutes.“ -> S2_SCHLUMMER +handy
+= Fünf Minuten.
+Five minutes.
+= ~ Zweimal 5,0.
+~ Failed twice.
+= ~ Nur kurz.
+~ Just for a second.
+= @handy notizneu Lernplan Samstag
+@handy notizneu Study plan Saturday
+= @handy notizzeile 8:00 Schuldrecht AT
+@handy notizzeile 8:00 Obligations
+= @handy notizzeile 10:00 BGB AT
+@handy notizzeile 10:00 Civil Code
+= @handy notizzeile 14:00 Fälle 1–5
+@handy notizzeile 14:00 Cases 1–5
+= ~ Planen gehört ja auch zum Lernen dazu.
+~ Planning is part of studying, after all.
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 📊 PIZZA 🍕 wer will was
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | 📊 PIZZA 🍕 who wants what
+= @handy umfrage PIZZA 🍕 wer will was | Salami | Margherita | Ich bin nicht da
+@handy umfrage PIZZA 🍕 who wants what | Salami | Margherita | I’m not there
+= @nachricht Jonas: einer fehlt noch 👀
+@nachricht Jonas: one person missing 👀
+= ? „Abstimmen: Ich bin nicht da.“ -> S2_PIZZA_JA
+? „Vote: I’m not there.“ -> S2_PIZZA_JA
+= ? „Nichts tun.“ -> S2_PIZZA_NEIN
+? „Do nothing.“ -> S2_PIZZA_NEIN
+= @nachricht Jonas: nein 😭
+@nachricht Jonas: noo 😭
+= @nachricht Jonas: bleibt mehr salami für uns
+@nachricht Jonas: more salami for us then
+= @banner Instagram | lena.xo | lena.xo hat eine Story gepostet
+@banner Instagram | lena.xo | lena.xo added to her story
+= ? „Kurz schauen.“ -> L3_SCHAUEN +handy
+? „Quick look.“ -> L3_SCHAUEN +handy
+= ? „Weiter.“ -> L3_WEITER
+? „Keep going.“ -> L3_WEITER
+= Nächster Fall.
+Next case.
+= ~ … Wo war ich?
+~ … Where was I?
+= Nochmal von vorn.
+From the top.
+= ~ Maaan.
+~ Oh, come on.
+= Geht doch.
+There we go.
+= @benachrichtigung Instagram | lena.xo | lena.xo hat eine Story gepostet
+@benachrichtigung Instagram | lena.xo | lena.xo added to her story
+= ? „Okay. Ich geh doch.“ -> AUFBRUCH
+? „Okay. I’m going after all.“ -> AUFBRUCH
+= ? „Noch fünf Minuten.“ -> S3_SCHLUMMER +handy
+? „Five more minutes.“ -> S3_SCHLUMMER +handy
+= ~ Läuft.
+~ Going great.
+= Das meiste kann ich eh.
+I know most of it anyway.
+= Sophie: „Bist du da?“
+Sophie: „You there?“
+= Ich: „Ja.“
+Ich: „Yeah.“
+= Sophie: „Ich geh jetzt rüber zu Lena. Kommst du mit?“
+Sophie: „I’m heading over to Lena’s. You coming?“
+= Ich: „Ich lern.“
+Ich: „I’m studying.“
+= Sophie: „Aha.“
+Sophie: „Uh-huh.“
+= „Der 17-jährige K kauft sich von seinem Taschengeld …“
+„K, aged 17, uses his pocket money to buy …“
+= Herr Senner weiß wohl noch nicht, mit wem er es diesmal zu tun hat.
+I don’t think Mr Senner knows who he’s dealing with this time.
+= ~ … Nur, wenn’s was mit Jura ist.
+~ … Only when it’s about law.
+= @benachrichtigung WhatsApp | Lerngruppe Schuldrecht | Paul: hat irgendwer fall 12 gecheckt?? 😩
+@benachrichtigung WhatsApp | Lerngruppe Schuldrecht | Paul: has anyone figured out case 12?? 😩
+= ? „Antworten.“ -> L4_PAUL
+? „Reply.“ -> L4_PAUL
+= ? „Wieder umdrehen.“ -> L4_PAUL_NEIN
+? „Turn it back over.“ -> L4_PAUL_NEIN
+= @tippe kausalität ist der knackpunkt. schau dir die zweite ursache an
+@tippe causation is the tricky bit. look at the second cause
+= @nachricht Paul: EHRENMANN 🙏
+@nachricht Paul: LEGEND 🙏
+= @nachricht Paul: bist du gar nicht bei lena?
+@nachricht Paul: aren't you at lena's?
+= @tippe nö. du?
+@tippe nope. you?
+= @nachricht Paul: nee auch am lernen 😅
+@nachricht Paul: nah studying too 😅
+= @nachricht Paul: hast du ihre story gesehen?? krass 🔥
+@nachricht Paul: did you see her story?? insane 🔥
+= ~ … Was ist daran krass?
+~ … What’s so insane about it?
+= @tippe was ist daran krass?
+@tippe what's so insane about it?
+= @nachricht Paul: also sie 💀
+@nachricht Paul: well, her 💀
+= ~ Was hab ich auch erwartet.
+~ What did I expect.
+= ? „Kurz Fenster auf.“ -> L4B_FENSTER
+? „Open the window for a bit.“ -> L4B_FENSTER
+= ? „Weiter.“ -> ANRUF_A
+? „Keep going.“ -> ANRUF_A
+= Kalte Luft.
+Cold air.
+= Irgendwo weit weg Bässe.
+Bass, somewhere far away.
+= Unten lacht jemand auf der Straße.
+Down in the street, someone’s laughing.
+= ? „Fenster zu.“ -> L4B_ZU
+? „Close the window.“ -> L4B_ZU
+= ? „Jacke holen.“ -> L4B_JACKE
+? „Get my jacket.“ -> L4B_JACKE
+= Fenster zu.
+Window shut.
+= Den Vorhang auch.
+Curtains too.
+= ~ Die da draußen haben ihren Abend.
+~ They’ve got their night out there.
+= ~ Ich hab meinen.
+~ I’ve got mine.
+= @benachrichtigung WhatsApp | Lena | kommst du noch? 🥺 ist auch okay wenn nicht ❤️ | 22:10
+@benachrichtigung WhatsApp | Lena | are you still coming? 🥺 it's okay if not ❤️ | 22:10
+= @benachrichtigung Wetter | Wetter | Morgen 4 °C, bewölkt
+@benachrichtigung Wetter | Weather | Tomorrow 4 °C, cloudy
+= @benachrichtigung System | Datennutzung | 90 % deines Datenvolumens verbraucht
+@benachrichtigung System | Data usage | 90% of your mobile data used
+= @benachrichtigung YouNow | drachenlordofficial | drachenlordofficial ist jetzt live 🔴
+@benachrichtigung YouNow | drachenlordofficial | drachenlordofficial is live now 🔴
+= ? „Antworten.“ -> S4_ANTWORT
+? „Reply.“ -> S4_ANTWORT
+= ? „Später.“ -> S4_SPAETER
+? „Later.“ -> S4_SPAETER
+= @entwurf sorry, muss echt lernen 🙈
+@entwurf sorry, really have to study 🙈
+= @entwurf bin leider raus 😕
+@entwurf can't make it 😕
+= @eingabe alles gute!! 🎉
+@eingabe happy birthday!! 🎉
+= ? „Senden.“ -> S4_GESENDET
+? „Send.“ -> S4_GESENDET
+= ? „Löschen.“ -> S4_GELOESCHT
+? „Delete.“ -> S4_GELOESCHT
+= @nachricht! Lena: danke 🥹 lern schön!!
+@nachricht! Lena: thank you 🥹 good luck studying!!
+= ? „Noch fünf Minuten.“ -> S4_SCHLUMMER +handy
+? „Five more minutes.“ -> S4_SCHLUMMER +handy
+= @benachrichtigung Instagram | lena.xo | lena.xo ist jetzt live 🔴
+@benachrichtigung Instagram | lena.xo | lena.xo is live now 🔴
+= @handy kommentar tim_k97 | ich steh direkt hinter dir 😂
+@handy kommentar tim_k97 | i'm standing right behind you 😂
+= @handy kommentar jule.mxn | wer ist der typ hinten 😂
+@handy kommentar jule.mxn | who's the guy in the back 😂
+= Lena: „Leute, gleich kommt die Torte!“
+Lena: „Guys, cake’s coming!“
+= @handy liveeingabe alles gute 🎉
+@handy liveeingabe happy birthday 🎉
+= ? „Senden.“ -> S4_LIVE_SENDEN
+? „Send.“ -> S4_LIVE_SENDEN
+= ? „Löschen.“ -> S4_LIVE_LOESCHEN
+? „Delete.“ -> S4_LIVE_LOESCHEN
+= @handy kommentar x.mia.x | TORTEEE
+@handy kommentar x.mia.x | CAAAKE
+= @handy kommentar hannah.lt | wo ist das
+@handy kommentar hannah.lt | where is this
+= „V verkauft K ein Auto und verschweigt den Unfall …“
+„V sells K a car and keeps quiet about the accident …“
+= So fühlt sich das also an.
+So that’s what this feels like.
+= ~ Kalt.
+~ Cold.
+= ~ Wann hab ich den gemacht?
+~ When did I even make this?
+= ? „Rangehen.“ -> ANRUF_RAN
+? „Pick up.“ -> ANRUF_RAN
+= ? „Ablehnen.“ -> ANRUF_AB
+? „Decline.“ -> ANRUF_AB
+= Jonas!: „BRO. Wo bist du?!“
+Jonas!: „BRO. Where are you?!“
+= Ich: „Zu Hause. Ich lern.“
+Ich: „At home. Studying.“
+= Jonas!: „Du lernst?! Es ist Freitag! Hier geht’s übel ab!“
+Jonas!: „Studying?! It’s Friday! It’s going OFF over here!“
+= Jonas!: „Und Lynn hat nach dir gefragt.“
+Jonas!: „And Lynn asked about you.“
+= Ich: „Du verarschst mich.“
+Ich: „You’re messing with me.“
+= Jonas!: „Find’s raus.“
+Jonas!: „Find out.“
+= Jonas lacht.
+Jonas laughs.
+= Kein Wort von ihm. Er hält nur das Handy in den Raum.
+Not a word from him. He just holds the phone into the room.
+= Das kleine Mikro ist jetzt blau.
+The little mic is blue now.
+= Er weiß, dass ich’s gehört hab.
+He knows I listened to it.
+= Vierzehn Sekunden. Hör ich nachher.
+Fourteen seconds. I’ll listen to it later.
+= @nachricht Jonas: lynn hat nach dir gefragt btw
+@nachricht Jonas: lynn asked about you btw
+= @nachricht Jonas: nur so
+@nachricht Jonas: just saying
+= Ich hab ja heute schon was gelernt.
+I did study today, after all.
+= Okay. Nicht so viel.
+Okay. Not that much.
+= Aber auch nicht nichts.
+But not nothing either.
+= ? „Hingehen.“ -> AUFBRUCH
+? „Go.“ -> AUFBRUCH
+= ? „Nein. Bleiben.“ -> A_OHNEFLOW
+? „No. Stay.“ -> A_OHNEFLOW
+= „L leiht sich von F ein Fahrrad und fährt es gegen eine Laterne …“
+„L borrows a bicycle from F and rides it into a lamp post …“
+= „L leiht sich von F ein Fahrrad …“
+„L borrows a bicycle from F …“
+= „Lynn leiht sich …“ ⌫ynn
+„Lynn borrows …“ ⌫ynn
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: WO SEID IHR
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: WHERE ARE YOU GUYS
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: ICH KANN NICHT MEHR 😭😭
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: I CAN'T ANYMORE 😭😭
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 🎤 Sprachnachricht (0:47)
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 🎤 Voice message (0:47)
+= @benachrichtigung Instagram | tim_k97 | hat dir einen Beitrag gesendet
+@benachrichtigung Instagram | tim_k97 | sent you a post
+= @benachrichtigung System | Datennutzung | 95 % deines Datenvolumens verbraucht
+@benachrichtigung System | Data usage | 95% of your mobile data used
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Foto
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Mia: 📷 Photo
+= @benachrichtigung WhatsApp | Jonas | lynn hat nach dir gefragt btw
+@benachrichtigung WhatsApp | Jonas | lynn asked about you btw
+= ~ Hat sie?
+~ She did?
+= @laehmung „Hingehen.“ | „Hierbleiben.“
+@laehmung „Go.“ | „Stay here.“
+= ~ Soll ich nicht doch …
+~ Shouldn’t I maybe …
+= ? „Noch fünf Minuten.“ -> B_SCHLUSS2 +handy
+? „Five more minutes.“ -> B_SCHLUSS2 +handy
+= Sophie kommt nach Hause. Sie lacht noch auf der Treppe.
+Sophie comes home. She’s still laughing on the stairs.
+= ~ „Ich lern.“
+~ „I’m studying.“
+= @benachrichtigung Telefon | Jonas | 3 verpasste Anrufe
+@benachrichtigung Telefon | Jonas | 3 missed calls
+= @benachrichtigung WhatsApp | WhatsApp | 47 neue Nachrichten
+@benachrichtigung WhatsApp | WhatsApp | 47 new messages
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty bei mir später?? 🔥
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty at mine later?? 🔥
+= Natürlich.
+Of course.
+= Ich darf den Scheiß nicht versauen.
+I can’t screw this up.
+= Aber Lynn …
+But Lynn …
+= Das eigentlich auch nicht.
+Can’t screw that up either, really.
+= Wieder auf ein dummes Gefühl hören?
+Trust some stupid feeling again?
+= … Wer sagt eigentlich, dass es dumm ist?
+… Who says it’s stupid, anyway?
+= Sie verschwindet ja nicht. !3
+It’s not like she’ll disappear. !3
+= … Aber sie hat heute gefragt. !3
+… But she asked today. !3
+= … Nicht morgen. !2
+… Not tomorrow. !2
+= ~ Was, wenn …
+~ What if …
+= ~ … wir reden.
+~ … we talk.
+= ? „Jetzt noch hin.“ -> AUFBRUCH
+? „Go now, after all.“ -> AUFBRUCH
+= ?? „Lynn schreiben.“ -> L8_GESENDET chat=Lynn text=„gehst du noch zu tim?“
+?? „Text Lynn.“ -> L8_GESENDET chat=Lynn text=„are you going to tim's later?“
+= ? „Handy weg.“ -> L8_HANDYWEG
+? „Phone away.“ -> L8_HANDYWEG
+= ? „Trotzdem hin.“ -> AUFBRUCH
+? „Go anyway.“ -> AUFBRUCH
+= ? „Schlafen.“ -> L10
+? „Sleep.“ -> L10
+= Wenn ich jetzt losgehe, bin ich kurz vor zwölf da. !3
+If I leave now, I’ll be there just before midnight. !3
+= ? „Licht aus.“ -> L9_LICHTAUS
+? „Lights out.“ -> L9_LICHTAUS
+= Ich zieh das Shirt aus, das ich seit heute Mittag anhab.
+I take off the shirt I’ve been wearing since noon.
+= Das schwarze. Nein. Das andere.
+The black one. No. The other one.
+= Passt. Glaub ich.
+Works. I think.
+= Schlüssel. Handy. Akku geht so.
+Keys. Phone. Battery’s okay-ish.
+= Ich dreh mich nochmal um.
+I turn around one more time.
+= Wenn ich diesmal nicht bestehe …
+If I don’t pass this time …
+= ? „Licht aus. Gehen.“ -> AUFBRUCH_GEHEN
+? „Lights out. Go.“ -> AUFBRUCH_GEHEN
+= ? „Doch bleiben.“ -> AUFBRUCH_BLEIBEN
+? „Stay after all.“ -> AUFBRUCH_BLEIBEN
+= Okay. Diesmal wirklich.
+Okay. For real this time.
+= ~ Jonas bringt mich um.
+~ Jonas is going to kill me.
+= ? „Hinsetzen.“ -> ZURUECK_A
+? „Sit down.“ -> ZURUECK_A
+= ? „Aufs Bett.“ -> ZURUECK_B
+? „Onto the bed.“ -> ZURUECK_B
+= Kalt. Die Luft riecht nach nassem Laub.
+Cold. The air smells of wet leaves.
+= ? „Nach vorne gehen“ -> W1
+? „Walk on“ -> W1
+= ? „Umdrehen“ -> UMDREHEN wenn !umgedreht
+? „Turn around“ -> UMDREHEN wenn !umgedreht
+= ~ Ich hör schon die Musik.
+~ I can already hear the music.
+= ? „Nach vorne gehen“ -> W2
+? „Walk on“ -> W2
+= ~ Was, wenn die beste Stunde schon vorbei ist?
+~ What if the best hour is already over?
+= ~ Vielleicht stehen schon alle in ihren Gruppen.
+~ Maybe they’re all standing in their little groups by now.
+= ? „Nach vorne gehen“ -> W3
+? „Walk on“ -> W3
+= Alter, singt der schief.
+Man, whoever’s singing is so off-key.
+= ~ Ich glaub, ich dreh doch wieder um.
+~ I think I’ll turn around after all.
+= ? „Nach vorne gehen“ -> W4
+? „Walk on“ -> W4
+= @benachrichtigung WhatsApp | Mama | Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+@benachrichtigung WhatsApp | Mama | Good luck on Monday, my darling. You can do it ❤️
+= @benachrichtigung WhatsApp | Mama | Papa sagt auch toi toi toi 🍀
+@benachrichtigung WhatsApp | Mama | Dad’s keeping his fingers crossed too 🍀
+= @handy ungelesen Mama | 2 | Papa sagt auch toi toi toi 🍀
+@handy ungelesen Mama | 2 | Dad’s keeping his fingers crossed too 🍀
+= ? „Reingehen.“ -> W4_REIN
+? „Go in.“ -> W4_REIN
+= ? „Umdrehen.“ -> UMDREHEN wenn !umgedreht
+? „Turn around.“ -> UMDREHEN wenn !umgedreht
+= Die Bässe gehen bis auf die Treppe.
+You can feel the bass all the way out on the stairs.
+= ~ … Das war eigentlich ein Witz.
+~ … That was actually a joke.
+= ~ Soll ich echt zurückgehen?
+~ Should I seriously go back?
+= ~ Jetzt bin ich schon unterwegs.
+~ I’m already on my way now.
+= ? „Doch hin.“ -> UMDREHEN_HIN
+? „Go after all.“ -> UMDREHEN_HIN
+= ? „Nach Hause.“ -> UMDREHEN_HEIM
+? „Home.“ -> UMDREHEN_HEIM
+= ~ Für Lernen ist es zu spät. Für die Party auch.
+~ Too late for studying. Too late for the party, too.
+= @kapitel Kapitel 3
+@kapitel Chapter 3
+= Oh Mann …
+Oh man …
+= Jonas hat nicht zu viel versprochen.
+Jonas wasn’t exaggerating.
+= Jonas!: „NA ALSO!“
+Jonas!: „THERE HE IS!“
+= Laut. Warm.
+Loud. Warm.
+= Lena drückt mir einen Becher in die Hand.
+Lena presses a cup into my hand.
+= @nachricht! Mama: Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+@nachricht! Mama: Good luck on Monday, my darling. You can do it ❤️
+= @nachricht Mama: Papa sagt auch toi toi toi 🍀
+@nachricht Mama: Dad’s keeping his fingers crossed too 🍀
+= ~ Happy Birthday. Gerade noch mitgekriegt.
+~ Happy Birthday. Just caught it.
+= ? „Küche.“ -> KUECHE wenn !kueche
+? „Kitchen.“ -> KUECHE wenn !kueche
+= ? „Tanzfläche.“ -> TANZ wenn !tanz
+? „Dance floor.“ -> TANZ wenn !tanz
+= ? „Balkon.“ -> BALKON wenn !balkon
+? „Balcony.“ -> BALKON wenn !balkon
+= ? „Handy checken.“ -> HUB_HANDY +handy
+? „Check my phone.“ -> HUB_HANDY +handy
+= ? „Weiter.“ -> HUB_BEN
+? „Keep going.“ -> HUB_BEN
+= @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet | vor 20 Min.
+@benachrichtigung Instagram | x.mia.x | x.mia.x added to her story | 20 min ago
+= ~ Ich bin doch hier.
+~ But I’m right here.
+= Ich steck es wieder ein.
+I put it away again.
+= Ben erzählt Lynn irgendwas. Sie lacht.
+Ben is telling Lynn something. She laughs.
+= @handy meldung Instagram | tim_k97 | tim_k97 ist jetzt live 🔴
+@handy meldung Instagram | tim_k97 | tim_k97 is live now 🔴
+= Jonas: „‚Ich bin raus. Muss eeecht noch leeernen.‘“
+Jonas: „‘I’m out. Reeeally have to stuuudy.’“
+= Jonas: „‚Weiß noch nicht … mal schauuun.‘“
+Jonas: „‘Don’t know yet … we’ll seee.’“
+= Jonas: „‚Geh mir nicht auf den Sack, ich muss leeernen.‘“
+Jonas: „‘Get off my back, I have to stuuudy.’“
+= Jonas: „Schön, dass du da bist. Glaub mir.“
+Jonas: „I’m glad you’re here. Trust me.“
+= Ich: „Du bist so hacke.“
+Ich: „You’re so wasted.“
+= Jonas: „Ich mein’s ernst.“
+Jonas: „I mean it.“
+= Ich: „… Ich weiß.“
+Ich: „… I know.“
+= Jonas: „Montag ist der letzte, oder?“
+Jonas: „Monday’s the last one, right?“
+= Ich: „Danke für die Erinnerung.“
+Ich: „Thanks for reminding me.“
+= Jonas: „Deswegen bist du ja hier. Damit du mal nicht dran denkst.“
+Jonas: „That’s why you’re here. So you don’t think about it for once.“
+= Ich: „Klappt super.“
+Ich: „Working great.“
+= Jonas: „Und, schon mit ihr geredet?“
+Jonas: „So, talked to her yet?“
+= Ich: „Klar, dass du das direkt fragst.“
+Ich: „Of course that’s the first thing you ask.“
+= Jonas: „Junge.“
+Jonas: „Dude.“
+= Jonas: „Weißt du, wie oft ich den Namen in den letzten Tagen hören musste?“
+Jonas: „You know how many times I’ve had to hear that name these last few days?“
+= Jonas: „Mach mal.“
+Jonas: „Just do it.“
+= Ich: „Wenn’s so leicht wäre.“
+Ich: „If only it were that easy.“
+= Ich: „Sorry, dass ich mir noch nicht die halbe Bar hinter den Schädel gekippt hab.“
+Ich: „Sorry I haven’t knocked back half the bar yet.“
+= Jemand erzählt von letztem Wochenende. Alle lachen.
+Someone’s telling a story about last weekend. Everyone laughs.
+= Ich war da nicht dabei.
+I wasn’t there.
+= Ich lache trotzdem mit.
+I laugh along anyway.
+= „Weißt du noch, als –“ „HAHA, ja!“
+„Remember when –“ „HAHA, yeah!“
+= Ich weiß nicht.
+I don’t.
+= Tim lässt sein Bier auf Lenas Teppich fallen.
+Tim drops his beer on Lena’s carpet.
+= Starke Leistung.
+Impressive.
+= Fremdes Eigentum. Kausal. Fahrlässig. {haken}Check, {haken}check.
+Someone else’s property. Causation. Negligence. {haken}Check, {haken}check.
+= Jonas: „Der ist so dicht, der kann nix dafür.“
+Jonas: „He’s so hammered, he can’t help it.“
+= ~ … doch. § 827 Satz 2.
+~ … he can. Section 827, sentence 2.
+= ~ Ich sag doch, ich versteh’s.
+~ Told you I get it.
+= Irgendwann geht das Licht aus.
+At some point the lights go out.
+= ? „Mitsingen.“ -> LIED_SINGEN
+? „Sing along.“ -> LIED_SINGEN
+= ? „Filmen.“ -> LIED_FILMEN +handy
+? „Film it.“ -> LIED_FILMEN +handy
+= Ich singe mit.
+I sing along.
+= Auf dem Video singen alle. Außer mir.
+Everyone’s singing in the video. Except me.
+= Bis ich einsetze, klatschen alle.
+By the time I join in, everyone’s clapping.
+= ~ Noch 58 Stunden.
+~ 58 hours left.
+= Die Torte ist schon angeschnitten, Lena hat noch Sahne an der Backe.
+The cake’s already been cut, and Lena still has cream on her cheek.
+= Lena: „Du bist wirklich gekommen.“
+Lena: „You actually came.“
+= Ich: „Alles Gute, Lena.“
+Ich: „Happy birthday, Lena.“
+= Lena: „Ich hatte echt Angst, dass keiner kommt.“
+Lena: „I was honestly scared nobody would come.“
+= Ich: „Es sind alle da.“
+Ich: „Everyone’s here.“
+= Lena: „Ja. Aber du nicht.“
+Lena: „Yeah. But you weren’t.“
+= Lena: „Bis gerade.“
+Lena: „Until just now.“
+= Lena: „Jetzt bleibst du aber auch.“
+Lena: „But now you’re staying.“
+= Mia: „Sag was für die Story.“
+Mia: „Say something for my story.“
+= Ich: „Was denn?“
+Ich: „Like what?“
+= Mia: „Egal. Ist eh schon gepostet.“
+Mia: „Doesn’t matter. Already posted.“
+= Ich: „Wow. Wie nett.“
+Ich: „Wow. How nice.“
+= Mia: „Ich war heute schon auf drei Partys.“
+Mia: „I’ve already been to three parties today.“
+= Ich: „Gleichzeitig?“
+Ich: „At the same time?“
+= Mia: „Story-mäßig, ja.“
+Mia: „Story-wise, yeah.“
+= Ich: „Warum drei?“
+Ich: „Why three?“
+= Mia: „Falls eine scheiße ist.“
+Mia: „In case one of them sucks.“
+= Mia: „Meistens sind’s dann alle.“
+Mia: „Usually they all do.“
+= Mia: „Bist du nicht der Jura-Typ …“
+Mia: „Aren’t you the law guy …“
+= Ich: „Kommt drauf an, wer fragt.“
+Ich: „Depends who’s asking.“
+= Mia: „Is doch so’n Juristensatz.“
+Mia: „That’s such a lawyer thing to say.“
+= Ich: „Kommt drauf an.“
+Ich: „It depends.“
+= Mia: „Wo warst du vorher?“
+Mia: „Where were you before?“
+= Ich: „Zu Hause.“
+Ich: „Home.“
+= Mia: „Allein?“
+Mia: „Alone?“
+= Ich: „Mit Schuldrecht.“
+Ich: „With contract law.“
+= Mia: „Klingt nach einem, der dich ghostet.“
+Mia: „Sounds like someone who’s ghosting you.“
+= Ich: „Zweimal schon.“
+Ich: „Twice already.“
+= Mia: „Typisch.“
+Mia: „Typical.“
+= Mia: „Und du rennst ihm trotzdem hinterher.“
+Mia: „And you keep running after him.“
+= Ich: „Was bleibt mir übrig?“
+Ich: „What choice do I have?“
+= Ich: „Montag. Dritter Versuch.“
+Ich: „Monday. Third attempt.“
+= Mia: „Würd mir stinken.“
+Mia: „That would suck.“
+= Mia: „Kannst du mich verklagen? Bitte.“
+Mia: „Can you sue me? Please.“
+= Ich: „Wofür?“
+Ich: „What for?“
+= Mia: „Egal. Ich will einmal im Leben einen Brief, der nicht von der Bank ist.“
+Mia: „Whatever. Once in my life I want a letter that’s not from the bank.“
+= Mia: „Ich hab heute schon drei Leute geheiratet. Ist das rechtlich bindend?“
+Mia: „I’ve married three people today. Is that legally binding?“
+= Ich: „Nicht ohne Standesamt.“
+Ich: „Not without a registry office.“
+= Mia: „Dann ist ja gut.“
+Mia: „That’s fine, then.“
+= Ich: „Muss ich mir Sorgen machen?“
+Ich: „Should I be worried?“
+= Mia: „Wieso Sorgen? Dass ich dich auch noch heirate?“
+Mia: „Worried about what? That I’ll marry you too?“
+= Mia: „Vielleicht.“
+Mia: „Maybe.“
+= Mia: „Aber ist ja nicht bindend.“
+Mia: „But it’s not binding.“
+= Mia: „Zumindest nicht für mich.“
+Mia: „Not for me, at least.“
+= Ich: „Und die drei ghostest du dann alle?“
+Ich: „And then you’ll ghost all three of them?“
+= Mia: „Denkst du, ich mach sowas?“
+Mia: „You think I’d do that?“
+= Mia: „Ich geh halt immer zuerst.“
+Mia: „I just always leave first.“
+= Ich: „Alles okay?“
+Ich: „You okay?“
+= Mia: „Klar.“
+Mia: „Sure.“
+= Mia!: „TIM! DAS IST MEIN LIED!“
+Mia!: „TIM! THIS IS MY SONG!“
+= ? „Mittanzen.“ -> TANZ_MIT
+? „Dance along.“ -> TANZ_MIT
+= ? „Zurück an den Rand.“ -> TANZ_RAND
+? „Back to the edge.“ -> TANZ_RAND
+= Ich tanze. Schlecht. Egal.
+I dance. Badly. Whatever.
+= Ich geh zwei Schritte zurück.
+I take two steps back.
+= Alle Hände oben. Meine nicht.
+All hands up. Not mine.
+= ~ Fehlen nur die blauen Haare.
+~ All that’s missing is the blue hair.
+= Mia: „So.“
+Mia: „Right.“
+= Mia: „Party Nummer vieeer.“
+Mia: „Party number fouuur.“
+= Lynn: „Du bist ja doch gekommen.“
+Lynn: „You came after all.“
+= Lynn: „Jetzt bin ich ’nen Zehner reicher.“
+Lynn: „Now I’m ten euros richer.“
+= Ich: „Ziemlich laut da drin.“
+Ich: „Pretty loud in there.“
+= Lynn: „Zu laut?“
+Lynn: „Too loud?“
+= Ich: „Bisschen.“
+Ich: „A bit.“
+= Lynn: „Geht mir auch so.“
+Lynn: „Same here.“
+= Lynn: „Und? … Wie geht’s meinem Heiligtum?“
+Lynn: „So? … How’s my most sacred possession?“
+= Ich: „Was?“
+Ich: „What?“
+= Lynn: „Na, der Stift.“
+Lynn: „You know, the pen.“
+= Ich: „Ach so. Klar hab ich den noch.“
+Ich: „Oh. Sure, I still have it.“
+= Lynn: „Und? Schon alle vier Farben durch?“
+Lynn: „And? Been through all four colours yet?“
+= Ich: „Rot ist fast leer.“
+Ich: „Red’s almost empty.“
+= Lynn: „Naja … wenn du lang genug mit deinem Finger schreibst …“
+Lynn: „Well … if you write with your finger for long enough …“
+= Lynn: „Warst du das vorhin? Beim Lied?“
+Lynn: „Was that you earlier? During the song?“
+= Lynn: „Der so falsch gesungen hat?“
+Lynn: „The one singing so off-key?“
+= Ich: „Das tut weh.“
+Ich: „That hurts.“
+= Lynn: „Du hast das Lied verpasst.“
+Lynn: „You missed the song.“
+= Ich: „Schlimm?“
+Ich: „Is that bad?“
+= Lynn: „Lena hat geweint.“
+Lynn: „Lena cried.“
+= Lynn: „Lena halt.“
+Lynn: „Classic Lena.“
+= Lynn: „Aber gleich geht’s weiter. Ich darf ja nicht den unangenehmsten Moment des Tages verpassen.“
+Lynn: „But it’s about to continue. I can’t miss the most awkward moment of the day.“
+= Ich: „Welchen?“
+Ich: „Which one?“
+= Lynn: „Wenn alle Happy Birthday krächzen. Und Lena komplett im Cringe versinkt.“
+Lynn: „When everyone croaks Happy Birthday. And Lena dies of cringe.“
+= Ich: „Nee. Das sollte man nicht verpassen.“
+Ich: „Nope. Can’t miss that.“
+= Ich: „Hm? Sorry, was?“
+Ich: „Hm? Sorry, what?“
+= Lynn: „Schon gut.“
+Lynn: „Never mind.“
+= ? „Ignorieren.“ -> BALKON_IGN1
+? „Ignore it.“ -> BALKON_IGN1
+= ? „Nur kurz schauen.“ -> BALKON_SCHAUEN +handy
+? „Just a quick look.“ -> BALKON_SCHAUEN +handy
+= @benachrichtigung Wetter | Wetter · Morgen 4 °C |
+@benachrichtigung Wetter | Weather · Tomorrow 4 °C |
+= Lynn: „Ich geh mal wieder rein. Bin gleich wieder da.“
+Lynn: „I’ll head back in. Be right back.“
+= Morgen 4 Grad.
+Tomorrow, 4 degrees.
+= Sie kommt nicht wieder. !2
+She doesn’t come back. !2
+= Ich stehe eine Weile allein draußen.
+I stand outside alone for a while.
+= ? „Reingehen.“ -> BALKON_REIN
+? „Go inside.“ -> BALKON_REIN
+= ? „Warten.“ -> BALKON_WARTEN
+? „Wait.“ -> BALKON_WARTEN
+= Drinnen singen alle Happy Birthday.
+Inside, everyone’s singing Happy Birthday.
+= Irgendwann gehe ich rein.
+At some point I go in.
+= Sie hat gesagt, gleich.
+She said right back.
+= ? „Draufschauen.“ -> BW_DRAUF +handy
+? „Look at it.“ -> BW_DRAUF +handy
+= ? „Stecken lassen.“ -> BW_STECKEN
+? „Leave it in my pocket.“ -> BW_STECKEN
+= @benachrichtigung Instagram | x.mia.x | x.mia.x hat eine Story gepostet
+@benachrichtigung Instagram | x.mia.x | x.mia.x added to her story
+= Hinter mir klackt es leise.
+Something clicks softly behind me.
+= Als ich hochschau, ist keiner da.
+When I look up, no one’s there.
+= Lynn: „Oh. Du bist ja noch da.“
+Lynn: „Oh. You’re still here.“
+= Lynn: „Hab dir einen mitgebracht.“
+Lynn: „Brought you one.“
+= Ich: „Hast mich ganz schön lang warten lassen.“
+Ich: „You kept me waiting quite a while.“
+= Ich: „Aber mit Alkohol verzeih ich’s dir sogar.“
+Ich: „But with alcohol, I might even forgive you.“
+= Lynn: „Jetzt verpass ich’s doch.“
+Lynn: „Now I’m missing it after all.“
+= Lynn: „Egal.“
+Lynn: „Whatever.“
+= Lynn: „Wichtig?“
+Lynn: „Important?“
+= Bzzz. Nochmal.
+Bzzz. Again.
+= ? „Ignorieren.“ -> GM_START
+? „Ignore it.“ -> GM_START
+= Ich lass es.
+I leave it.
+= Lynn: „Drinnen erklärt Tim übrigens gerade schon wieder sein Krypto-Ding.“
+Lynn: „Tim’s in there explaining his crypto thing again, by the way.“
+= Ich: „Ist er schon Millionär?“
+Ich: „Is he a millionaire yet?“
+= Lynn: „Er sagt, über Nacht.“
+Lynn: „Overnight, he says.“
+= Irgendwann fragt sie, warum ich fast nicht gekommen wär.
+At some point she asks why I almost didn’t come.
+= Ich erzähl ihr vom dritten Versuch.
+I tell her about the third attempt.
+= Lynn: „Dritter Versuch? Dann hast du ja zweimal nicht aufgegeben.“
+Lynn: „Third attempt? So you’ve not given up twice.“
+= Lynn: „… Oder du bist einfach stur.“
+Lynn: „… Or you’re just stubborn.“
+= Ich: „Hartnäckig.“
+Ich: „Persistent.“
+= Lynn: „Hartnäckig? Du hast dich ja nicht mal getraut, mit mir zu reden.“
+Lynn: „Persistent? You didn’t even have the guts to talk to me.“
+= Lynn: „Feigling.“
+Lynn: „Coward.“
+= Ich: „Hast du darauf auch gewettet?“
+Ich: „Did you bet on that too?“
+= Lynn: „Kein Kommentar.“
+Lynn: „No comment.“
+= Wir lachen beide.
+We both laugh.
+= Lynn: „Warte.“
+Lynn: „Wait.“
+= Lynn: „Dritter Versuch.“
+Lynn: „Third attempt.“
+= Lynn: „Wie viele hast du denn noch?“
+Lynn: „How many do you have left?“
+= Ich: „Letzter.“
+Ich: „Last one.“
+= Lynn: „Und dann stehst du hier. Auf einem Balkon.“
+Lynn: „And you’re standing here. On a balcony.“
+= Ich: „Sieht so aus.“
+Ich: „Looks like it.“
+= Lynn: „Bereust du’s?“
+Lynn: „Do you regret it?“
+= Ich: „Frag mich Montag.“
+Ich: „Ask me Monday.“
+= Sie dreht ihren Becher in der Hand.
+She turns the cup in her hands.
+= Lynn: „Vor meiner Zwischenprüfung hat der Freund meiner Schwester Schluss gemacht.“
+Lynn: „Right before my intermediate exam, my sister’s boyfriend broke up with her.“
+= Lynn: „Erste Beziehung. Drei Jahre.“
+Lynn: „First relationship. Three years.“
+= Lynn: „Und ich hatte noch drei Kapitel.“
+Lynn: „And I still had three chapters to go.“
+= Lynn: „Sie hat die ganze Nacht geheult.“
+Lynn: „She cried all night.“
+= Lynn: „Was hätte ich machen sollen.“
+Lynn: „What was I supposed to do.“
+= Lynn: „Hättest sie hören müssen.“
+Lynn: „You should have heard her.“
+= Ich: „Kann ich mir vorstellen.“
+Ich: „I can imagine.“
+= Lynn: „Alle anderen waren an dem Abend am See.“
+Lynn: „Everyone else was at the lake that night.“
+= Lynn: „Hab ich erst am nächsten Morgen gesehen. Auf Insta.“
+Lynn: „I only saw it the next morning. On Insta.“
+= Lynn: „War mir egal.“
+Lynn: „I didn’t care.“
+= Lynn: „Bestanden hab ich trotzdem. Knapp.“
+Lynn: „I passed anyway. Barely.“
+= Ich: „Okay. Und ich bin auf eine Party gegangen.“
+Ich: „Okay. And I went to a party.“
+= Ich: „Bisschen was anderes, oder?“
+Ich: „Not quite the same, is it?“
+= Lynn: „Bisschen.“
+Lynn: „Not quite.“
+= Ich: „Ich hatte nur so ein Gefühl.“
+Ich: „I just had this feeling.“
+= Lynn: „Man verpasst immer irgendwas.“
+Lynn: „You’re always missing something.“
+= Ich: „Fragt sich nur, was.“
+Ich: „Question is, what.“
+= Lynn: „Hab ich mich heute natürlich noch gar nicht gefragt.“
+Lynn: „Haven’t asked myself that at all today, of course.“
+= Lynn: „… Naja.“
+Lynn: „… Well.“
+= Tim!: „Lynn! Wir gehen!“
+Tim!: „Lynn! We’re leaving!“
+= Lynn: „Geht schon mal.“
+Lynn: „You go ahead.“
+= Irgendwann sitzen wir auf dem Boden.
+At some point we’re sitting on the floor.
+= ? „Draufschauen.“ -> GM_DRAUF +handy
+? „Look at it.“ -> GM_DRAUF +handy
+= ? „Stecken lassen.“ -> GM_STECKEN
+? „Leave it in my pocket.“ -> GM_STECKEN
+= @benachrichtigung WhatsApp | WhatsApp | 23 Benachrichtigungen
+@benachrichtigung WhatsApp | WhatsApp | 23 notifications
+= Lynn sagt nichts mehr. Sie schaut in die Stadt.
+Lynn doesn’t say anything any more. She looks out at the city.
+= Irgendwann steht sie auf.
+At some point she gets up.
+= Lynn: „Ich geh mal rein.“
+Lynn: „I’m going in.“
+= Ich bleib draußen sitzen. Bis mir kalt ist. !3
+I stay out there. Until I’m cold. !3
+= Lynn: „Und … nach der Prüfung?“
+Lynn: „And … after the exam?“
+= Lynn: „Schon was vor?“
+Lynn: „Got any plans?“
+= Lynn: „Ich frag.“
+Lynn: „Just asking.“
+= Lynn: „Montagabend?“
+Lynn: „Monday night?“
+= Ich: „Montagabend.“
+Ich: „Monday night.“
+= ? „Gute Nacht sagen.“ -> !wackeln
+? „Say good night.“ -> !wackeln
+= ? „Lynn, willst du mich heiraten?“ -> GM_HEIRAT
+? „Lynn, will you marry me?“ -> GM_HEIRAT
+= Lynn: „Entspann dich.“
+Lynn: „Relax.“
+= Lynn: „Höchstens beim zweiten Date.“
+Lynn: „Second date at the earliest.“
+= Lynn: „Alle weg.“
+Lynn: „Everyone’s gone.“
+= ~ Zwei?
+~ Two?
+= Drinnen fegt Lena schon Konfetti zusammen.
+Inside, Lena’s already sweeping up confetti.
+= Zum Abschied umarmt sie mich.
+She hugs me goodbye.
+= Ich schließe ab. Hier ist es leiser. !2
+I lock the door. It’s quieter in here. !2
+= @benachrichtigung WhatsApp | Tim | afterparty bei mir später?? 🔥 die vom konzert kommen auch
+@benachrichtigung WhatsApp | Tim | afterparty at mine later?? 🔥 the people from the concert are coming too
+= @nachricht Tim: afterparty bei mir später?? 🔥 die vom konzert kommen auch
+@nachricht Tim: afterparty at mine later?? 🔥 the people from the concert are coming too
+= @nachricht Tim: meine schwester hat die schon reingelassen 😅
+@nachricht Tim: my sister already let them in 😅
+= Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
+A different living room. Different people. … Looks fuller.
+= Was war das?
+What was that?
+= ? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
+? „Phone away. Back to the others.“ -> BAD_WEG
+= ? „Story posten: Beste Party 🎉“ -> BAD_POSTEN +handy
+? „Post a story: Best party 🎉“ -> BAD_POSTEN +handy
+= ? „Schauen, wer gerade wo ist.“ -> BAD_SCHAUEN +handy
+? „See who’s where right now.“ -> BAD_SCHAUEN +handy
+= @handy post BAD_POST Beste Party 🎉
+@handy post BAD_POST Best party 🎉
+= 3 Aufrufe.
+3 views.
+= Kann ich nicht einfach an beiden Orten sein? !5
+Can’t I just be in both places? !5
+= Kann ich nicht einfach an beiden Orten sein?
+Can’t I just be in both places?
+= ~ Story-mäßig, ja.
+~ Story-wise, yeah.
+= Ich seh nur noch das Ende.
+I only see the end of it.
+= Jonas wischt sich die Augen. Keiner erklärt’s mir. !2
+Jonas wipes his eyes. Nobody explains it to me. !2
+= Als ich rauskomme, lachen noch alle. Es ist schon vorbei.
+When I come out, they’re all still laughing. It’s already over.
+= Ich: „So, Leute …“
+Ich: „Right, guys …“
+= Ich: „Ich muss echt nach Hause. Morgen ist Lerntag.“
+Ich: „I really have to go home. Tomorrow’s for studying.“
+= Jonas: „Langweiler.“
+Jonas: „Boring.“
+= Umarmung trotzdem.
+A hug anyway.
+= ~ … Langweiler.
+~ … Boring.
+= Tim: „Ey, warte. Ich wart nur noch auf Lynn. Afterparty. Bei mir. Meine Schwester hat die anderen schon reingelassen.“
+Tim: „Hey, wait. I’m just waiting for Lynn. Afterparty. At mine. My sister already let the others in.“
+= Tim: „Ey, warte. Schon vergessen? Afterparty. Bei mir.“
+Tim: „Hey, wait. Forgot already? Afterparty. At mine.“
+= Tim: „Alle Wege führen nach –“ !3.5
+Tim: „All roads lead to –“ !3.5
+= Ich: „Ich will aber nicht nach scheiß Rom. Ich will einfach nach Hause.“
+Ich: „I don’t want to go to bloody Rome. I just want to go home.“
+= Fast draußen.
+Almost out.
+= Lynn: „Gehst du schon?“
+Lynn: „Leaving already?“
+= Ich: „Ich wollt mich nur … also, ich wollt mich …“
+Ich: „I just wanted to … I mean, I wanted to …“
+= Lynn: „Du kommst doch noch mit zu Tim, oder?“
+Lynn: „You’re coming to Tim’s, right?“
+= Lynn: „Also, wenn du willst.“
+Lynn: „I mean, if you want.“
+= Ich: „Ich … eigentlich wollt ich grad …“
+Ich: „I … actually, I was just about to …“
+= Lynn: „Die anderen sind schon alle drüben.“
+Lynn: „The others are already over there.“
+= Lynn: „Jonas kommt. Ben auch. Mia ist wohl schon da.“
+Lynn: „Jonas is coming. Ben too. I think Mia’s already there.“
+= Lynn: „Jonas kommt. Mia. Und Ben.“
+Lynn: „Jonas is coming. Mia. And Ben.“
+= ? „Okay. Ich komm mit.“ -> ZU_TIM +handy
+? „Okay. I’m coming.“ -> ZU_TIM +handy
+= ? „Ich muss echt nach Hause.“ -> A_HEIM
+? „I really have to go home.“ -> A_HEIM
+= ? „Vielleicht … ich schau mal.“ -> A_SCHAUMAL
+? „Maybe … I’ll see.“ -> A_SCHAUMAL
+= Lynn: „Na also.“
+Lynn: „There you go.“
+= Lynn: „Schade.“
+Lynn: „Too bad.“
+= Lynn: „Viel Glück am Montag.“
+Lynn: „Good luck on Monday.“
+= Lynn: „Dann schau halt.“
+Lynn: „Then go see.“
+= Sie geht. Ich stehe im Gang mit der Jacke in der Hand.
+She leaves. I stand in the hallway with my jacket in my hand.
+= ? „Eine Stunde. EINE.“ -> A_NAGUT
+? „One hour. ONE.“ -> A_NAGUT
+= ? „Lynn kennt sich bestimmt mit Recht aus.“ -> A_NAGUT
+? „I’m sure Lynn knows her way around law.“ -> A_NAGUT
+= ? „Nein. Jetzt geh ich wirklich …“ -> A13
+? „No. I’m really going now …“ -> A13
+= Na gut …
+All right …
+= … auf die Afterparty. Scheiß drauf.
+… to the afterparty. Screw it.
+= Fast draußen. Ich dreh mich nochmal um.
+Almost out. I turn around one more time.
+= ? „Gehen.“ -> HEIMWEG
+? „Go.“ -> HEIMWEG
+= ? „Nur kurz auf den Balkon.“ -> AO_BALKON
+? „Just a minute on the balcony.“ -> AO_BALKON
+= … halb voll.
+… half full.
+= ~ Ein Lied noch.
+~ One more song.
+= Im Flur ein Berg Jacken. Ich leg meine dazu.
+A mountain of jackets in the hallway. I add mine.
+= Die Musik ist leiser, als ich sie mir vorgestellt hab.
+The music is quieter than I imagined.
+= Jonas: „DU BIST DA!“
+Jonas: „YOU’RE HERE!“
+= Jonas: „Du hast ALLES verpasst.“
+Jonas: „You missed EVERYTHING.“
+= Alle reden gleichzeitig: „Der Feuerlöscher!!“
+Everyone talks at once: „The fire extinguisher!!“
+= „Vor zehn Minuten, du hättest ihn sehen sollen!“
+„Ten minutes ago, you should have seen it!“
+= Gelächter. Ich lache mit.
+Laughter. I laugh along.
+= Zehn Minuten.
+Ten minutes.
+= Lena: „Schön, dass du doch noch gekommen bist.“
+Lena: „I’m glad you made it after all.“
+= Ich: „Ist eigentlich …“
+Ich: „Is, uh …“
+= Jonas: „Lynn? Die ist vor zehn Minuten mit Tim los. Afterparty.“
+Jonas: „Lynn? She left with Tim ten minutes ago. Afterparty.“
+= Jonas: „Schuldet mir übrigens ’nen Zehner.“
+Jonas: „Owes me ten euros, by the way.“
+= ? „Mit zu Tim.“ -> SP_TIM +handy
+? „Go to Tim’s.“ -> SP_TIM +handy
+= ? „Nach Hause.“ -> SP_GEHEN
+? „Go home.“ -> SP_GEHEN
+= ? „Noch bleiben.“ -> SP_BLEIBEN
+? „Stay a while.“ -> SP_BLEIBEN
+= Jonas: „Na endlich.“
+Jonas: „Finally.“
+= Ich: „Ich geh wieder.“
+Ich: „I’m heading back.“
+= Jonas: „Du bist grad erst gekommen.“
+Jonas: „You only just got here.“
+= Lena fegt Konfetti zusammen. Ich halt die Schaufel.
+Lena sweeps up confetti. I hold the dustpan.
+= Lena: „Du musst nicht helfen.“
+Lena: „You don’t have to help.“
+= Ich: „Ich weiß.“
+Ich: „I know.“
+= Lena: „Du hast echt nicht viel verpasst.“
+Lena: „You really didn’t miss much.“
+= Ich: „Und der Feuerlöscher?“
+Ich: „And the fire extinguisher?“
+= Lena: „… Okay. Den schon.“
+Lena: „… Okay. That, yes.“
+= ~ Von Lena?
+~ From Lena’s?
+= ~ Genauso schief wie vorhin.
+~ Just as off-key as before.
+= ? „Nachschauen.“ -> NS_FENSTER
+? „Take a look.“ -> NS_FENSTER
+= ? „Liegen bleiben.“ -> NS_LIEGEN
+? „Stay in bed.“ -> NS_LIEGEN
+= ~ Woher weiß sie das mit Montag?
+~ How does she know about Monday?
+= Ich lieg einfach da. Angezogen. !2
+I just lie there. Fully dressed. !2
+= ~ Die vierte war’s dann wohl.
+~ Guess that was number four.
+= Am Anfang steht Lynn noch neben mir.
+At first Lynn is still standing next to me.
+= Die vom Konzert erzählen vom Konzert.
+The concert people talk about the concert.
+= Alle lachen über einen Moment, den ich nicht kenne.
+Everyone laughs about a moment I don’t know.
+= Drüben redet Lynn mit irgendwem. Ich komm nicht durch.
+Over there Lynn’s talking to someone. I can’t get through.
+= ~ … Auf dem Foto sah’s besser aus.
+~ … It looked better in the photo.
+= ~ … Ich war doch gerade noch auf der Party, die alle verpasst haben.
+~ … I was just at the party everyone else missed.
+= Eine Stunde ist keine Stunde. !2
+One hour doesn’t count. !2
+= Also sind zwei … eine. !2
+So two hours are … one. !2
+= Und eine ist ja keine. !3
+And one doesn’t count. !3
+= Hinter mir lachen alle über irgendwas.
+Behind me everyone’s laughing about something.
+= Ich scroll weiter.
+I keep scrolling.
+= Irgendwann ist die Luft raus … !2
+At some point it fizzles out … !2
+= Wenn sie überhaupt je drin war … !2
+If there was ever any fizz … !2
+= Ich geh. Keiner merkt’s. !2
+I leave. Nobody notices. !2
+= @kapitel Kapitel 4
+@kapitel Chapter 4
+= Licht aus. Das Handy liegt auf dem Schreibtisch.
+Lights out. The phone’s on the desk.
+= Na gut.
+Fine.
+= Das Handy liegt neben dem Kopfkissen.
+The phone’s next to my pillow.
+= Licht aus. Das Handy liegt neben dem Kopfkissen.
+Lights out. The phone’s next to my pillow.
+= @banner WhatsApp | Jonas | alles gut bei dir?
+@banner WhatsApp | Jonas | you okay?
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty läuft 🔥
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Tim: afterparty's going 🔥
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: WO BIST DU 😭
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: WHERE ARE YOU 😭
+= @benachrichtigung Instagram | x.mia.x | x.mia.x ist jetzt live 🔴
+@benachrichtigung Instagram | x.mia.x | x.mia.x is live now 🔴
+= Stumm.
+Muted.
+= Ich stell mich schlafend.
+I pretend to be asleep.
+= Ich hab doch …
+But I have …
+= ? „Nachschauen.“ -> N_NACHSCHAUEN +handy
+? „Check.“ -> N_NACHSCHAUEN +handy
+= ? „Liegen bleiben.“ -> N_LIEGEN
+? „Stay in bed.“ -> N_LIEGEN
+= Keine neue Nachricht.
+No new messages.
+= Lynn ganz außen. !2
+Lynn, right at the edge. !2
+= Ich schlafe nicht. Ich warte.
+I’m not sleeping. I’m waiting.
+= Ich bin auf keinem Foto. !3
+I’m not in a single photo. !3
+= Egal.
+Whatever.
+= Doch. In Mias Video.
+Wait. I am. In Mia’s video.
+= Ganz am Rand. Ein Arm.
+Right at the edge. An arm.
+= Dieser Laucharm.
+That noodle arm.
+= Eindeutig meiner.
+Definitely mine.
+= ? „Weiterscrollen.“ -> NP_SCROLL +handy
+? „Keep scrolling.“ -> NP_SCROLL +handy
+= ? „Handy weglegen.“ -> NP_WEG
+? „Put the phone away.“ -> NP_WEG
+= ~ Leer.
+~ Dead.
+= ~ Seit wann?
+~ Since when?
+= ~ Keine Ahnung.
+~ No idea.
+= ~ Hat keiner gemerkt. Ich auch nicht.
+~ Nobody noticed. Me neither.
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Photo
+= @benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 📷 Foto
+@benachrichtigung WhatsApp | Lenas Geburtstag 🎂 | Jonas: 📷 Photo
+= ~ Und dann kommt alles auf einmal.
+~ And then everything comes at once.
+= Was hab ich da gerade alles gesehen?
+What did I just look at?
+= Keine Ahnung.
+No idea.
+= Gut, dass ich ihn hab.
+Good thing I have him.
+= Er ist oft der größte Vollidiot.
+Half the time he’s the biggest idiot alive.
+= Aber ein verdammt guter.
+But a damn good one.
+= Und Mia.
+And Mia.
+= … Ach du Scheiße.
+… Oh, holy shit.
+= Wie viele Exorzismen man wohl braucht, wenn man sich auf die einlässt.
+How many exorcisms do you need, I wonder, if you get involved with her.
+= Unterhaltsam ist sie auf jeden Fall.
+She’s definitely entertaining.
+= Und bestimmt nicht nur wild.
+And probably not just wild.
+= „Ich geh halt immer zuerst.“
+„I just always leave first.“
+= Ach, Lynn …
+Oh, Lynn …
+= Sie stand da sogar alleine.
+She was even standing there on her own.
+= Hätte nur hingehen müssen.
+All I had to do was walk over.
+= Musste ihr ja nicht gleich einen Antrag machen.
+Didn’t have to propose to her right away.
+= Einfach den Stift zurückgeben.
+Just give the pen back.
+= Beide Male.
+Both times.
+= Dreiundzwanzig Benachrichtigungen.
+Twenty-three notifications.
+= Ich weiß nicht mal mehr, was drinstand.
+I don’t even know any more what they said.
+= Wegen dem Wetter.
+Because of the weather.
+= Ich hab wegen dem Wetter aufs Handy geschaut.
+I looked at my phone because of the weather.
+= Keine Ahnung, ob das heute schlau war.
+No idea if today was smart.
+= Aber es fühlt sich verdammt gut an.
+But it feels damn good.
+= Und irgendwie bin ich ein bisschen stolz auf mich. Dass ich mich diesmal getraut hab.
+And somehow I’m a little proud of myself. For having the guts this time.
+= Ich hör immer noch, wie sie über Tims Krypto-Ding lacht.
+I can still hear her laughing about Tim’s crypto thing.
+= Ob sie auch noch lacht, wenn er morgen wirklich Millionär ist?
+Will she still be laughing if he really is a millionaire tomorrow?
+= Naja.
+Oh well.
+= Manchmal fühlt sich ein Moment einfach unendlich an. Obwohl man weiß, dass er irgendwann aufhören muss.
+Sometimes a moment just feels endless. Even though you know it has to stop at some point.
+= Aber vielleicht vergisst man eben genau das.
+But maybe that’s exactly what you forget.
+= Oder will es vergessen.
+Or want to forget.
+= Und lässt es einfach zu.
+And just let it happen.
+= Auf einmal war es zwei Uhr. Gar nicht gemerkt.
+Suddenly it was two o’clock. Never even noticed.
+= Aber schön.
+But nice.
+= Ich glaub, heute hab ich mal nichts verpasst.
+I think today, for once, I didn’t miss a thing.
+= Egal, was draus wird.
+Whatever comes of it.
+= Verdammte Scheiße, aber wenn’s nichts wird …
+Goddamn it, but if nothing does …
+= dann bleibt das unter uns.
+then that stays between us.
+= Und Jonas tröstet mich wieder mit Pizza.
+And Jonas will cheer me up with pizza again.
+= @kapitel Kapitel 5
+@kapitel Chapter 5
+= @handy meldung Instagram | Instagram | ben.r gefällt deine Story | 09:47
+@handy meldung Instagram | Instagram | ben.r likes your story | 09:47
+= @handy story lena.xo LENA_FEGT 9 Std. | | aufräumen 🥲
+@handy story lena.xo LENA_FEGT 9 Std. | | cleaning up 🥲
+= 214 neue Nachrichten.
+214 new messages.
+= @nachricht Jonas: leute gestern 😭😭
+@nachricht Jonas: guys last night 😭😭
+= @nachricht Lena: feuerlöscher-mann 🧯😂
+@nachricht Lena: fire extinguisher guy 🧯😂
+= @nachricht Ben: wer war das eigentlich mit dem feuerlöscher?
+@nachricht Ben: who was that with the fire extinguisher anyway?
+= @nachricht Lena: DER FORSTER MORITZ 😭🧯
+@nachricht Lena: FORSTER MORITZ 😭🧯
+= @nachricht Mia: DER FORSTER MORITZ 😭🧯
+@nachricht Mia: FORSTER MORITZ 😭🧯
+= @nachricht Jonas: musst du dabei gewesen sein 😂
+@nachricht Jonas: you had to be there 😂
+= @nachricht Mia: ich auch nicht 😭
+@nachricht Mia: me neither 😭
+= @nachricht Tim: legendär. einfach legendär
+@nachricht Tim: legendary. just legendary
+= @nachricht Mia: WAS FÜR EIN FEUERLÖSCHER
+@nachricht Mia: WHAT FIRE EXTINGUISHER
+= @nachricht Mia: hau mal raus jetzt 😭
+@nachricht Mia: come on tell us 😭
+= @nachricht Jonas: DER FORSTER MORITZ 😭🧯
+@nachricht Jonas: FORSTER MORITZ 😭🧯
+= @nachricht Mia: ich hab immer noch bauchschmerzen vom lachen
+@nachricht Mia: my stomach still hurts from laughing
+= @nachricht Mia: ich weiß nicht mehr was gestern passiert ist
+@nachricht Mia: i don't remember what happened yesterday
+= @nachricht Jonas: du warst dabei 😭
+@nachricht Jonas: you were there 😭
+= @nachricht Mia: ja genau das ist ja das problem
+@nachricht Mia: yeah that's exactly the problem
+= @nachricht Jonas: LEGENDÄR 😭😭
+@nachricht Jonas: LEGENDARY 😭😭
+= @nachricht Ben: tim wir haben alles
+@nachricht Ben: tim we've got everything
+= ~ Ich dachte, ich würde es mehr bereuen.
+~ I thought I’d regret it more.
+= Ich war da.
+I was there.
+= Im Bad.
+In the bathroom.
+= ? „was war mit dem feuerlöscher?? 😂“ -> M3_FRAGEN +handy
+? „what was that with the fire extinguisher?? 😂“ -> M3_FRAGEN +handy
+= ? „Nichts schreiben.“ -> M4
+? „Don’t write anything.“ -> M4
+= @tippe was war mit dem feuerlöscher?? 😂
+@tippe what was that with the fire extinguisher?? 😂
+= @nachricht Ben: hau mal raus jetzt 😭
+@nachricht Ben: come on tell us 😭
+= @handy hinweis Instagram | lynn | hat eine Story gepostet
+@handy hinweis Instagram | lynn | added to her story
+= ? „Anschauen.“ -> M4_ANSCHAUEN +handy wenn typ!="gluecklich"
+? „Look at it.“ -> M4_ANSCHAUEN +handy wenn typ!="gluecklich"
+= ? „Anschauen.“ -> M4_ANSCHAUEN wenn typ=="gluecklich"
+? „Look at it.“ -> M4_ANSCHAUEN wenn typ=="gluecklich"
+= ? „Nicht.“ -> M4_DANACH
+? „Don’t.“ -> M4_DANACH
+= ~ Der linke ist meiner.
+~ The one on the left is mine.
+= @entwurf sorry, war ne blöde frage
+@entwurf sorry, stupid question
+= @entwurf du warst schon weg, als ich kam
+@entwurf you were already gone when i got there
+= @entwurf wie war’s noch bei tim?
+@entwurf how was it at tim's?
+= @entwurf hey, wie war die party noch?
+@entwurf hey, how was the rest of the party?
+= @entwurf du warst auf einmal weg
+@entwurf you were suddenly gone
+= @entwurf sorry, dass ich nicht da war
+@entwurf sorry i wasn't there
+= ~ … mein Kopf …
+~ … my head …
+= ~ Perfekter Zustand zum Lernen.
+~ Perfect condition for studying.
+= ~ Irgendwas ist halt immer.
+~ There’s always something.
+= @handy story lena.xo LENA_FEGT 13 Std. | | aufräumen 🥲
+@handy story lena.xo LENA_FEGT 13 Std. | | cleaning up 🥲
+= @banner WhatsApp | Tim | tja. alle wege führen wohl zu tim 😎
+@banner WhatsApp | Tim | well. guess all roads lead to tim 😎
+= @nachricht Tim: tja. alle wege führen wohl zu tim 😎
+@nachricht Tim: well. guess all roads lead to tim 😎
+= @nachricht! Tim: oder soll ich eher sagen
+@nachricht! Tim: or should i say
+= @nachricht! Tim: zu lynn? 😏
+@nachricht! Tim: to lynn? 😏
+= ~ … Der Wichser.
+~ … That bastard.
+= @nachricht Lena: wer war eigentlich der feuerlöscher-typ 🧯
+@nachricht Lena: who was the fire extinguisher guy anyway 🧯
+= ~ Wann war das?
+~ When was that?
+= ~ Ich war doch da.
+~ But I was there.
+= Da hinten. Das bin ich.
+Back there. That’s me.
+= Glaub ich.
+I think.
+= @nachricht Jonas: du lebst ja noch 😂
+@nachricht Jonas: so you're alive 😂
+= @nachricht Jonas: na, wie gehts dir? 😄
+@nachricht Jonas: so, how are you feeling? 😄
+= ?? „Scheiße.“ -> M5_MIES
+?? „Like shit.“ -> M5_MIES
+= ?? „Beschissen.“ -> M5_MIES
+?? „Like absolute shit.“ -> M5_MIES
+= ?? „Phänomenal.“ -> M5_GUT
+?? „Phenomenal.“ -> M5_GUT
+= @nachricht Jonas: hab ich doch gesagt 😂
+@nachricht Jonas: told you 😂
+= @nachricht! Jonas: sag mir nicht, dass du gestern nichts gelernt hast
+@nachricht! Jonas: don't tell me you didn't study yesterday
+= @tippe tatsächlich
+@tippe actually, i did
+= @nachricht Jonas: haha kenn ich 😂 aber hat sich gelohnt
+@nachricht Jonas: haha i know that feeling 😂 but it was worth it
+= @nachricht Jonas: ja klar 😂
+@nachricht Jonas: yeah right 😂
+= @nachricht Jonas: gut zu wissen 😏 heute abend gehts weiter
+@nachricht Jonas: good to know 😏 round two tonight
+= @nachricht Lena: danke nochmal für deine nachricht gestern 🥹 hat mich voll gefreut
+@nachricht Lena: thanks again for your message yesterday 🥹 made me so happy
+= @nachricht Lena: schade, dass du nicht da warst 🥲 nächstes mal!!
+@nachricht Lena: too bad you weren't there 🥲 next time!!
+= @nachricht Lena: ich hab mich echt gefreut, dass du da warst. wirklich ❤️
+@nachricht Lena: i was really happy you came. honestly ❤️
+= Ich leg das Handy weg. Zwei Tage noch.
+I put the phone away. Two more days.
+= ~ Ich wollte nur kurz gucken.
+~ I only wanted a quick look.
+= @handy meldung Instagram | lynn | lynn hat eine Story gepostet
+@handy meldung Instagram | lynn | lynn added to her story
+= ~ Ich pack’s nicht mehr.
+~ I can’t do this any more.
+= ~ Nur noch kurz.
+~ Just a bit more.
+= ~ Okay. Schuldrecht.
+~ Okay. Contract law.
+= ~ Montagabend hab ich was vor.
+~ I’ve got plans for Monday night.
+= @banner Instagram | x.mia.x | x.mia.x hat eine Story gepostet
+@banner Instagram | x.mia.x | x.mia.x added to her story
+= @nachricht Jonas: heute abend gehts weiter 🔥
+@nachricht Jonas: round two tonight 🔥
+= @handy story x.mia.x SA2 12 Min. | | party nummer 5
+@handy story x.mia.x SA2 12 Min. | | party number 5
+= ? „Story anschauen.“ -> SA_STORY +handy
+? „Watch the story.“ -> SA_STORY +handy
+= ? „Lynns Story anschauen.“ -> SA_LYNN +handy wenn typ!="gluecklich"
+? „Watch Lynn’s story.“ -> SA_LYNN +handy wenn typ!="gluecklich"
+= ? „Lynns Story anschauen.“ -> SA_LYNN wenn typ=="gluecklich"
+? „Watch Lynn’s story.“ -> SA_LYNN wenn typ=="gluecklich"
+= ? „Weiterlernen.“ -> SA_LERNEN
+? „Keep studying.“ -> SA_LERNEN
+= ~ Montag.
+~ Monday.
+= ~ Letzter.
+~ Last one.
+= ~ Meine Entscheidung.
+~ My decision.
+= ~ Ein Tag.
+~ One day.
+= ~ Ein Tag reicht.
+~ One day is enough.
+= ~ Muss reichen.
+~ Has to be.
+= @handy meldung Outlook | Uni | Erinnerung: Prüfung Mo 9:00 | 08:15
+@handy meldung Outlook | Uni | Reminder: exam Mon 9:00 | 08:15
+= @banner Instagram | tim_k97 | tim_k97 hat ein Reel geteilt
+@banner Instagram | tim_k97 | tim_k97 shared a reel
+= @benachrichtigung WhatsApp | Jonas | pizza heute? 🍕
+@benachrichtigung WhatsApp | Jonas | pizza today? 🍕
+= @nachricht Jonas: pizza heute? 🍕
+@nachricht Jonas: pizza today? 🍕
+= @tippe lern grad
+@tippe studying rn
+= @nachricht Jonas: ok 😔 dann montag
+@nachricht Jonas: ok 😔 monday then
+= ~ Sonntag.
+~ Sunday.
+= ~ Keiner postet was.
+~ Nobody’s posting.
+= ~ Alle liegen im Bett und bereuen.
+~ They’re all in bed, regretting it.
+= ~ Ruhe.
+~ Peace and quiet.
+= @handy meldung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Foto
+@handy meldung WhatsApp | Lenas Geburtstag 🎂 | Lena: 📷 Photo
+= „Lynn kauft bei V einen gebrauchten Laptop …“ ⌫ynn
+„Lynn buys a used laptop from V …“ ⌫ynn
+= „L kauft bei V einen gebrauchten Laptop …“
+„L buys a used laptop from V …“
+= Das Handy liegt da seit Mittag.
+The phone’s been lying there since noon.
+= ? „Handy umdrehen.“ -> SO3_UM +handy
+? „Turn the phone over.“ -> SO3_UM +handy
+= ? „Liegen lassen.“ -> SO4
+? „Leave it.“ -> SO4
+= Nichts Wichtiges.
+Nothing important.
+= Ich leg es wieder hin.
+I put it back down.
+= @banner Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
+@banner Instagram | lena.xo | lena.xo added to her story
+= @benachrichtigung Instagram | lena.xo | lena.xo hat etwas zu ihrer Story hinzugefügt
+@benachrichtigung Instagram | lena.xo | lena.xo added to her story
+= @abzeichen! Fotograf des Jahres | Du schon.
+@abzeichen! Fotograf des Jahres | You did.
+= ~ ’Nen Award kriegt sie dafür wahrscheinlich nicht.
+~ She probably won’t win an award for that one.
+= ~ Naja.
+~ Oh well.
+= ~ Auf keinem bin ich.
+~ I’m not in any of them.
+= Ich krieg das hin.
+I’ve got this.
+= „K überweist aus Versehen 500 Euro an B …“
+„K transfers 500 euros to B by mistake …“
+= „K überweist aus Versehen …“
+„K transfers by mistake …“
+= „K überweist …“
+„K transfers …“
+= ~ Was war nochmal eine Leistung?
+~ What was ‘enrichment’ again?
+= ~ Das wusste ich mal.
+~ I used to know that.
+= ~ Kommt eh nicht dran.
+~ Won’t come up anyway.
+= ? „Nachschauen.“ -> SB_JONAS +handy
+? „Check.“ -> SB_JONAS +handy
+= ? „Liegen lassen.“ -> SB_JONAS_LIEGEN
+? „Leave it.“ -> SB_JONAS_LIEGEN
+= … Ich krieg das hin.
+… I’ve got this.
+= @benachrichtigung WhatsApp | Lena | und diesmal nicht bis 4 uhr lernen 🙄
+@benachrichtigung WhatsApp | Lena | and no studying till 4 am this time 🙄
+= @nachricht! Lena: und diesmal nicht bis 4 uhr lernen 🙄
+@nachricht! Lena: and no studying till 4 am this time 🙄
+= @nachricht Lena: du kannst das eh ❤️
+@nachricht Lena: you've got this anyway ❤️
+= ~ Wie die letzten zwei Male.
+~ Like the last two times.
+= @tippeweg Danke, bedeutet mir v
+@tippeweg Thanks, that means a l
+= @benachrichtigung WhatsApp | Lerngruppe Schuldrecht | Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
+@benachrichtigung WhatsApp | Lerngruppe Schuldrecht | Paul: does anyone have a summary on unjust enrichment?? 😩
+= @nachricht! Paul: hat jemand noch ne zusammenfassung bereicherungsrecht?? 😩
+@nachricht! Paul: does anyone have a summary on unjust enrichment?? 😩
+= @nachricht Mara: senner fragt angeblich IMMER bereicherungsrecht
+@nachricht Mara: apparently senner ALWAYS asks unjust enrichment
+= @nachricht Paul: ↪ Kai: ayrton senner 🏎 ⏎ leider nicht. der ist wenigstens tot
+@nachricht Paul: ↪ Kai: ayrton senner 🏎 ⏎ sadly not. that one's dead at least
+= @nachricht Mara: broo übertreib nicht 😭
+@nachricht Mara: broo that's too much 😭
+= @nachricht Paul: ↪ Mara: senner fragt angeblich IMMER bereicherungsrecht ⏎ woher weißt du das
+@nachricht Paul: ↪ Mara: apparently senner ALWAYS asks unjust enrichment ⏎ how do you know
+= @nachricht Mara: hat einer aus dem letzten durchgang gesagt
+@nachricht Mara: someone from the last round said so
+= ~ … aus dem letzten Durchgang.
+~ … from the last round.
+= @nachricht Mara: ich schick euch gleich meine
+@nachricht Mara: i'll send you mine in a sec
+= @nachricht Mara: 📄 Bereicherungsrecht_komplett.pdf (34 Seiten)
+@nachricht Mara: 📄 Unjust_enrichment_complete.pdf (34 pages)
+= ?? „fickt euch einfach“ -> SN_FICK wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
+?? „just go fuck yourselves“ -> SN_FICK wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
+= ? „Aufmachen.“ -> SN_AUF +handy
+? „Open it.“ -> SN_AUF +handy
+= ? „Gruppe stummschalten.“ -> SN_STUMM
+? „Mute the group.“ -> SN_STUMM
+= ~ Na endlich.
+~ Finally.
+= @benachrichtigung Nebelreich | 🔥 60 Tage in Folge | Deine Serie endet in 1 Std. 19 Min.
+@benachrichtigung Nebelreich | 🔥 60-day streak | Your streak ends in 1 hr 19 min
+= ~ Das Spiel.
+~ The game.
+= ~ Ich zock ja gar nicht mehr.
+~ I don’t even play any more.
+= ~ Ich log mich nur ein.
+~ I just log in.
+= ? „Nur kurz einloggen.“ -> SERIE_REIN +handy
+? „Just log in real quick.“ -> SERIE_REIN +handy
+= ? „Reißen lassen.“ -> SERIE_RISS
+? „Let it break.“ -> SERIE_RISS
+= ~ Fünfzig Münzen.
+~ Fifty coins.
+= ~ Keine Ahnung, wofür die sind.
+~ No idea what they’re for.
+= ~ Einundsechzig Tage. So lang hab ich noch nie was durchgezogen.
+~ Sixty-one days. I’ve never stuck with anything that long.
+= ~ Sechzig Tage.
+~ Sixty days.
+= ~ Einfach so.
+~ Just like that.
+= @benachrichtigung Nebelreich | 💔 Serie gerissen | 60 Tage wiederherstellen für 2,99 €
+@benachrichtigung Nebelreich | 💔 Streak lost | Restore 60 days for €2.99
+= ~ Zwei Euro neunundneunzig.
+~ Two euros ninety-nine.
+= ~ So viel waren die also wert.
+~ So that’s what they were worth.
+= ~ … kenn ich nicht.
+~ … don’t know that.
+= ~ … Kenn ich. Das hab ich heute durch.
+~ … I know that. I did that today.
+= ~ … nie gehört.
+~ … never heard of it.
+= ~ … Saldotheorie. Hatte ich auch.
+~ … Netting theory. Had that too.
+= ~ … die trollt doch.
+~ … she’s got to be trolling.
+= ~ Ich weiß, was ich weiß.
+~ I know what I know.
+= Wecker auf 6:30.
+Alarm set for 6:30.
+= Ich schau nur, wie spät es ist.
+I’m only checking the time.
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:21 | Paul: danke mara 🙏
+@verlauf Lerngruppe Schuldrecht | Heute | 01:21 | Paul: thanks mara 🙏
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:24 | Paul: seite 13 check ich nicht
+@verlauf Lerngruppe Schuldrecht | Heute | 01:24 | Paul: i don't get page 13
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Mara: saldotheorie?
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Mara: netting theory?
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Paul: ja
+@verlauf Lerngruppe Schuldrecht | Heute | 01:26 | Paul: yes
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:29 | Mara: auswendig lernen
+@verlauf Lerngruppe Schuldrecht | Heute | 01:29 | Mara: learn it by heart
+= @verlauf Lerngruppe Schuldrecht | Heute | 01:31 | Paul: es ist halb 2
+@verlauf Lerngruppe Schuldrecht | Heute | 01:31 | Paul: it's half past 1
+= @handy ungelesen Lerngruppe Schuldrecht | 14 | Paul: ich bin so am arsch
+@handy ungelesen Lerngruppe Schuldrecht | 14 | Paul: i'm so screwed
+= ? „Lesen.“ -> SN_LESEN +handy
+? „Read it.“ -> SN_LESEN +handy
+= ? „Augen zu.“ -> SN_UMDREHEN
+? „Close my eyes.“ -> SN_UMDREHEN
+= @nachricht! Paul: ich bin so am arsch
+@nachricht! Paul: i'm so screwed
+= ~ Noch dreieinhalb Stunden.
+~ Three and a half more hours.
+= ~ Noch fünf Stunden.
+~ Five more hours.
+= ~ Wenn ich jetzt einschlafe.
+~ If I fall asleep now.
+= @banner Outlook | Uni | Erinnerung: Prüfung Mo 9:00
+@banner Outlook | Uni | Reminder: exam Mon 9:00
+= ~ Kaffee. Jacke. Los.
+~ Coffee. Jacket. Go.
+= @wohlbefinden Du hast dein Handy letzte Woche 1 Stunde weniger genutzt als zuvor.
+@wohlbefinden You used your phone 1 hour less last week than the week before.
+= @wohlbefinden Du hast dein Handy letzte Woche {zeitWeniger} Stunden weniger genutzt als zuvor.
+@wohlbefinden You used your phone {zeitWeniger} hours less last week than the week before.
+= @wohlbefinden Du hast dein Handy letzte Woche {zeitMehr} Stunden mehr genutzt als zuvor.
+@wohlbefinden You used your phone {zeitMehr} hours more last week than the week before.
+= @wohlbefinden Du hast dein Handy letzte Woche {ZEIT_LYNN} Stunden weniger genutzt als zuvor.
+@wohlbefinden You used your phone {ZEIT_LYNN} hours less last week than the week before.
+= Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
+Behind me: „I bet it’s unjust enrichment.“
+= ~ Hab ich.
+~ Done that.
+= Paul: „Hey! Danke nochmal für Freitag. Fall 12 hab ich nur wegen dir gecheckt.“
+Paul: „Hey! Thanks again for Friday. I only got case 12 because of you.“
+= Ich: „Kausalität.“
+Ich: „Causation.“
+= Paul: „Ehrenmann.“
+Paul: „Legend.“
+= Paul: „Hey. Wegen gestern Nacht …“
+Paul: „Hey. About last night …“
+= Paul: „Passt schon. Danke trotzdem für Freitag.“
+Paul: „It’s fine. Thanks for Friday anyway.“
+= ~ Ich les die Karteikarte von dem vor mir. Nichts bleibt hängen.
+~ I read the flashcard of the guy in front of me. Nothing sticks.
+= ~ Das wird was.
+~ This’ll go well.
+= @benachrichtigung WhatsApp | Mama | Viel Erfolg heute, mein Schatz ❤️
+@benachrichtigung WhatsApp | Mama | Good luck today, my darling ❤️
+= @benachrichtigung WhatsApp | Lynn | viel glück 🍀
+@benachrichtigung WhatsApp | Lynn | good luck 🍀
+= @benachrichtigung WhatsApp | Jonas | scheiß nicht zu sehr rein 😂
+@benachrichtigung WhatsApp | Jonas | don't fuck it up too badly 😂
+= @benachrichtigung WhatsApp | Jonas | 4,0 🐐
+@benachrichtigung WhatsApp | Jonas | a pass is a pass 🐐
+= Senner: „Bitte reinkommen.“
+Senner: „Come in, please.“
+= Der Prüfungsraum ist still. Nur Papier und Stifte. !3
+The exam room is silent. Just paper and pens. !3
+= Aufgabe 1.
+Question 1.
+= Blau.
+Blue.
+= „Lynn könnte gegen B einen Anspruch aus § 823 I BGB haben.“ ⌫ynn
+„Lynn might have a claim against B under section 823(1) of the Civil Code.“ ⌫ynn
+= „L könnte gegen B einen Anspruch aus § 823 I BGB haben.“
+„L might have a claim against B under section 823(1) of the Civil Code.“
+= ~ Deliktsrecht.
+~ Tort law.
+= ~ Hab ich gestern durchgestrichen.
+~ I crossed that out yesterday.
+= ~ Freitag konnt ich das noch.
+~ On Friday I still knew it.
+= ~ Das liegt da vorne. Aus.
+~ It’s up there at the front. Switched off.
+= ~ Sitzt.
+~ Nailed it.
+= ~ Geraten.
+~ Pure guesswork.
+= ~ Ich denk an den Feuerlöscher.
+~ I’m thinking about the fire extinguisher.
+= ~ Den ich nicht mal richtig gesehen hab.
+~ Which I didn’t even get to see properly.
+= Senner: „Noch zehn Minuten.“
+Senner: „Ten more minutes.“
+= ~ Wie immer.
+~ As always.
+= Fall drei. Fertig.
+Case three. Done.
+= ~ Ich les noch mal drüber.
+~ I’ll read it through once more.
+= ~ … Passt.
+~ … Looks good.
+= ~ Ich denk an zwei Uhr.
+~ I’m thinking about two in the morning.
+= Fall drei. Halb.
+Case three. Half.
+= ~ Eins und zwei sollten passen.
+~ One and two should be okay.
+= ~ Wird schon.
+~ It’ll be fine.
+= ~ Fall drei fehlt.
+~ Case three is missing.
+= ~ Bei eins und zwei steht wenigstens was.
+~ At least there’s something for one and two.
+= ~ Zehn Minuten.
+~ Ten minutes.
+= ~ Schreib einfach irgendwas.
+~ Just write anything.
+= ~ Alle guten Dinge sind drei.
+~ Third time’s the charm.
+= Senner: „Die Zeit ist um. Stifte weg.“
+Senner: „Time’s up. Pens down.“
+= ~ Ich glaub … das war’s.
+~ I think … that was it.
+= ~ Im guten Sinn.
+~ In a good way.
+= Zu Hause …
+Home …
+= Endlich.
+Finally.
+= Oh Mann.
+Oh man.
+= Ich …
+I …
+= … fass es kaum.
+… can hardly believe it.
+= Ich glaub, es lief gut.
+I think it went well.
+= Und nein, …
+And no, …
+= Die letzten zwei Male hab ich mich nicht getraut, das zu sagen.
+The last two times I didn’t dare say that.
+= … weiß nicht mal, wie’s gelaufen ist.
+… don’t even know how it went.
+= Und jetzt wieder warten, bis – >>
+And now waiting again, until – >>
+= @benachrichtigung WhatsApp | Jonas | bereit für heute abend? 😏
+@benachrichtigung WhatsApp | Jonas | ready for tonight? 😏
+= @nachricht! Jonas: bereit für heute abend? 😏
+@nachricht! Jonas: ready for tonight? 😏
+= @benachrichtigung WhatsApp | Lynn | und? 🙂
+@benachrichtigung WhatsApp | Lynn | so? 🙂
+= @nachricht! Jonas: du verpasst was.
+@nachricht! Jonas: you're missing out.
+= Jonas: „Für alle Fälle.“
+Jonas: „Just in case.“
+= Jonas: „Bereit für heute Abend?“
+Jonas: „Ready for tonight?“
+= Jonas: „Du verpasst was.“
+Jonas: „You’re missing out.“
+= Ich: „Glaub ich nicht.“
+Ich: „I don’t think so.“
+= Jonas: „Du verpasst was.“ >>
+Jonas: „You’re missing out.“ >>
+= Lynn: „Und?“
+Lynn: „So?“
+= Ich: „Weiß ich in sechs Wochen.“
+Ich: „I’ll know in six weeks.“
+= Lynn: „Und gefühlt?“
+Lynn: „And how did it feel?“
+= Ich: „Gefühlt hab ich an zwei Uhr gedacht.“
+Ich: „It felt like thinking about two in the morning.“
+= Lynn: „Das kam bestimmt nicht dran.“
+Lynn: „I bet that wasn’t on the exam.“
+= Lynn: „Es ist Montag.“
+Lynn: „It’s Monday.“
+= Ich: „Nein.“
+Ich: „No.“
+= Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
+Ich: „What did you actually bet on? On Friday.“
+= Lynn: „Dass du kommst.“
+Lynn: „That you’d come.“
+= Ich: „Und gegen wen?“
+Ich: „Against who?“
+= Lynn: „Ich glaub, der wollte verlieren.“
+Lynn: „I think he wanted to lose.“
+= Ich: „Du nicht.“
+Ich: „You didn’t.“
+= Lynn: „Ich wollt dir übrigens schreiben. Zweimal.“
+Lynn: „I wanted to text you, by the way. Twice.“
+= Ich: „Und?“
+Ich: „And?“
+= Lynn: „Hab’s wieder gelöscht.“
+Lynn: „Deleted it again.“
+= Ich: „… Kenn ich.“
+Ich: „… I know the feeling.“
+= Lynn: „Und Freitag.“
+Lynn: „And on Friday.“
+= Lynn: „Auf dem Balkon.“
+Lynn: „On the balcony.“
+= Lynn: „Denkst du, ich hab’s nicht gemerkt?“
+Lynn: „You think I didn’t notice?“
+= Lynn: „Ich sag doch.“
+Lynn: „Told you.“
+= Lynn: „Und …“ !1
+Lynn: „And …“ !1
+= Lynn: „Traust du dich nächstes Mal?“
+Lynn: „Will you dare next time?“
+= @banner WhatsApp | Jonas | bereit für heute abend? 😏
+@banner WhatsApp | Jonas | ready for tonight? 😏
+= Lynn: „Unwichtig?“
+Lynn: „Not important?“
+= @verlauf Schwesterherz | Dienstag | 22:40 | Schwesterherz: wie heißt nochmal der mit dem stift
+@verlauf Schwesterherz | Dienstag | 22:40 | Schwesterherz: what's the name of the one with the pen again
+= @verlauf Schwesterherz | Dienstag | 22:41 | Ich: welcher stift
+@verlauf Schwesterherz | Dienstag | 22:41 | Ich: what pen
+= @verlauf Jonas | Gestern | 19:12 | Jonas: bringst du morgen chips mit
+@verlauf Jonas | Gestern | 19:12 | Jonas: can you bring crisps tomorrow
+= @verlauf Jonas | Gestern | 19:20 | Ich: welche
+@verlauf Jonas | Gestern | 19:20 | Ich: which ones
+= @verlauf Jonas | Gestern | 19:21 | Jonas: ja
+@verlauf Jonas | Gestern | 19:21 | Jonas: yes
+= ~ Lenas Küche. Alle da.
+~ Lena’s kitchen. Everyone’s here.
+= ~ Fast alle.
+~ Almost everyone.
+= ~ Jonas steht drei Meter weiter.
+~ Jonas is standing three metres away.
+= ~ Das frag ich nicht laut.
+~ I’m not asking that out loud.
+= @tippe kommt dein jurist eigentlich auch
+@tippe is your lawyer coming too
+= @nachricht Jonas: der lernt 🙄
+@nachricht Jonas: he's studying 🙄
+= @nachricht Jonas: montag prüfung
+@nachricht Jonas: exam on monday
+= @entwurf schade
+@entwurf too bad
+= @tippe der kommt
+@tippe he'll come
+= @nachricht Jonas: nie im leben
+@nachricht Jonas: not a chance
+= @nachricht Jonas: schreib ihm grad. hab gesagt er verpasst was
+@nachricht Jonas: texting him now. told him he's missing out
+= @tippe du willst GEWINNEN jonas
+@tippe you want to WIN jonas
+= @nachricht Jonas: achso
+@nachricht Jonas: oh right
+= ~ Ich glaub, der will verlieren.
+~ I think he wants to lose.
+= ~ Meine Hände sind immer noch kalt.
+~ My hands are still cold.
+= @nachricht Schwesterherz: war stift da
+@nachricht Schwesterherz: was pen there
+= @tippe vielleicht
+@tippe maybe
+= @tippe wir waren kurz auf dem balkon
+@tippe we were on the balcony for a bit
+= @nachricht Schwesterherz: wie kurz
+@nachricht Schwesterherz: how long is a bit
+= @tippe bis zwei
+@tippe till two
+= @nachricht Schwesterherz: es hat 4 grad???
+@nachricht Schwesterherz: it's 4 degrees???
+= @tippe hab ich nicht gemerkt
+@tippe didn't notice
+= ~ Tims Afterparty. Ohne mich.
+~ Tim’s afterparty. Without me.
+= ~ Man verpasst immer irgendwas.
+~ You’re always missing something.
+= ~ Er ist online.
+~ He’s online.
+= @entwurf gut heimgekommen?
+@entwurf get home okay?
+= ~ Klingt wie Mama.
+~ Sounds like Mum.
+= @entwurf das war schön
+@entwurf that was nice
+= ~ Nee.
+~ Nope.
+= ~ Er ist immer noch online.
+~ He’s still online.
+= ~ Schreib halt du.
+~ You write something, then.
+= ~ Feigling.
+~ Coward.
+= ~ … Ich auch.
+~ … Me too.
+= @entwurf denk an den finger
+@entwurf remember the finger
+= @tippe viel glück 🍀
+@tippe good luck 🍀
+= ~ Zwei Tage. Für zwei Wörter.
+~ Two days. For two words.
+= ~ Er ist zu spät.
+~ He’s late.
+= ~ Nein. Ich bin zu früh.
+~ No. I’m early.
+= @nachricht! Jonas: 10 euro dass er sich nicht traut
+@nachricht! Jonas: 10 euros says he won't dare
+= @tippe was traut
+@tippe dare what
+= @nachricht Jonas: ALLES
+@nachricht Jonas: EVERYTHING
+= ~ Da ist er.
+~ There he is.
+= Lynn: „Und?“ !2.5
+Lynn: „So?“ !2.5
+= @verlauf Jurist | Dienstag | 16:20 | Ich: heyy 🥰 hab gehört montag ist dein großer tag??
+@verlauf Jurist | Dienstag | 16:20 | Ich: heyy 🥰 heard monday is your big day??
+= @verlauf Jurist | Dienstag | 16:20 | Ich: du schaffst das 🍀💪
+@verlauf Jurist | Dienstag | 16:20 | Ich: you got this 🍀💪
+= @verlauf Jurist | Dienstag | 17:02 | Jurist: danke 🙈
+@verlauf Jurist | Dienstag | 17:02 | Jurist: thanks 🙈
+= @verlauf Jurist | Dienstag | 17:03 | Ich: und freitag feierst du trotzdem ein bisschen mit, ja? 🎂🫶
+@verlauf Jurist | Dienstag | 17:03 | Ich: but you'll still come celebrate a little on friday, right? 🎂🫶
+= @verlauf Jurist | Dienstag | 17:40 | Jurist: mal schauen 😅
+@verlauf Jurist | Dienstag | 17:40 | Jurist: we'll see 😅
+= @verlauf Jurist | Dienstag | 17:41 | Ich: okiii 🥺❤️
+@verlauf Jurist | Dienstag | 17:41 | Ich: okayyy 🥺❤️
+= @verlauf Mama | Gestern | 20:14 | Mama: Wie viele kommen denn? 🥰
+@verlauf Mama | Gestern | 20:14 | Mama: How many are coming? 🥰
+= @verlauf Mama | Gestern | 20:15 | Ich: viele 🙈
+@verlauf Mama | Gestern | 20:15 | Ich: lots 🙈
+= ~ Um acht geht’s los.
+~ It starts at eight.
+= ~ Die Torte steht. Ich auch.
+~ The cake’s ready. So am I.
+= @nachricht! Mia: wird bisschen später 😭 aber ICH KOMME
+@nachricht! Mia: gonna be a bit late 😭 but I'M COMING
+= ~ Alle schreiben, dass sie später kommen.
+~ Everyone’s texting that they’ll be late.
+= ~ Keiner schreibt, wann.
+~ Nobody says how late.
+= ~ Acht haben zugesagt. Einer schaut mal.
+~ Eight said yes. One said we’ll see.
+= @nachricht! Mama: Sind schon alle da? 🥰
+@nachricht! Mama: Is everyone there yet? 🥰
+= @entwurf noch keiner
+@entwurf nobody yet
+= @tippe kommen gleich 🎉
+@tippe they'll be here any minute 🎉
+= ~ Ich hab zweimal getestet, ob die Klingel geht.
+~ I’ve checked twice if the doorbell works.
+= ~ Versuch zwölf.
+~ Take twelve.
+= ~ Auf dem hier hab ich Spaß.
+~ In this one I’m having fun.
+= ~ Siebzehn Leute schauen zu, wie ich Spaß hab.
+~ Seventeen people are watching me have fun.
+= ~ Achtzehn.
+~ Eighteen.
+= ~ Ich schau ja auch.
+~ I’m watching too, after all.
+= ~ Alle haben für mich gesungen.
+~ Everyone sang for me.
+= ~ Gesehen hab ich nur Handys.
+~ All I saw were phones.
+= ~ Drei Videos.
+~ Three videos.
+= ~ Auf jedem heul ich in eine andere Richtung.
+~ In each one I’m crying in a different direction.
+= @verlauf Mama | Heute | 23:12 | Mama: Und? Ist es schön, mein Schatz? 🥰
+@verlauf Mama | Heute | 23:12 | Mama: So? Is it nice, my darling? 🥰
+= ~ Das Konfetti geht raus. Das Bier nicht.
+~ The confetti comes out. The beer doesn’t.
+= ~ Acht hatten zugesagt.
+~ Eight had said yes.
+= ~ Gekommen sind neun.
+~ Nine came.
+= ~ Acht waren da.
+~ Eight were really here.
+= ~ Einer wollte mal schauen.
+~ One said we’ll see.
+= @tippe war so schön 🥹
+@tippe it was so lovely 🥹
+= ~ Sieht auf jeden Fall so aus.
+~ It definitely looks that way.
+= @verlauf Jule | Heute | 18:55 | Jule: komm hoch, tür ist offen 🥳
+@verlauf Jule | Heute | 18:55 | Jule: come on up, door's open 🥳
+= @verlauf Jule | Heute | 19:48 | Ich: muss kurz weg, komm gleich wieder!! 🏃‍♀️
+@verlauf Jule | Heute | 19:48 | Ich: gotta pop out for a sec, be right back!! 🏃‍♀️
+= @verlauf Hannah | Heute | 20:04 | Hannah: da bist du ja endlich 😍
+@verlauf Hannah | Heute | 20:04 | Hannah: there you are, finally 😍
+= @verlauf Hannah | Heute | 20:57 | Ich: nur kurz luft holen, bin gleich zurück 😘
+@verlauf Hannah | Heute | 20:57 | Ich: just getting some air, back in a minute 😘
+= ~ Dritte Party.
+~ Third party.
+= ~ Der Jura-Typ fragt, ob ich Leute ghoste.
+~ The law guy asks if I ghost people.
+= ~ Ich schau kurz nach.
+~ I check real quick.
+= ~ Gelesen.
+~ Read.
+= ~ Vor zwei Stunden.
+~ Two hours ago.
+= ~ Auch gelesen.
+~ Read, too.
+= ~ Keine fragt, wo ich bleib.
+~ Neither of them asks where I am.
+= Jura-Typ: „Alles okay?“ !1.5
+Jura-Typ: „You okay?“ !1.5
+= Mia: „Klar.“ !1.5
+Mia: „Sure.“ !1.5
+= ~ Vierte Party.
+~ Fourth party.
+= ~ Tims Sofa. Vier Leute, fünf Handys.
+~ Tim’s sofa. Four people, five phones.
+= @nachricht! Lena: bist du gut weitergekommen? 🫶
+@nachricht! Lena: did you get there okay? 🫶
+= @nachricht Lena: hab dich gar nicht tschüss sagen hören
+@nachricht Lena: i didn't even hear you say bye
+= ~ Eine hat’s gemerkt.
+~ One of them noticed.
+= @entwurf bin nur kurz weg
+@entwurf just popped out for a sec
+= @tippe jaa 😘
+@tippe yess 😘
+= @tippe sorry. nächstes mal sag ich tschüss
+@tippe sorry. next time i'll say bye
+= @nachricht Lena: nächstes mal bleibst du 🎂
+@nachricht Lena: next time you'll stay 🎂
+= ~ Party Nummer fünf wär gleich um die Ecke.
+~ Party number five would be just around the corner.
+= ~ Ich geh heut mal als Letzte.
+~ I think I’ll be the last to leave tonight.
+= @verlauf Anwalt | 12.07. | 19:48 | Ich: bin unten. mach auf 🍕
+@verlauf Anwalt | 12.07. | 19:48 | Ich: i'm downstairs. open up 🍕
+= @verlauf Anwalt | Gestern | 23:41 | Ich: bist du immer noch jede nacht in dem game drin 😭
+@verlauf Anwalt | Gestern | 23:41 | Ich: are you still in that game every single night 😭
+= @verlauf Anwalt | Gestern | 23:50 | Anwalt: junge ich hab so lang auf das game gewartet
+@verlauf Anwalt | Gestern | 23:50 | Anwalt: dude i waited so long for that game
+= @verlauf Anwalt | Gestern | 23:51 | Ich: das ist 2 monate her 💀
+@verlauf Anwalt | Gestern | 23:51 | Ich: that was 2 months ago 💀
+= @verlauf Anwalt | Gestern | 23:51 | Ich: nur weil du nix besseres zu tun hast
+@verlauf Anwalt | Gestern | 23:51 | Ich: only cause you've got nothing better to do
+= @verlauf Anwalt | Gestern | 23:58 | Anwalt: ich hab montag klausur. ich zock gar nicht mehr
+@verlauf Anwalt | Gestern | 23:58 | Anwalt: i've got an exam monday. i don't even play anymore
+= @verlauf Anwalt | Gestern | 23:58 | Ich: ja klar 😂
+@verlauf Anwalt | Gestern | 23:58 | Ich: yeah right 😂
+= ~ Lenas Küche. Einer fehlt.
+~ Lena’s kitchen. One missing.
+= @entwurf wie gehts dir
+@entwurf how are you doing
+= ~ Zu ernst.
+~ Too serious.
+= @tippe ey, lena feiert doch heute!! 🎉
+@tippe hey, it's lena's birthday party today!! 🎉
+= @tippe alle kommen. echt alle
+@tippe everyone's coming. like everyone
+= @entwurf man sieht dich gar nicht mehr
+@entwurf we never see you anymore
+= @tippe bist du dabei??
+@tippe you in??
+= @nachricht Anwalt: junge. du weißt ganz genau, dass ich lernen muss. geh mir nicht auf den sack 😂
+@nachricht Anwalt: dude. you know perfectly well i have to study. get off my back 😂
+= ~ Mit Smiley.
+~ With a smiley.
+= @tippe klar
+@tippe sure
+= @entwurf hast du heut schon was gegessen
+@entwurf have you eaten anything today
+= @tippe so wie die letzten 2 male? 😂
+@tippe like the last 2 times? 😂
+= @entwurf ich mach mir sorgen um dich
+@entwurf i'm worried about you
+= ~ So reden wir nicht.
+~ That’s not how we talk.
+= @tippe EINE stunde. du kommst eh nicht weiter heute. glaub mir, du verpasst was
+@tippe ONE hour. you're not getting anything else done today anyway. trust me, you're missing out
+= ~ Der denkt jetzt, ich mein die Party.
+~ Now he thinks I mean the party.
+= ~ Vor seiner Haustür. Zwei Kartons.
+~ Outside his front door. Two boxes.
+= @tippe pizza heute? 🍕
+@tippe pizza today? 🍕
+= ~ Früher hab ich nicht gefragt.
+~ I never used to ask.
+= ~ Oben brennt Licht.
+~ The light’s on upstairs.
+= @entwurf bin unten. mach auf 🍕
+@entwurf i'm downstairs. open up 🍕
+= ~ Kalt schmeckt sie auch.
+~ It’s good cold, too.
+= @nachricht! Anwalt: lern grad
+@nachricht! Anwalt: studying rn
+= @tippe ok 😔 dann montag
+@tippe ok 😔 monday then
+= @nachricht Anwalt: lern grad
+@nachricht Anwalt: studying rn
+= @entwurf bin unten. mach au
+@entwurf i'm downstairs. open u
+= ~ Diesmal klingel ich einfach.
+~ This time I’ll just ring the bell.
+= @nachricht Mia: es gab TORTE??
+@nachricht Mia: there was CAKE??
+= @nachricht Lena: wie war eigentlich das lied? ich hab nur geheult 😭
+@nachricht Lena: what was the song actually like? i just cried 😭
+= @nachricht Ben: war da kurz draußen
+@nachricht Ben: i was outside for a minute
+= @nachricht Tim: was war nach 1
+@nachricht Tim: what happened after 1
+= @nachricht Jonas: du. auf dem sofa
+@nachricht Jonas: you. on the sofa
+= ~ Alle waren da.
+~ Everyone was there.
+= ~ Und keiner war überall.
+~ And nobody was everywhere.
+= @benachrichtigung Galerie | Rückblick | Heute vor einem Jahr ✨
+@benachrichtigung Galerie | Memories | One year ago today ✨
+= ~ Wenn keiner was postet, nimmt es halt was Altes.
+~ When nobody posts anything, it just uses something old.
+= @handy story Rückblick N28j | | Heute vor einem Jahr
+@handy story Rückblick N28j | | One year ago today
+= ~ Der hinten an der Tür bin ich.
+~ That’s me at the back, by the door.
+= ~ Sieht aus wie der beste Abend meines Lebens.
+~ Looks like the best night of my life.
+= ~ Ich wollte um elf nach Hause.
+~ I wanted to go home at eleven.
+= Sophie: „Lebst du noch?“
+Sophie: „Still alive?“
+= Sophie: „Es gibt Nudeln. Ich hab zu viele gemacht.“
+Sophie: „There’s pasta. I made too much.“
+= ? „Ich komm.“ -> NUDELN_JA
+? „Coming.“ -> NUDELN_JA
+= ? „Gleich.“ -> NUDELN_GLEICH
+? „In a minute.“ -> NUDELN_GLEICH
+= Um zwanzig vor zehn steht ein Teller vor meiner Tür.
+At twenty to ten there’s a plate outside my door.
+= Kalt. Mit einem zweiten Teller drauf.
+Cold. With a second plate on top.
+= Sophie sitzt schon. Zwei Teller.
+Sophie’s already sitting there. Two plates.
+= Sophie: „Du hast Freitag gefehlt.“
+Sophie: „You were missing on Friday.“
+= Ich: „Ich weiß. Ich hab die Fotos gesehen.“
+Ich: „I know. I saw the photos.“
+= Sophie: „Nee. Hier.“
+Sophie: „No. Here.“
+= Sophie: „Ich komm nachts heim und hab so viel zu erzählen. Und bei dir ist das Licht aus.“
+Sophie: „I come home at night with so much to tell. And your light’s off.“
+= Ich: „Dann erzähl jetzt.“
+Ich: „Then tell me now.“
+= Mein Handy liegt drüben.
+My phone’s in the other room.
+= Sechs Wochen später. !1
+Six weeks later. !1
+= @benachrichtigung Outlook | Prüfungsamt | Ihr Ergebnis liegt vor.
+@benachrichtigung Outlook | Examination Office | Your result is available.
+= @benachrichtigung WhatsApp | Jonas | ES IST DA
+@benachrichtigung WhatsApp | Jonas | IT'S THERE
+= @benachrichtigung WhatsApp | Jonas | und????
+@benachrichtigung WhatsApp | Jonas | and????
+= ? „Nachschauen.“ -> ERGEBNIS_SCHAUEN
+? „Check.“ -> ERGEBNIS_SCHAUEN
+= ? „Noch nicht.“ -> ERGEBNIS_NICHT
+? „Not yet.“ -> ERGEBNIS_NICHT
+= Anmelden. Passwort.
+Log in. Password.
+= Falsches Passwort.
+Wrong password.
+= Noch mal.
+Again.
+= „Das Portal ist überlastet. Versuchen Sie es später noch einmal.“
+„The portal is overloaded. Please try again later.“
+= ~ Alle schauen gerade.
+~ Everyone’s looking right now.
+= Ich dreh das Handy um.
+I turn the phone over.
+= ~ Es steht ja schon fest.
+~ It’s already decided.
+= ~ Es läuft mir nicht weg.
+~ It’s not running away.
+= Und? Bestanden?
+So? Did I pass?
+= Hättest du wohl gern gewusst, oder?
+You’d have liked to know that, wouldn’t you?
+= @verlauf Jonas | Dienstag | 13:12 | Jonas: pennst du immer noch 😂
+@verlauf Jonas | Dienstag | 13:12 | Jonas: you still asleep 😂
+= @verlauf Jonas | Dienstag | 16:40 | Ich: ja
+@verlauf Jonas | Dienstag | 16:40 | Ich: yes
+= @benachrichtigung WhatsApp | Jonas | ey, tim macht heute was!! 🎉
+@benachrichtigung WhatsApp | Jonas | hey, tim's having people over today!! 🎉
+= @nachricht! Jonas: ey, tim macht heute was!! 🎉
+@nachricht! Jonas: hey, tim's having people over today!! 🎉
+= ~ Diesmal hab ich keine Klausur.
+~ This time I don’t have an exam.
+= ~ Diesmal hab ich keine Ausrede.
+~ This time I don’t have an excuse.
+= @entwurf mal schauen 😅
+@entwurf we'll see 😅
+= ? „Bin dabei.“ -> FREITAG_JA
+? „I’m in.“ -> FREITAG_JA
+= ? „Heute nicht.“ -> FREITAG_NEIN
+? „Not today.“ -> FREITAG_NEIN
+= @tippe bin dabei
+@tippe i'm in
+= Sophie: „Du gehst?“
+Sophie: „You’re going out?“
+= Ich: „Zu Tim. Alle kommen.“
+Ich: „To Tim’s. Everyone’s coming.“
+= Sophie: „Ich nicht. Ich koch.“
+Sophie: „I’m not. I’m cooking.“
+= Sophie: „Du verpasst was.“
+Sophie: „You’re missing out.“
+= Ich: „Ich weiß.“ !1.5
+Ich: „I know.“ !1.5
+= @tippe heute nicht
+@tippe not today
+= @nachricht Jonas: du verpasst was
+@nachricht Jonas: you're missing out
+= @tippe ich weiß
+@tippe i know
+= Klingt gut von hier.
+Sounds good from here.
+= Lynn: „Und …“
+Lynn: „And …“
+= Lynn: „Behalt ihn.“
+Lynn: „Keep it.“
+= @benachrichtigung WhatsApp | Jonas | wo bist du??
+@benachrichtigung WhatsApp | Jonas | where are you??
+= @benachrichtigung WhatsApp | Lena | kommst du noch? 🥺
+@benachrichtigung WhatsApp | Lena | are you still coming? 🥺
+= Auf dem Tisch, rechts.
+On the table, to the right.
+= Neben dem Kissen.
+Next to the pillow.
+= Auf der Matratze, ganz rechts.
+On the mattress, far right.
+= ? „Handy umdrehen.“ -> PROBE_GROESSER2 +handy
+? „Turn the phone over.“ -> PROBE_GROESSER2 +handy
+= ? „Liegen lassen.“ -> PROBE_GROESSER2
+? „Leave it.“ -> PROBE_GROESSER2
+= Neig das Handy mal ein bisschen.
+Tilt your phone a little.
+= So sieht es bisher aus.
+This is what it looks like now.
+= Lynn: „So, bis an den Rand.“
+Lynn: „There, right to the edge.“
+= Lynn: „So sieht es bisher aus.“
+Lynn: „This is what it looks like now.“
+= Ganze Köpfe, keine Streifen.
+Whole heads, no black bars.
+= Jonas: „Und wenn einer ganz nah kommt?“
+Jonas: „And if someone gets really close?“
+= Mia: „Dann läuft nur der Hintergrund weiter.“
+Mia: „Then only the background goes on.“
+= Freitagabend.
+Friday night.
+= ? „Zur Party gehen.“ -> PROBE_ZERFALL_2
+? „Go to the party.“ -> PROBE_ZERFALL_2
+= ? „Lernen, wie du dir vorgenommen hast.“ -> PROBE_ZERFALL_2
+? „Study, like you planned.“ -> PROBE_ZERFALL_2
+= ? „Nur kurz aufs Handy schauen.“ -> PROBE_ZERFALL_2
+? „Just a quick look at the phone.“ -> PROBE_ZERFALL_2
+= Und noch mal.
+And once more.
+= ? „Ja.“ -> PROBE_ZERFALL_3
+? „Yes.“ -> PROBE_ZERFALL_3
+= ? „Vielleicht später.“ -> PROBE_ZERFALL_3
+? „Maybe later.“ -> PROBE_ZERFALL_3
+= Mia!: „DAS IST MEIN LIED!“
+Mia!: „THIS IS MY SONG!“
+= ~ Du musst nur kurz schauen. Nur ganz kurz.
+~ You only have to look for a second. Just one tiny second.
+= Lynn: „Sooo schlimm war es jetzt auch nicht.“
+Lynn: „It wasn’t thaaat bad.“
+= Drück oben links aufs Handy.
+Tap the phone at the top left.
+= Und jetzt noch mal.
+And now again.
+= ? „Mitsingen.“ -> PZ_SINGEN
+? „Sing along.“ -> PZ_SINGEN
+= ? „Filmen.“ -> PZ_FILMEN
+? „Film it.“ -> PZ_FILMEN
+= Nur noch eine Lampe an.
+Just one lamp left on.
+= Draußen die Stadt.
+Outside, the city.
+= Und mittendrin alle anderen.
+And right in the middle, everyone else.
+= ? „Bleiben.“ -> PROBE_LICHT2
+? „Stay.“ -> PROBE_LICHT2
+= ? „Reingehen.“ -> PROBE_LICHT2
+? „Go in.“ -> PROBE_LICHT2
+= Und am Schreibtisch wieder die Lampe.
+And at the desk, the lamp again.
+= @nachricht! Tim: afterparty bei mir später?? 🔥
+@nachricht! Tim: afterparty at mine later?? 🔥
+= Was war das? !3
+What was that? !3

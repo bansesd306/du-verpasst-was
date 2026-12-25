@@ -16,7 +16,7 @@ const Rahmen = (() => {
   };
   // Handy auf dem Tisch je Ende: umgedreht / meldet sich ab und zu / Display dauerhaft an
   const HANDY = { 'Leiser': 'unten', 'Blaues Licht': 'hell', 'Montagabend': 'unten' };
-  const T = (k, d) => (api && api.TEXTE[k] != null && api.TEXTE[k] !== '') ? Probe.wort(api.TEXTE[k]) : d;   // PROBE texte, abspann
+  const T = (k, d) => (api && api.TEXTE[k] != null && api.TEXTE[k] !== '') ? Probe.wort(api.TEXTE[k]) : Sprache.wort(d);   // PROBE texte, abspann, englisch
   const S = () => api.S();
   // Abzeichen: [Name, Symbol, Farbe 1, Farbe 2, was man getan hat, vager Hinweis]
   function ABZ() { return api.abz().map(n => { const s = (typeof ABZ_STIL !== 'undefined' && ABZ_STIL[n]) || ['★', '#ffcf4a', '#ff7a2f', '', '']; return [n, s[0], s[1], s[2], s[3] || '', s[4] || '']; }); }
@@ -278,7 +278,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', Zimmer.enden(S()));
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none'; $('sprachek').style.display = Probe.an('englisch') ? '' : 'none'; $('sprachek').textContent = Sprache.en ? 'Deutsch' : 'English'; $('sprachek').lang = Sprache.en ? 'de' : 'en';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -363,11 +363,11 @@ const Rahmen = (() => {
     p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
     const hm = Probe.an('handyzeit') ? Math.round(wert('handyMinuten')) : 0;   // PROBE handyzeit
-    if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? 'eine' : Math.min(hm, min)))); }
+    if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? Sprache.wort('eine') : Math.min(hm, min)))); }
     const sw = Probe.an('strom') ? wert('stromWeg') : 0; if (sw) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_strom', 'Und {n} % von deinem echten Akku.').replace('{n}', sw))); }   // PROBE strom
     if (Probe.an('woanders') && api.woanders) {   // PROBE woanders
       const w = wert('woanders'), mal = ['', 'Einmal', 'Zweimal', 'Dreimal', 'Viermal', 'Fünfmal'][w] || w + '-mal';
-      p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', mal) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
+      p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(w ? T('echtzeit_weg', '{mal} warst du zwischendurch woanders.').replace('{mal}', Sprache.wort(mal)) : T('echtzeit_da', 'Und kein einziges Mal etwas anderes aufgemacht.')));
     }
     p3.textContent = T('echtzeit_3', 'Was hast du verpasst?');
     [p1, p2, p3].forEach(p => p.classList.remove('da')); knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
@@ -380,7 +380,7 @@ const Rahmen = (() => {
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
   }
   // PROBE groesser: Die letzte Frage, bei der es ums Handy ging, steht noch mal da, so wie man sie gesehen hat. Dann schrumpft die Handy-Antwort auf ihre echte Größe, der alte Rand bleibt stehen.
-  const oft = n => ['kein einziges Mal', 'einmal', 'zweimal', 'dreimal', 'viermal', 'fünfmal', 'sechsmal', 'siebenmal', 'achtmal', 'neunmal', 'zehnmal', 'elfmal', 'zwölfmal'][n] || n + '-mal';
+  const oft = n => Sprache.wort(['kein einziges Mal', 'einmal', 'zweimal', 'dreimal', 'viermal', 'fünfmal', 'sechsmal', 'siebenmal', 'achtmal', 'neunmal', 'zehnmal', 'elfmal', 'zwölfmal'][n] || n + '-mal');
   function mehrZeigen(bil, knopf, m) {
     const e = $('mehr'), w = e.querySelector('.gr-w'), p = e.querySelector('p'), z = ms => reduziert ? 0 : ms; w.innerHTML = ''; w.classList.remove('da', 'echt'); p.classList.remove('da');
     m.t.forEach((t, i) => { const d = document.createElement('div'), s = document.createElement('span'); d.className = 'gr-b'; d.textContent = t; if (m.i.includes(i)) { d.classList.add('mehr'); d.style.setProperty('--mehr', m.s); s.className = 'gr-rand'; } const k = document.createElement('div'); k.className = 'gr-k'; k.append(d, s); w.appendChild(k); });
@@ -390,7 +390,7 @@ const Rahmen = (() => {
     sag([T('groesser_1', 'Fällt dir was auf?')], 1600);
     plan(() => { w.classList.add('echt'); ton('klick'); }, z(5800)); sag([m.i.length > 1 ? T('groesser_2b', 'Zwei waren größer.') : T('groesser_2', 'Eine war größer.')], 5200);
     const wort = oft(m.n), G = wort[0].toUpperCase() + wort.slice(1);
-    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? 'jedes Mal' : oft(m.ja))], 8200);
+    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? Sprache.wort('jedes Mal') : oft(m.ja))], 8200);
     sag([T('groesser_5', 'Das war Absicht. Apps machen das den ganzen Tag.'), T('groesser_6', 'Eigentlich verboten. Art. 25 DSA.')], 14000);   // Digital Services Act: Abs. 3 nennt genau das als Beispiel (bestimmte Auswahl stärker hervorheben)
     plan(() => knopf.classList.add('da'), z(17200));
     return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; w.classList.remove('da'); p.classList.remove('da'); knopf.classList.remove('da'); plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(17200)));
@@ -577,6 +577,7 @@ const Rahmen = (() => {
   }
   fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });
+  $('sprachek').addEventListener('click', ev => { ev.stopPropagation(); Sprache.setze(Sprache.en ? 'de' : 'en'); });   // PROBE englisch
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
   const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); if (!istStill()) Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);

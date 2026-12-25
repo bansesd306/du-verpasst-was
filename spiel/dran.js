@@ -27,7 +27,7 @@ const Dran = (() => {
         }; });
         if (l0 !== lauf) return fehler; feld.onclick = frei = null; b[i].classList.add('weg'); if (!i) frage.textContent = 'Und dann?';
         lis[i].classList.remove('jetzt'); lis[i].classList.add('neu'); Ton.spiele('PR3_stift', { dauer: .5, vol: .9 }); await warte(.5); if (l0 !== lauf) return fehler;
-        lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.25);
+        lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal|Causation/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.25);
       }
       if (feld && l0 === lauf) feld.classList.remove('da'); return fehler;
     },

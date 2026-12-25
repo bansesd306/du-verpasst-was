@@ -93,7 +93,7 @@ const Spiel = (() => {
       if (z.startsWith('-> ')) { P.push({ t: 'sprung', ziel: z.slice(3).trim(), nr }); return; }
       if (z.startsWith('?')) {
         const m = z.match(/^(\?\??)\s*„([^“]*)“\s*->\s*(\S+)\s*(.*)$/); if (!m) { console.warn('Wahl?', z); return; }
-        const o = { tipp: m[1] === '??', label: m[2], ziel: m[3], nr };
+        const o = { tipp: m[1] === '??', label: Sprache.zeichen(m[2]), ziel: m[3], nr };
         let rest = m[4] || '';
         const tm = rest.match(/text=„([^“]*)“/); if (tm) { o.text = tm[1]; rest = rest.replace(tm[0], ''); }
         const cm = rest.match(/chat=(\S+)/); if (cm) { o.chat = cm[1]; rest = rest.replace(cm[0], ''); }
@@ -123,7 +123,7 @@ const Spiel = (() => {
       const sp = text.match(/^([A-ZÄÖÜ][\wäöüß]*)(!?):\s+(„.*)$/);
       if (sp) { sprecher = sp[1]; schrei = !!sp[2]; text = sp[3]; }
       if (!sperre && /^…$/.test(text)) sperre = 1;
-      P.push({ t: 'text', text, sperre, auto, stil, sprecher, schrei, vertipp, nr });
+      P.push({ t: 'text', text: Sprache.zeichen(text), sperre, auto, stil, sprecher, schrei, vertipp, nr });
     });
     P.forEach(p => { if (p.t === 'wahl') delete p.offen; });
     // wenn / sonst / ende verbinden
@@ -322,7 +322,7 @@ const Spiel = (() => {
   // Philip 29.11. nachts: beim Jonas-Anruf auch die grünen/roten Knöpfe im Handy antippbar (lösen „Rangehen.“/„Ablehnen.“ aus)
   document.addEventListener('click', ev => {
     const k = ev.target && ev.target.closest && ev.target.closest('.a-gruen, .a-rot'); if (!k) return;
-    const wort = k.classList.contains('a-gruen') ? 'Rangehen' : 'Ablehnen';
+    const wort = k.classList.contains('a-gruen') ? Sprache.wort('Rangehen') : Sprache.wort('Ablehnen');
     const b = [...document.querySelectorAll('#wahl button')].find(x => x.textContent.includes(wort));
     if (b) { ev.stopPropagation(); ev.preventDefault(); b.click(); }
   }, true);
@@ -1015,7 +1015,7 @@ const Spiel = (() => {
     zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
     await warte(.4);
     if (selbst) { const g = gen; V.dran = (V.dran || 0) + await Dran.los(n, warte); pruef(g); }
-    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
+    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal|Causation/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
     if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
     if (n < lis.length) {
       await warte(.6); if (/phantom/.test(arg)) bzzz({ dumpf: true, phantom: true }); else bzzz(); await warte(1.3);
@@ -1860,7 +1860,7 @@ const Spiel = (() => {
 
   const ersteDa = () => !!LADEN.erste && !LADEN.erste.size;   // PROBE schnellstart
   function init() {
-    const src = document.getElementById('story').textContent;
+    const src = Sprache.story(document.getElementById('story').textContent);   // PROBE englisch
     const r = parse(src); prog = r.P; labels = r.L;
     // Texte vorab lesen (für Startbildschirm)
     prog.forEach(p => { if (p.t === 'cmd' && p.name === 'text') befehl(p); if (p.t === 'cmd' && p.name === 'abzeichenliste') befehl(p); });

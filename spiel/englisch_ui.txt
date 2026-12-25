@@ -1,0 +1,1559 @@
+# Englische Fassung (Probe englisch): alles außer story.txt. „= “ und der deutsche Text genau wie auf der Seite, darunter der englische.
+# Zusammengesetzte Sätze (mit Zahlen) stehen als Regeln in sprache.js.
+
+= Fotowand
+Photo wall
+= Dein Wochenende
+Your weekend
+= Zurück
+Back
+= Noch nichts erlebt.
+Nothing lived yet.
+= Da warst du nicht.
+You weren’t there.
+= Zu Hause
+At home
+= Unterwegs
+On the way
+= Bei Lena
+At Lena’s
+= Balkon
+Balcony
+= Bei Tim
+At Tim’s
+= Alle sitzen am Schreibtisch.
+Everyone’s at their desk.
+= Die Ersten klingeln bei Lena.
+The first ones ring Lena’s doorbell.
+= Bei Lena klingelt es. Von euch ist noch keiner da.
+Lena’s doorbell rings. None of you are there yet.
+= Jonas verliert zehn Euro.
+Jonas loses ten euros.
+= Das Geburtstagslied.
+The birthday song.
+= Von euch singt keiner mit.
+None of you sings along.
+= Das Gruppenfoto.
+The group photo.
+= Ohne euch.
+Without you.
+= Mitternacht.
+Midnight.
+= Im Bett liegt noch keiner.
+Nobody’s in bed yet.
+= Bei Tim geht es weiter.
+It goes on at Tim’s.
+= Bei Tim geht es weiter. Ohne euch.
+It goes on at Tim’s. Without you.
+= Alle sind zu Hause.
+Everyone’s home.
+= Zu Hause ist noch keiner.
+Nobody’s home yet.
+= Noch mal
+Again
+= Noch mal.
+Again.
+= Dein Freitag als Code
+Your Friday as a code
+= Code kopieren
+Copy code
+= Der Freitag von allen
+Everyone’s Friday
+= Schickt euch eure Codes. Einer fügt sie hier ein, egal wie durcheinander, auch gleich den ganzen Chat.
+Send each other your codes. One of you pastes them in here, in any order, even the whole chat at once.
+= Ansehen
+View
+= Beispiel ansehen
+View an example
+= Im Code steht nur, wo du wann warst und wann du am Handy warst. Kein Name. Er wird nirgends gespeichert.
+The code only says where you were when, and when you were on your phone. No name. It isn’t stored anywhere.
+= Kopiert
+Copied
+= Lange drücken zum Kopieren
+Long-press to copy
+= Keiner am Handy
+Nobody on their phone
+= Einer am Handy
+One on the phone
+= am Handy
+on the phone
+= Am Handy
+On the phone
+= Anhalten
+Pause
+= Weiterlaufen lassen
+Keep running
+= das Lied
+the song
+= der Feuerlöscher
+the fire extinguisher
+= der Balkon
+the balcony
+= Tims Feier
+Tim’s party
+= ein ruhiger Abend
+a quiet evening
+= Keiner hat alles gesehen.
+Nobody saw everything.
+= Zusammen habt ihr nichts verpasst.
+Together, you missed nothing.
+= So lief dein Abend. Schick ihn in eure Gruppe.
+That was your night. Send it to your group.
+= Spiel den Freitag einmal durch, dann steht hier dein Code.
+Play through Friday once and your code will appear here.
+= Ich
+Me
+= Klar. Leg’s weg.
+Sure. Put it down.
+= Doch weiter
+Keep playing
+= Zum Menü
+To the menu
+= Aufhören
+Stop playing
+= Du hast erst angefangen. Nächstes Mal geht es von vorn los.
+You’ve only just started. Next time you’ll start from the beginning.
+= Du verpasst nichts.
+You’re not missing anything.
+= Nein. Tust du nicht. Leg wieder weg.
+No. You’re not. Put it down again.
+= Okay. Ich melde mich.
+Okay. I’ll let you know.
+= Dein Browser lässt mich nicht. Kluger Browser.
+Your browser won’t let me. Smart browser.
+= Entwurf
+Draft
+= Du hast diese Nachricht gelöscht.
+You deleted this message.
+= Irrtum
+Mistake
+= Frist gesetzt
+Deadline set
+= § 823 I BGB: Was kommt als Nächstes?
+Section 823(1): what comes next?
+= Was kommt zuerst?
+What comes first?
+= Und dann?
+And then?
+= Noch einer.
+One more.
+= Der letzte.
+Last one.
+= … Oh. Geht weiter.
+… Oh. There’s more.
+= Der letzte. Wirklich.
+Last one. Really.
+= Warum bin ich eigentlich noch wach?
+Why am I even still awake?
+= Fertig.
+Done.
+= Fertig
+Done
+= Du bist auf dem neuesten Stand
+You’re all caught up
+= Du hast alle neuen Beiträge der letzten 3 Tage gesehen.
+You’ve seen all new posts from the last 3 days.
+= Vorgeschlagene Beiträge
+Suggested posts
+= Mir fallen die Augen zu.
+I can’t keep my eyes open.
+= Weiterwischen
+Keep swiping
+= Leiser
+Quieter
+= Blaues Licht
+Blue light
+= Montagabend
+Monday night
+= Mal schauen
+We’ll see
+= Find’s raus
+Find out
+= Senden?
+Send?
+= Stumm
+Muted
+= Eine Stunde
+One hour
+= Zwischen den Jacken
+Among the jackets
+= Musst du dabei gewesen sein
+You had to be there
+= Gar nicht gemerkt
+Never even noticed
+= Planen gehört dazu
+Planning counts
+= Ich lern.
+I’m studying.
+= Rot ist fast leer
+Red’s almost empty
+= Das tut weh
+That hurts
+= Laucharm
+Noodle arm
+= Konfetti
+Confetti
+= Außer Reichweite
+Out of reach
+= Fotograf des Jahres
+Photographer of the year
+= Und? Was verpasst?
+So? Miss anything?
+= Schon wieder.
+Again?
+= Rangehen
+Pick up
+= Ablehnen
+Decline
+= Senden.
+Send.
+= Löschen.
+Delete.
+= Noch einen!
+One more!
+= Wo ist Lena?!
+Where’s Lena?!
+= DREH LAUTER
+TURN IT UP
+= Eine Sekunde
+One second
+= Zwei Sekunden
+Two seconds
+= Drei Sekunden
+Three seconds
+= Vier Sekunden
+Four seconds
+= Fünf Sekunden
+Five seconds
+= Sechs Sekunden
+Six seconds
+= Sieben Sekunden
+Seven seconds
+= Acht Sekunden
+Eight seconds
+= Neun Sekunden
+Nine seconds
+= Zehn Sekunden
+Ten seconds
+= Elf Sekunden
+Eleven seconds
+= Klausur Schuldrecht
+Contract law exam
+= § 119 – wann anfechtbar?
+Section 119 – when can you rescind?
+= Irrtum über Inhalt oder Erklärung.
+Mistake about content or declaration.
+= Minderjährige – was geht ohne Einwilligung?
+Minors – what’s valid without consent?
+= Nur, was lediglich rechtlich vorteilhaft ist. § 107.
+Only what is purely to their legal advantage. Section 107.
+= § 823 I – Schema?
+Section 823(1) – structure?
+= Rechtsgut, Handlung, Kausalität, Rechtswidrigkeit, Verschulden.
+Protected interest, action, causation, unlawfulness, fault.
+= Abzeichen freigeschaltet
+Badge unlocked
+= Alle
+All
+= Handy weglegen.
+Put the phone away.
+= Eingehender Anruf
+Incoming call
+= Wohlbefinden
+Wellbeing
+= Digitales Wohlbefinden
+Digital Wellbeing
+= Lenas Geburtstag 🎂
+Lena’s birthday 🎂
+= Mia: WO BIST DU
+Mia: WHERE ARE YOU
+= tim_k97 hat eine Story gepostet
+tim_k97 added to his story
+= Lena: ich liebe euch 😭
+Lena: i love you guys 😭
+= x.mia.x hat dich in einem Beitrag markiert
+x.mia.x tagged you in a post
+= Tim: afterparty bei mir??
+Tim: afterparty at mine??
+= Du
+You
+= Freitagabend
+Friday night
+= Freitagnacht
+Late Friday night
+= Samstagabend
+Saturday night
+= Sonntagnacht
+Sunday night
+= Samstagvormittag
+Saturday morning
+= Hättest du wohl gern, oder?
+You wish.
+= Vollbild beenden
+Exit full screen
+= Vollbild
+Full screen
+= iPhone: Tipp auf „Teilen“, dann „Zum Home-Bildschirm“.
+iPhone: tap „Share“, then „Add to Home Screen“.
+= Von dort startet das Spiel ganz ohne Leisten.
+From there the game starts without any bars.
+= iPhone: Safari erlaubt kein Vollbild.
+iPhone: Safari doesn’t allow full screen.
+= Quer halten, dann ist die Leiste fast weg.
+Hold it sideways and the bar almost disappears.
+= iPhone: Safari erlaubt kein Vollbild für Webseiten. Am besten quer halten und die Adressleiste ausblenden.
+iPhone: Safari doesn’t allow full screen for websites. Best to hold it sideways and hide the address bar.
+= Nur noch kurz
+Just a bit longer
+= Geheime Szene
+Secret scene
+= Abgelaufen
+Expired
+= Da war nichts.
+There was nothing.
+= Du hast nichts verpasst.
+You didn’t miss anything.
+= Es gibt keine geheime Szene.
+There is no secret scene.
+= Da stand nur, dass sie gleich weg ist.
+It only said it would be gone soon.
+= zu Hause
+at home
+= „Behalt ihn.“
+„Keep it.“
+= Irgendwann im Seminar
+Some time in the seminar
+= Fang einfach an zu spielen.
+Just start playing.
+= „einer fehlt noch 👀“
+„one person missing 👀“
+= Leg dich hin. Nur fünf Minuten.
+Lie down. Just five minutes.
+= Irgendwo weit weg Bässe.
+Bass, somewhere far away.
+= Lern weiter. Und lass mal Luft rein.
+Keep studying. And let some air in.
+= „So fühlt sich das also an.“
+„So that’s what this feels like.“
+= Fang an zu lernen. Und wenn es brummt: Lass es.
+Start studying. And if it buzzes: leave it.
+= „WO SEID IHR“
+„WHERE ARE YOU GUYS“
+= Bleib liegen, bis es nicht mehr aufhört.
+Stay in bed until it won’t stop.
+= „Das war eigentlich ein Witz.“
+„That was actually a joke.“
+= Freitag, unterwegs
+Friday, on the way
+= Geh los. Und dreh dich um.
+Set off. And turn around.
+= bei Lena
+at Lena’s
+= „Schön, dass du da bist. Glaub mir.“
+„I’m glad you’re here. Trust me.“
+= Freitag, in der Küche
+Friday, in the kitchen
+= Geh hin. Jonas steht in der Küche.
+Go. Jonas is in the kitchen.
+= „Ich geh halt immer zuerst.“
+„I just always leave first.“
+= Freitag, auf der Tanzfläche
+Friday, on the dance floor
+= Geh hin. Und trau dich auf die Tanzfläche.
+Go. And dare to dance.
+= „Du bist ja doch gekommen.“
+„You came after all.“
+= Freitag, auf dem Balkon
+Friday, on the balcony
+= Geh hin. Draußen ist es leiser.
+Go. It’s quieter outside.
+= „Montagabend?“
+„Monday night?“
+= Samstag, kurz vor zwei
+Saturday, just before two
+= Balkon. Egal wie oft es vibriert.
+Balcony. No matter how often it buzzes.
+= Ein anderes Wohnzimmer. Andere Leute.
+A different living room. Different people.
+= Freitag, im Bad
+Friday, in the bathroom
+= Geh hin. Und lass den Balkon aus.
+Go. And skip the balcony.
+= „Du hast ALLES verpasst.“
+„You missed EVERYTHING.“
+= Freitag, nach halb zwölf
+Friday, after half past eleven
+= Geh hin. Aber viel zu spät.
+Go. But far too late.
+= Nacht und
+Night and
+= Eine Stunde ist keine Stunde.
+One hour doesn’t count.
+= Samstag, bei Tim
+Saturday, at Tim’s
+= Alle Wege führen zu Tim.
+All roads lead to Tim.
+= Ich schlafe nicht. Ich warte.
+I’m not sleeping. I’m waiting.
+= Samstag, nach Mitternacht
+Saturday, after midnight
+= Bleib den ganzen Abend zu Hause.
+Stay home all night.
+= „Ach, Lynn …“
+„Oh, Lynn …“
+= Samstag, mitten in der Nacht
+Saturday, in the middle of the night
+= Geh hin. Und danach nach Hause.
+Go. And then go home.
+= Lynns Story. Vor einer Minute.
+Lynn’s story. One minute ago.
+= Samstag, am Vormittag
+Saturday, in the morning
+= Am Morgen danach postet Lynn etwas.
+Lynn posts something the morning after.
+= „… mein Kopf …“
+„… my head …“
+= Geh mit zu Tim. Und wach auf.
+Go to Tim’s. And wake up.
+= „party nummer 5“
+„party number 5“
+= Mia feiert am Samstag weiter.
+Mia keeps partying on Saturday.
+= Sonntag und
+Sunday and
+= Lena hat etwas hinzugefügt.
+Lena added something.
+= Sonntag, am Abend
+Sunday, in the evening
+= Lern am Sonntag. Und dreh dann das Handy um.
+Study on Sunday. And then turn the phone over.
+= „Kommt eh nicht dran.“
+„Won’t come up anyway.“
+= Freitag im Bett oder bei Tim. Dann kommt der Sonntag.
+Friday in bed or at Tim’s. Then comes Sunday.
+= „fickt euch einfach“
+„just go fuck yourselves“
+= Sonntagnacht. Die Lerngruppe. Kein Plan vom Stoff.
+Sunday night. The study group. No clue about any of it.
+= „du verpasst was.“
+„you’re missing out.“
+= Montag, nach der Prüfung
+Monday, after the exam
+= Schau aufs Handy. Oft.
+Look at your phone. A lot.
+= „Für alle Fälle.“
+„Just in case.“
+= Montag, vor der Tür
+Monday, outside the door
+= Lass das Handy meistens liegen.
+Mostly leave the phone alone.
+= „Traust du dich nächstes Mal?“
+„Will you dare next time?“
+= Es gibt einen Montagabend. Frag Lynn.
+There is a Monday night. Ask Lynn.
+= geht nur im Spiel
+only works in the game
+= Wo Licht brennt, warst du.
+Where there’s light, you’ve been.
+= Verpasst.
+Missed.
+= Verpasst
+Missed
+= Saldotheorie
+Netting theory
+= Leistungskondiktion
+Transfer by performance
+= Entreicherung
+Loss of enrichment
+= Verkehrssicherungspflicht
+Duty of care
+= § 818 III
+Section 818(3)
+= Fristsetzung
+Setting a deadline
+= Abstraktionsprinzip
+Principle of abstraction
+= Schutzgesetz
+Protective statute
+= § 119 II
+Section 119(2)
+= § 812 I 1 Alt. 1
+Section 812(1)
+= Unmöglichkeit
+Impossibility
+= Anfechtung
+Rescission
+= § 823 II
+Section 823(2)
+= Mama
+Mum
+= Sind schon alle da? 🥰
+Is everyone there yet? 🥰
+= Geht an, wenn du das Ende gefunden hast, bei dem es klingelt.
+Turns on once you’ve found the ending where the doorbell rings.
+= bist du gut weitergekommen? 🫶
+did you get there okay? 🫶
+= Geht an, wenn du ihr auf der Tanzfläche begegnet bist.
+Turns on once you’ve met her on the dance floor.
+= Schwesterherz
+Sis
+= und??
+so??
+= Geht an, wenn du das Ende mit ihr gefunden hast.
+Turns on once you’ve found the ending with her.
+= Einmal
+Once
+= Zweimal
+Twice
+= Dreimal
+Three times
+= Viermal
+Four times
+= Fünfmal
+Five times
+= Leg deins auch hin.
+Put yours down too.
+= Gleich wirst du gefragt, ob das Spiel merken darf, wie dein Handy liegt.
+You’ll be asked if the game may sense how your phone is lying.
+= Hinlegen
+Put it down
+= Lieber nicht
+Rather not
+= Weiter
+Next
+= Du weißt nicht, wer es war.
+You don’t know who it was.
+= Wer war’s?
+Who was it?
+= Egal
+Never mind
+= Das Wetter.
+The weather.
+= Viermal. Regen bis 22 Uhr.
+Four times. Rain until 10 p.m.
+= „Alles hängt an Montag.“
+„It all comes down to Monday.“
+= Studierende spüren FoMO vor allem spät am Tag, gegen Ende der Woche und wenn sie etwas tun müssen. Lernen zum Beispiel. An einem Freitagabend.
+Students feel FoMO mostly late in the day, towards the end of the week and when they have to do something. Studying, for example. On a Friday night.
+= „alle kommen. echt alle“
+„everyone’s coming. like everyone“
+= Das ist die Definition in vier Wörtern. FoMO heißt: ständig befürchten, dass andere gerade etwas Schönes erleben und man selbst fehlt.
+That’s the definition in four words. FoMO means constantly fearing that others are having a good time right now and you’re not there.
+= „… Wo war ich?“
+„… Where was I?“
+= Ein typischer Blick aufs Handy dauert keine 30 Sekunden und gilt einer einzigen App. Er kommt aus Gewohnheit, immer in denselben Momenten. Langeweile reicht.
+A typical glance at the phone takes less than 30 seconds and goes to a single app. It’s a habit, always in the same moments. Boredom is enough.
+= „Noch fünf Minuten.“
+„Five more minutes.“
+= Oft am Handy heißt nicht automatisch zu viel. Bei 308 befragten Erwachsenen hing FoMO nicht damit zusammen, wie oft jemand das Handy nutzt. Sondern damit, ob es den Alltag stört und man schwer davon loskommt. Es waren übrigens fast drei Stunden.
+Often on the phone doesn’t automatically mean too much. Among 308 adults surveyed, FoMO wasn’t linked to how often someone uses their phone, but to whether it disrupts daily life and is hard to put down. It was almost three hours, by the way.
+= Das nennt man Flow: Die Aufgabe ist genau schwer genug, und die Zeit ist weg. Der Kaffee ist kalt. Wer sich fähig, frei und verbunden fühlt, berichtet auch von weniger FoMO. Was davon zuerst kommt, weiß man nicht.
+It’s called flow: the task is just hard enough, and time is gone. The coffee is cold. People who feel capable, free and connected also report less FoMO. Which comes first, nobody knows.
+= „Nur kurz schauen.“
+„Just a quick look.“
+= 2013 hieß es: Schon ein Handy, das nur daliegt, macht ein Gespräch weniger nah. 2021 haben Forschende das mit 356 Leuten wiederholt und nichts gefunden. Also umstritten. Lynn ist trotzdem reingegangen.
+In 2013 it was claimed that even a phone just lying there makes a conversation less close. In 2021 researchers repeated it with 356 people and found nothing. So it’s disputed. Lynn went inside anyway.
+= „Sieht voller aus.“
+„Looks fuller.“
+= Menschen messen sich an anderen, und auf Social Media sieht man vor allem ihre besten Momente. Wer dort viel unterwegs war, verglich sich öfter nach oben und dachte im Schnitt schlechter über sich.
+People measure themselves against others, and on social media you mostly see their best moments. Those who spent a lot of time there compared themselves upwards more often and, on average, thought less of themselves.
+= „Ich hab doch …“
+„But I have …“
+= Phantomvibration. 89 Prozent von 290 befragten Studierenden kannten das: Es brummt, aber da ist nichts. Im Schnitt alle zwei Wochen. Die wenigsten hat es gestört.
+Phantom vibration. 89 percent of 290 students surveyed knew it: it buzzes, but there’s nothing there. Every two weeks on average. Hardly anyone was bothered by it.
+= „Stumm.“
+„Muted.“
+= Hilft das? Ein Versuch mit 237 Leuten: Gebündelt dreimal am Tag tat gut. Ganz ohne Benachrichtigungen wurden Unruhe und FoMO größer. Er schläft ja auch nicht. Er wartet.
+Does it help? An experiment with 237 people: batched three times a day felt good. With no notifications at all, anxiety and FoMO grew. He isn’t sleeping either, after all. He’s waiting.
+= „Ich war da. … Im Bad.“
+„I was there. … In the bathroom.“
+= Dazuzugehören ist ein Grundbedürfnis, fast wie Essen. Im selben Raum zu sein reicht dafür nicht. Es braucht Leute, bei denen man zählt, und zwar öfter als einmal.
+Belonging is a basic need, almost like food. Being in the same room isn’t enough. It takes people you matter to, and more than once.
+= „Ich schau nur, wie spät es ist.“
+„I’m only checking the time.“
+= Mehr FoMO, mehr Grübeln, später ins Bett, schlechter geschlafen: Diese Kette zeigte sich bei 213 jungen Erwachsenen. Es war 1:47 Uhr.
+More FoMO, more brooding, later to bed, worse sleep: this chain showed up in 213 young adults. It was 1:47 a.m.
+= „Man verpasst immer irgendwas.“
+„You’re always missing something.“
+= Dazu gibt es keine Studie. Muss es auch nicht.
+There’s no study on that. There doesn’t have to be.
+= Lynn, Freitagnacht
+Lynn, late Friday night
+= Ich will wissen, was die anderen gerade machen. Auch wenn mein eigener Abend gut ist.
+I want to know what the others are doing right now. Even if my own evening is good.
+= Wenn die anderen ohne mich feiern, denke ich länger daran, als ich will.
+When others party without me, I think about it longer than I want to.
+= Ich schaue aufs Handy, obwohl es gar nicht geklingelt hat.
+I look at my phone even though it didn’t ring.
+= Ich sage zu, obwohl ich eigentlich etwas anderes tun müsste.
+I say yes even though I should really be doing something else.
+= Kenn ich nicht
+Not me
+= Manchmal
+Sometimes
+= Kenn ich
+That’s me
+= Am Ende steht, was du alles verpasst hast. Was hast du da gespürt? Wolltest du sofort noch mal?
+At the end it lists everything you missed. What did you feel? Did you want to play again right away?
+= Wann war dir das Handy im Spiel egal? Und wann ist es dir sonst egal?
+When did you not care about the phone in the game? And when don’t you care otherwise?
+= Im Bad ist er auf der Party und trotzdem nicht dabei. Kennst du das?
+In the bathroom he’s at the party and still not part of it. Do you know that?
+= Auf dem Balkon reicht ein Blick, und Lynn ist weg. Was hat dich so ein Blick schon gekostet?
+On the balcony one glance is enough and Lynn is gone. What has a glance like that cost you?
+= Hingehen oder lernen: Was hättest du ihm geraten? Und warum fühlt sich beides nach Verpassen an?
+Go or study: what would you have told him? And why do both feel like missing out?
+= Viermal „Kenn ich nicht“. Entweder geht es dir gut, oder du hast geschummelt.
+„Not me“ four times. Either you’re doing well, or you cheated.
+= Willkommen im Club. Er wäre auch dabei.
+Welcome to the club. He’d be in it too.
+= Ein bisschen. Wie bei den meisten.
+A little. Like most people.
+= Im Spiel hast du kein einziges Mal von dir aus aufs Handy geschaut.
+In the game you never once looked at the phone on your own.
+= Da war wohl keins in deiner Hosentasche.
+Guess there wasn’t one in your pocket.
+= Das passt.
+That fits.
+= Im letzten Durchgang hast du
+In your last run you looked at the phone
+= von dir aus aufs Handy geschaut
+on your own
+= , obwohl nichts Neues da war.
+, although there was nothing new.
+= Nur so als Hinweis zu Frage drei.
+Just a hint regarding question three.
+= Und du?
+And you?
+= Das ist kein Test und keine Diagnose, nur vier Sätze. Die echte Skala hat zehn (Przybylski et al., 2013).
+This isn’t a test or a diagnosis, just four sentences. The real scale has ten (Przybylski et al., 2013).
+= Diese Szene hast du verpasst.
+You missed this scene.
+= Sie liegt auf einem Weg, den du noch nicht gegangen bist.
+It’s on a path you haven’t taken yet.
+= Trotzdem zeigen
+Show anyway
+= Zum Weiterreden
+To talk about
+= Zu zweit, in einer Gruppe oder im Seminar.
+In pairs, in a group or in class.
+= Quellen
+Sources
+= Runterziehen
+Pull down
+= Text erscheint
+Text appears
+= Schrift
+Font
+= groß
+large
+= Geräusche als Text
+Sounds as text
+= Lichtblitze
+Flashing lights
+= Lesen und Hören
+Reading and hearing
+= Handy vibriert
+Phone vibrates
+= Handy vibriert, gedämpft
+Phone vibrates, muffled
+= Handy vibriert auf dem Tisch
+Phone vibrates on the table
+= Handy klingelt
+Phone rings
+= Wecker klingelt
+Alarm rings
+= Tür geht auf
+Door opens
+= Tür fällt zu
+Door shuts
+= Haustür fällt zu
+Front door shuts
+= Es klingelt an der Tür
+Doorbell rings
+= Schlüssel im Schloss
+Key in the lock
+= Es klopft
+A knock
+= Wasser hört auf, die Badtür geht auf
+Water stops, bathroom door opens
+= Lichtschalter
+Light switch
+= Handy wird abgelegt
+Phone is put down
+= Decke raschelt
+Blanket rustles
+= Stoff raschelt
+Fabric rustles
+= Reißverschluss
+Zip
+= Blättern
+Pages turning
+= Stift schreibt
+Pen writing
+= Tippen am Laptop
+Typing on a laptop
+= Schritte
+Footsteps
+= Schritte im Treppenhaus
+Footsteps on the stairs
+= Leute unten auf der Straße
+People down in the street
+= Vögel
+Birds
+= Herzschlag
+Heartbeat
+= Ohren pfeifen
+Ears ringing
+= Ausatmen
+Breathing out
+= Uhr tickt
+Clock ticking
+= Gelächter
+Laughter
+= Alle johlen
+Everyone cheers
+= Jubel
+Cheering
+= Jemand schreit
+Someone shouts
+= Jemand singt schief
+Someone sings off-key
+= Jemand übergibt sich
+Someone throws up
+= Lynn lacht
+Lynn laughs
+= Jonas lacht
+Jonas laughs
+= Umarmung
+A hug
+= Kerzen werden ausgepustet
+Candles are blown out
+= Glas zerbricht
+Glass breaks
+= Feuerlöscher zischt
+Fire extinguisher hisses
+= Geschirr klappert
+Dishes clatter
+= Besen fegt
+Broom sweeping
+= Stempel
+Stamp
+= Ein Ton schwillt an
+A sound swells
+= Rauschen
+Hiss
+= Regen
+Rain
+= Viele Stimmen in der Halle
+Many voices in the hall
+= Bass von weit weg
+Bass from far away
+= Bass, dumpf durch die Wand
+Bass, muffled through the wall
+= Schritte und Bass von oben
+Footsteps and bass from upstairs
+= Stimmen im Restaurant
+Voices in a restaurant
+= Stimmen im Seminar
+Voices in a seminar
+= Partymusik
+Party music
+= Clubmusik
+Club music
+= Ruhige Musik
+Calm music
+= Leise Musik
+Quiet music
+= Alle singen „Happy Birthday“
+Everyone sings „Happy Birthday“
+= Mias Lied
+Mia’s song
+= Partymusik, gedämpft
+Party music, muffled
+= Langsame Musik
+Slow music
+= „Kopf aus. Fester Boden. Bis Montag.“
+„Mind off. Solid ground. Until Monday.“
+= Läuft auch ohne Internet ✓
+Works offline ✓
+= Nicht alles gespeichert. Nochmal?
+Not everything was saved. Try again?
+= Seminar Gesprächsführung
+Communication Skills seminar
+= Lerngruppe Schuldrecht
+Contract law study group
+= Seminar Schuldrecht AT
+Contract Law Seminar I
+= Kleinanzeigen Fahrrad
+Classifieds bicycle
+= Kleinanzeigen
+Classifieds
+= WG 🏠
+Flatmates 🏠
+= Stift 🖊️
+Pen 🖊️
+= Jurist 📚
+Lawyer 📚
+= wohnt mit Sophie
+lives with Sophie
+= Anwalt ⚖️
+Lawyer ⚖️
+= seit der Fünften
+since fifth grade
+= Jura-Typ
+Law guy
+= gleich geht’s los 🏠
+here we go 🏠
+= treppenhaus ist bereit 😂
+stairwell is ready 😂
+= lenas haus, wir kommen 🪩
+lena’s place, here we come 🪩
+= vorglühen 🍻
+pre-drinks 🍻
+= meine lieblingsmenschen ❤️
+my favourite people ❤️
+= party nr. 3 🪩
+party no. 3 🪩
+= die torte 😭🎂
+the cake 😭🎂
+= ich sag nix 🧯
+not saying a word 🧯
+= nummer 4 🫶
+number 4 🫶
+= noch nicht müde
+not tired yet
+= er schaut direkt in deine seele 🐟👁️
+he’s looking straight into your soul 🐟👁️
+= Gregoritsch, der Trashtalk-König 😭 #bundesliga
+Gregoritsch, king of trash talk 😭 #bundesliga
+= Ich hab die KI gefragt …
+I asked the AI …
+= soll ich heute lernen oder auf die party?
+should i study tonight or go to the party?
+= Klingt, als wüsstest du die Antwort schon. 🙂
+Sounds like you already know the answer. 🙂
+= das ist keine antwort
+that’s not an answer
+= KI als Lebensberatung? 🤖 Teil 3 morgen
+AI as a life coach? 🤖 Part 3 tomorrow
+= jedes. mal. 😭 #pov #eltern
+every. single. time. 😭 #pov #parents
+= Prof: „Das ist nicht examensrelevant.“
+Professor: „That won’t be on the exam.“
+= Das Examen:
+The exam:
+= § 119 sagt hallo 🙃 #jura #examen
+section 119 says hi 🙃 #lawschool #finals
+= er war so motiviert 💀
+he was so motivated 💀
+= Bis zu 45 % auf Winterjacken ❄️ Nur noch dieses Wochenende.
+Up to 45% off winter jackets ❄️ This weekend only.
+= STUDIE
+STUDY
+= Junge Erwachsene entsperren ihr Handy über 80-mal am Tag
+Young adults unlock their phones more than 80 times a day
+= Im Schnitt alle 12 Minuten. Am häufigsten: ohne Grund.
+Every 12 minutes on average. Most often: for no reason.
+= Wie oft schaust du drauf? 📱 Schreib’s in die Kommentare
+How often do you look? 📱 Tell us in the comments
+= outfit für die nächste hochzeit: gefunden 💚
+outfit for the next wedding: found 💚
+= platz 40 ist trotzdem platz 40 😭
+40th place is still 40th place 😭
+= 5-Minuten-Bowl
+5-minute bowl
+= Reis von gestern
+Yesterday’s rice
+= 2 Eier
+2 eggs
+= Chili-Crunch
+Chilli crunch
+= 32 g Protein
+32 g protein
+= faulste bowl der welt, schmeckt trotzdem 🔥
+laziest bowl in the world, still tastes great 🔥
+= Woran du erkennst, ob dein Crush auf dich steht 💛 Die Wissenschaft hat Antworten.
+How to tell if your crush likes you 💛 Science has answers.
+= Raab macht einfach, was er will 🐴
+Raab just does whatever he wants 🐴
+= LISSABON
+LISBON
+= ab 39 €
+from €39
+= ✈️ Fr – So · nur dieses Wochenende
+✈️ Fri – Sun · this weekend only
+= wer kommt mit? 🇵🇹 #wochenendtrip
+who’s coming? 🇵🇹 #weekendtrip
+= Schneckenleberkäse 🐌 sowas Feines! Echte Hausmannskost.
+Snail meatloaf 🐌 what a treat! Proper home cooking.
+= POV: du sagst „nur noch eine Folge“
+POV: you say „just one more episode“
+= jeden. einzelnen. abend.
+every. single. night.
+= ✅ kein Zucker
+✅ no sugar
+= ✅ 10.000 Schritte
+✅ 10,000 steps
+= ❌ kein Handy vorm Schlafen
+❌ no phone before bed
+= einer von drei ist doch gut oder 😅
+two out of three isn’t bad, right 😅
+= Gesponsert
+Sponsored
+= § 812 I 1 Alt. 1 BGB – Leistungskondiktion
+Section 812(1) – enrichment by performance
+= I. Etwas erlangt
+I. Something obtained
+= II. Durch Leistung
+II. By performance
+= III. Ohne Rechtsgrund
+III. Without legal basis
+= IV. Kein Ausschluss (§§ 814, 817 S. 2)
+IV. Not excluded (sections 814, 817)
+= § 812 I 1 Alt. 2 BGB – Nichtleistungskondiktion
+Section 812(1) – enrichment in another way
+= Eingriffskondiktion
+Enrichment by interference
+= Vorrang der Leistungsbeziehung
+Priority of performance
+= Subsidiarität
+Subsidiarity
+= § 816 BGB – Verfügung eines Nichtberechtigten
+Section 816 – disposition by an unauthorised person
+= § 816 I 1: entgeltlich
+816(1), sentence 1: for payment
+= § 816 I 2: unentgeltlich
+816(1), sentence 2: free of charge
+= § 816 II: Leistung an Nichtberechtigten
+816(2): performance to an unauthorised person
+= § 818 III BGB – Entreicherung
+Section 818(3) – loss of enrichment
+= Wegfall der Bereicherung
+Enrichment no longer exists
+= Verschärfte Haftung, §§ 818 IV, 819
+Stricter liability, sections 818(4), 819
+= Saldotheorie / Zweikondiktionenlehre
+Netting theory / two-claims doctrine
+= Gegenseitige Verträge
+Reciprocal contracts
+= Ausnahmen: Minderjährige, arglistige Täuschung
+Exceptions: minors, fraudulent deceit
+= Mehrpersonenverhältnisse
+Three-party cases
+= Anweisungsfälle
+Payment instructions
+= Doppelmangel
+Double defect
+= Durchgriffskondiktion
+Direct claim
+= Empfängerhorizont
+Recipient’s point of view
+= § 817 S. 2 BGB – Kondiktionssperre
+Section 817 – claim barred
+= Gesetzes-/Sittenverstoß
+Breach of law or morality
+= Analoge Anwendung auf § 812
+Applied by analogy to section 812
+= § 822 BGB – Unentgeltliche Weitergabe
+Section 822 – passed on free of charge
+= Herausgabe durch Dritten
+Return by a third party
+= Voraussetzung: Entreicherung des Erstempfängers
+Requires: first recipient no longer enriched
+= Heute
+Today
+= Gestern
+Yesterday
+= Dienstag
+Tuesday
+= Mittwoch
+Wednesday
+= Donnerstag
+Thursday
+= Google Fotos
+Google Photos
+= Einstellungen
+Settings
+= Telefon
+Phone
+= Fotos
+Photos
+= Kalender
+Calendar
+= Uhr
+Clock
+= Notizen
+Notes
+= Kamera
+Camera
+= 📷 Foto
+📷 Photo
+= ✓✓ Du:
+✓✓ You:
+= Gruppe
+Group
+= Nachricht
+Message
+= Gruppeninfo
+Group info
+= Gruppenmedien
+Group media
+= Suchen
+Search
+= Benachr. stummschalten
+Mute notifications
+= Selbstlöschende Nachrichten
+Disappearing messages
+= Chatdesign
+Chat theme
+= Mehr
+More
+= Benachrichtigungen zu Nachrichten stummschalten
+Mute message notifications
+= Andere Mitglieder sehen nicht, dass du diesen Chat stummgeschaltet hast. Du wirst weiterhin benachrichtigt, wenn jemand dich erwähnt.
+Other members won’t see that you muted this chat. You’ll still be notified if someone mentions you.
+= 8 Stunden
+8 hours
+= 1 Woche
+1 week
+= Immer
+Always
+= Abbrechen
+Cancel
+= Meta AI fragen oder suchen
+Ask Meta AI or search
+= Ungelesen
+Unread
+= Archiviert ›
+Archived ›
+= Favoriten
+Favourites
+= Aktuelles
+Updates
+= Communitys
+Communities
+= Anrufe
+Calls
+= ♫ Originalton
+♫ Original audio
+= Nachricht senden
+Send message
+= Lernplan
+Study plan
+= ☐ 9:00 Schuldrecht AT
+☐ 9:00 Contract Law I
+= ☐ 10:00 BGB AT
+☐ 10:00 Civil Code
+= ☐ 14:00 Fälle 1–5
+☐ 14:00 Cases 1–5
+= Kommentieren …
+Comment …
+= STUDY TIPPS 📚
+STUDY TIPS 📚
+= 5 Lerntipps, die
+5 study tips that
+= wirklich
+really
+= funktionieren
+work
+= Pausen bewusst einplanen.
+Plan your breaks.
+= Speichern für die Prüfungsphase 📌
+Save for exam season 📌
+= ⏰ Wecker
+⏰ Alarm
+= Schlummern
+Snooze
+= 🔕 Stumm
+🔕 Muted
+= Deutsch
+English
+= 🔒 Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Niemand außerhalb dieses Chats kann sie lesen.
+🔒 Messages and calls are end-to-end encrypted. No one outside of this chat can read them.
+= tippe hier für Gruppeninfo
+tap here for group info
+= schreibt …
+typing …
+= nimmt Audio auf …
+recording audio …
+= Nebelreich
+Mistrealm
+= Kontakte
+Contacts
+= Abgelehnt
+Declined
+= Anruf beendet
+Call ended
+= Rückblick
+Memories
+= Galerie
+Gallery
+= Deine Story
+Your story
+= Gerade eben
+Just now
+= gerade eben
+just now
+= Vor
+Forward
+= Zuletzt geschaut:
+Last checked:
+= Bereicherungsrecht · Zusammenfassung
+Unjust enrichment · Summary
+= Bereicherungsrecht_komplett.pdf
+Unjust_enrichment_complete.pdf
+= Keine neuen Nachrichten
+No new messages
+= neue Nachricht
+new message
+= neue Nachrichten
+new messages
+= Neue Nachricht
+New message
+= Kopfhörer, Ton an, Querformat
+Headphones, sound on, landscape
+= Die Party läuft noch.
+The party’s still on.
+= Immer noch.
+Still.
+= Hinter der Geschichte
+Behind the story
+= Andere Handys
+Other phones
+= Was du verpasst hast
+What you missed
+= Zur selben Zeit
+At the same time
+= Das Handy liegt umgedreht auf dem Tisch.
+The phone lies face down on the table.
+= Und kein einziges Mal etwas anderes aufgemacht.
+And never once opened anything else.
+= Was hast du verpasst?
+What did you miss?
+= Fällt dir was auf?
+Notice anything?
+= Zwei waren größer.
+Two were bigger.
+= Eine war größer.
+One was bigger.
+= Das war Absicht. Apps machen das den ganzen Tag.
+That was on purpose. Apps do it all day long.
+= Eigentlich verboten. Art. 25 DSA.
+Not actually allowed. EU law, Art. 25 DSA.
+= Fingerabdrücke.
+fingerprints.
+= Klicks.
+clicks.
+= Alle von dir.
+All of them yours.
+= Abzeichen
+Badges
+= Noch nichts gespielt.
+Nothing played yet.
+= Also auch noch nichts verpasst. Noch.
+So nothing missed yet, either. Yet.
+= Du hast alle Enden gesehen. Und trotzdem.
+You’ve seen every ending. And still.
+= Du hast den Handy-Knopf kein einziges Mal gedrückt.
+You never once pressed the phone button.
+= Geschaut hat er trotzdem.
+He looked anyway.
+= Als Story
+As a story
+= Nochmal
+Again
+= Beenden
+Quit
+= Ganz sicher? Da war noch ein Ende.
+Really sure? There was one more ending.
+= Ganz sicher?
+Really sure?
+= Ganz sicher? Da war noch ein Ende. Und Lynn.
+Really sure? There was one more ending. And Lynn.
+= Ganz sicher? Alle Enden, okay. Aber Lynn?
+Really sure? All endings, okay. But Lynn?
+= Mitwirkende
+Credits
+= Tipp: Dunkelmodus für Webseiten ausschalten.
+Tip: turn off dark mode for websites.
+= Tippen zum Schreiben
+Tap to type
+= Tage in Folge
+days in a row
+= Tag 61
+Day 61
+= Einsammeln
+Collect
+= Deine Serie endet in
+Your streak ends in
+= Eingesammelt
+Collected
+= Nächste Belohnung in
+Next reward in
+= Gespeichert.
+Saved.
+= Speichern geht hier nicht. Bild lange drücken.
+Can’t save here. Long-press the image.
+= Klappt das Speichern nicht? Bild lange drücken.
+Saving doesn’t work? Long-press the image.
+= Tippen. Im Takt.
+Tap. To the beat.
+= Jonas: WO SEID IHR
+Jonas: WHERE ARE YOU GUYS
+= Mia: 📷 Foto
+Mia: 📷 Photo
+= Sophie: 📷 Foto
+Sophie: 📷 Photo
+= Leo: 📷 Foto
+Leo: 📷 Photo
+= hat eine Story gepostet
+added to their story
+= hat dir einen Beitrag gesendet
+sent you a post
+= Mia: 🎤 Sprachnachricht (0:31)
+Mia: 🎤 Voice message (0:31)
+= Alles geladen.
+All loaded.
+= Jonas wettet zehn Euro, dass du nicht kommst.
+Jonas bets ten euros you won’t come.
+= Jonas schreibt in die Gruppe: „einer fehlt noch 👀“
+Jonas writes in the group: „one person missing 👀“
+= Lena macht ein Selfie. Ganz hinten steht Lynn.
+Lena takes a selfie. Lynn is right at the back.
+= Lena ist live. 23 Leute schauen zu, die meisten aus demselben Raum.
+Lena is live. 23 people are watching, most of them from the same room.
+= Jonas steht auf dem Tisch. Mia filmt.
+Jonas is standing on the table. Mia’s filming.
+= Das Geburtstagslied. Lena weint ein bisschen. Drei Handys filmen mit.
+The birthday song. Lena cries a little. Three phones are filming.
+= Ein Foto, drei Handys. Auf jedem sieht es ein bisschen besser aus als in echt.
+One photo, three phones. On each it looks a little better than it really is.
+= Der Feuerlöscher. Alle filmen, keiner holt einen Lappen.
+The fire extinguisher. Everyone films, nobody gets a cloth.
+= Lynn geht. Im Flur dreht sie sich noch mal um.
+Lynn leaves. In the hallway she turns around once more.
+= Voll, aber müde. Wer am Boden sitzt, schaut aufs Handy.
+Full, but tired. Whoever’s on the floor is on their phone.
+= Mia ist längst auf der nächsten Party. Und schaut nach, was sie auf dieser verpasst.
+Mia’s long since at the next party. And checking what she’s missing at this one.
+= Fast alle sind weg. Lena fegt Konfetti.
+Almost everyone’s gone. Lena sweeps up confetti.
+= Im Haus ist es still.
+The house is quiet.
+= Licht aus. Der Stuhl ist noch warm.
+Lights out. The chair’s still warm.
+= § 823 liegt aufgeschlagen da. Der läuft nicht weg.
+Section 823 lies open. It’s not going anywhere.
+= Vom Fenster aus hört man den Bass. Ganz leise.
+From the window you can hear the bass. Very faintly.
+= Dein Bett. Sieben Stunden Schlaf würden jetzt noch passen.
+Your bed. You could still get seven hours of sleep.
+= Sophie kommt heim. Sie hat viel zu erzählen.
+Sophie comes home. She has a lot to tell.
+= Du bist zu Hause.
+You’re at home.
+= Du bist unterwegs.
+You’re on the way.
+= Du bist bei Lena.
+You’re at Lena’s.
+= Du bist auf dem Balkon.
+You’re on the balcony.
+= Du bist bei Tim.
+You’re at Tim’s.
+= Dein Zimmer
+Your room
+= Draußen
+Outside
+= Eine Seite hast du gesehen.
+You saw one side.
+= Die andere lief auch ohne dich.
+The other one went on without you.
+= Und die anderen?
+And the others?
+= Noch mal zurück beendet das Spiel.
+Going back again quits the game.
+= Spielen
+Play
+= 0 neue Nachrichten
+0 new messages
+= Nichts.
+Nothing.
+= Sag mir Bescheid.
+Let me know.
+= Dein Wochenende.
+Your weekend.
+= Als Bild für dein Handy. Es bleibt bei dir, solange du es nicht teilst.
+As a picture for your phone. It stays with you unless you share it.
+= Teilen
+Share
+= Speichern
+Save
+= Zu
+Close
+= Vorherige Seite
+Previous page
+= Nächste Seite
+Next page
+= Schuldrecht AT
+Contract Law I
+= BGB AT
+Civil Code
+= Deliktsrecht
+Tort law
+= Bereicherungsrecht
+Unjust enrichment
+= Fälle 1–5
+Cases 1–5
+= § 823 I BGB
+Section 823(1)
+= Rechtsgut verletzt
+Interest harmed
+= Handlung
+Action
+= Kausalität
+Causation
+= Rechtswidrigkeit
+Unlawfulness
+= Verschulden
+Fault
+= ◀ Rückblick · tippen = weiter
+◀ Looking back · tap = continue
+= Verlauf
+History
+= Aufs Handy schauen
+Look at the phone
+= Gelesenes vorspulen
+Fast-forward what you’ve read
+= Kennst du schon. Tippen hält an.
+You know this part. Tap to stop.
+= Bitte drehen – das Spiel läuft im Querformat.
+Please rotate – the game runs in landscape.
+= Kurz vorweg
+Before you start
+= Am besten am Handy spielen, im Querformat.
+Best played on a phone, in landscape.
+= Ton an, am besten mit Kopfhörern.
+Sound on, ideally with headphones.
+= Vibration an.
+Vibration on.
+= Eine Partyszene enthält Lichtblitze.
+One party scene contains flashing lights.
+= Helle Ansicht: Dunkelmodus und „dunkle Website-Ansicht“ im Browser ausschalten.
+Light view: turn off dark mode and „dark websites“ in your browser.
+= Mindestens zweimal spielen: mehr Wege, mehr Enden, und das Erklärvideo ergibt mehr Sinn.
+Play at least twice: more paths, more endings, and the explainer video makes more sense.
+= Nicht zwischendurch neu laden – dein Spielstand bleibt auf diesem Gerät.
+Don’t reload in between – your progress stays on this device.
+= Verstanden
+Got it
+= Bitte kurz warten
+One moment please
+= Bilder und Töne werden geladen …
+Loading images and sounds …
+= Los
+Go
+= Trotzdem schon starten
+Start anyway
+= Läuft das Spiel auf deinem Gerät nicht richtig? Schreib mir kurz, dann behebe ich das.
+Game not running properly on your device? Drop me a line and I’ll fix it.
+= tippen
+tap
+= SCHULDRECHT
+CONTRACTS
+= SKRIPT
+NOTES
+= Du hast {n} Minuten hier verbracht.
+You spent {n} minutes here.
+= Davon {n} an einem Handy, das es nicht gibt.
+{n} of them on a phone that doesn’t exist.
+= Und {n} % von deinem echten Akku.
+And {n}% of your real battery.
+= {mal} warst du zwischendurch woanders.
+{mal} you were somewhere else in between.
+= Du hast <b>{n}-mal</b> von dir aus aufs Handy geschaut. {m}-mal, obwohl nichts Neues da war.
+You looked at the phone <b>{n}×</b> on your own. {m}× although there was nothing new.
+= {mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.
+{mal} it was about the phone, and each time the phone answer was a little bigger.
+= Genommen hast du sie {mal}.
+You picked it {mal}.
+= Weiter: {k}
+Continue: {k}
+= Es ist
+It is
+= eine Minute
+one minute
+= kein einziges Mal
+not once
+= jedes Mal
+every time
+= Jedes Mal
+Every time
+= einmal
+once
+= zweimal
+twice
+= dreimal
+three times
+= viermal
+four times
+= fünfmal
+five times
+= sechsmal
+six times
+= siebenmal
+seven times
+= achtmal
+eight times
+= neunmal
+nine times
+= zehnmal
+ten times
+= elfmal
+eleven times
+= zwölfmal
+twelve times
+= Sechsmal
+Six times
+= Siebenmal
+Seven times
+= Achtmal
+Eight times
+= Neunmal
+Nine times
+= Zehnmal
+Ten times
+= Elfmal
+Eleven times
+= Zwölfmal
+Twelve times
+= von dir aus aufs Handy geschaut,
+on your own,
+= von dir aus aufs Handy geschaut.
+on your own.
+= von dir aus aufs Handy geschaut. Nur so als Hinweis zu Frage drei.
+on your own. Just a hint regarding question three.
+= , obwohl nichts Neues da war. Nur so als Hinweis zu Frage drei.
+ although there was nothing new. Just a hint regarding question three.
+= Im Spiel hast du kein einziges Mal von dir aus aufs Handy geschaut. Da war wohl keins in deiner Hosentasche.
+In the game you never once looked at the phone on your own. Guess there wasn’t one in your pocket.
+= Im Spiel hast du kein einziges Mal von dir aus aufs Handy geschaut. Das passt.
+In the game you never once looked at the phone on your own. That fits.
+= Jemand
+Someone
+= eine
+one
+= Einen Lernplan geschrieben. Statt zu lernen.
+Wrote a study plan. Instead of studying.
+= Auch eine Art, anzufangen.
+One way to get started.
+= Sophie ging rüber zu Lena. Du hast gelernt. Angeblich.
+Sophie went over to Lena’s. You studied. Allegedly.
+= Jemand hat geklopft.
+Someone knocked.
+= Lynns Stift noch gehabt. Rot fast leer geschrieben.
+Still had Lynn’s pen. Red almost used up.
+= Vier Farben, eine fast leer.
+Four colours, one almost empty.
+= Lynn hat dich singen hören. Leider.
+Lynn heard you sing. Sadly.
+= Manche Töne hört jeder.
+Some notes everyone hears.
+= Forster Moritz. Ein sehr gewöhnlicher Name, nicht wahr?
+Forster Moritz. A very ordinary name, isn’t it?
+= Ein Name, den alle rufen.
+A name everyone is shouting.
+= Mitgetanzt. Ein Arm in Mias Video.
+Danced along. One arm in Mia’s video.
+= Irgendwo am Rand bist du drauf.
+You’re in it, somewhere at the edge.
+= Geblieben, als alle weg waren. Schaufel gehalten.
+Stayed when everyone had left. Held the dustpan.
+= Jemand muss ja aufräumen.
+Someone has to clean up.
+= Handy auf den Schreibtisch gelegt. Hat nicht gereicht.
+Put the phone on the desk. Wasn’t enough.
+= Abstand ist auch eine Entscheidung.
+Distance is a decision too.
+= Ende: Das Handy hat kaum mitgeredet.
+Ending: The phone barely had a say.
+= Das Handy hat kaum mitgeredet.
+The phone barely had a say.
+= Ein Ende mit weniger Display.
+An ending with less screen.
+= Ende: Das Display war heller als der Abend.
+Ending: The screen was brighter than the night.
+= Das Display war heller als der Abend.
+The screen was brighter than the night.
+= Ein Ende. Heller, als dir lieb ist.
+An ending. A bit too bright.
+= Du hast Jonas „mal schauen“ geschrieben.
+You texted Jonas “we’ll see”.
+= Eine Antwort, die keine war.
+An answer that wasn’t one.
+= Du bist an Jonas’ Anruf rangegangen.
+You picked up when Jonas called.
+= Es hat geklingelt. Und dann?
+It rang. And then?
+= Getippt. Und dann doch gelöscht.
+Typed it. Then deleted it.
+= Ein paar Wörter. Nie angekommen.
+A few words. Never arrived.
+= Du hast das Handy nachts stumm geschaltet.
+You muted the phone at night.
+= Manchmal reicht ein Schalter.
+Sometimes a switch is enough.
+= Afterparty. Nur eine Stunde. Klar.
+Afterparty. Just an hour. Sure.
+= Es gab noch ein Danach.
+There was an after.
+= Kein einziges Foto gemacht. Warst ja nicht da.
+Didn’t take a single photo. Well, you weren’t there.
+= Ein Preis für Bilder, die andere gemacht haben.
+An award for pictures other people took.
+= So spät da, dass nur die Jacken gewartet haben.
+So late that only the jackets were still waiting.
+= Zu spät ist auch eine Uhrzeit.
+Too late is also a time.
+= Den Feuerlöscher-Moment verpasst.
+Missed the fire extinguisher moment.
+= Alle reden noch davon. Du nicht.
+Everyone’s still talking about it. Not you.
+= Auf der Party an Jura gedacht. Tim haftet.
+Thought about law at the party. Tim is liable.
+= Dein Studium war plötzlich nützlich.
+Suddenly your degree was useful.
+= Handy stecken lassen. Auf einmal war es zwei.
+Left the phone in the pocket. Suddenly it was two.
+= Irgendwann war die Uhr egal.
+At some point the time didn’t matter.
+= Ende: Montagabend. Handy umgedreht, ohne draufzuschauen.
+Ending: Monday night. Turned the phone over without looking.
+= Montagabend. Handy umgedreht, ohne draufzuschauen.
+Monday night. Turned the phone over without looking.
+= Ein Abend nach der Prüfung.
+An evening after the exam.
+= Digitales Wohlbefinden · Wochenbericht
+Digital Wellbeing · Weekly report
+= Dein Wochenende als Bild
+Your weekend as a picture
+= ‹  Notizen
+‹  Notes
+= Jonas, Tim, Mia, Lynn, Ben, Sophie, Max, Leo, Jurist
+Jonas, Tim, Mia, Lynn, Ben, Sophie, Max, Leo, Law student
+= Seminar Schuldrecht BT
+Contract Law Seminar II
+= ☐ 9:00 Schuldrecht BT
+☐ 9:00 Contract Law II
+= ruhig
+calm
+= flott
+quick
+= sofort
+instant
+= aus
+off
+= an
+on
+= … und
+… and

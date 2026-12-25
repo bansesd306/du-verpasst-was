@@ -8,7 +8,7 @@ const Chatlog = (() => {
   const TAG = ['Freitag', 'Samstag', 'Sonntag', 'Montag'], an = () => Probe.an('chatlog');
   const esc = t => String(t).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z]);
   const uhr = u => u == null ? '' : `${String(Math.floor(u / 60) % 24).padStart(2, '0')}:${String(u % 60).padStart(2, '0')}`;
-  const ohne = t => { const m = t.match(/^„([^„“]*)“$/); return m ? m[1] : t; };   // ganze Zeile in Anführungszeichen: im Chat stehen keine
+  const ohne = t => { const m = t.match(/^[„“]([^„“”]*)[“”]$/); return m ? m[1] : t; };   // ganze Zeile in Anführungszeichen: im Chat stehen keine
   const farbe = n => (typeof GRUPPENFARBE !== 'undefined' && GRUPPENFARBE[n]) || '#c9d4ff';
   const kreis = n => `<span class="vc-av" style="background:${(typeof KONTAKTE !== 'undefined' && KONTAKTE[n] || { farbe: '#4a5570' }).farbe}">${esc(n[0])}</span>`;
   const nichts = z => !z.w && !z.n && /^[….\s]*$/.test(z.t);   // reine Pausen („…“ ohne Sprecher) fehlen im Chat

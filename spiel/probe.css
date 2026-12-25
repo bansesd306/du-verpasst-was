@@ -264,10 +264,10 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #verlauf .v-kopf{position:sticky;top:0;align-self:flex-end;margin-right:max(0px,calc((max(8px,env(safe-area-inset-right)) + 48px)*var(--px,1) - 60px));display:flex;align-items:center;gap:22px;z-index:1}
 #verlauf .v-kopf .zu{position:static}
 #verlauf .v-lesen{height:72px;padding:0 32px;border:1px solid rgba(159,179,255,.35);border-radius:36px;background:#141a2c;color:#dfe6ff;font:500 32px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
-#z-lesenk{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
-#z-lesenk + #z-offline{margin-top:0}
-#zimmer.menue-an #z-lesenk{opacity:1}
-#z-lesenk:hover{color:#fff}
+#z-lesenk,#z-sprachek{align-self:flex-start;margin-top:10px;padding:16px 22px 13px;border:none;border-radius:14px;background:none;color:var(--leise);font:400 30px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer;opacity:0;transition:opacity .8s 2.4s}
+#z-lesenk + #z-sprachek,#z-lesenk + #z-offline,#z-sprachek + #z-offline{margin-top:0}
+#zimmer.menue-an #z-lesenk,#zimmer.menue-an #z-sprachek{opacity:1}
+#z-lesenk:hover,#z-sprachek:hover{color:#fff}
 #lesen{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.78);text-align:left}
 #lesen.an{display:flex;animation:gerein .2s ease-out}
 #lesen .le-karte{width:1360px;padding:46px 64px 44px;border-radius:34px;background:#141a2b;border:1px solid rgba(160,185,235,.2);box-shadow:0 40px 120px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:22px}
@@ -954,13 +954,13 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @media (prefers-reduced-motion:reduce){#endloshin.an i{animation:none;opacity:.8}}
 
 /* PROBE dran: In der Prüfung füllt der Spieler das Schema selbst aus. Links das Blatt mit leeren Zeilen, rechts die Zettel */
-#schema.dran{left:30%}
+#schema.dran{left:30%;top:104px}
 #schema.dran li span{color:transparent}
 #schema.dran li:not(.neu){background:linear-gradient(rgba(34,34,34,.28),rgba(34,34,34,.28)) 0 88%/100% 3px no-repeat}
 #schema.dran li.jetzt{background:linear-gradient(#1b4fd1,#1b4fd1) 0 88%/100% 4px no-repeat}
 #schema.dran li.neu span{background:linear-gradient(90deg,#222 0 50%,transparent 50.1%) 0/200% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:dranschreibt .5s linear both}
 @keyframes dranschreibt{from{background-position:100% 0}to{background-position:0 0}}
-#drankarten{position:absolute;left:1020px;top:96px;width:780px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;opacity:0;pointer-events:none;transition:opacity .45s}
+#drankarten{position:absolute;left:1020px;top:112px;width:780px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;opacity:0;pointer-events:none;transition:opacity .45s}
 #drankarten.da{opacity:1;pointer-events:auto}
 #drankarten p{grid-column:1/-1;order:-1;margin:0 0 4px;font:600 44px/1.2 'Bricolage Grotesque',system-ui;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 #drankarten button{min-height:112px;padding:18px 20px;border:0;border-radius:5px;background:#fdf8e6;color:#222;font:500 42px/1.15 'Patrick Hand',"Segoe Print",cursive;box-shadow:0 12px 30px rgba(0,0,0,.42);rotate:var(--dreh);cursor:pointer;transition:opacity .3s,scale .3s}
@@ -968,3 +968,6 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #drankarten button.weg{opacity:0;scale:.8;pointer-events:none}
 #drankarten button.nein{animation:nein .5s}
 #drankarten button.tipp{box-shadow:0 0 0 5px #ffb469,0 12px 40px rgba(255,170,90,.6)}
+
+/* PROBE englisch */
+html[lang=en] #karteikarten.wartet::after{content:'tap'}

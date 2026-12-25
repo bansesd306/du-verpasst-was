@@ -45,7 +45,7 @@ const Lesen = (() => {
   }
 
   // ---------------- Fenster ----------------
-  const PROBESATZ = '„Kopf aus. Fester Boden. Bis Montag.“'; let el = null, tipp = 0, vorher = null;
+  const PROBESATZ = Sprache.wort('„Kopf aus. Fester Boden. Bis Montag.“'); let el = null, tipp = 0, vorher = null;
   function vorfuehren() {
     clearTimeout(tipp); const p = el.querySelector('.le-satz'); if (sofort()) { p.textContent = PROBESATZ; return; } let i = 0;
     (function los() { p.textContent = PROBESATZ.slice(0, ++i); if (i < PROBESATZ.length) tipp = setTimeout(los, ('.'.includes(PROBESATZ[i - 1]) ? 300 : 40) * faktor()); })();

@@ -1,5 +1,5 @@
 # Passt jeder Text? Sucht beim Schnelllauf nach Texten, die aus dem Bild ragen, von einem Kasten abgeschnitten werden oder auf einem anderen Kasten liegen.
-#   [PROBE=an|kürzel,…] [GROSS=1 = „Schrift: groß“] python3 t_passt.py [--port 8765] [--gr 833x385] A2_flow_handyweg …
+#   [PROBE=an|kürzel,…] [SPRACHE=en] [GROSS=1 = „Schrift: groß“] python3 t_passt.py [--port 8765] [--gr 833x385] A2_flow_handyweg …
 import asyncio, sys, pathlib, os
 from playwright.async_api import async_playwright
 H = pathlib.Path(__file__).parent; args = sys.argv[1:]
@@ -7,7 +7,12 @@ def opt(n, d):
     if n in args: i = args.index(n); v = args[i + 1]; del args[i:i + 2]; return v
     return d
 PORT = opt('--port', '8765'); GR = [int(x) for x in opt('--gr', '833x385').split('x')]
-ns = {}; exec(open(H / 't8.py').read().split('async def lauf')[0], ns)
+quelle = open(H / 't8.py').read().split('async def lauf')[0]; EN = os.environ.get('SPRACHE') == 'en'; ns = {}
+if EN:   # die Wege sind mit deutschen Antworten beschrieben: englische Knöpfe zurückübersetzen
+    import re; paare = lambda n: re.findall(r'^= (.*)\n(.+)', open(H / n, encoding='utf-8').read(), re.M); knopf = lambda t: (re.match(r'^\?\??\s*(.*?)\s*->', t) or [0, t])[1].strip('„“')
+    ns['DE'] = {knopf(e): knopf(d) for d, e in paare('englisch_ui.txt') + [p for p in paare('englisch.txt') if p[0].startswith('?')]}
+    quelle = quelle.replace("opts=st['b']", "opts=[DE.get(o.strip('“”'),o) for o in st['b']]")
+exec(quelle, ns)
 REC = r"""()=>{ const F=window.__PF={}; const merk=(art,el,t,d)=>{ const k=art+' | '+(el.closest('[id]')||{}).id+' .'+el.className+' | '+t.slice(0,70); const f=F[k]=F[k]||{n:0,d:0,z:Spiel._debug.aktuell?Spiel._debug.aktuell.nr+1:0}; f.n++; f.d=Math.max(f.d,Math.round(d)); };
   const sicht=el=>{ for(let e=el;e&&e!==document.body;e=e.parentElement){ const c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.6) return false; } return true; };
   setInterval(()=>{ const bu=document.querySelector('#buehne'); if(!bu) return; const B=bu.getBoundingClientRect(), W=document.createTreeWalker(bu,NodeFilter.SHOW_TEXT); let n; const s=B.width/1920||1; const ge=document.querySelector('#handy.an .geraet'); let gerade=false; if(ge){ const o=document.createElement('i'), k=document.createElement('i'); o.style.cssText='position:absolute;left:0;top:0;width:0;height:0'; k.style.cssText='position:absolute;left:0;bottom:0;width:0;height:0'; ge.append(o,k); const a=o.getBoundingClientRect(), z=k.getBoundingClientRect(); gerade=Math.abs(a.left-z.left)<3*s&&z.bottom<=B.bottom+30; o.remove(); k.remove(); }
@@ -19,7 +24,7 @@ REC = r"""()=>{ const F=window.__PF={}; const merk=(art,el,t,d)=>{ const k=art+'
     for(const w of wa) if(w.scrollWidth>w.clientWidth+2) merk('KNOPF ZU SCHMAL',w,w.textContent,w.scrollWidth-w.clientWidth);
   },180); }"""
 async def einer(b, weg):
-    pg = await b.new_page(viewport={'width': GR[0], 'height': GR[1]}); await pg.goto(f'http://localhost:{PORT}/index.html' + (f"?probe={os.environ['PROBE']}&vorspann=aus" if os.environ.get('PROBE') else '')); await pg.wait_for_timeout(500); await pg.mouse.click(GR[0] / 2, GR[1] / 2); await pg.wait_for_timeout(300)
+    pg = await b.new_page(viewport={'width': GR[0], 'height': GR[1]}); await pg.goto(f'http://localhost:{PORT}/index.html' + (f"?probe={os.environ['PROBE']}&vorspann=aus" + ('&sprache=en' if EN else '') if os.environ.get('PROBE') else '')); await pg.wait_for_timeout(500); await pg.mouse.click(GR[0] / 2, GR[1] / 2); await pg.wait_for_timeout(300)
     await pg.evaluate("document.querySelector('#z-menue .spielen').click()"); await pg.wait_for_timeout(1200); await pg.evaluate(REC)
     if os.environ.get('GROSS'): await pg.evaluate("setInterval(()=>document.documentElement.classList.add('l-gross'),50)")
     r = await ns['spiel'](pg, weg, ns['SZ'][weg]); print(weg, r.get('pfad'), flush=True); return await pg.evaluate('window.__PF')
