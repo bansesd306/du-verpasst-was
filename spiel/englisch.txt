@@ -2561,6 +2561,44 @@ It’s loading.
 ~ The Wi-Fi was off.
 = ~ Ich weiß nicht mal, ob sie’s war.
 ~ I don’t even know if it was her.
+= ? „Noch mal drüberlesen.“ -> MZH_LESEN
+? „Read it over again.“ -> MZH_LESEN
+= ? „Abgeben.“ -> MZH_ABGEBEN
+? „Hand it in.“ -> MZH_ABGEBEN
+= Vier schreiben noch.
+Four people are still writing.
+= Senner: „Sie hätten noch zehn Minuten.“
+Senner: „You still have ten minutes.“
+= Ich: „Die nehm ich mit.“
+Ich: „I’m taking those with me.“
+= ~ Vielleicht hab ich was übersehen.
+~ Maybe I missed something.
+= ~ Dann hab ich was übersehen.
+~ Then I missed something.
+= ? „Fall drei fertig schreiben.“ -> MZM_DREI
+? „Finish case three.“ -> MZM_DREI
+= ? „Eins und zwei noch mal lesen.“ -> MZM_LESEN
+? „Reread one and two.“ -> MZM_LESEN
+= ~ Fertig. So halbwegs.
+~ Done. More or less.
+= ~ Ob bei eins was fehlt, weiß ich jetzt nicht.
+~ Now I don’t know if one is missing something.
+= ~ Bei eins fehlt ein Satz.
+~ One is missing a sentence.
+= ~ Jetzt nicht mehr.
+~ Not anymore.
+= ~ Fall drei bleibt halb.
+~ Case three stays half done.
+= ~ Beides ging nicht.
+~ Couldn’t do both.
+= ? „Irgendwas hinschreiben.“ -> MZN_SCHREIBEN
+? „Write down anything.“ -> MZN_SCHREIBEN
+= ? „Stift hinlegen.“ -> MZN_HINLEGEN
+? „Put the pen down.“ -> MZN_HINLEGEN
+= ~ Ich schau ihnen zu.
+~ I watch them.
+= ~ Das kann ich inzwischen.
+~ I’m good at that by now.
 = ~ Die oberen zwei sind von Freitag.
 ~ The top two are from Friday.
 = ~ Gelesen hab ich sie.

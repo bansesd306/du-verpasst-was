@@ -103,6 +103,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `neid` | Inhalt: Auf „Beste Party 🎉“ (Bad) antwortet Paul, der zu Hause lernt; Wahl wird getippt (`??`), setzt `V.neid` = beste/bad, Montag kommt es zurück (nur ohne `paulGeholfen`/`gefickt`). `@handy dm NAME` = Nachricht in Instagram, `↪ Story: CODE ⏎ Text` = Antwort auf eine Story | story.txt `BAD_NEID`, `BN_…`, `MO_NEID`, phone.js `dm`, probe.css `.dm` |
 | `volumen` | Inhalt: Nach „95 % deines Datenvolumens verbraucht“ (`B_UEBER`, setzt `V.volumen`) ist es nachts bei „Nachschauen.“ leer. Das Gruppenfoto lädt auf der ganzen Bühne in Klötzchen (Mittelwerte, kein Weichzeichner) von links nach rechts, bleibt bei 64 % vor Lynn stehen; „Warten.“ = 24 Minuten, Display mit Tippen wach halten, Lynns Gesicht zuletzt. `@foto CODE NAME klotz`, `@volumen an CODE`/`bis 64 SEK`/`halt`/`warten MIN`/`aus`, `@handy geladen` (Samstag: Foto im Chat scharf). Punkte und Enden unverändert | volumen.js, story.txt `N_VOLUMEN`, `NV_…`, phone.js `geladen`, probe.css `#volumen` |
 | `zwei` | Inhalt: Mamas zwei Nachrichten vom Freitag (W4 oder Flur, `V.mama`) stehen am Montag unbeantwortet über „Viel Erfolg heute“. `@handy offene Mama` zählt die ungelesenen in `V.offene` (<3 = am Freitag gelesen, anderer Satz). „danke mama ❤️“ (getippt) = Herzen nach vier Sekunden; „Nach der Prüfung.“ = sie schreibt und hört auf. Punkte und Enden unverändert | story.txt `MO_ZWEI`, `MZ_…`, phone.js `offene` |
+| `zehn` | Inhalt: Prüfung, nach „Noch zehn Minuten.“ (story.txt `MO_ZEHN_HOCH/_MITTEL/_NIEDRIG`, je nach `lernstand`). `abgegeben` überspringt „Die Zeit ist um.“, `hingelegt` das „Schreib einfach irgendwas.“ `lernstand` und Ende bleiben gleich. Vorführung `PROBE_ZEHN` zeigt reihum viel, mittel, wenig |
 | `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 
@@ -161,6 +162,9 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 
 ## Vorführungen hintereinander (Runde 71)
 `vorfuehren(k)` in probe_menue.js ruft vor jeder Vorführung `Rahmen.vorRaeumen()`. Neue Vorführungen, die eine eigene Seite oder ein eigenes Element im Rahmen öffnen, müssen dort mit abgeräumt werden, sonst liegen zwei Seiten übereinander. Vorführungen mit `await` prüfen danach `nr !== vorNr`. Gefunden beim Filmen aller Vorführungen in 1920×1080 in einem Rutsch, nicht einzeln auf frischer Seite: Einzeln war alles in Ordnung.
+
+## Wo entscheidet man wie oft (Runde 72)
+`spiel/t_takt.py` misst auf allen Wegen aus t8.py, wann eine Entscheidung kommt. Stand 25.12. (`verbesserungen`, 25 Wege): 16 bis 33 Entscheidungen, Spielzeit 18 bis 28 Minuten. Nach der letzten Entscheidung am Sonntag spät oder in der Nacht laufen immer noch 174 bis 306 s ohne eine. Die längste Strecke davor ist der Balkon mit Lynn (rund 190 s), die ist gewollt.
 
 ## Andere Browser
 `spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.

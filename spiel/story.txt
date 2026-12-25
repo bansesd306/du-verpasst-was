@@ -5331,23 +5331,34 @@ Senner: „Noch zehn Minuten.“
   Fall drei. Fertig.
   # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
   # Philip 29.11. nachts: Raum bleibt leer (N25LS = N25L mit schreibender Hand), kein volles Bild mehr nach „Noch zehn Minuten“
-  @bild N25LS weich
-  @ton PR3_stift 2.5s
-  ~ Ich les noch mal drüber.
-  … !2
-  ~ … Passt.
-  @wenn typ=="gluecklich"
-    ~ Ich denk an zwei Uhr.
+  # PROBE zehn: die einzige Entscheidung am Montag. Wer viel gelernt hat, darf auch gehen
+  @wenn probe_zehn
+    @rufe MO_ZEHN_HOCH
   @ende
-  @ton stift
-  … !2
+  @wenn !abgegeben
+    @bild N25LS weich
+    @ton PR3_stift 2.5s
+    ~ Ich les noch mal drüber.
+    … !2
+    ~ … Passt.
+    @wenn typ=="gluecklich"
+      ~ Ich denk an zwei Uhr.
+    @ende
+    @ton stift
+    … !2
+  @ende
 @ende
 @wenn lernstand>=LERN_MITTEL && lernstand<LERN_HOCH
   # V8.9 (Philip): Zwischenstufe – eins und zwei gut, Fall drei halb
   Fall drei. Halb.
   # ⚑7 (Philip 29.11.): der Stift liegt auf dem Tisch (N25L) – kein Schreibton
-  … !2
-  ~ Eins und zwei sollten passen.
+  # PROBE zehn
+  @wenn probe_zehn
+    @rufe MO_ZEHN_MITTEL
+  @sonst
+    … !2
+    ~ Eins und zwei sollten passen.
+  @ende
   ~ Wird schon.
   @wenn typ=="gluecklich"
     ~ Ich denk an zwei Uhr.
@@ -5359,28 +5370,37 @@ Senner: „Noch zehn Minuten.“
   # V8.9 (Philip): wenigstens steht bei eins und zwei was
   … !1.5
   ~ Bei eins und zwei steht wenigstens was.
-  # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
-  # Philip 29.11. nachts: Raum bleibt leer (N25LS), kein volles Bild mehr nach „Noch zehn Minuten“
-  @bild N25LS weich
-  @ton PR3_stift 1.1s
-  … !1
-  ~ Zehn Minuten.
-  @ton PR3_stift 0.7s
-  ~ Schreib einfach irgendwas.
-  … !3
+  # PROBE zehn
+  @setze hingelegt = 0
+  @wenn probe_zehn
+    @rufe MO_ZEHN_NIEDRIG
+  @ende
+  @wenn !hingelegt
+    # ⚑7 (29.11.): Schreibton nur, wenn man ihn schreiben sieht
+    # Philip 29.11. nachts: Raum bleibt leer (N25LS), kein volles Bild mehr nach „Noch zehn Minuten“
+    @bild N25LS weich
+    @ton PR3_stift 1.1s
+    … !1
+    ~ Zehn Minuten.
+    @ton PR3_stift 0.7s
+    ~ Schreib einfach irgendwas.
+    … !3
+  @ende
   ~ Alle guten Dinge sind drei.
   @wenn typ=="gluecklich"
     ~ Ich denk an zwei Uhr.
   @ende
 @ende
-# 24.12.: die Stifte hören auf, der Saal bleibt leise hörbar (vorher 8 s gar kein Ton)
-@loop pruefung_raum an
-@loop pruefung aus
-# Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
-@ton PR3_stift aus
-@warte .8
-Senner: „Die Zeit ist um. Stifte weg.“
-… !2
+@wenn !abgegeben
+  # 24.12.: die Stifte hören auf, der Saal bleibt leise hörbar (vorher 8 s gar kein Ton)
+  @loop pruefung_raum an
+  @loop pruefung aus
+  # Übergänge Ü5 (Philip 30.11.): die Prüfung endet hörbar – kein Stift mehr, dann Senner
+  @ton PR3_stift aus
+  @warte .8
+  Senner: „Die Zeit ist um. Stifte weg.“
+  … !2
+@ende
 @setze handyweit = 0
 # Rausgehen
 @schwarz langsam
@@ -5398,6 +5418,93 @@ Senner: „Die Zeit ist um. Stifte weg.“
   -> ENDE_PIZZA
 @ende
 -> ENDE_TWIST
+
+# PROBE zehn: Inhaltsvorschlag 25.12., Entwurf von Claude. Gemessen auf 25 Wegen: Ab Montagmorgen gab es keine Entscheidung mehr, die letzten drei bis fünf Minuten liefen von selbst.
+== MO_ZEHN_HOCH
+? „Noch mal drüberlesen.“ -> MZH_LESEN
+? „Abgeben.“ -> MZH_ABGEBEN
+
+== MZH_LESEN
+@zurueck
+
+== MZH_ABGEBEN
+@setze abgegeben = 1
+@leer
+@ton blaettern leise
+@warte 1.4
+Vier schreiben noch.
+… !1.8
+@leer
+@loop pruefung_raum an
+@loop pruefung aus
+@schwarz langsam
+@ton schritte_holz leise 2.4s
+@warte 2.6
+Senner: „Sie hätten noch zehn Minuten.“
+… !1.2
+Ich: „Ich weiß.“
+… !1.5
+Ich: „Die nehm ich mit.“
+… !2
+~ Vielleicht hab ich was übersehen.
+… !2.5
+~ Dann hab ich was übersehen.
+… !1.5
+@zurueck
+
+== MO_ZEHN_MITTEL
+? „Fall drei fertig schreiben.“ -> MZM_DREI
+? „Eins und zwei noch mal lesen.“ -> MZM_LESEN
+
+== MZM_DREI
+@bild N25LS weich
+@ton PR3_stift 2.5s
+@warte 1.6
+~ Fertig. So halbwegs.
+… !2
+~ Ob bei eins was fehlt, weiß ich jetzt nicht.
+-> MZM_BEIDES
+
+== MZM_LESEN
+@leer
+@ton blaettern leise
+@warte 1.8
+~ Bei eins fehlt ein Satz.
+@bild N25LS weich
+@ton PR3_stift 1.1s
+@warte 1.4
+~ Jetzt nicht mehr.
+… !2
+~ Fall drei bleibt halb.
+-> MZM_BEIDES
+
+== MZM_BEIDES
+… !2
+~ Beides ging nicht.
+… !1.5
+@zurueck
+
+== MO_ZEHN_NIEDRIG
+? „Irgendwas hinschreiben.“ -> MZN_SCHREIBEN
+? „Stift hinlegen.“ -> MZN_HINLEGEN
+
+== MZN_SCHREIBEN
+@zurueck
+
+== MZN_HINLEGEN
+@setze hingelegt = 1
+@leer
+@ton stift
+@warte 1.6
+Vier schreiben noch.
+… !2
+@wenn typ!="gluecklich"
+  ~ Ich schau ihnen zu.
+  … !2.5
+  ~ Das kann ich inzwischen.
+  … !2
+@ende
+@zurueck
 
 # ---- Nach der Prüfung: der Twist ----
 == ENDE_TWIST
@@ -7510,6 +7617,58 @@ Drei Tage später.
 @loop halle aus
 @schwarz langsam
 @warte 1.2
+@zum_menue
+
+== PROBE_ZEHN
+@setze handyweit = 1
+@effekt farbe 1 0.1
+@uhr Mo 11:50
+@loop pruefung an
+@bild N25L
+@warte 1.4
+Senner: „Noch zehn Minuten.“
+@warte .6
+@wenn lernstand>=LERN_HOCH
+  Fall drei. Fertig.
+  @rufe MO_ZEHN_HOCH
+  @wenn !abgegeben
+    @bild N25LS weich
+    @ton PR3_stift 2.5s
+    ~ Ich les noch mal drüber.
+    … !2
+    ~ … Passt.
+    @ton stift
+    … !2
+  @ende
+@ende
+@wenn lernstand>=LERN_MITTEL && lernstand<LERN_HOCH
+  Fall drei. Halb.
+  @rufe MO_ZEHN_MITTEL
+  ~ Wird schon.
+  … !2
+@ende
+@wenn lernstand<LERN_MITTEL
+  ~ Fall drei fehlt.
+  … !1.5
+  ~ Bei eins und zwei steht wenigstens was.
+  @rufe MO_ZEHN_NIEDRIG
+  @wenn !hingelegt
+    @bild N25LS weich
+    @ton PR3_stift 1.1s
+    … !1
+    ~ Zehn Minuten.
+    @ton PR3_stift 0.7s
+    ~ Schreib einfach irgendwas.
+    … !3
+  @ende
+  ~ Alle guten Dinge sind drei.
+  … !1
+@ende
+@ton PR3_stift aus
+@loop pruefung aus
+@loop pruefung_raum aus
+@schwarz langsam
+@warte 1.5
 @zum_menue
 
 == PROBE_NEID

@@ -76,6 +76,7 @@
   // Vorführungen, für die es keine passende Szene zum Hinspringen gibt
   // Verzögerte Schritte einer Vorführung (dann statt setTimeout) verfallen, sobald die nächste anfängt oder das Spiel neu startet. Sonst ging z. B. der Verlauf mitten in der nächsten auf
   let schritte = []; const dann = (f, ms) => { const nr = Spiel._debug.verlauf(); schritte.push(setTimeout(() => { if (nr === Spiel._debug.verlauf()) f(); }, ms)); }, vorfuehren = k => { schritte.forEach(clearTimeout); schritte = []; Aufhoeren.zu(); Lesen.zu(); Rahmen.vorRaeumen(); VOR[k](); };   // offene Kästen und angefangene Seiten lagen sonst über der nächsten Vorführung
+  const zehnVon = [6, 3, 1]; let zehnNr = 0;
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),
@@ -150,6 +151,7 @@
     neid: () => Spiel._debug.neustart('PROBE_NEID', V => { V.uhr = 1418; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     volumen: () => Spiel._debug.neustart('PROBE_VOLUMEN', V => { V.uhr = 1580; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = 'B'; }, true),
     zwei: () => Spiel._debug.neustart('PROBE_ZWEI', V => { V.uhr = 1296; V.uhr_zeigen = true; V.typ = 'party'; V.mama = true; }, true),
+    zehn: () => { const l = zehnVon[zehnNr++ % 3]; Spiel._debug.neustart('PROBE_ZEHN', V => { V.uhr = 5030; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = l > 3 ? 'A' : 'B'; V.lernstand = l; }, true); },   // jedes Mal die nächste Fassung: viel, mittel, wenig gelernt
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
