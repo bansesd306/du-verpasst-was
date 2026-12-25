@@ -467,7 +467,9 @@ const Spiel = (() => {
   }
   // PROBE groesser: Die Antwort, die zum Handy führt, ist jedes Mal ein Stück größer als die andere (erst 5 %, am Ende 17 %). Am Schluss verrät es das Spiel (Rahmen.mehrZeigen).
   // Nur wo es wirklich ums Handy geht: nicht bei „Noch fünf Minuten.“ und nicht, wenn man mit zu Tim geht.
+  // Nur bis zum ersten Verraten: Danach sind alle Antworten gleich groß.
   function groesser(opts) {
+    if (S.verraten && !(V.mehr && V.mehr.vor)) return null;
     const os = Probe.an('groesser') && opts.some(x => !x.handy) ? opts.filter(x => x.handy && !/SCHLU|TIM$/.test(x.ziel)) : []; if (!os.length) return null;
     const m = V.mehr || { n: 0, ja: 0 }; return { os, m, s: +(1.05 + .02 * Math.min(m.n, 6)).toFixed(2) };
   }

@@ -148,7 +148,7 @@
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
-    groesser: () => Spiel._debug.neustart('PROBE_GROESSER', V => { V.uhr = 3480; V.uhr_zeigen = true; V.mehr = { n: 8, ja: 5 }; }, true),
+    groesser: () => Spiel._debug.neustart('PROBE_GROESSER', V => { V.uhr = 3480; V.uhr_zeigen = true; V.mehr = { n: 8, ja: 5, vor: 1 }; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),

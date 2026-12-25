@@ -345,7 +345,7 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('groesser') && api.mehr && (api.mehr() || {}).n > 2) await mehrZeigen(bil, knopf, api.mehr()); if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; const mehr = Probe.an('groesser') && api.mehr && api.mehr(), verrat = mehr && mehr.n > 2 && !S().verraten; if (verrat) { S().verraten = 1; sichern(); await mehrZeigen(bil, knopf, mehr); } if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && !verrat && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
       const fertig = () => { bil.style.display = bil.style.opacity = bil.style.transition = ''; if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
@@ -387,13 +387,13 @@ const Rahmen = (() => {
     const sag = (t, u) => { plan(() => p.classList.remove('da'), z(u)); plan(() => { p.innerHTML = ''; t.forEach((x, i) => { if (i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(x)); }); p.classList.add('da'); }, z(u + 1000)); };
     knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
     plan(() => { bil.style.display = 'none'; e.style.display = ''; void e.offsetWidth; w.querySelectorAll('.mehr').forEach(g => { const r = g.nextSibling, B = g.offsetWidth, H = g.offsetHeight; r.style.width = B + 'px'; r.style.height = g.parentNode.style.height = H + 'px'; }); w.classList.add('da'); }, z(900));
-    sag([T('groesser_1', 'Fällt dir was auf?')], 2000);
-    plan(() => { w.classList.add('echt'); ton('klick'); }, z(6600)); sag([m.i.length > 1 ? T('groesser_2b', 'Zwei waren größer.') : T('groesser_2', 'Eine war größer.')], 6000);
+    sag([T('groesser_1', 'Fällt dir was auf?')], 1600);
+    plan(() => { w.classList.add('echt'); ton('klick'); }, z(5800)); sag([m.i.length > 1 ? T('groesser_2b', 'Zwei waren größer.') : T('groesser_2', 'Eine war größer.')], 5200);
     const wort = oft(m.n), G = wort[0].toUpperCase() + wort.slice(1);
-    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? 'jedes Mal' : oft(m.ja))], 9600);
-    sag([T('groesser_5', 'Das war Absicht. Apps machen das den ganzen Tag.'), T('groesser_6', 'Eigentlich verboten. Art. 25 DSA.')], 16200);   // Digital Services Act: Abs. 3 nennt genau das als Beispiel (bestimmte Auswahl stärker hervorheben)
-    plan(() => knopf.classList.add('da'), z(19600));
-    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; w.classList.remove('da'); p.classList.remove('da'); knopf.classList.remove('da'); plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(19600)));
+    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? 'jedes Mal' : oft(m.ja))], 8200);
+    sag([T('groesser_5', 'Das war Absicht. Apps machen das den ganzen Tag.'), T('groesser_6', 'Eigentlich verboten. Art. 25 DSA.')], 14000);   // Digital Services Act: Abs. 3 nennt genau das als Beispiel (bestimmte Auswahl stärker hervorheben)
+    plan(() => knopf.classList.add('da'), z(17200));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; w.classList.remove('da'); p.classList.remove('da'); knopf.classList.remove('da'); plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(17200)));
   }
   // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
   function spurenZeigen(bil, knopf) {
