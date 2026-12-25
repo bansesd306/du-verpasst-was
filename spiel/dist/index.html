@@ -12941,21 +12941,29 @@ const Buch = (() => {
 // =====================================================================
 const Saal = (() => {
   const LEER = 'img/N25LS.webp', ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // x, y, Breite, Höhe, ab wann (Anteil der Dauer), Geräusch
+  // ab wann (Anteil der Dauer), Geräusch, Umriss (x, y …) der Leute, die gehen; benachbarte Umrisse überlappen etwas
   const ZONEN = [
-    [860, 440, 300, 230, .06, 'schritte_holz'], [1355, 440, 190, 220, .17], [0, 430, 235, 340, .27, 'tuer_klack'], [250, 440, 190, 170, .36],
-    [180, 430, 490, 560, .46, 'schritte_holz'], [585, 440, 305, 440, .57], [1060, 350, 300, 250, .66], [1540, 420, 380, 540, .76, 'tuer_klack'], [1455, 440, 270, 420, .81, 'blaettern'],
-  ], WEICH = 46, UHR = { x: 1258.7, y: 186.4 };
+    [.06, 'schritte_holz', [795,440, 1122,440, 1122,700, 890,700, 890,600, 826,592, 795,560]],
+    [.17, '', [1335,440, 1548,440, 1548,530, 1508,565, 1492,640, 1492,720, 1335,720]],
+    [.27, 'tuer_klack', [0,430, 180,430, 235,640, 208,860, 208,990, 0,990]],
+    [.36, '', [222,440, 418,440, 418,492, 397,532, 362,572, 340,612, 250,645, 222,645]],
+    [.46, 'schritte_holz', [190,640, 325,610, 325,440, 674,440, 674,562, 632,590, 626,880, 600,1000, 190,1000]],
+    [.57, '', [655,440, 832,440, 832,570, 850,600, 905,690, 935,690, 935,900, 600,900, 606,590, 655,550]],
+    [.66, '', [1096,350, 1350,350, 1350,505, 1180,548, 1096,548]],
+    [.76, 'tuer_klack', [1735,430, 1920,430, 1920,960, 1655,960, 1620,700, 1620,655, 1718,598, 1748,540]],
+    [.81, 'blaettern', [1490,440, 1765,440, 1765,550, 1738,614, 1645,668, 1660,960, 1378,960, 1378,715, 1478,640, 1496,560]],
+  ], WEICH = 14, UHR = { x: 1258.7, y: 186.4 };
   const bild = new Image(); let nr = 0;
   const an = () => Probe.an('saal');
   const zeiger = m => ({ h: (m % 720) * .5, m: (m % 60) * 6 });
   function stelle(e, m) { const z = zeiger(m); e.querySelector('.sa-h').setAttribute('transform', `rotate(${z.h.toFixed(1)})`); e.querySelector('.sa-m').setAttribute('transform', `rotate(${z.m.toFixed(1)})`); }
-  function kachel([x, y, b, h]) {
-    const c = document.createElement('canvas'); c.width = b; c.height = h; const g = c.getContext('2d'); g.drawImage(bild, x, y, b, h, 0, 0, b, h); g.globalCompositeOperation = 'destination-in';
-    [[b, 0, x <= 0, x + b >= 1920], [0, h, y <= 0, y + h >= 1080]].forEach(([gx, gy, randA, randB]) => {
-      const l = g.createLinearGradient(0, 0, gx, gy), w = WEICH / (gx || gy); l.addColorStop(0, randA ? '#000' : 'transparent'); l.addColorStop(w, '#000'); l.addColorStop(1 - w, '#000'); l.addColorStop(1, randB ? '#000' : 'transparent'); g.fillStyle = l; g.fillRect(0, 0, b, h);
-    });
-    return c;
+  // Ausschnitt aus dem leeren Bild mit weichem Rand: der Umriss liegt neben der Fläche, nur sein weicher Schatten fällt darauf
+  function kachel(p) {
+    const X = p.filter((_, i) => !(i % 2)), Y = p.filter((_, i) => i % 2), R = WEICH * 2, x = Math.max(0, Math.min(...X) - R), y = Math.max(0, Math.min(...Y) - R), b = Math.min(1920, Math.max(...X) + R) - x, h = Math.min(1080, Math.max(...Y) + R) - y;
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = b; c.height = h; g.shadowColor = '#000'; g.shadowBlur = WEICH; g.shadowOffsetX = 4000; g.beginPath();
+    X.forEach((v, i) => { const rand = v <= 0 ? -60 : v >= 1920 ? 60 : 0; g.lineTo(v + rand - x - 4000, Y[i] - y); }); g.fill();
+    g.shadowColor = 'transparent'; g.globalCompositeOperation = 'source-in'; g.drawImage(bild, x, y, b, h, 0, 0, b, h);
+    c.style.cssText = `left:${x / 19.2}%;top:${y / 10.8}%;width:${b / 19.2}%;height:${h / 10.8}%`; return c;
   }
   return {
     an,
@@ -12971,7 +12979,7 @@ const Saal = (() => {
       try { await Promise.race([bild.decode(), Spiel.sichtWarte(4000)]); } catch (_) {}
       if (!bild.naturalWidth || !e.isConnected) { uhr(ziel); return; }
       const flaeche = e.querySelector('div'), dauer = (ruhig ? 4 : sek) * 1000, von = V.uhr, BLENDE = 1000 / dauer; let letzte = -1;
-      const zonen = (ruhig ? [] : ZONEN).map(z => { const k = kachel(z); k.style.cssText = `left:${z[0] / 19.2}%;top:${z[1] / 10.8}%;width:${z[2] / 19.2}%;height:${z[3] / 10.8}%`; flaeche.appendChild(k); return { k, ab: z[4], ton: z[5], fertig: false }; });
+      const zonen = (ruhig ? [] : ZONEN).map(([ab, ton, umriss]) => { const k = kachel(umriss); flaeche.appendChild(k); return { k, ab, ton, fertig: false }; });
       const ganz = bild.cloneNode(); ganz.alt = ''; flaeche.appendChild(ganz);   // am Ende das ganze Bild, damit der Übergang zu N25L nicht springt
       const start = Spiel.spielZeit();
       await new Promise(r => { (function bildweise() {
