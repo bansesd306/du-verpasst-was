@@ -5695,8 +5695,13 @@ Lynn: „Es ist Montag.“
 Lynn: „Ich frag.“
 … !1.5
 Lynn: „Bereust du’s?“
-… !2.5
-Ich: „Nein.“
+# PROBE dienstag
+@wenn probe_dienstag
+  @rufe EL_BEREUST
+@sonst
+  … !2.5
+  Ich: „Nein.“
+@ende
 … !2
 Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
 Lynn: „Dass du kommst.“
@@ -5786,6 +5791,29 @@ Ich: „…“
 # Philip 29.11.: Titel über Lynns Lächeln statt auf Schwarz
 @titel durchbild
 -> ENDE
+
+# PROBE dienstag: Inhaltsvorschlag 25.12., Entwurf von Claude. Das Lynn-Ende hat mit gut fünf Minuten die längste Strecke ohne Entscheidung.
+# „Frag mich Montag.“ hat er auf dem Balkon gesagt, um auszuweichen. „Frag mich Dienstag.“ ist morgen, also das Gegenteil davon.
+== EL_BEREUST
+? „Nein.“ -> EB_NEIN
+? „Frag mich Dienstag.“ -> EB_DIENSTAG
+
+== EB_NEIN
+Ich: „Nein.“
+@zurueck
+
+== EB_DIENSTAG
+Ich: „Frag mich Dienstag.“
+… !1.8
+Lynn: „Das ist morgen.“
+… !1.5
+Ich: „Ich weiß.“
+@gesicht LD2 langsam
+@ton lynn_lacht2 leise
+… !2.5
+@gesicht aus langsam
+Lynn: „Acht Uhr.“
+@zurueck
 
 == ENDE
 @ende_spiel
@@ -7617,6 +7645,27 @@ Drei Tage später.
 @loop halle aus
 @schwarz langsam
 @warte 1.2
+@zum_menue
+
+== PROBE_DIENSTAG
+@setze handyweit = 1
+@uhr Mo 19:30
+@loop restaurant an
+@bild LD1 langsam
+@warte 1.6
+Lynn: „Es ist Montag.“
+… !1.5
+Lynn: „Ich frag.“
+… !1.5
+Lynn: „Bereust du’s?“
+@rufe EL_BEREUST
+… !2
+Ich: „Worauf hattest du eigentlich gewettet? Freitag.“
+Lynn: „Dass du kommst.“
+… !1
+@loop restaurant aus
+@schwarz langsam
+@warte 1.5
 @zum_menue
 
 == PROBE_ZEHN

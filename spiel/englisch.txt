@@ -2599,6 +2599,16 @@ Ich: „I’m taking those with me.“
 ~ I watch them.
 = ~ Das kann ich inzwischen.
 ~ I’m good at that by now.
+= ? „Nein.“ -> EB_NEIN
+? „No.“ -> EB_NEIN
+= ? „Frag mich Dienstag.“ -> EB_DIENSTAG
+? „Ask me Tuesday.“ -> EB_DIENSTAG
+= Ich: „Frag mich Dienstag.“
+Ich: „Ask me Tuesday.“
+= Lynn: „Das ist morgen.“
+Lynn: „That’s tomorrow.“
+= Lynn: „Acht Uhr.“
+Lynn: „Eight o’clock.“
 = ~ Die oberen zwei sind von Freitag.
 ~ The top two are from Friday.
 = ~ Gelesen hab ich sie.

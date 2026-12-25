@@ -152,6 +152,7 @@
     volumen: () => Spiel._debug.neustart('PROBE_VOLUMEN', V => { V.uhr = 1580; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = 'B'; }, true),
     zwei: () => Spiel._debug.neustart('PROBE_ZWEI', V => { V.uhr = 1296; V.uhr_zeigen = true; V.typ = 'party'; V.mama = true; }, true),
     zehn: () => { const l = zehnVon[zehnNr++ % 3]; Spiel._debug.neustart('PROBE_ZEHN', V => { V.uhr = 5030; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = l > 3 ? 'A' : 'B'; V.lernstand = l; }, true); },   // jedes Mal die nächste Fassung: viel, mittel, wenig gelernt
+    dienstag: () => Spiel._debug.neustart('PROBE_DIENSTAG', V => { V.uhr = 5490; V.uhr_zeigen = true; V.typ = 'gluecklich'; }, true),
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
