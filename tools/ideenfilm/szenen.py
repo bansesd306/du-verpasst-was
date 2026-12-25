@@ -31,5 +31,5 @@ SZENEN={
  # --- dazu die drei neuesten (25.12., Runde 46 bis 48): dritter Film „Zehn neue Ideen“
  'hinterdir':dict(los=N('PROBE_HINTERDIR'),marke='.pr-hd.spiegelt',stuecke=[(3.6,17.4)],tut=[(13.6,'tipp',416,210)]),
  'chatlog':dict(los="document.querySelector('#probeknopf').click();document.querySelector('.pm-z[data-k=chatlog] .pm-los').click()",marke='#verlauf.an',stuecke=[(2.4,12.4)],tut=[(4.6,'js',"const v=document.querySelector('#verlauf'),a=v.scrollTop,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/4000);v.scrollTop=a-620*Math.sin(Math.PI*p);if(p<1)requestAnimationFrame(f)})()"),(9.4,'klick','.vc-weg')]),
- 'flur':dict(los="Spiel._debug.neustart('PROBE_FLUR',V=>{V.uhr=4840;V.uhr_zeigen=true;V.typ='party';V.lernstand=1},true)",marke='.fl-w',stuecke=[(5.6,11.6),(20.4,29.0)],tut=[]),
+ 'flur':dict(los="Spiel._debug.neustart('PROBE_FLUR',V=>{V.uhr=4840;V.uhr_zeigen=true;V.typ='afterparty';V.lernstand=1},true)",marke='.fl-w',stuecke=[(5.6,11.6),(20.4,29.0)],tut=[]),
 }

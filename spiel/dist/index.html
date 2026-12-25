@@ -13593,7 +13593,7 @@ const Flur = (() => {
     ['Fristsetzung', 1, 7, 1520, 676, 104], ['§ 831', 3, 2, 809, 359, 80], ['Abstraktionsprinzip', 2, 3, 946, 687, 84], ['Schutzgesetz', 3, 7, 1490, 456, 88], ['§ 119 II', 2, 0, 351, 533, 92], ['§ 812 I 1 Alt. 1', 4, 2, 650, 452, 80],
     ['Unmöglichkeit', 1, 6, 1500, 566, 98], ['Anfechtung', 2, 3, 770, 562, 98], ['§ 823 II', 3, 5, 1130, 556, 82]];
   const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, an = () => Probe.an('flur'); let el = null, nr = 0;
-  function kann(V) { const b = V.typ === 'zuhause' && V.weg === 'B' || V.typ === 'afterparty'; return V.lernstand < V.LERN_MITTEL ? [1] : b ? [1, 2] : V.lp3 ? [1, 2, 3, 4] : [1, 2, 4]; }
+  function kann(V) { const b = V.typ === 'zuhause' && V.weg === 'B' || V.typ === 'afterparty'; return V.lernstand < V.LERN_MITTEL ? (b ? [1] : [1, 4]) : b ? [1, 2] : V.lp3 ? [1, 2, 3, 4] : [1, 2, 4]; }   // ohne b sagt er kurz vorher zum Bereicherungsrecht „Hab ich.“
   function wort(i, sitzt) {
     const [t, , h, x, y, g] = WORTE[i], [hx, hy, schrift] = HEFTE[h], s = document.createElement('span');
     s.className = 'fl-w' + (sitzt ? ' sitzt' : ''); s.style.cssText = `font-family:'${schrift}',cursive;font-size:${g}px;--x0:${hx}px;--y0:${hy}px;--x1:${Math.round(hx + (x - hx) * .62)}px;--y1:${Math.round(hy + (y - hy) * .62)}px;--x2:${x}px;--y2:${y}px;--d:${i % 2 ? 3 : -3}deg`;
