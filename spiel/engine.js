@@ -1456,6 +1456,7 @@ const Spiel = (() => {
     if (['sperr', 'chat', 'gruppe', 'liste', 'story', 'post', 'anruf', 'feed', 'karussell', 'live', 'pdf', 'wecker', 'video', 'stumm', 'notizneu', 'her', 'zu', 'weg'].includes(was)) haendeTausch(was);
     switch (was) {
       case 'besitzer': Handy.besitzer(t[1]); break;
+      case 'offene': V.offene = Handy.offene(t[1]); break;   // PROBE zwei
       case 'online': Handy.online(t[1] === 'aus' ? null : t[1]); break;   // PROBE lynnhandy: wessen Handy das ist
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }

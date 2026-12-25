@@ -2724,6 +2724,52 @@ Was war das?
 @zurueck
 
 # Montag vor der Prüfung
+== MO_ZWEI
+@handy offene Mama
+@handy chat Mama
+@warte 1.6
+… !2
+~ Die oberen zwei sind von Freitag.
+… !2
+@wenn offene<3
+  ~ Gelesen hab ich sie.
+@sonst
+  @wenn typ=="afterparty"
+    ~ Die hab ich nie aufgemacht.
+  @sonst
+    ~ 214 Nachrichten hab ich am Samstag gelesen. Die zwei nicht.
+  @ende
+@ende
+… !1.6
+?? „danke mama ❤️“ -> MZ_DANKE
+? „Nach der Prüfung.“ -> MZ_SPAETER
+
+== MZ_DANKE
+@handy online Mama
+@schreibt Mama 2.6
+@nachricht! Mama: ❤️❤️❤️
+… !1.8
+~ Vier Sekunden hat sie gebraucht.
+… !1.6
+~ Ich drei Tage.
+… !2
+@handy online aus
+@zurueck
+
+== MZ_SPAETER
+@leer
+@handy online Mama
+@warte 1
+@schreibt Mama 4
+@warte 1.6
+~ Jetzt hat sie aufgehört zu schreiben.
+… !2
+@handy online aus
+@warte 0.8
+~ Sie will nicht stören.
+… !2
+@zurueck
+
 == MO_NEID
 @wenn neid=="beste"
   Paul: „Hey. War noch gut am Freitag, oder?“
@@ -5139,6 +5185,10 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @benachrichtigung WhatsApp | Mama | Viel Erfolg heute, mein Schatz ❤️
 # Patrick 28.11.: erst Mamas Nachricht im Chat lesen, Handy wegstecken, Pause – dann vibriert es noch einmal
 @tipp
+# PROBE zwei: Inhaltsvorschlag 25.12., Entwurf von Claude. Mamas zwei Nachrichten vom Freitag hat er nie beantwortet
+@wenn probe_zwei && mama
+  @rufe MO_ZWEI
+@ende
 @handy zu
 @warte 3
 @ton bzzz
@@ -7420,6 +7470,44 @@ Was war das? !3
 @handy sperr
 @rufe N_VOLUMEN
 @warte 1
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_ZWEI
+@uhr Fr 21:36
+@bild B16
+@musik party strasse 4
+@warte 1.6
+@ton bzzz
+@handy sperr
+@benachrichtigung WhatsApp | Mama | Viel Erfolg am Montag, mein Schatz. Du schaffst das ❤️
+@warte 2.6
+@ton bzzz
+@benachrichtigung WhatsApp | Mama | Papa sagt auch toi toi toi 🍀
+@handy ungelesen Mama | 2 | Papa sagt auch toi toi toi 🍀
+@tipp
+~ …
+… !2
+@handy zu
+@musik aus langsam
+@schwarz langsam
+@warte 1
+Drei Tage später.
+@leer
+@uhr Mo 08:41
+@bild N25V langsam
+@loop halle an
+@warte 1.6
+@ton bzzz
+@warte .9
+@handy sperr
+@benachrichtigung WhatsApp | Mama | Viel Erfolg heute, mein Schatz ❤️
+@tipp
+@rufe MO_ZWEI
+@handy zu
+@warte 1
+@loop halle aus
 @schwarz langsam
 @warte 1.2
 @zum_menue

@@ -2561,3 +2561,23 @@ It’s loading.
 ~ The Wi-Fi was off.
 = ~ Ich weiß nicht mal, ob sie’s war.
 ~ I don’t even know if it was her.
+= ~ Die oberen zwei sind von Freitag.
+~ The top two are from Friday.
+= ~ Gelesen hab ich sie.
+~ I did read them.
+= ~ Die hab ich nie aufgemacht.
+~ I never opened them.
+= ~ 214 Nachrichten hab ich am Samstag gelesen. Die zwei nicht.
+~ I read 214 messages on Saturday. Not these two.
+= ?? „danke mama ❤️“ -> MZ_DANKE
+?? „thanks mum ❤️“ -> MZ_DANKE
+= ? „Nach der Prüfung.“ -> MZ_SPAETER
+? „After the exam.“ -> MZ_SPAETER
+= ~ Vier Sekunden hat sie gebraucht.
+~ It took her four seconds.
+= ~ Ich drei Tage.
+~ It took me three days.
+= ~ Jetzt hat sie aufgehört zu schreiben.
+~ Now she’s stopped typing.
+= ~ Sie will nicht stören.
+~ She doesn’t want to disturb me.

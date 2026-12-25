@@ -462,6 +462,7 @@ const Handy = (() => {
   return {
     get offen() { return offen; },
     get app() { return app; },
+    offene(n) { return (meta[n] || {}).ungelesen || 0; },   // PROBE zwei: wie viele Nachrichten von dieser Person noch ungelesen sind
     online(n) { onlineBei = n || null; if (offen && app === 'chat') setzeKopf(); },
     // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
     fremd: () => /\bvon-(lynn|lena|jonas|mia)\b/.test(el.className),   // gerade das Handy von jemand anderem (nach dem Abspann)
