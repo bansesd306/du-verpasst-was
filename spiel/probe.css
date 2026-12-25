@@ -788,3 +788,9 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .handyoffen #uhr.an.eilt{opacity:.95;transition:opacity .25s;color:#ffdf9e}
 #uhr.blick{animation:pr-uhrblick 3.4s ease-in-out}
 @keyframes pr-uhrblick{0%,100%{transform:none}22%,72%{transform:scale(1.45);color:#ffdf9e;background:rgba(0,0,0,.6)}}
+
+/* PROBE ueberlauf: Meldungen fliegen aus dem Handy und decken alles zu */
+#ueberlauf{z-index:6;opacity:1;transition:opacity .28s;contain:strict}
+#ueberlauf.aus{opacity:0}
+#ueberlauf .pr-ue{position:absolute;width:510px;min-height:134px;box-sizing:border-box;animation:none;background:#22252d;border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 34px rgba(0,0,0,.55);font-family:var(--hf,system-ui),system-ui;color:#eef0f5}
+#ueberlauf .pr-ue.wichtig{z-index:50;background:#2b303b;border-color:rgba(255,255,255,.2)}

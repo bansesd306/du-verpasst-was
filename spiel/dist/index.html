@@ -2483,6 +2483,12 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #uhr.blick{animation:pr-uhrblick 3.4s ease-in-out}
 @keyframes pr-uhrblick{0%,100%{transform:none}22%,72%{transform:scale(1.45);color:#ffdf9e;background:rgba(0,0,0,.6)}}
 
+/* PROBE ueberlauf: Meldungen fliegen aus dem Handy und decken alles zu */
+#ueberlauf{z-index:6;opacity:1;transition:opacity .28s;contain:strict}
+#ueberlauf.aus{opacity:0}
+#ueberlauf .pr-ue{position:absolute;width:510px;min-height:134px;box-sizing:border-box;animation:none;background:#22252d;border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 34px rgba(0,0,0,.55);font-family:var(--hf,system-ui),system-ui;color:#eef0f5}
+#ueberlauf .pr-ue.wichtig{z-index:50;background:#2b303b;border-color:rgba(255,255,255,.2)}
+
 </style>
 </head>
 <body>
@@ -10213,6 +10219,7 @@ const Probe = (() => {
     { k: 'tanzen', rat: 1, art: 'Idee', t: 'Mittanzen heißt mittanzen', i: 'Wer bei Mias Lied „Mittanzen.“ wählt, tanzt mit dem Daumen: Ringe laufen im Takt auf einen Punkt zu, und jeder Tipp ist ein Schritt. Triffst du den Takt, wird das Licht jedes Mal kräftiger. Tanzt du daneben, wackelt es. Nach sieben Sekunden kommt der Refrain, und die Lichtshow läuft wie bisher. Wer nicht tippt, verpasst nichts.', los: 'tanzen' },
     { k: 'hinlegen', rat: 1, art: 'Idee', t: 'Leg deins auch hin', i: 'Sonntagabend lässt er das Handy liegen. Dann steht da: „Leg deins auch hin.“ Das Spiel merkt, wenn dein echtes Handy mit dem Display nach unten auf dem Tisch liegt, und dann brummt es wirklich, viermal, und du siehst nicht, wer es ist. Nach zwanzig Sekunden klingelt es. Schaust du vorher nach, sagt es dir, wofür. Nur am Handy, am Laptop fehlt die Stelle einfach. iPhones fragen vorher einmal um Erlaubnis, und das Brummen hört man dort nur. „Lieber nicht“ überspringt sie.', los: 'hinlegen' },
     { k: 'tuerlicht', rat: 1, art: 'Idee', t: 'Licht unter der Tür', i: 'Zu Hause liegt man lange im Bett und schaut auf die Zimmertür. Jetzt brennt darunter Licht, solange Sophie da ist. Klopft sie, siehst du ihre Füße im Lichtspalt. Sagst du „Ich lern.“, gehen sie weg, und das Licht geht aus. Nachts kommt sie heim und bleibt kurz vor deiner Tür stehen. „Ich stell mich schlafend.“', los: 'tuerlicht' },
+    { k: 'ueberlauf', rat: 1, art: 'Idee', t: 'Es passt nicht mehr aufs Handy', i: 'Freitag, 22:45, im Bett: Alle schreiben gleichzeitig. Bisher lösten sich die Meldungen oben im Handy ab. Jetzt fliegen sie heraus und legen sich über den ganzen Bildschirm, immer schneller. Dass Lynn nach dir gefragt hat, liegt kurz frei, dann wird es zugedeckt. Bis alles schwarz und still ist.', los: 'ueberlauf' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -11095,7 +11102,7 @@ const Handy = (() => {
   function tagLabel(i) { const d = heute() - i; return d <= 0 ? 'Heute' : d === 1 ? 'Gestern' : (WTAG[i] || ''); }
   function merke(n, vorschau, zeit, ungelesen, tagIdx) { const m = meta[n] || (meta[n] = { ungelesen: 0 }); m.vorschau = vorschau; m.zeit = zeit; m.tagIdx = tagIdx == null ? heute() : tagIdx; m.tagText = null; m.n = ++zaehler; if (ungelesen) m.ungelesen += ungelesen; }
   // V8.9 (Patrick 24.11.): echte App-Zeichen, damit jede Meldung echt aussieht (Formen: Simple Icons, CC0; Outlook/Google Fotos nachgezeichnet)
-  const APPICON = { Nebelreich: Serie.ICON, WhatsApp: ['#25d366', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>', 'svgi'], Instagram: ['radial-gradient(circle farthest-corner at 28% 100%,#fcdf8f 0%,#fbd377 10%,#fa8e37 22%,#f73344 35%,transparent 65%),linear-gradient(145deg,#3051f1 10%,#c92bb7 70%)', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>', 'svgi'], Kleinanzeigen: ['#b5e941', '<svg viewBox="0 0 24 24" fill="#1d4b00"><path d="M17.064 24c-3.234 0-4.816-2.245-5.137-2.71-.955.935-2.396 2.71-4.991 2.71-2.998 0-5.524-2.254-5.524-5.908V5.907C1.412 2.245 3.942 0 6.936 0c2.993 0 5.524 2.385 5.524 5.852a5.512 5.512 0 0 1 1.842-.314c3.083 0 5.524 2.515 5.524 5.538 0 .848-.161 1.602-.513 2.324a5.539 5.539 0 0 1 3.275 5.062c0 3.053-2.478 5.538-5.524 5.538zm-3.802-4.048c.795 1.383 2.132 2.202 3.802 2.202a3.692 3.692 0 0 0 3.683-3.692 3.689 3.689 0 0 0-2.518-3.505l-4.967 4.995zM6.936 1.846c-1.832 0-3.683 1.256-3.683 4.061v12.185c0 2.806 1.85 4.062 3.683 4.062 1.456 0 2.26-.736 3.557-2.037l.575-.576c-.297-.886-.45-1.869-.45-2.926V5.908c0-2.806-1.849-4.062-3.682-4.062zm5.524 6.031v8.738c0 .495.042.966.12 1.409l4.003-4.013c1.163-1.165 1.402-2.016 1.402-2.934 0-1.962-1.573-3.692-3.683-3.692-.657 0-1.285.169-1.842.493z"/></svg>', 'svgi'], Outlook: ['linear-gradient(135deg,#28a8ea,#0f6cbd)', '<svg viewBox="0 0 24 24"><path d="M9 6.5h11.2c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H9z" fill="#fff" fill-opacity=".55"/><path d="M9.5 8l6 4.6L21 8" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="2.5" y="4.5" width="10.5" height="15" rx="1.6" fill="#0a4f9e"/><ellipse cx="7.75" cy="12" rx="2.6" ry="3.4" fill="none" stroke="#fff" stroke-width="1.9"/></svg>', 'svgi gross'], Galerie: ['#fff', '<svg viewBox="0 0 24 24"><path d="M12 12V2a5 5 0 0 1 0 10z" fill="#EA4335"/><path d="M12 12h10a5 5 0 0 1-10 0z" fill="#4285F4"/><path d="M12 12v10a5 5 0 0 1 0-10z" fill="#34A853"/><path d="M12 12H2a5 5 0 0 1 10 0z" fill="#FBBC04"/></svg>', 'svgi gross'], Wetter: ['#f0a030', '☀'], System: ['#607d8b', '⚙'], Livestream: ['#8e44ad', '▶'], YouNow: ['#2fd171', '▶'], Telefon: ['#2e7d32', '✆'], Wohlbefinden: ['#2e9e5b', '♥'] };
+  const APPICON = { Kalender: ['#fff', '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="#fff" stroke="#4285f4" stroke-width="2"/><path d="M3 8.500h18" stroke="#4285f4" stroke-width="2.500"/><path d="M8 13h3M13.500 13h3M8 17h3" stroke="#5f6b7a" stroke-width="2"/></svg>', 'svgi gross'], Nebelreich: Serie.ICON, WhatsApp: ['#25d366', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>', 'svgi'], Instagram: ['radial-gradient(circle farthest-corner at 28% 100%,#fcdf8f 0%,#fbd377 10%,#fa8e37 22%,#f73344 35%,transparent 65%),linear-gradient(145deg,#3051f1 10%,#c92bb7 70%)', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>', 'svgi'], Kleinanzeigen: ['#b5e941', '<svg viewBox="0 0 24 24" fill="#1d4b00"><path d="M17.064 24c-3.234 0-4.816-2.245-5.137-2.71-.955.935-2.396 2.71-4.991 2.71-2.998 0-5.524-2.254-5.524-5.908V5.907C1.412 2.245 3.942 0 6.936 0c2.993 0 5.524 2.385 5.524 5.852a5.512 5.512 0 0 1 1.842-.314c3.083 0 5.524 2.515 5.524 5.538 0 .848-.161 1.602-.513 2.324a5.539 5.539 0 0 1 3.275 5.062c0 3.053-2.478 5.538-5.524 5.538zm-3.802-4.048c.795 1.383 2.132 2.202 3.802 2.202a3.692 3.692 0 0 0 3.683-3.692 3.689 3.689 0 0 0-2.518-3.505l-4.967 4.995zM6.936 1.846c-1.832 0-3.683 1.256-3.683 4.061v12.185c0 2.806 1.85 4.062 3.683 4.062 1.456 0 2.26-.736 3.557-2.037l.575-.576c-.297-.886-.45-1.869-.45-2.926V5.908c0-2.806-1.849-4.062-3.682-4.062zm5.524 6.031v8.738c0 .495.042.966.12 1.409l4.003-4.013c1.163-1.165 1.402-2.016 1.402-2.934 0-1.962-1.573-3.692-3.683-3.692-.657 0-1.285.169-1.842.493z"/></svg>', 'svgi'], Outlook: ['linear-gradient(135deg,#28a8ea,#0f6cbd)', '<svg viewBox="0 0 24 24"><path d="M9 6.5h11.2c.7 0 1.3.6 1.3 1.3v8.4c0 .7-.6 1.3-1.3 1.3H9z" fill="#fff" fill-opacity=".55"/><path d="M9.5 8l6 4.6L21 8" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="2.5" y="4.5" width="10.5" height="15" rx="1.6" fill="#0a4f9e"/><ellipse cx="7.75" cy="12" rx="2.6" ry="3.4" fill="none" stroke="#fff" stroke-width="1.9"/></svg>', 'svgi gross'], Galerie: ['#fff', '<svg viewBox="0 0 24 24"><path d="M12 12V2a5 5 0 0 1 0 10z" fill="#EA4335"/><path d="M12 12h10a5 5 0 0 1-10 0z" fill="#4285F4"/><path d="M12 12v10a5 5 0 0 1 0-10z" fill="#34A853"/><path d="M12 12H2a5 5 0 0 1 10 0z" fill="#FBBC04"/></svg>', 'svgi gross'], Wetter: ['#f0a030', '☀'], System: ['#607d8b', '⚙'], Livestream: ['#8e44ad', '▶'], YouNow: ['#2fd171', '▶'], Telefon: ['#2e7d32', '✆'], Wohlbefinden: ['#2e9e5b', '♥'] };
   const APPNAME = { Galerie: 'Google Fotos', Outlook: 'Outlook', System: 'Einstellungen', Wohlbefinden: 'Digitales Wohlbefinden', Telefon: 'Telefon' };   // V8.9: App-Name oben in der Karte (wie Android)
   // V8.9 (Patrick 26.11.): Homescreen wie ein echtes Android-Handy (One UI). Apps wachsen beim Öffnen aus ihrem Symbol, beim Wechseln schrumpft die alte zurück.
   // App-Zeichen: Formen aus Simple Icons (CC0), Uhr/Kamera/Einstellungen/Notizen/Kalender nachgezeichnet.
@@ -11517,6 +11524,7 @@ const Handy = (() => {
       box.prepend(d); box.scrollTop = 0; notifs.push(d);
       while (box.children.length > 12) box.lastChild.remove();
     },
+    karte(app, titel, text, zeit) { return this._karte(app, titel, [text], zeit, null, 1); }, istStumm: n => !!(meta[n] && meta[n].stumm),   // PROBE ueberlauf
     _karte(appName, titel, texte, zeit, k, anzahl) {
       const ic = APPICON[appName] || ['#555', '•']; const d = document.createElement('div'); d.className = 'nk'; d.dataset.k = appName + '|' + titel;
       // V8.9 (Patrick 25.11.): runder wie One UI – App-Zeichen als abgerundetes Quadrat, Uhrzeit oben neben dem App-Namen, Anzahl rechts
@@ -12772,6 +12780,67 @@ const Tuer = (() => {
       if (was === 'an' || was === 'aus') { V.flur = was === 'an' ? 1 : 0; if (was === 'aus') stehtDa = false; if (e) e.classList.toggle('an', was === 'an'); return 0; }
       const seite = /links/.test(wohin || '') ? -1 : 1; stehtDa = was === 'fuesse'; return gehe(seite, was === 'fuesse');
     },
+  };
+})();
+
+// =====================================================================
+//  UEBERLAUF (Probe ueberlauf): Freitag, 22:45, im Bett (B_UEBER). Die Meldungen passen nicht mehr aufs Handy: Sie fliegen oben heraus
+//  und legen sich über das ganze Zimmer, immer schneller, bis man das Handy selbst nicht mehr sieht. Dann ist alles schwarz und still.
+//  Die eine wichtige Nachricht (Lynn hat nach dir gefragt) liegt kurz frei und wird dann zugedeckt, ebenso der Termin am Montag.
+//  engine.js: @effekt tunnel startet (Dauer = Rest des Tons aufbau_shutdown), @benachrichtigung reicht jede Meldung herein, shutdown räumt ab
+// =====================================================================
+const Ueberlauf = (() => {
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, GR = 'Lenas Geburtstag 🎂';
+  const HANDY = { x: 675, y: 14, b: 570, h: 1052 };   // Lage des Handys auf der Bühne (phone.css)
+  const FUELL = [[GR, 'Jonas: WO SEID IHR'], [GR, 'Mia: 📷 Foto'], ['x.mia.x', 'hat eine Story gepostet'], [GR, 'Tim: 😂😂😂'], [GR, 'Ben: 🎥 Video'], [GR, 'Lena: ❤️❤️❤️'], ['lena.xo', 'hat eine Story gepostet'], [GR, 'Mia: 🎤 Sprachnachricht (0:31)'],
+    [GR, 'Jonas: HAHAHAHA'], ['tim_k97', 'hat dir einen Beitrag gesendet'], [GR, 'Sophie: 📷 Foto'], [GR, 'Mia: 😭😭😭'], [GR, 'Tim: 🔥🔥'], ['ben.r', 'hat eine Story gepostet'], [GR, 'Leo: 📷 Foto'], [GR, 'Mia: 🎥 Video'], [GR, 'Max: 🍕🍕']];
+  let lauf = 0, ebene = null, karten = [], frei = [], letzteZeit = '';
+  const an = () => Probe.an('ueberlauf');
+  function raum() { const W = ebene.clientWidth || 1920, H = ebene.clientHeight || 1080; return { W, H, rx: (W - 1920) / 2, ry: (H - 1080) / 2 }; }
+  const deckt = (a, b, m) => Math.abs(a.x - b.x) < (a.b + b.b) / 2 * m && Math.abs(a.y - b.y) < (a.h + b.h) / 2 * m;
+  // Platz suchen: aus vielen zufälligen Stellen die, an der am wenigsten liegt. Am Anfang bleibt das Handy frei
+  function platz(b, h, anteil) {
+    const { W, H, rx, ry } = raum(), hy = { x: HANDY.x + HANDY.b / 2 + rx, y: HANDY.y + HANDY.h / 2 + ry, b: HANDY.b, h: HANDY.h }; let best = null;
+    for (let i = 0; i < 26; i++) {
+      const p = { x: b * .3 + Math.random() * (W - b * .6), y: h * .35 + Math.random() * (H - h * .7), b, h };
+      if (frei.some(f => deckt(p, f, .98))) continue;
+      let last = 0; if (anteil < .58 && deckt(p, hy, .9)) last += 9;
+      karten.forEach(k => { if (deckt(p, k, .82)) last += 1 + k.nr / 60; });
+      last += Math.abs(p.x - hy.x) / W * (anteil < .3 ? 2.2 : 0);   // zuerst dicht neben dem Handy
+      if (!best || last < best.last) best = Object.assign(p, { last });
+    }
+    return best;
+  }
+  function lege(app, titel, text, wo) {
+    if (!ebene) return null; const anteil = Math.min(1, (Spiel.spielZeit() - ebene.start) / ebene.dauer), gross = wo ? wo.gross : 1 + Math.random() * .12 + Math.max(0, anteil - .45) * .75;
+    const d = Handy.karte(app, titel, text, letzteZeit), b = 510 * gross, h = 134 * gross, p = wo || platz(b, h, anteil); if (!p) return null;
+    const { rx, ry } = raum(), k = { x: p.x, y: p.y, b, h, nr: karten.length }; karten.push(k); d.classList.add('pr-ue'); d.style.left = p.x + 'px'; d.style.top = p.y + 'px';
+    const dreh = wo ? -1.5 : (Math.random() - .5) * 9, ziel = `translate(-50%,-50%) rotate(${dreh.toFixed(1)}deg) scale(${gross.toFixed(2)})`; d.style.transform = ziel; ebene.appendChild(d);
+    if (ruhig) d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    else d.animate([{ transform: `translate(calc(-50% + ${(HANDY.x + HANDY.b / 2 + rx - p.x).toFixed(0)}px),calc(-50% + ${(HANDY.y + 110 + ry - p.y).toFixed(0)}px)) scale(.86)`, opacity: .2 }, { opacity: 1, offset: .3 }, { transform: ziel, opacity: 1 }], { duration: 520 - 220 * anteil, easing: 'cubic-bezier(.16,.9,.3,1)' });
+    return k;
+  }
+  return {
+    an, get laeuft() { return !!ebene; },
+    async los(ms, schluss) {   // schluss: der Termin, der untergeht
+      if (!an() || ebene) return; const nr = ++lauf; ebene = document.createElement('div'); ebene.id = 'ueberlauf'; ebene.className = 'ov'; ebene.start = Spiel.spielZeit(); ebene.dauer = ms; karten = []; frei = []; letzteZeit = Spiel.uhrText();
+      document.getElementById('buehne').appendChild(ebene);
+      const stumm = Handy.istStumm('gruppe'), viele = FUELL.filter(f => !stumm || f[0] !== GR); let i = Math.floor(Math.random() * viele.length), termin = false;
+      while (nr === lauf && ebene) {
+        const anteil = (Spiel.spielZeit() - ebene.start) / ms; if (anteil >= 1) break;
+        if (!termin && anteil > .26) { termin = true; const k = lege('Kalender', schluss[0], schluss[1]); if (k) { frei.push(k); Spiel.spielWarte(1700).then(() => { frei = frei.filter(f => f !== k); }); } }   // auch der Termin liegt kurz frei
+        else { const [t, x] = viele[i++ % viele.length]; lege(t === GR ? 'WhatsApp' : 'Instagram', t, x); }
+        await Spiel.spielWarte((stumm ? 1300 : 680) * Math.exp(-2.05 * Math.max(0, anteil)));
+      }
+    },
+    // jede Meldung, die das Skript in dieser Zeit schickt, landet auch hier
+    dazu(app, titel, text) {
+      if (!ebene) return; if (!/lynn hat nach dir gefragt/.test(text || '')) { lege(app, titel, text); return; }
+      const { rx, ry } = raum(), b = 510 * 1.3, p = { x: HANDY.x + rx - b * .43, y: 560 + ry, gross: 1.3 }, nr = lauf, f = lege(app, titel, text, p); if (!f) return; frei.push(f); const el = ebene.lastChild; el.classList.add('wichtig');
+      Spiel.spielWarte(1900).then(() => { if (nr !== lauf || !ebene) return; frei = frei.filter(x => x !== f); el.classList.remove('wichtig'); el.style.zIndex = 0;
+        [[-.22, -.3], [.24, .28], [.02, -.02]].forEach(([dx, dy], i) => Spiel.spielWarte(i * 170).then(() => { if (nr === lauf && ebene) { const [t, x] = FUELL[(i * 5 + 2) % FUELL.length]; lege(t === GR && !Handy.istStumm('gruppe') ? 'WhatsApp' : 'Instagram', t === GR && Handy.istStumm('gruppe') ? 'x.mia.x' : t, x, { x: f.x + dx * f.b, y: f.y + dy * f.h, gross: 1.32 }); } })); });
+    },
+    weg(sofort) { lauf++; const e = ebene; ebene = null; karten = []; frei = []; if (!e) return; if (sofort) { e.remove(); return; } e.classList.add('aus'); setTimeout(() => e.remove(), 700); },
   };
 })();
 
@@ -15251,6 +15320,7 @@ const Spiel = (() => {
       case 'sucher': if (arg === 'aus') Hinein.sucherWeg(); else { zeigeTextbox(false); const s = await Hinein.filmen(); pruef(gen); V.film = ['', 'Eine Sekunde', 'Zwei Sekunden', 'Drei Sekunden', 'Vier Sekunden', 'Fünf Sekunden', 'Sechs Sekunden', 'Sieben Sekunden', 'Acht Sekunden', 'Neun Sekunden', 'Zehn Sekunden', 'Elf Sekunden'][s]; } break;   // PROBE zuspaet
       case 'tunnel': {
         const t = $('#tunnel'); t.style.opacity = 1; let p = 75; const g = gen;
+        if (!schnell && aufbauEnde > sichtZeit() + 2000) Ueberlauf.los(aufbauEnde - sichtZeit() - 150, ['Klausur Schuldrecht', 'Montag, 9:00 Uhr']);   // PROBE ueberlauf
         (async () => { while (p > 0 && g === gen && t.style.opacity === '1') { p -= 1.2; t.style.setProperty('--t', p + '%'); await new Promise(r => setTimeout(r, 70)); await pause(); } })();
         break;
       }
@@ -15295,7 +15365,7 @@ const Spiel = (() => {
     // V8.9 (Patrick 24.11.): erst der ganze Woosh mit steigendem Piepen, am Ende schwarz und Stille (kein Piepen mehr danach)
     if (aufbauEnde && !schnell) { const rest = aufbauEnde - sichtZeit(); if (rest > 0 && rest < 10000) await sichtWarte(rest); pruef(g); }
     const mitPiep = !aufbauEnde; aufbauEnde = 0;
-    Handy.zu(); party(false); Ton.stille(); Ton.sperre(true); $('#tunnel').style.opacity = 0;
+    Handy.zu(); Ueberlauf.weg(); party(false); Ton.stille(); Ton.sperre(true); $('#tunnel').style.opacity = 0;
     $('#schwarz').classList.add('an'); zeigeTextbox(false); Ton.sperre(false); if (mitPiep) Ton.spiele('tinnitus');
   }
   async function fensterAus(ziel) {
@@ -15767,7 +15837,7 @@ const Spiel = (() => {
       case 'zettel_aus': break;
       // ---- Handy ----
       case 'handy': if (teile[0] !== 'story') { letzteStory = ''; storyMin = 0; } if (/^(chat|gruppe|storys?|live|post|sperre|feed|insta)$/.test(teile[0])) Zugleich.griff(V); await handyBefehl(teile, a); blickEnde = V.uhr; break;
-      case 'benachrichtigung': { const [app, t, x, z] = a.split('|').map(s => s.trim()); Handy.benachrichtigung(app, t, x, z); await warte(.35); break; }
+      case 'benachrichtigung': { const [app, t, x, z] = a.split('|').map(s => s.trim()); Handy.benachrichtigung(app, t, x, z); Ueberlauf.dazu(app, t, x); await warte(.35); break; }
       case 'wohlbefinden': Handy.benachrichtigung('Wohlbefinden', 'Digitales Wohlbefinden', a); bzzz({ leise: true }); await warte(.4); break;
       case 'nachricht': case 'nachricht!': { const m = a.match(/^([^:]+):\s*(.*)$/); const nb = bzzzMs && performance.now() - bzzzMs < 90000;   // Patrick 28.11.: war schon ein Bzzz da, kommt nicht noch ein Nachrichtenton
          bzzzMs = 0; await Handy.nachricht(m[1].trim(), m[2], ins.name.endsWith('!'), nb); break; }
@@ -16059,7 +16129,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -16287,7 +16357,7 @@ const Spiel = (() => {
       if (Handy.fotoOffen) Handy.fotoGrossZu(); else if (Handy.app === 'chat') Handy.lesenZuListe(); else blickZu();
       return true;
     },
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, spielZeit: spielUhr.zeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
@@ -16619,6 +16689,7 @@ const Zurueck = (() => {
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
+    ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),

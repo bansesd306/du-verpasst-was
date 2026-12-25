@@ -180,6 +180,7 @@ html = f'''<!DOCTYPE html>
 {r('hinlegen.js')}
 {r('kraft.js')}
 {r('tuer.js')}
+{r('ueberlauf.js')}
 {r('herz.js')}
 {r('bescheid.js')}
 {r('strom.js')}
