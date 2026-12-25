@@ -138,6 +138,7 @@
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
+    flur: () => Spiel._debug.neustart('PROBE_FLUR', V => { V.uhr = 4840; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = 'B'; V.lernstand = V.LERN_MITTEL; }, true),
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),

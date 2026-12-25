@@ -876,3 +876,20 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .l-gross .vc-b{font-size:47px;max-width:1060px}.l-gross .vc-e,.l-gross #verlauf .vc-nicht{font-size:42px}.l-gross .vc-tag{font-size:38px}.l-gross .vc-b small{font-size:30px}.l-gross .vc-b>b{font-size:36px}
 @media (prefers-reduced-motion:reduce){#verlauf.vc{animation:none}.vc-tippt i{animation:none}}
 .vc-h{width:13px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.9}
+/* PROBE flur: Stichworte aus den Heften der anderen */
+.pr-flur{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;transition:opacity .5s}
+.pr-flur::before{content:'';position:absolute;inset:-14%;background:radial-gradient(ellipse 70% 75% at 60% 42%,rgba(5,9,22,.5),rgba(5,9,22,.82));opacity:var(--f,0);transition:opacity 2s}
+.fl-w{position:absolute;left:0;top:0;color:#f3f6ff;white-space:nowrap;line-height:1;text-shadow:0 2px 14px rgba(8,12,24,.95),0 0 4px rgba(8,12,24,.9);opacity:0;will-change:transform,opacity;animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flnah 13s 2.3s cubic-bezier(.3,0,.5,1) forwards}
+.fl-w b{display:block;font-weight:400;translate:-50% -50%;animation:flschweb 5.2s ease-in-out infinite alternate}
+.fl-w.sitzt{animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards}
+.fl-w svg{position:absolute;left:calc(100% + 12px);top:-6px;width:.95em;height:.8em;overflow:visible}.fl-w path{fill:none;stroke:#a878ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fl-w.hak{color:#d3bdff;transition:color .3s;animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flloest 1.2s .75s ease-in forwards}.fl-w.hak path{stroke-dashoffset:0;transition:stroke-dashoffset .32s ease-out}
+.fl-w.faellt{animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flnah 13s 2.3s cubic-bezier(.3,0,.5,1) forwards}.fl-w.faellt b{animation:flfall .75s var(--w,0ms) cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes flsteig{0%{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:0}25%{opacity:.95}100%{transform:translate(var(--x1),var(--y1)) scale(.66);opacity:.9}}
+@keyframes flnah{from{transform:translate(var(--x1),var(--y1)) scale(.66);opacity:.9}to{transform:translate(var(--x2),var(--y2)) scale(1);opacity:.98}}
+@keyframes flloest{to{opacity:0;transform:translate(var(--x1),calc(var(--y1) - 40px)) scale(.7)}}
+@keyframes flschweb{from{transform:translateY(-7px) rotate(calc(var(--d)*-.5))}to{transform:translateY(7px) rotate(calc(var(--d)*.5))}}
+@keyframes flfall{to{transform:translateY(420px) rotate(calc(var(--d)*6));opacity:0}}
+.handyoffen .pr-flur{opacity:.16}
+.einfrieren .fl-w,.einfrieren .fl-w b{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.fl-w b{animation:none}}

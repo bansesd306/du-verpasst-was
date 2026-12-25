@@ -2570,6 +2570,23 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .l-gross .vc-b{font-size:47px;max-width:1060px}.l-gross .vc-e,.l-gross #verlauf .vc-nicht{font-size:42px}.l-gross .vc-tag{font-size:38px}.l-gross .vc-b small{font-size:30px}.l-gross .vc-b>b{font-size:36px}
 @media (prefers-reduced-motion:reduce){#verlauf.vc{animation:none}.vc-tippt i{animation:none}}
 .vc-h{width:13px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.9}
+/* PROBE flur: Stichworte aus den Heften der anderen */
+.pr-flur{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;transition:opacity .5s}
+.pr-flur::before{content:'';position:absolute;inset:-14%;background:radial-gradient(ellipse 70% 75% at 60% 42%,rgba(5,9,22,.5),rgba(5,9,22,.82));opacity:var(--f,0);transition:opacity 2s}
+.fl-w{position:absolute;left:0;top:0;color:#f3f6ff;white-space:nowrap;line-height:1;text-shadow:0 2px 14px rgba(8,12,24,.95),0 0 4px rgba(8,12,24,.9);opacity:0;will-change:transform,opacity;animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flnah 13s 2.3s cubic-bezier(.3,0,.5,1) forwards}
+.fl-w b{display:block;font-weight:400;translate:-50% -50%;animation:flschweb 5.2s ease-in-out infinite alternate}
+.fl-w.sitzt{animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards}
+.fl-w svg{position:absolute;left:calc(100% + 12px);top:-6px;width:.95em;height:.8em;overflow:visible}.fl-w path{fill:none;stroke:#a878ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fl-w.hak{color:#d3bdff;transition:color .3s;animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flloest 1.2s .75s ease-in forwards}.fl-w.hak path{stroke-dashoffset:0;transition:stroke-dashoffset .32s ease-out}
+.fl-w.faellt{animation:flsteig 2.3s cubic-bezier(.25,.7,.3,1) forwards,flnah 13s 2.3s cubic-bezier(.3,0,.5,1) forwards}.fl-w.faellt b{animation:flfall .75s var(--w,0ms) cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes flsteig{0%{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:0}25%{opacity:.95}100%{transform:translate(var(--x1),var(--y1)) scale(.66);opacity:.9}}
+@keyframes flnah{from{transform:translate(var(--x1),var(--y1)) scale(.66);opacity:.9}to{transform:translate(var(--x2),var(--y2)) scale(1);opacity:.98}}
+@keyframes flloest{to{opacity:0;transform:translate(var(--x1),calc(var(--y1) - 40px)) scale(.7)}}
+@keyframes flschweb{from{transform:translateY(-7px) rotate(calc(var(--d)*-.5))}to{transform:translateY(7px) rotate(calc(var(--d)*.5))}}
+@keyframes flfall{to{transform:translateY(420px) rotate(calc(var(--d)*6));opacity:0}}
+.handyoffen .pr-flur{opacity:.16}
+.einfrieren .fl-w,.einfrieren .fl-w b{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.fl-w b{animation:none}}
 
 </style>
 </head>
@@ -7479,6 +7496,8 @@ Ich schau nur, wie spät es ist.
 @loop halle an
 … !2
 Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
+# PROBE flur: ab hier steigen die Stichworte der anderen auf
+@flur an
 @wenn (typ=="zuhause" && weg=="B") || typ=="afterparty"
   # V8.7 (Philip): statt „Das hab ich durchgestrichen.“
   …
@@ -7531,6 +7550,7 @@ Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
 @handy zu
 …
 # V8.6 (Philip): statt „Taschen nach vorne“ – rein, hinsetzen, warten
+@flur aus
 Senner: „Bitte reinkommen.“
 @ton schritte_holz leise
 @loop halle aus
@@ -9716,6 +9736,21 @@ Ich bin auf keinem Foto. !3
 @warte 1.2
 @zum_menue
 
+== PROBE_FLUR
+@bild N25V
+@loop halle an
+@warte 1.2
+Hinter mir: „Kommt bestimmt Bereicherungsrecht.“
+@flur an
+@leer
+@warte 21
+@flur aus
+Senner: „Bitte reinkommen.“
+@loop halle aus
+@schwarz langsam
+@warte 1
+@zum_menue
+
 == PROBE_SAAL
 @raum aus
 @loop pruefung an
@@ -10569,6 +10604,7 @@ const Probe = (() => {
     { k: 'saal', rat: 1, art: 'Idee', t: 'Der Saal leert sich', i: 'Drei Stunden Prüfung in zehn Sekunden: Die Uhr an der Wand rast, einer nach dem anderen gibt ab und ist weg. Am Ende sitzt du fast allein da. Bisher lief nur die Uhr oben rechts, dann war der Raum auf einmal leer.', los: 'saal' },
     { k: 'suche', rat: 1, art: 'Idee', t: 'Bin ich drauf?', i: 'Nach der Party zieht er die drei Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht, immer schneller. Auf dem Sofafoto bleibt er bei Lynn hängen und rutscht weiter: Neben ihr ist ein Platz frei. Dann erst: „Ich bin auf keinem Foto.“', los: 'suche' },
     { k: 'chatlog', rat: 1, art: 'Idee', t: 'Der Verlauf als Chat', i: 'Der Verlauf (Knopf oben links) war eine einfache Textliste. Jetzt sieht dein Wochenende aus wie ein Gruppenchat: Was er sagt, steht rechts. Was er nur denkt, bleibt ein Entwurf. Und was du bei einer Wahl nicht genommen hast, steht da als „Du hast diese Nachricht gelöscht.“ Antippen zeigt, was es gewesen wäre.', los: 'chatlog' },
+    { k: 'flur', rat: 1, art: 'Idee', t: 'Was die anderen können', i: 'Montag, 08:40, vor der Prüfung: Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift. Was er gelernt hat, bekommt einen lila Haken und löst sich auf. Was ihm fehlt, bleibt hängen und kommt näher. Man sieht also, wie der Sonntag war. Bei „Bitte reinkommen“ fällt alles herunter.', los: 'flur' },
     { k: 'nachbild', rat: 1, art: 'Idee', t: 'Es brennt sich ein', i: 'Legt er nachts im dunklen Zimmer das Handy weg, sieht er es noch: Das helle Display bleibt ein paar Sekunden auf der Netzhaut, erst grünlich, dann violett, und springt mit dem Blick mit. Man kann die Uhrzeit noch lesen. Das Handy ist weg, aber es ist noch da.', los: 'nachbild' },
     { k: 'spalt', rat: 1, art: 'Idee', t: 'Unter der Badtür', i: 'Im Bad, als draußen der Feuerlöscher losgeht: Bisher steht das Bild 15 Sekunden still, man hört nur zu. Jetzt fährt die Kamera an die Tür. Du siehst nur den Spalt: Füße rennen vorbei, Löschnebel kriecht über die Fliesen, draußen hüpfen welche vor Lachen. Alles passiert, und du siehst zwei Zentimeter davon.', los: 'spalt' },
     { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
@@ -13499,6 +13535,42 @@ const Nachbild = (() => {
 })();
 
 // =====================================================================
+//  FLUR (Probe flur): Montag, zwanzig Minuten vor der Prüfung. Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift.
+//  Was er selbst gelernt hat, bekommt einen lila Haken (Lynns Stift) und löst sich auf. Was ihm fehlt, bleibt hängen und kommt langsam näher.
+//  Wer am Sonntag gelernt hat, steht am Ende in einem leeren Gang. Wer nicht, steht in einer Wolke aus Wörtern. Bei „Bitte reinkommen“ fällt alles herunter.
+//  Skript: @flur an | aus      Themen wie auf dem Lernplan vom Sonntag: 1 Schuldrecht AT, 2 BGB AT, 3 Deliktsrecht, 4 Bereicherungsrecht. Lage in Bildpunkten von N25V (1920 × 1080)
+// =====================================================================
+const Flur = (() => {
+  // Heft im Bild (x, y) und die Handschrift dazu
+  const HEFTE = [[462, 690, 'Caveat'], [668, 722, 'Patrick Hand'], [812, 626, 'Reenie Beanie'], [966, 636, 'Caveat'], [1030, 566, 'Patrick Hand'], [1392, 582, 'Caveat'], [1500, 770, 'Patrick Hand'], [1608, 812, 'Reenie Beanie'], [160, 536, 'Reenie Beanie']];
+  // Wort, Thema, Heft, dann wo es am Ende hängt (Mitte) und wie groß: So verdeckt keins das andere, und unten bleibt Platz für den Text
+  const WORTE = [['Saldotheorie', 4, 8, 440, 350, 96], ['§ 280 I', 1, 1, 560, 672, 92], ['Entreicherung', 4, 4, 1180, 240, 78], ['Anfechtung', 2, 2, 770, 562, 98], ['Verkehrssicherungspflicht', 3, 5, 1350, 346, 80], ['§ 818 III', 4, 4, 1085, 446, 76],
+    ['Fristsetzung', 1, 7, 1520, 676, 104], ['Leistungskondiktion', 4, 0, 560, 236, 88], ['§ 831', 3, 3, 810, 346, 80], ['Schutzgesetz', 3, 6, 1490, 456, 88], ['§ 119 II', 2, 0, 350, 562, 92], ['Abstraktionsprinzip', 2, 3, 1010, 672, 84],
+    ['§ 812 I 1 Alt. 1', 4, 1, 650, 452, 80], ['Unmöglichkeit', 1, 7, 1500, 566, 98], ['§ 823 II', 3, 5, 1130, 556, 82]];
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, an = () => Probe.an('flur'); let el = null, nr = 0;
+  function kann(V) { const b = V.typ === 'zuhause' && V.weg === 'B' || V.typ === 'afterparty'; return V.lernstand < V.LERN_MITTEL ? [1] : b ? [1, 2] : V.lp3 ? [1, 2, 3, 4] : [1, 2, 4]; }
+  function wort(i, sitzt) {
+    const [t, , h, x, y, g] = WORTE[i], [hx, hy, schrift] = HEFTE[h], s = document.createElement('span');
+    s.className = 'fl-w' + (sitzt ? ' sitzt' : ''); s.style.cssText = `font-family:'${schrift}',cursive;font-size:${g}px;--x0:${hx}px;--y0:${hy}px;--x1:${Math.round(hx + (x - hx) * .62)}px;--y1:${Math.round(hy + (y - hy) * .62)}px;--x2:${x}px;--y2:${y}px;--d:${i % 2 ? 3 : -3}deg`;
+    s.innerHTML = `<b>${t}${sitzt ? '<svg viewBox="0 0 40 34" aria-hidden="true"><path pathLength="1" d="M4 19l10 11L36 4"/></svg>' : ''}</b>`; return s;
+  }
+  return {
+    lege(innen, code) { nr++; el = null; if (code !== 'N25V' || !an()) return; el = document.createElement('div'); el.className = 'pr-flur'; el.setAttribute('aria-hidden', 'true'); innen.appendChild(el); },
+    async los(was, V) {
+      if (!el || !an()) return; const e = el, n = ++nr;
+      if (was === 'aus') { e.style.setProperty('--f', 0); e.querySelectorAll('.fl-w:not(.hak)').forEach((s, i) => { s.style.setProperty('--w', `${(i % 5) * 45}ms`); s.classList.add('faellt'); }); return; }
+      const k = (e.parentNode.clientWidth || 1920) / 1920; e.style.transform = k === 1 ? '' : `scale(${k})`; const weiss = kann(V); let offen = 0;
+      for (let i = 0; i < WORTE.length; i++) {
+        const sitzt = weiss.includes(WORTE[i][1]), s = wort(i, sitzt); e.appendChild(s); if (!sitzt) e.style.setProperty('--f', Math.min(1, ++offen / 9));   // je mehr ihm fehlt, desto dunkler wird der Gang dahinter
+        if (sitzt) Spiel.spielWarte(2500).then(() => { if (n === nr && s.isConnected) { s.classList.add('hak'); Ton.spiele('haken', { vol: .16 }); } });
+        await Spiel.spielWarte(i < 2 ? 1700 : 1350); if (n !== nr || !e.isConnected) return;
+      }
+    },
+    weg() { nr++; el = null; },
+  };
+})();
+
+// =====================================================================
 //  CHATLOG (Probe chatlog): Der Verlauf sieht aus wie ein Gruppenchat. Was er sagt, steht rechts; was er nur denkt, bleibt ein Entwurf;
 //  was du bei einer Wahl nicht genommen hast, steht da als gelöschte Nachricht (antippen zeigt, was es gewesen wäre).
 //  Nachrichten vom Handy stehen dazwischen, mit kleinem Handy-Zeichen neben der Uhrzeit.
@@ -15916,7 +15988,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); Daneben.lege(innen, code); Spalt.lege(innen, code); } } if (!schnell) Nachbild.lege(innen, code); void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); Daneben.lege(innen, code); Spalt.lege(innen, code); Flur.lege(innen, code); } } if (!schnell) Nachbild.lege(innen, code); void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -16599,6 +16671,7 @@ const Spiel = (() => {
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
+      case 'flur': if (!schnell) Flur.los(teile[0], V); break;   // PROBE flur
       case 'daneben': Daneben.stelle(teile[0] === 'an' && !schnell); break;   // PROBE daneben
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
@@ -16919,7 +16992,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -17494,6 +17567,7 @@ const Zurueck = (() => {
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
+    flur: () => Spiel._debug.neustart('PROBE_FLUR', V => { V.uhr = 4840; V.uhr_zeigen = true; V.typ = 'zuhause'; V.weg = 'B'; V.lernstand = V.LERN_MITTEL; }, true),
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
