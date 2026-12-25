@@ -584,7 +584,7 @@ const Spiel = (() => {
     // Patrick 27.11.: kleines Wackeln beim Lachen und wenn Mia näher rankommt
     if (!schnell && (/^(N14b|N14lb|N14la|N14rz|MIA_GRINST)/.test(code) || (/^(MIA|N35)/.test(code) && (modus === 'ran' || modus === 'ruck')))) { kamera.classList.remove('lachwackeln'); void kamera.offsetWidth; kamera.classList.add('lachwackeln'); setTimeout(() => kamera.classList.remove('lachwackeln'), 700); }
     B.classList.toggle('tanzflaeche', /^(N35|MM|MK|N32b|MIA_(?!HANDY_LEER))/.test(code));
-    B.classList.toggle('tanznah', /^(N35f|MM|MK)/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht)
+    B.classList.toggle('tanznah', !/^N35(M1|M2|w)$/.test(code));   // ⚑2 (Philip 29.11.): bei Nahaufnahmen läuft keine dunkle Gestalt durchs Bild (sah aus wie ein dunkler Fleck übers Gesicht). Seit 25.12. in allen Bildern mit Mias Gesicht vorn, vorher nur N35f, MM, MK; in den drei weiten Bildern gehört die Gestalt zur Menge
     // Patrick 26.11.: beim Überblenden wurde es zwischen zwei Bildern kurz dunkler (beide halb durchsichtig über Schwarz).
     // Jetzt bleibt das alte Bild voll stehen, das neue blendet darüber ein, danach wird das alte entfernt.
     alt.forEach((a, idx) => { if (ausSchwarz) { a.remove(); return; } const op = idx === 0 ? '1' : getComputedStyle(a).opacity; a.style.transition = 'none'; a.style.opacity = op; a.style.zIndex = 0; if (modus === 'halb') { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform 1.6s ease-in'; h.style.transform = 'scale(1.18)'; } } a.classList.remove('an'); setTimeout(() => a.remove(), dauer * 1000 + 120); });
@@ -1186,7 +1186,7 @@ const Spiel = (() => {
       }
       case 'karte': PR('karte', a); await karte(a); break;
       case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if ((m === 'geste' && LYNN_POSEN.includes(teile[0])) || LYNN_POSEN.includes(teile[0]) || teile[0] === 'N14ru' || teile[0] === 'N14c') gesteGeskriptet = true; await zeigeBild(teile[0], m, gt ? gt.slice(9) : ''); break; }
-      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
+      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.setProperty('--schwarzzeit', '3.3s'); sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
       zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
       case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
           const fertig = teile.map(c => lade(eintrag(c).datei));
@@ -1399,8 +1399,8 @@ const Spiel = (() => {
     // fliessend
     Ton.ausklingen(3.2);
     hd.style.transition = 'opacity 3s ease-in-out'; hd.style.opacity = '0';
-    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an');
-    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.transition = '';
+    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.setProperty('--schwarzzeit', '3.3s'); sw.classList.add('an');
+    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.removeProperty('--schwarzzeit');
     Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
     await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
     // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
@@ -1426,7 +1426,7 @@ const Spiel = (() => {
       sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
       zeigeTextbox(false); Ton.ausklingen && Ton.ausklingen(3);
       const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 2s ease'; sw.style.opacity = '.28'; sw.classList.add('an');   // nur leicht abdunkeln, damit der Titel lesbar ist
-      welt.style.transition = 'visibility 0s 999s';
+      welt.style.setProperty('--schwarzzeit', '999s');
       await warte(1.2);
       sp.style.transition = 'opacity 1.8s ease'; sp.style.opacity = 1;
       await warte(2.6);
@@ -1436,7 +1436,7 @@ const Spiel = (() => {
       await warte(3.5);
       sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
       { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
-      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.transition = '';
+      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.removeProperty('--schwarzzeit');
       await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
     }
     if (art === 'durch') {
@@ -1538,7 +1538,7 @@ const Spiel = (() => {
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
     $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; pModus = '';
-    { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
+    { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
   function neustart(label, vorab, ohneVorbild) {
@@ -1654,7 +1654,7 @@ const Spiel = (() => {
   // ---------------- Bühne skalieren, Start ----------------
   function passe() {
     const w = window.innerWidth, h = window.innerHeight; const s = Math.min(w / 1920, h / 1080);
-    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
+    B.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`; B.style.setProperty('--px', (1 / s).toFixed(3));
   }
   addEventListener('contextmenu', e => { if (e.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) e.preventDefault(); });   // 24.12.: langes Drücken am Handy öffnete „Bild speichern/teilen“
   window.addEventListener('resize', passe); window.addEventListener('orientationchange', () => setTimeout(passe, 300)); passe();

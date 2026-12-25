@@ -2928,6 +2928,8 @@ Hm.
   @ende
   @ton treppe 4s
   … !2
+  # 24.12.: Wind schon vor dem Haus, vorher war es dort drei Sekunden völlig still
+  @loop wind an
   @wenn lynn=="gm"
     @bild HAUS_ruhig langsam
   @sonst
