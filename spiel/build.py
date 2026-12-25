@@ -208,7 +208,7 @@ html = f'''<!DOCTYPE html>
 {r('herz.js')}
 {r('bescheid.js')}
 {r('strom.js')}
-{r('licht.js')}
+{r('licht.js', ('/*LICHT_FARBEN*/{}', (H / 'licht_farben.json').read_text(encoding='utf-8')))}
 {r('hinein.js')}
 {r('handys.js')}
 {r('zugleich.js')}

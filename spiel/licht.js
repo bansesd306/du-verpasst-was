@@ -3,7 +3,9 @@
 //  sie laufen weich über den Rand des Textkastens und der Antworten. Im Zimmer warm von der Lampe, auf der Party bunt, auf dem Balkon blau.
 // =====================================================================
 const Licht = (() => {
-  const fach = {}; let flaeche = null;
+  // Farben aller Szenenbilder, vorher ausgerechnet (proc/v107_licht.py): sonst muss das Gerät jedes Bild beim Wechsel ein zweites Mal entpacken, das ruckelt
+  const FEST = /*LICHT_FARBEN*/{}; const fach = {}; let flaeche = null;
+  const ausTabelle = k => { const n = k.replace(/^.*\/|\.\w+$/g, ''), f = FEST[n] || FEST[n.replace(/p$/, '')]; return f && f.map(x => `hsl(${x[0]} ${x[1]}% ${x[2]}%)`); };
   function farbe(r, g, b) {   // Farbton bleibt, Helligkeit wird angeglichen: so ist der Rand in dunklen wie in hellen Bildern gleich gut zu sehen
     const x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n; let h = 0; if (d) h = x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4;
     const s = x ? d / x : 0; return `hsl(${Math.round(h * 60)} ${Math.round(Math.min(.9, s * 1.35) * 100)}% ${Math.round(58 + Math.min(12, x / 12))}%)`;
@@ -17,9 +19,10 @@ const Licht = (() => {
     });
   }
   return {
+    lies,   // für proc/v107_licht.py
     nimm(bild) {
       if (!bild || !Probe.an('licht') || !bild.naturalWidth) return; const k = bild.getAttribute('src');
-      try { const f = fach[k] || (fach[k] = lies(bild)); [document.getElementById('textbox'), document.getElementById('wahl')].forEach(z => f.forEach((x, i) => z.style.setProperty('--licht' + (i + 1), x))); } catch (e) { /* Bild nicht lesbar: Rand bleibt, wie er ist */ }
+      try { const f = fach[k] || (fach[k] = ausTabelle(k) || lies(bild)); [document.getElementById('textbox'), document.getElementById('wahl')].forEach(z => f.forEach((x, i) => z.style.setProperty('--licht' + (i + 1), x))); } catch (e) { /* Bild nicht lesbar: Rand bleibt, wie er ist */ }
     },
   };
 })();
