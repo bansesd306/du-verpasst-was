@@ -817,3 +817,20 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .pr-saal canvas,.pr-saal img{position:absolute;opacity:0;will-change:opacity;filter:saturate(.94) contrast(1.03)}
 .pr-saal img{inset:0;width:100%;height:100%;object-fit:cover}
 .pr-saal svg{position:absolute;width:4.1667%;height:7.4074%;overflow:visible}
+
+/* PROBE suche: Fotos aus der Gruppe groß, er sucht sich darauf */
+.pr-suche{position:absolute;inset:0;z-index:7;background:#000;opacity:0;transition:opacity .3s;overflow:hidden}
+.pr-suche.an{opacity:1}
+.pr-suche img{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;opacity:0;transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.45,.05,.3,1),opacity .25s;will-change:transform}
+.pr-suche img.da{opacity:1}
+.pr-suche img.fort{opacity:0;margin-left:-60%;transition:margin .3s ease-in,opacity .3s}
+.su-kopf{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:58px 20px 26px;color:#fff;background:linear-gradient(#000c,#0000);line-height:1.2}
+.su-kopf i{width:16px;height:16px;margin-left:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.su-kopf b,.su-kopf small{display:block;font-size:25px;font-weight:500}.su-kopf small{font-size:19px;opacity:.75}
+
+/* PROBE beide: geteilter Bildschirm im Bad */
+#beide>div{position:absolute;inset:0;will-change:clip-path}
+#beide img{position:absolute;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.94) contrast(1.03)}
+#beide>div:nth-child(1) img{left:-19%}#beide>div:nth-child(2) img{left:19%}
+#beide s{position:absolute;top:0;height:100%;box-shadow:inset 0 0 44px 6px rgba(0,0,0,.8);background:rgba(4,6,12,.18)}
+#beide i{position:absolute;inset:0;background:#05060c}

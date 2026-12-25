@@ -1333,6 +1333,7 @@ const Spiel = (() => {
         break;
       }
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
+      case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
@@ -1456,6 +1457,7 @@ const Spiel = (() => {
         break;
       }
       case 'fotozoom': await Handy.fotozoom(); break;
+      case 'suche': if (Suche.an() || Suche.offen) await (t[1] === 'aus' ? Handy.sucheZu() : Handy.suche()); break;   // PROBE suche
       case 'notizen': if (t[1] === 'datum') await Handy.notizenDatum(); else Handy.notizen(); break;
       case 'notizneu': zeigeTextbox(false); await Handy.notizNeu(t.slice(1).join(' ')); break;
       case 'notizzeile': zeigeTextbox(false); await Handy.notizZeile(t.slice(1).join(' ')); break;
@@ -1651,7 +1653,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;

@@ -2512,6 +2512,23 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .pr-saal img{inset:0;width:100%;height:100%;object-fit:cover}
 .pr-saal svg{position:absolute;width:4.1667%;height:7.4074%;overflow:visible}
 
+/* PROBE suche: Fotos aus der Gruppe groß, er sucht sich darauf */
+.pr-suche{position:absolute;inset:0;z-index:7;background:#000;opacity:0;transition:opacity .3s;overflow:hidden}
+.pr-suche.an{opacity:1}
+.pr-suche img{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;opacity:0;transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.45,.05,.3,1),opacity .25s;will-change:transform}
+.pr-suche img.da{opacity:1}
+.pr-suche img.fort{opacity:0;margin-left:-60%;transition:margin .3s ease-in,opacity .3s}
+.su-kopf{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:58px 20px 26px;color:#fff;background:linear-gradient(#000c,#0000);line-height:1.2}
+.su-kopf i{width:16px;height:16px;margin-left:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.su-kopf b,.su-kopf small{display:block;font-size:25px;font-weight:500}.su-kopf small{font-size:19px;opacity:.75}
+
+/* PROBE beide: geteilter Bildschirm im Bad */
+#beide>div{position:absolute;inset:0;will-change:clip-path}
+#beide img{position:absolute;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.94) contrast(1.03)}
+#beide>div:nth-child(1) img{left:-19%}#beide>div:nth-child(2) img{left:19%}
+#beide s{position:absolute;top:0;height:100%;box-shadow:inset 0 0 44px 6px rgba(0,0,0,.8);background:rgba(4,6,12,.18)}
+#beide i{position:absolute;inset:0;background:#05060c}
+
 </style>
 </head>
 <body>
@@ -5158,7 +5175,20 @@ Was war das?
 @handy her
 @warte 1.5
 …
-Kann ich nicht einfach an beiden Orten sein?
+# PROBE beide: der Bildschirm teilt sich, beide Partys ziehen, dazwischen ein Streifen Bad
+@wenn probe_beide
+  @leer
+  @handy zu
+  @musik party mittel
+  @beide an N28 N32e
+  Kann ich nicht einfach an beiden Orten sein? !5
+  @leer
+  @musik party dumpf
+  @beide aus
+  @warte 1.5
+@sonst
+  Kann ich nicht einfach an beiden Orten sein?
+@ende
 # Textveredelung (Philip 30.11.) Nr. 10: Mias „Story-mäßig, ja.“ kommt zurück
 @wenn tanz
   … !1.5
@@ -5849,7 +5879,15 @@ Ich schlafe nicht. Ich warte.
   @warte 1.5
 @ende
 …
+# PROBE suche: Er zieht die Fotos groß und sucht sich, Gesicht für Gesicht, bis zum freien Platz neben Lynn
+@wenn probe_suche
+  @leer
+  @handy suche
+@ende
 Ich bin auf keinem Foto. !3
+@wenn probe_suche
+  @handy suche aus
+@ende
 @wenn typ=="gluecklich"
   … !2
   Egal.
@@ -9461,6 +9499,55 @@ Ich leg das Handy weg. Zwei Tage noch.
 @warte 1.2
 @zum_menue
 
+== PROBE_BEIDE
+@uhr Fr 23:35
+@musik party dumpf
+@bild N16
+@warte 1
+@handy story tim_k97 N28
+@warte 3
+@handy weg
+@warte 1.5
+@handy her
+@warte 1.5
+…
+@leer
+@handy zu
+@musik party mittel
+@beide an N28 N32e
+Kann ich nicht einfach an beiden Orten sein? !5
+@leer
+@musik party dumpf
+@beide aus
+@warte 2.5
+@musik aus langsam
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_SUCHE
+@raum nacht
+@uhr Sa 01:14
+@bild N02D
+@warte .8
+@handy gruppe
+@foto N32c Mia
+@warte .8
+@foto N32d Lena
+@warte .8
+@foto N27 Jonas
+@warte 1.2
+…
+@leer
+@handy suche
+Ich bin auf keinem Foto. !3
+@handy suche aus
+@warte 1
+@handy zu
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
 == PROBE_SAAL
 @raum aus
 @loop pruefung an
@@ -10312,6 +10399,8 @@ const Probe = (() => {
     { k: 'ueberlauf', rat: 1, art: 'Idee', t: 'Es passt nicht mehr aufs Handy', i: 'Freitag, 22:45, im Bett: Alle schreiben gleichzeitig. Bisher lösten sich die Meldungen oben im Handy ab. Jetzt fliegen sie heraus und legen sich über den ganzen Bildschirm, immer schneller. Dass Lynn nach dir gefragt hat, liegt kurz frei, dann wird es zugedeckt. Bis alles schwarz und still ist.', los: 'ueberlauf' },
     { k: 'buch', rat: 1, art: 'Idee', t: 'Das Buch füllt sich', i: 'Was er lernt, sieht man im Buch auf dem Schreibtisch: Zeilen werden angestrichen, Haken und Notizen kommen dazu, in Lila, mit Lynns Stift. Wer viel lernt, hat am Sonntag ein volles Buch. Im Flow wird um das Buch herum alles dunkel, auch das Handy, bis es vibriert.', los: 'buch' },
     { k: 'saal', rat: 1, art: 'Idee', t: 'Der Saal leert sich', i: 'Drei Stunden Prüfung in zehn Sekunden: Die Uhr an der Wand rast, einer nach dem anderen gibt ab und ist weg. Am Ende sitzt du fast allein da. Bisher lief nur die Uhr oben rechts, dann war der Raum auf einmal leer.', los: 'saal' },
+    { k: 'suche', rat: 1, art: 'Idee', t: 'Bin ich drauf?', i: 'Nach der Party zieht er die drei Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht, immer schneller. Auf dem Sofafoto bleibt er bei Lynn hängen und rutscht weiter: Neben ihr ist ein Platz frei. Dann erst: „Ich bin auf keinem Foto.“', los: 'suche' },
+    { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
@@ -11576,6 +11665,7 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
+      Suche.weg();
       hzeit.an(false); Sprachi.halt(); offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       Serie.zu(); $('.akkuleer').className = 'akkuleer'; notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');
@@ -11866,6 +11956,9 @@ const Handy = (() => {
       if (meta[aktChat]) meta[aktChat].ungelesen = 0;
       await warte(300);
     },
+    // PROBE suche: die letzten Fotos im Chat groß ziehen und sich darauf suchen
+    async suche() { if (app === 'chat' && !Spiel.schnell) await Suche.zeige($('.screen'), chatListe(aktChat).filter(m => m.typ === 'foto'), warte); },
+    async sucheZu() { await Suche.zu(warte); },
     fotozoomWeg() { el.querySelectorAll('.fotogross').forEach(e => e.remove()); },
     // Philip 29.11.: Foto im Chat antippen = groß (ganzes Bild), nochmal tippen = zurück
     fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); requestAnimationFrame(() => r.classList.add('an')); },
@@ -12993,6 +13086,80 @@ const Saal = (() => {
       })(); });
     },
     weiter() { nr++; if (typeof Tiefe !== 'undefined') Tiefe.stark(1); },
+  };
+})();
+
+// =====================================================================
+//  SUCHE (Probe suche): Nach der Party. Er macht die Fotos aus der Gruppe groß und sucht sich, Gesicht für Gesicht. Auf dem Sofafoto ist neben Lynn ein Platz frei.
+//  Skript: @handy suche … @handy suche aus      Nimmt die letzten drei Fotos im offenen Chat. Orte in Anteilen des Bildes: [x, y, Stehzeit]
+// =====================================================================
+const Suche = (() => {
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, NAH = 4.7;
+  const ORTE = {
+    N32c: [[.10, .46, .2], [.27, .44, .16], [.64, .43, .16], [.87, .42, .3]],
+    N32d: [[.36, .45, .14], [.62, .41, .14], [.88, .38, .75]],   // hinten im Dunkeln steht einer mit dem Rücken zur Kamera
+    N27: [[.17, .35, .3], [.28, .33, .22], [.37, .36, .22], [.465, .33, .22], [.555, .37, .22], [.64, .38, .22], [.72, .39, .9], [.9, .5, 0, 2.2]],   // Lynn, dann der freie Platz
+  };
+  const an = () => Probe.an('suche'); let el = null;
+  // Punkt (x, y) des Bildes in die Mitte; über den Rand des Bildes hinaus geht es wie in der Galerie nicht
+  function lage(b, x, y, z, sek) {
+    const B = el.offsetWidth, H = el.offsetHeight, w = B * z, h = B * b.naturalHeight / b.naturalWidth * z, innen = (g, r) => g <= r ? 0 : (g - r) / 2;
+    const dx = Math.max(-innen(w, B), Math.min(innen(w, B), (.5 - x) * w)), dy = Math.max(-innen(h, H), Math.min(innen(h, H), (.5 - y) * h));
+    b.style.transitionDuration = (ruhig ? 0 : sek) + 's'; b.style.transform = `translate(-50%,-50%) translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${z})`;
+  }
+  return {
+    an, get offen() { return !!el; },
+    async zeige(screen, fotos, warte) {
+      this.weg(); const gut = fotos.filter(m => ORTE[m.bild] && BILDER[m.bild]).slice(-3); if (!gut.length) return;
+      el = document.createElement('div'); el.className = 'pr-suche'; el.innerHTML = '<div class="su-kopf"><i></i><span><b></b><small></small></span></div>'; const mein = el;
+      const bilder = gut.map(m => { const b = new Image(); b.alt = ''; b.src = BILDER[m.bild].datei; return b; });
+      await Promise.race([Promise.all(bilder.map(b => b.decode().catch(() => {}))), Spiel.sichtWarte(3000)]);
+      if (mein !== el) return; screen.appendChild(el); await warte(30); el.classList.add('an');
+      for (let i = 0; i < gut.length; i++) {
+        const m = gut[i], b = bilder[i], letztes = i === gut.length - 1; if (!b.naturalWidth) continue; if (ruhig && !letztes) continue;
+        el.querySelector('b').textContent = m.von; el.querySelector('small').textContent = 'Heute, ' + m.zeit; el.querySelectorAll('img.da').forEach(a => { a.classList.remove('da'); a.classList.add('fort'); setTimeout(() => a.remove(), 500); });
+        el.insertBefore(b, el.firstChild); lage(b, .5, .5, 1, 0); await warte(30); b.classList.add('da'); await warte(i ? 420 : 750);
+        for (const [x, y, steht, sek] of ruhig ? ORTE[m.bild].slice(-1) : ORTE[m.bild]) { const s = sek || .36; lage(b, x, y, NAH, s); await warte((s + steht) * 1000); }
+        if (!letztes) { lage(b, .5, .5, 1, .26); await warte(280); }
+      }
+    },
+    async zu(warte) { if (!el) return; const b = el.querySelector('img.da'); if (b) lage(b, .5, .5, 1, .5); await warte(650); if (el) el.classList.remove('an'); await warte(320); this.weg(); },
+    weg() { if (el) el.remove(); el = null; },
+  };
+})();
+
+// =====================================================================
+//  BEIDE (Probe beide): „Kann ich nicht einfach an beiden Orten sein?“ Links Tims Wohnzimmer, rechts die Party hier. Beide ziehen, die Grenze schwankt immer stärker.
+//  Dazwischen ein schmaler Streifen Bad: Da sitzt er wirklich. Am Ende rutschen beide weg, das Bad bleibt.
+//  Skript: @beide an LINKS RECHTS … @beide aus
+// =====================================================================
+const Beide = (() => {
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, SCHRAEG = 5; let el = null, nr = 0, spalt = 60, mitte = 50;
+  const sanft = a => a < .5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
+  function male() {
+    const l = mitte - spalt, r = mitte + spalt, [a, b, s] = el.children, zug = (mitte - 50) / 24;   // zug: -1 rechts gewinnt … 1 links gewinnt
+    a.style.clipPath = `polygon(-1% 0,${l + SCHRAEG}% 0,${l - SCHRAEG}% 100%,-1% 100%)`; b.style.clipPath = `polygon(${r + SCHRAEG}% 0,101% 0,101% 100%,${r - SCHRAEG}% 100%)`;
+    a.lastChild.style.opacity = Math.max(0, .25 - zug * .3).toFixed(3); b.lastChild.style.opacity = Math.max(0, .25 + zug * .3).toFixed(3);
+    s.style.cssText = `left:${l}%;width:${2 * spalt}%;transform:skewX(${(-Math.atan(SCHRAEG / 50 * el.clientWidth / (el.clientHeight || 1))).toFixed(4)}rad)`;   // Kanten des Streifens
+  }
+  function laufe(sek, schritt) {
+    const ich = ++nr, start = Spiel.spielZeit();
+    return new Promise(r => { (function bild() { if (ich !== nr || !el) { r(); return; } const t = (Spiel.spielZeit() - start) / 1000; schritt(Math.min(1, t / sek), t); male(); if (t >= sek) { r(); return; } requestAnimationFrame(bild); })(); });
+  }
+  return {
+    an: () => Probe.an('beide'),
+    async zeige(links, rechts) {
+      this.weg(); el = document.createElement('div'); el.id = 'beide'; el.className = 'ov';
+      el.innerHTML = [links, rechts].map(c => `<div><img src="${BILDER[c].datei}" alt=""><i></i></div>`).join('') + '<s></s>'; const mein = el;
+      await Promise.race([Promise.all([...el.querySelectorAll('img')].map(b => b.decode().catch(() => {}))), Spiel.sichtWarte(3000)]);
+      if (mein !== el) return; spalt = 60; mitte = 50; { const v = document.getElementById('vignette'); v.parentNode.insertBefore(el, v); } male();
+      await laufe(1.3, a => { spalt = 60 - 56.6 * sanft(a); }); if (mein !== el) return;
+      if (ruhig) return; laufe(600, (_, t) => { const k = Math.min(1, t / 6); mitte = 50 + (5 + 19 * k) * Math.sin(t * 1.5 + t * t * .11); });   // schwankt immer weiter und schneller, bis @beide aus kommt
+    },
+    async zu() {
+      if (!el) return; const von = mitte, sp = spalt, mein = el; await laufe(1.5, a => { mitte = von + (50 - von) * sanft(a); spalt = sp + (60 - sp) * sanft(a); }); if (mein === el) this.weg();
+    },
+    weg() { nr++; if (el) el.remove(); el = null; },
   };
 })();
 
@@ -16026,6 +16193,7 @@ const Spiel = (() => {
         break;
       }
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
+      case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'buch': if (!schnell || teile[0] === 'flow') Buch.los(teile[0], teile[1], teile[2], V); break;   // PROBE buch
       case 'flur': { const d = Tuer.los(teile[0], teile[1], V); if (d && !schnell) await warte(d / 1000); break; }   // PROBE tuerlicht
       case 'raum': Ton.loop('raum_nacht', a === 'nacht'); Ton.loop('raum_tag', a === 'tag'); break;
@@ -16149,6 +16317,7 @@ const Spiel = (() => {
         break;
       }
       case 'fotozoom': await Handy.fotozoom(); break;
+      case 'suche': if (Suche.an() || Suche.offen) await (t[1] === 'aus' ? Handy.sucheZu() : Handy.suche()); break;   // PROBE suche
       case 'notizen': if (t[1] === 'datum') await Handy.notizenDatum(); else Handy.notizen(); break;
       case 'notizneu': zeigeTextbox(false); await Handy.notizNeu(t.slice(1).join(' ')); break;
       case 'notizzeile': zeigeTextbox(false); await Handy.notizZeile(t.slice(1).join(' ')); break;
@@ -16344,7 +16513,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -16906,6 +17075,8 @@ const Zurueck = (() => {
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
+    beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
+    suche: () => Spiel._debug.neustart('PROBE_SUCHE', V => { V.uhr = 1514; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),

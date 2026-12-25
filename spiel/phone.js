@@ -462,6 +462,7 @@ const Handy = (() => {
     aktualisiereZeit,
     appIcon(name) { return APPICON[name] || APPICON.WhatsApp; },
     zu() {
+      Suche.weg();
       hzeit.an(false); Sprachi.halt(); offen = false; Glas.sog(null); if (tippKnoten) { tippKnoten.stop(); tippKnoten = null; }
       el.classList.remove('an', 'weg'); document.getElementById('buehne').classList.remove('handyoffen');
       Serie.zu(); $('.akkuleer').className = 'akkuleer'; notifs = []; $('.sp-notifs').innerHTML = ''; $('.hhinweis').classList.remove('an'); clearTimeout($('.hhinweis').t); tastatur(false); eingabe('');
@@ -752,6 +753,9 @@ const Handy = (() => {
       if (meta[aktChat]) meta[aktChat].ungelesen = 0;
       await warte(300);
     },
+    // PROBE suche: die letzten Fotos im Chat groß ziehen und sich darauf suchen
+    async suche() { if (app === 'chat' && !Spiel.schnell) await Suche.zeige($('.screen'), chatListe(aktChat).filter(m => m.typ === 'foto'), warte); },
+    async sucheZu() { await Suche.zu(warte); },
     fotozoomWeg() { el.querySelectorAll('.fotogross').forEach(e => e.remove()); },
     // Philip 29.11.: Foto im Chat antippen = groß (ganzes Bild), nochmal tippen = zurück
     fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); requestAnimationFrame(() => r.classList.add('an')); },

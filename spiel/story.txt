@@ -2636,7 +2636,20 @@ Was war das?
 @handy her
 @warte 1.5
 …
-Kann ich nicht einfach an beiden Orten sein?
+# PROBE beide: der Bildschirm teilt sich, beide Partys ziehen, dazwischen ein Streifen Bad
+@wenn probe_beide
+  @leer
+  @handy zu
+  @musik party mittel
+  @beide an N28 N32e
+  Kann ich nicht einfach an beiden Orten sein? !5
+  @leer
+  @musik party dumpf
+  @beide aus
+  @warte 1.5
+@sonst
+  Kann ich nicht einfach an beiden Orten sein?
+@ende
 # Textveredelung (Philip 30.11.) Nr. 10: Mias „Story-mäßig, ja.“ kommt zurück
 @wenn tanz
   … !1.5
@@ -3327,7 +3340,15 @@ Ich schlafe nicht. Ich warte.
   @warte 1.5
 @ende
 …
+# PROBE suche: Er zieht die Fotos groß und sucht sich, Gesicht für Gesicht, bis zum freien Platz neben Lynn
+@wenn probe_suche
+  @leer
+  @handy suche
+@ende
 Ich bin auf keinem Foto. !3
+@wenn probe_suche
+  @handy suche aus
+@ende
 @wenn typ=="gluecklich"
   … !2
   Egal.
@@ -6935,6 +6956,55 @@ Ich leg das Handy weg. Zwei Tage noch.
 … !2
 @leer
 @warte 1
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_BEIDE
+@uhr Fr 23:35
+@musik party dumpf
+@bild N16
+@warte 1
+@handy story tim_k97 N28
+@warte 3
+@handy weg
+@warte 1.5
+@handy her
+@warte 1.5
+…
+@leer
+@handy zu
+@musik party mittel
+@beide an N28 N32e
+Kann ich nicht einfach an beiden Orten sein? !5
+@leer
+@musik party dumpf
+@beide aus
+@warte 2.5
+@musik aus langsam
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
+== PROBE_SUCHE
+@raum nacht
+@uhr Sa 01:14
+@bild N02D
+@warte .8
+@handy gruppe
+@foto N32c Mia
+@warte .8
+@foto N32d Lena
+@warte .8
+@foto N27 Jonas
+@warte 1.2
+…
+@leer
+@handy suche
+Ich bin auf keinem Foto. !3
+@handy suche aus
+@warte 1
+@handy zu
 @schwarz langsam
 @warte 1.2
 @zum_menue
