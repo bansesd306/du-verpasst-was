@@ -3071,14 +3071,21 @@ Hm.
     @bild HAUS_ruhig langsam
   @sonst
     @bild HAUS langsam
+    @wenn probe_umdrehen && uhr<Sa 01:15
+      @musik party strasse 4
+    @ende
   @ende
   … !1.5
 @ende
 # Gemini Lynn (Philip 29.11.): Straße wie Treppe und Haus weich einblenden
 @bild B14 langsam
 @loop wind an
-@ton schritte
-@warte 3
+@wenn probe_umdrehen && lynn!="gm" && uhr<Sa 01:15
+  @rufe HEIM_UM
+@sonst
+  @ton schritte
+  @warte 3
+@ende
 @wenn vielglueck && lynn=="geschaut"
   ~ Woher weiß sie das mit Montag?
   … !3
@@ -3098,6 +3105,60 @@ Hm.
 # Story-Prüfung k15 (Philip 30.11.): bis zur Karte vergeht eine Stunde
 Ich lieg einfach da. Angezogen. !2
 -> NACHT_PARTY
+
+# ---- PROBE umdrehen: Inhaltsvorschlag 25.12., Entwurf von Claude. Heimweg allein: Er geht selbst (gehen.js), hinter ihm wird die Party leiser. „Zurückschauen.“ steht die ganze Zeit da ----
+# heimw: wie weit er schon ist, 0 bis 100 (setzt gehen.js). Nicht nach dem Abend mit Lynn und nicht nach dem Konfetti, da ist die Party vorbei
+== HEIM_UM
+@setze heimw = 0
+@setze umgeschaut = 0
+@musik party strasse 3
+@warte 1.2
+-> HEIM_UM_GEHEN
+
+== HEIM_UM_GEHEN
+? „Weitergehen.“ -> HEIM_UM_ENDE
+? „Zurückschauen.“ -> HEIM_UM_SCHAU wenn umgeschaut<3
+
+== HEIM_UM_SCHAU
+@setze umgeschaut + 1
+@wenn heimw<30
+  @musik party strasse 4
+  @bild N12 dreh
+  @warte 1
+  @wenn !schauNah
+    @setze schauNah
+    ~ Sie tanzen noch.
+  @ende
+@ende
+@wenn heimw>=30 && heimw<65
+  @musik party strasse 3
+  @bild B15 dreh
+  @warte 1
+  @wenn !schauMitte
+    @setze schauMitte
+    ~ Von hier sieht es nach mehr aus, als es war.
+  @ende
+@ende
+@wenn heimw>=65
+  @musik party strasse 2
+  @bild W0 dreh
+  @warte 1
+  @wenn !schauWeit
+    @setze schauWeit
+    ~ Nur noch ein rosa Fleck.
+  @ende
+@ende
+… !1.5
+@bild B14 drehz
+-> HEIM_UM_GEHEN
+
+== HEIM_UM_ENDE
+@musik aus langsam
+@wenn umgeschaut>=3
+  @warte 1
+  ~ Dreimal umgedreht. Gesehen hat’s keiner.
+@ende
+@zurueck
 
 # ---- Afterparty (nicht ausgespielt) ----
 == AFTERPARTY

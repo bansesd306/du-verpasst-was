@@ -99,6 +99,7 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `ergebnis` | Inhalt: „Sechs Wochen später“, Nachricht im Menü ab dem ersten Ende | story.txt `ERGEBNIS`, rahmen.js `echteNachricht`, engine.js `V.datum` |
 | `sprachi` | Inhalt: Jonas’ Sprachnachricht nach dem weggedrückten Anruf (`@handy sprachi NAME SEK TON`, setzt `V.gehoert`) | story.txt `ANRUF_AB`, sprachi.js, `ton_neu/sprachi_jonas.mp3` |
 | `zuspaet` | Inhalt: Wahl mit Frist beim Geburtstagslied (`@wahlzeit SEK ZIEL`, im Schnelldurchlauf ohne Frist); „Filmen.“ öffnet den Sucher (`@effekt sucher`, setzt `V.film`) | story.txt `LIED_…`, engine.js `wahlFrist`, hinein.js `filmen` |
+| `umdrehen` | Inhalt: Heimweg allein selbst gehen, „Zurückschauen.“ bis zu dreimal (Haus nah, weiter, fern; Musik kurz lauter). Nur vor Sa 01:15 und nicht nach dem Abend mit Lynn. Geht über `gehen.js` (`WEG.B14`, `V.heimw` = wie weit schon), Drehung über Bildmodus `dreh`/`drehz` | story.txt `HEIM_UM…`, gehen.js, engine.js `zeigeBild` |
 | `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 

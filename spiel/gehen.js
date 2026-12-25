@@ -13,9 +13,11 @@ const Gehen = (() => {
     B15: { ziel: 'W2', s: 1.66, f: [1018, 586], t: 5, musik: ['fern', 'strasse2'] },
     N11: { ziel: 'W3', s: 1.285, f: [937, 293], t: 4.6, zoegert: .88, musik: ['strasse2', 'strasse3'] },
     N12: { ziel: 'W4', s: 1.45, ab: 1.15, f: [888, 385], t: 5.2, zoegert: .76, musik: ['strasse3', 'strasse4'] },
+    // PROBE umdrehen: der Heimweg, dieselbe Straße ohne Haus. merkt: So weit war er schon, wenn er sich umdreht und dann weitergeht
+    B14: { ziel: 'HEIM_UM_ENDE', szene: /^HEIM_UM|^HEIMWEG$/, probe: 'umdrehen', merkt: 'heimw', s: 1.97, f: [975, 569], t: 10, musik: ['strasse3', 'fern'] },
   };
   let da = [], knopf = null, tipp = null, hin = null, druck = false, druckAb = 0, bis = 0, tempo = 0, phase = 0, gehoert = 0, letzte = 0, laeuft = false, still = 0, weiterAb = 0, musikAb = 0, kam = false, gekonnt = 0;
-  const an = () => !RUHIG && !Spiel.schnell && Probe.an('gehen');
+  const an = w => !RUHIG && !Spiel.schnell && Probe.an(w.probe || 'gehen');
   const vorn = () => da[da.length - 1], darf = () => !Spiel.steht && !Rahmen.sichtbar && !Handy.offen, bereit = () => !!vorn() && vorn().offen && vorn().el.isConnected && darf();
   function weg() { da.forEach(o => { o.el.style.transform = o.el.style.willChange = ''; }); da = []; ruhe(); kam = false; }
   function ruhe() { knopf = null; druck = false; tempo = bis = phase = gehoert = 0; if (hin) hin.classList.remove('an'); id('buehne').classList.remove('gehen', 'laeuft'); }
@@ -30,6 +32,7 @@ const Gehen = (() => {
       phase += dt * tempo / SCHRITT; const n = Math.floor(phase) + 1, in_ = (n - phase) * SCHRITT / tempo;
       if (n !== gehoert && in_ < .13 && tempo > .3) { gehoert = n; Ton.filmSchritt(n, in_, .75); if (druck && navigator.vibrate) try { navigator.vibrate(6); } catch (e) { /* nicht erlaubt */ } }
       da.forEach(x => { x.p = Math.min(x === o ? 1.02 : 1.2, x.p + dt * tempo / x.w.t); x.auf = Math.max(x.auf, tempo); });   // das alte Bild läuft unter der Blende weiter
+      if (o.w.merkt) o.V[o.w.merkt] = Math.round(Math.min(1, o.p) * 100);
       if (o.w.musik && t - musikAb > 120) { musikAb = t; Ton.naeher(o.w.musik[0], o.w.musik[1], Math.min(1, o.p)); }
       male();
     }
@@ -58,14 +61,14 @@ const Gehen = (() => {
   return {
     weg,
     // engine.js zeigeBild: ein neues Bild hängt. szene: nur auf dem Hinweg (W0 bis W3), nicht in Rückblicken
-    lege(el, code, szene, weiter) {
-      if (!WEG[code] || !/^W[0-3]$/.test(szene) || !an()) { da.forEach(o => { o.offen = false; }); return; }
+    lege(el, code, szene, weiter, V) {
+      if (!WEG[code] || !(WEG[code].szene || /^W[0-3]$/).test(szene) || !an(WEG[code])) { da.forEach(o => { o.offen = false; }); return; }
       if (!hin) { hin = document.createElement('div'); hin.id = 'gehhin'; hin.innerHTML = '<i></i><span>Halten, um zu gehen</span>'; id('textbox').after(hin); }
-      const w = WEG[code]; knopf = null; tipp = weiter; el.style.transformOrigin = `${w.f[0]}px ${w.f[1]}px`; el.style.willChange = 'transform'; da.push({ el, w, p: 0, auf: 0, offen: true }); if (da.length > 2) da.shift();
-      if (tempo || w.ab) male(); id('buehne').classList.add('gehen'); if (!laeuft) { laeuft = true; letzte = performance.now(); requestAnimationFrame(takt); }
+      const w = WEG[code]; knopf = null; tipp = weiter; el.style.transformOrigin = `${w.f[0]}px ${w.f[1]}px`; el.style.willChange = 'transform'; const p0 = w.merkt && szene !== 'HEIMWEG' ? (V[w.merkt] || 0) / 100 : 0; da.push({ el, w, p: p0, auf: p0 ? 1 : 0, offen: true, V }); if (da.length > 2) da.shift(); if (p0) { tempo = 0; druck = false; Ton.naeher(w.musik[0], w.musik[1], p0); }
+      if (tempo || w.ab || p0) male(); id('buehne').classList.add('gehen'); if (!laeuft) { laeuft = true; letzte = performance.now(); requestAnimationFrame(takt); }
     },
     // engine.js knoepfe: „Nach vorne gehen“ wird unsichtbar (bleibt für Tastatur und Vorlesen), das Gehen drückt ihn
-    wahl(liste, el) { const o = vorn(); if (!o || !o.offen || !an()) return; const i = liste.findIndex(x => x.ziel === o.w.ziel); if (i < 0) return; knopf = el.children[i]; knopf.classList.add('geht'); still = 0; },
+    wahl(liste, el) { const o = vorn(); if (!o || !o.offen || !an(o.w)) return; const i = liste.findIndex(x => x.ziel === o.w.ziel); if (i < 0) return; knopf = el.children[i]; knopf.classList.add('geht'); still = 0; },
     // engine.js @ton schritte: Wer selbst gegangen ist, hat seine Schritte schon gehört
     kam() { const k = kam; kam = false; return k; },
   };

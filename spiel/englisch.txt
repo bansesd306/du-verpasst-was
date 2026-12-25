@@ -2485,3 +2485,15 @@ Now what?
 ? „Take the phone.“ -> PROBE_SCHON3
 = ? „Handy liegen lassen.“ -> PROBE_SCHON3
 ? „Leave the phone.“ -> PROBE_SCHON3
+= ? „Weitergehen.“ -> HEIM_UM_ENDE
+? „Keep walking.“ -> HEIM_UM_ENDE
+= ? „Zurückschauen.“ -> HEIM_UM_SCHAU wenn umgeschaut<3
+? „Look back.“ -> HEIM_UM_SCHAU wenn umgeschaut<3
+= ~ Sie tanzen noch.
+~ They’re still dancing.
+= ~ Von hier sieht es nach mehr aus, als es war.
+~ From here it looks like more than it was.
+= ~ Nur noch ein rosa Fleck.
+~ Just a pink dot now.
+= ~ Dreimal umgedreht. Gesehen hat’s keiner.
+~ Looked back three times. Nobody saw.
