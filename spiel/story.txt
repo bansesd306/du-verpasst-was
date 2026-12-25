@@ -6522,6 +6522,21 @@ Aufgabe 1.
 @loop pruefung aus
 @zum_menue
 
+== PROBE_GROESSER
+@stille
+@loop regen an
+@bild K10P langsam
+@warte 1.4
+Das Handy liegt da seit Mittag.
+? „Handy umdrehen.“ -> PROBE_GROESSER2 +handy
+? „Liegen lassen.“ -> PROBE_GROESSER2
+
+== PROBE_GROESSER2
+@leer
+@warte .6
+@schwarz langsam
+@groesser
+
 == PROBE_NACHHALL
 @stille
 @raum nacht

@@ -2618,6 +2618,22 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 @keyframes crwink{0%,55%,100%{transform:none}75%{transform:translateY(5px)}}@keyframes crdruck{40%{transform:scale(.82);background:#2f4350}}
 @media (prefers-reduced-motion:reduce){.c-runter svg{animation:none}}
 
+/* PROBE groesser: Die Handy-Antwort ist ein Stück größer (--mehr). Am Ende steht die Frage noch mal da und sie schrumpft auf ihre echte Größe */
+#wahl button.mehr{min-width:calc(620px*var(--mehr));padding:calc(22px*var(--mehr)) calc(46px*var(--mehr)) calc(20px*var(--mehr));font-size:calc(40px*var(--mehr))}
+.handyoffen #wahl button.mehr{min-width:0;padding:calc(24px*var(--mehr)) 28px;font-size:calc(32px*var(--mehr))}
+.l-gross #wahl button.mehr{font-size:calc(50px*var(--mehr))}.l-gross .handyoffen #wahl button.mehr{font-size:calc(42px*var(--mehr))}
+#z-mehr{position:absolute;inset:0;pointer-events:none}
+#z-mehr .gr-w{position:absolute;left:-150px;width:1920px;top:510px;translate:0 -100%;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;transition:opacity 1.2s}
+#z-mehr .gr-w.da{opacity:1}
+#z-mehr .gr-k{position:relative;display:flex;align-items:center;justify-content:center}
+#z-mehr .gr-b{box-sizing:border-box;min-width:620px;padding:22px 46px 20px;border-radius:26px;border-top-left-radius:8px;border:1px solid rgba(160,185,235,.32);background:rgba(20,26,42,.84);color:#fff;font:500 40px/1.25 'Bricolage Grotesque',system-ui;text-align:center;transition:all 1.4s cubic-bezier(.5,0,.2,1)}
+#z-mehr .gr-w:not(.echt) .gr-b.mehr{min-width:calc(620px*var(--mehr));padding:calc(22px*var(--mehr)) calc(46px*var(--mehr)) calc(20px*var(--mehr));font-size:calc(40px*var(--mehr))}
+#z-mehr .gr-rand{position:absolute;left:50%;top:50%;box-sizing:border-box;translate:-50% -50%;border:3px dashed #ffb469;border-radius:26px;border-top-left-radius:8px;opacity:0;transition:opacity .8s .3s}
+#z-mehr .gr-w.echt .gr-rand{opacity:1}
+#z-mehr p{position:absolute;left:-150px;width:1920px;top:570px;margin:0;text-align:center;opacity:0;transition:opacity .9s;font:400 48px/1.45 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
+#z-mehr p.da{opacity:1}
+#z-mehr:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}
+
 </style>
 </head>
 <body>
@@ -9150,6 +9166,21 @@ Aufgabe 1.
 @loop pruefung aus
 @zum_menue
 
+== PROBE_GROESSER
+@stille
+@loop regen an
+@bild K10P langsam
+@warte 1.4
+Das Handy liegt da seit Mittag.
+? „Handy umdrehen.“ -> PROBE_GROESSER2 +handy
+? „Liegen lassen.“ -> PROBE_GROESSER2
+
+== PROBE_GROESSER2
+@leer
+@warte .6
+@schwarz langsam
+@groesser
+
 == PROBE_NACHHALL
 @stille
 @raum nacht
@@ -10539,6 +10570,7 @@ const ZWISCHEN = {
   </section>
   <section class="schirm2" id="z-s-bilanz">
    <div id="z-echtzeit" style="display:none"><p class="e1"><span></span><b></b></p><p class="e2"></p><p class="e3"></p></div>
+   <div id="z-mehr" style="display:none"><div class="gr-w"></div><p></p></div>
    <div id="z-spuren" style="display:none"><canvas></canvas><p class="s1"></p><p class="s2"></p><p class="s3"></p></div>
    <button class="knopf" type="button" id="z-k-bweiter">Weiter</button>
    <div id="z-bescheidwahl" style="display:none"><button class="knopf" type="button" data-w="nein">Nichts.</button><button class="knopf" type="button" data-w="ja">Sag mir Bescheid.</button></div>
@@ -10682,6 +10714,7 @@ const Probe = (() => {
     { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
     { k: 'daneben', rat: 1, art: 'Idee', t: 'Daneben', i: 'Balkon, „Nur kurz schauen“: Das Bild rückt zur Seite, Lynn steht neben dem Handy. Er schaut auf die Wettermeldung, und daneben hört sie auf zu lächeln, dreht sich um und geht hinter dem Handy vorbei. Erst wenn er es weglegt, sieht er den leeren Balkon. Bisher geht sie erst, wenn das Handy schon weg ist. Und immer, wenn du im Gespräch mit ihr selbst aufs Handy drückst, merkt sie es: Erst schaut sie runter, dann weg.', los: 'daneben' },
     { k: 'kraft', rat: 1, art: 'Idee', t: 'Weglegen kostet Kraft', i: 'Legst du nachts das Handy weg, ziehst du es selbst nach unten aus dem Bild. Es zieht zurück wie ein Gummiband, und je mehr du am Wochenende draufgeschaut hast, desto fester. In der Nacht vor der Prüfung ist es zweimal fast weg, rutscht wieder hoch, und die Uhr springt: 02:20, 03:04. Wer nur tippt, ruckt daran, wer nichts tut, dem rutscht es von allein weg.', los: 'kraft' },
+    { k: 'groesser', rat: 1, art: 'Idee', t: 'Eine Antwort war immer größer', i: 'Immer wenn es bei einer Frage ums Handy geht, ist die Handy-Antwort ein kleines Stück größer als die andere. Erst 5 %, am Ende 17 %. Gesagt wird nichts. Nach der Bilanz steht die letzte Frage noch mal da: „Fällt dir was auf?“ Dann verrät das Spiel den Trick und zählt, wie oft du sie genommen hast. So machen es Apps auch, mit dem großen „Akzeptieren“ und dem kleinen „Ablehnen“.', los: 'groesser' },
     { k: 'herz', rat: 1, art: 'Idee', t: 'Das Herz in der Hand', i: 'Zweimal hört man im Spiel sein Herz: nachts vor Lynns Chat und in der Nacht vor der Prüfung. Jetzt spürst du es auch, das echte Handy klopft leise mit, und das Bild pocht im selben Takt. Es ist derselbe Motor, der sonst die Nachrichten meldet. Am iPhone und Laptop bleibt nur das Bild.', los: 'herz' },
     { k: 'zimmer', rat: 1, art: 'Idee', t: 'Das Zimmer merkt sich alles', i: 'Das Zimmer im Hauptmenü füllt sich mit dem, was du erlebt hast. Für jedes Ende hängt ein Foto an der Wand, und ein neues entwickelt sich langsam vor deinen Augen. Fehlende Enden bleiben schwarz. Auf dem Block liegt Lynns Stift, auf dem Fensterbrett steht ein Becher von der Party, zwei, wenn du auf dem Balkon geblieben bist. Und nach dem Ende mit Jonas liegt der Pizzakarton unterm Tisch.', los: 'zimmer' },
     { k: 'album', rat: 1, art: 'Idee', t: 'Die Fotowand', i: 'Alle Szenenbilder hängen als kleine Fotos an Leinen, in der Reihenfolge der Geschichte. Was du gesehen hast, ist zu sehen, alles andere bleibt schwarz: „43 von 82 Bildern. Den Rest hast du verpasst.“ Die Wand lässt sich ziehen, die Fotos schwingen mit. Antippen macht ein Bild groß, ohne Text und Knöpfe davor. Zu finden nach dem ersten Ende bei den Abzeichen und über die Fotos im Zimmer. Das Spiel merkt sich die Bilder ab jetzt, dein alter Stand fängt also schwarz an.', los: 'album' },
@@ -15122,7 +15155,7 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('groesser') && api.mehr && (api.mehr() || {}).n > 2) await mehrZeigen(bil, knopf, api.mehr()); if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
       const fertig = () => { bil.style.display = bil.style.opacity = bil.style.transition = ''; if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
@@ -15155,6 +15188,22 @@ const Rahmen = (() => {
         if (knopf.onclick) knopf.onclick(ev); };
       knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
+  }
+  // PROBE groesser: Die letzte Frage, bei der es ums Handy ging, steht noch mal da, so wie man sie gesehen hat. Dann schrumpft die Handy-Antwort auf ihre echte Größe, der alte Rand bleibt stehen.
+  const oft = n => ['kein einziges Mal', 'einmal', 'zweimal', 'dreimal', 'viermal', 'fünfmal', 'sechsmal', 'siebenmal', 'achtmal', 'neunmal', 'zehnmal', 'elfmal', 'zwölfmal'][n] || n + '-mal';
+  function mehrZeigen(bil, knopf, m) {
+    const e = $('mehr'), w = e.querySelector('.gr-w'), p = e.querySelector('p'), z = ms => reduziert ? 0 : ms; w.innerHTML = ''; w.classList.remove('da', 'echt'); p.classList.remove('da');
+    m.t.forEach((t, i) => { const d = document.createElement('div'), s = document.createElement('span'); d.className = 'gr-b'; d.textContent = t; if (m.i.includes(i)) { d.classList.add('mehr'); d.style.setProperty('--mehr', m.s); s.className = 'gr-rand'; } const k = document.createElement('div'); k.className = 'gr-k'; k.append(d, s); w.appendChild(k); });
+    const sag = (t, u) => { plan(() => p.classList.remove('da'), z(u)); plan(() => { p.innerHTML = ''; t.forEach((x, i) => { if (i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(x)); }); p.classList.add('da'); }, z(u + 1000)); };
+    knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
+    plan(() => { bil.style.display = 'none'; e.style.display = ''; void e.offsetWidth; w.querySelectorAll('.mehr').forEach(g => { const r = g.nextSibling, B = g.offsetWidth, H = g.offsetHeight; r.style.width = B + 'px'; r.style.height = g.parentNode.style.height = H + 'px'; }); w.classList.add('da'); }, z(900));
+    sag([T('groesser_1', 'Fällt dir was auf?')], 2000);
+    plan(() => { w.classList.add('echt'); ton('klick'); }, z(6600)); sag([m.i.length > 1 ? T('groesser_2b', 'Zwei waren größer.') : T('groesser_2', 'Eine war größer.')], 6000);
+    const wort = oft(m.n), G = wort[0].toUpperCase() + wort.slice(1);
+    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? 'jedes Mal' : oft(m.ja))], 9600);
+    sag([T('groesser_5', 'Das war Absicht. Apps machen das den ganzen Tag.'), T('groesser_6', 'Eigentlich verboten. Art. 25 DSA.')], 16200);   // Digital Services Act: Abs. 3 nennt genau das als Beispiel (bestimmte Auswahl stärker hervorheben)
+    plan(() => knopf.classList.add('da'), z(19600));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; w.classList.remove('da'); p.classList.remove('da'); knopf.classList.remove('da'); plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(19600)));
   }
   // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
   function spurenZeigen(bil, knopf) {
@@ -15398,6 +15447,9 @@ const Rahmen = (() => {
     async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
       zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
       await echtzeitZeigen(bil, $('k-bweiter')); zeitVor = null; bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
+    },
+    async mehrVor(m) {   // PROBE groesser: Vorführung nach einer echten Frage
+      zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await mehrZeigen(bil, $('k-bweiter'), m || api.mehr()); bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
     },
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
@@ -15898,23 +15950,30 @@ const Spiel = (() => {
 
   // ---------------- Wahl ----------------
   let wahlFrist = null;   // PROBE zuspaet: { sek, ziel } – so lange steht die nächste Wahl da
-  function knoepfe(liste) {
+  function knoepfe(liste, gr) {
     wahlEl.innerHTML = ''; const g = gen, frist = !schnell && wahlFrist; wahlFrist = null; wahlEl.classList.remove('vergeht');
     return new Promise(res => {
       if (frist) { wahlEl.style.setProperty('--frist', frist.sek + 's'); wahlEl.classList.add('vergeht'); let vorbei = false; spielWarte(frist.sek * 1000).then(() => { if (vorbei || g !== gen || !wahlEl.firstChild) return; Bewegung.zerfall([...wahlEl.children], null, true); wahlEl.innerHTML = ''; r1({ label: '(gezögert)', ziel: frist.ziel }); }); const r1 = o => { vorbei = true; wahlEl.classList.remove('vergeht'); r0(o); }, r0 = res; res = r1; }
       liste.forEach((o, i) => {
-        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
+        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's'; if (gr && gr.os.includes(o)) { b.classList.add('mehr'); b.style.setProperty('--mehr', gr.s); }
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
     }).then(o => { pruef(g); return o; });
   }
+  // PROBE groesser: Die Antwort, die zum Handy führt, ist jedes Mal ein Stück größer als die andere (erst 5 %, am Ende 17 %). Am Schluss verrät es das Spiel (Rahmen.mehrZeigen).
+  // Nur wo es wirklich ums Handy geht: nicht bei „Noch fünf Minuten.“ und nicht, wenn man mit zu Tim geht.
+  function groesser(opts) {
+    const os = Probe.an('groesser') && opts.some(x => !x.handy) ? opts.filter(x => x.handy && !/SCHLU|TIM$/.test(x.ziel)) : []; if (!os.length) return null;
+    const m = V.mehr || { n: 0, ja: 0 }; return { os, m, s: +(1.05 + .02 * Math.min(m.n, 6)).toFixed(2) };
+  }
   async function wahl(ins) {
     const opts = ins.opts.filter(o => !o.wenn || wert(o.wenn));
     if (!opts.length) { pc++; return; }
+    const gr = groesser(opts);
     while (true) {
       weiterEl.classList.remove('an');
-      const o = await knoepfe(opts);
+      const o = await knoepfe(opts, gr);
       rueck = []; rueckZu(); PR('wahl', o.label + (opts.length > 1 ? '  [von: ' + opts.map(x => x.label).join(' / ') + ']' : ''));
       S.entsch[ins.id + ':' + o.idx] = 1; speichere(S);
       if (o.tipp) {
@@ -15922,6 +15981,7 @@ const Spiel = (() => {
         if (!ok) { merke({ w: [o.text || o.label], i: -1 }); continue; }
       }
       if (o.handy) V.punkte = (V.punkte || 0) + 1;
+      if (gr) V.mehr = Object.assign({}, gr.m, { n: gr.m.n + 1, ja: gr.m.ja + (gr.os.includes(o) ? 1 : 0) }, gr.os.length === 1 || !gr.m.t ? { t: opts.map(x => x.text || x.label), i: gr.os.map(x => opts.indexOf(x)), s: gr.s } : null);   // am Ende steht die letzte Frage mit genau einer Handy-Antwort da
       merke({ w: opts.map(x => x.text || x.label), i: opts.indexOf(o) });
       springe(o.ziel); return;
     }
@@ -16782,6 +16842,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'groesser': if (V.mehr) { Rahmen.mehrVor(V.mehr); await tipp(); } break;   // PROBE groesser: nur Vorführung
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
@@ -17310,6 +17371,7 @@ const Spiel = (() => {
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
       minuten: () => gespielt() / 60000, handyMinuten: () => Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit
       stromWeg: () => Strom.weg(),   // PROBE strom
+      mehr: () => V.mehr,   // PROBE groesser
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
@@ -17692,6 +17754,7 @@ const Zurueck = (() => {
     saal: () => Spiel._debug.neustart('PROBE_SAAL', V => { V.uhr = 4860; V.uhr_zeigen = true; }, true),
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
     vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
+    groesser: () => Spiel._debug.neustart('PROBE_GROESSER', V => { V.uhr = 3480; V.uhr_zeigen = true; V.mehr = { n: 8, ja: 5 }; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),

@@ -454,23 +454,30 @@ const Spiel = (() => {
 
   // ---------------- Wahl ----------------
   let wahlFrist = null;   // PROBE zuspaet: { sek, ziel } – so lange steht die nächste Wahl da
-  function knoepfe(liste) {
+  function knoepfe(liste, gr) {
     wahlEl.innerHTML = ''; const g = gen, frist = !schnell && wahlFrist; wahlFrist = null; wahlEl.classList.remove('vergeht');
     return new Promise(res => {
       if (frist) { wahlEl.style.setProperty('--frist', frist.sek + 's'); wahlEl.classList.add('vergeht'); let vorbei = false; spielWarte(frist.sek * 1000).then(() => { if (vorbei || g !== gen || !wahlEl.firstChild) return; Bewegung.zerfall([...wahlEl.children], null, true); wahlEl.innerHTML = ''; r1({ label: '(gezögert)', ziel: frist.ziel }); }); const r1 = o => { vorbei = true; wahlEl.classList.remove('vergeht'); r0(o); }, r0 = res; res = r1; }
       liste.forEach((o, i) => {
-        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's';
+        const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's'; if (gr && gr.os.includes(o)) { b.classList.add('mehr'); b.style.setProperty('--mehr', gr.s); }
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
     }).then(o => { pruef(g); return o; });
   }
+  // PROBE groesser: Die Antwort, die zum Handy führt, ist jedes Mal ein Stück größer als die andere (erst 5 %, am Ende 17 %). Am Schluss verrät es das Spiel (Rahmen.mehrZeigen).
+  // Nur wo es wirklich ums Handy geht: nicht bei „Noch fünf Minuten.“ und nicht, wenn man mit zu Tim geht.
+  function groesser(opts) {
+    const os = Probe.an('groesser') && opts.some(x => !x.handy) ? opts.filter(x => x.handy && !/SCHLU|TIM$/.test(x.ziel)) : []; if (!os.length) return null;
+    const m = V.mehr || { n: 0, ja: 0 }; return { os, m, s: +(1.05 + .02 * Math.min(m.n, 6)).toFixed(2) };
+  }
   async function wahl(ins) {
     const opts = ins.opts.filter(o => !o.wenn || wert(o.wenn));
     if (!opts.length) { pc++; return; }
+    const gr = groesser(opts);
     while (true) {
       weiterEl.classList.remove('an');
-      const o = await knoepfe(opts);
+      const o = await knoepfe(opts, gr);
       rueck = []; rueckZu(); PR('wahl', o.label + (opts.length > 1 ? '  [von: ' + opts.map(x => x.label).join(' / ') + ']' : ''));
       S.entsch[ins.id + ':' + o.idx] = 1; speichere(S);
       if (o.tipp) {
@@ -478,6 +485,7 @@ const Spiel = (() => {
         if (!ok) { merke({ w: [o.text || o.label], i: -1 }); continue; }
       }
       if (o.handy) V.punkte = (V.punkte || 0) + 1;
+      if (gr) V.mehr = Object.assign({}, gr.m, { n: gr.m.n + 1, ja: gr.m.ja + (gr.os.includes(o) ? 1 : 0) }, gr.os.length === 1 || !gr.m.t ? { t: opts.map(x => x.text || x.label), i: gr.os.map(x => opts.indexOf(x)), s: gr.s } : null);   // am Ende steht die letzte Frage mit genau einer Handy-Antwort da
       merke({ w: opts.map(x => x.text || x.label), i: opts.indexOf(o) });
       springe(o.ziel); return;
     }
@@ -1338,6 +1346,7 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'groesser': if (V.mehr) { Rahmen.mehrVor(V.mehr); await tipp(); } break;   // PROBE groesser: nur Vorführung
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
       case 'spalt': if (!schnell) Spalt.los(teile[0]); break;   // PROBE spalt
@@ -1866,6 +1875,7 @@ const Spiel = (() => {
       bandBeispiel() { const c = []; ['PROLOG', 'K1', 'S18', 'KUECHE', 'BALKON', 'GM_START', 'TANZ', 'M4', 'M5', 'MONTAG'].forEach(l => { for (let i = labels[l], n = 0; i !== undefined && i < prog.length && n < 5; i++) { const p = prog[i]; if (p.t === 'cmd' && p.name === 'bild') { const x = p.arg.split(/\s+/)[0]; if (eintrag(x).datei && !c.includes(x)) { c.push(x); n++; } } } }); return Band.vorbereiten(Band.beispiel(c), x => eintrag(x).datei); },
       minuten: () => gespielt() / 60000, handyMinuten: () => Handy.zeitAn() / 60000,   // PROBE uhrzeit, handyzeit
       stromWeg: () => Strom.weg(),   // PROBE strom
+      mehr: () => V.mehr,   // PROBE groesser
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier

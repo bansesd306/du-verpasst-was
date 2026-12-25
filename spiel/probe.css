@@ -923,3 +923,19 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .c-runter.druck{animation:crdruck .28s ease-out}
 @keyframes crwink{0%,55%,100%{transform:none}75%{transform:translateY(5px)}}@keyframes crdruck{40%{transform:scale(.82);background:#2f4350}}
 @media (prefers-reduced-motion:reduce){.c-runter svg{animation:none}}
+
+/* PROBE groesser: Die Handy-Antwort ist ein Stück größer (--mehr). Am Ende steht die Frage noch mal da und sie schrumpft auf ihre echte Größe */
+#wahl button.mehr{min-width:calc(620px*var(--mehr));padding:calc(22px*var(--mehr)) calc(46px*var(--mehr)) calc(20px*var(--mehr));font-size:calc(40px*var(--mehr))}
+.handyoffen #wahl button.mehr{min-width:0;padding:calc(24px*var(--mehr)) 28px;font-size:calc(32px*var(--mehr))}
+.l-gross #wahl button.mehr{font-size:calc(50px*var(--mehr))}.l-gross .handyoffen #wahl button.mehr{font-size:calc(42px*var(--mehr))}
+#z-mehr{position:absolute;inset:0;pointer-events:none}
+#z-mehr .gr-w{position:absolute;left:-150px;width:1920px;top:510px;translate:0 -100%;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;transition:opacity 1.2s}
+#z-mehr .gr-w.da{opacity:1}
+#z-mehr .gr-k{position:relative;display:flex;align-items:center;justify-content:center}
+#z-mehr .gr-b{box-sizing:border-box;min-width:620px;padding:22px 46px 20px;border-radius:26px;border-top-left-radius:8px;border:1px solid rgba(160,185,235,.32);background:rgba(20,26,42,.84);color:#fff;font:500 40px/1.25 'Bricolage Grotesque',system-ui;text-align:center;transition:all 1.4s cubic-bezier(.5,0,.2,1)}
+#z-mehr .gr-w:not(.echt) .gr-b.mehr{min-width:calc(620px*var(--mehr));padding:calc(22px*var(--mehr)) calc(46px*var(--mehr)) calc(20px*var(--mehr));font-size:calc(40px*var(--mehr))}
+#z-mehr .gr-rand{position:absolute;left:50%;top:50%;box-sizing:border-box;translate:-50% -50%;border:3px dashed #ffb469;border-radius:26px;border-top-left-radius:8px;opacity:0;transition:opacity .8s .3s}
+#z-mehr .gr-w.echt .gr-rand{opacity:1}
+#z-mehr p{position:absolute;left:-150px;width:1920px;top:570px;margin:0;text-align:center;opacity:0;transition:opacity .9s;font:400 48px/1.45 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
+#z-mehr p.da{opacity:1}
+#z-mehr:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}

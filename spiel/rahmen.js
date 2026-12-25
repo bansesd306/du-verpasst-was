@@ -345,7 +345,7 @@ const Rahmen = (() => {
     rest.forEach(x => { plan(() => { x.style.display = ''; void x.offsetWidth; x.classList.add('da'); }, u); u += z(1600); });
     plan(() => knopf.classList.add('da'), u + z(600));
     // Philip 29.11. nachts: nach „Weiter“ erst die Bilanz auf Schwarz ausblenden, dann das Zimmer langsam aus dem Schwarz holen – kein Aufblitzen, kein Text über Text
-    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
+    return new Promise(r => { knopf.onclick = async ev => { ev.stopPropagation(); knopf.onclick = null; if (Probe.an('groesser') && api.mehr && (api.mehr() || {}).n > 2) await mehrZeigen(bil, knopf, api.mehr()); if (Probe.an('uhrzeit')) await echtzeitZeigen(bil, knopf); if (Probe.an('spuren') && Glas.zahl() > 11) await spurenZeigen(bil, knopf);   // PROBE uhrzeit, spuren
       const sb = $('s-bilanz'), dk = bw.querySelector('.zdeckel');
       const fertig = () => { bil.style.display = bil.style.opacity = bil.style.transition = ''; if (dk) { dk.style.transition = 'none'; dk.style.opacity = '1'; void dk.offsetWidth; }
         bw.classList.remove('bilanz-an'); sb.style.transition = ''; sb.style.opacity = ''; [ph, pv, ...rest].forEach(x => { if (x) x.style.display = ''; });
@@ -378,6 +378,22 @@ const Rahmen = (() => {
         if (knopf.onclick) knopf.onclick(ev); };
       knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; clearInterval(lauf); if (wahl) { wahl.classList.remove('da'); wahl.style.display = 'none'; knopf.style.display = ''; } $('s-bilanz').querySelectorAll('#z-echtzeit p').forEach(p => p.classList.remove('da')); knopf.classList.remove('da');
       plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(9200)));
+  }
+  // PROBE groesser: Die letzte Frage, bei der es ums Handy ging, steht noch mal da, so wie man sie gesehen hat. Dann schrumpft die Handy-Antwort auf ihre echte Größe, der alte Rand bleibt stehen.
+  const oft = n => ['kein einziges Mal', 'einmal', 'zweimal', 'dreimal', 'viermal', 'fünfmal', 'sechsmal', 'siebenmal', 'achtmal', 'neunmal', 'zehnmal', 'elfmal', 'zwölfmal'][n] || n + '-mal';
+  function mehrZeigen(bil, knopf, m) {
+    const e = $('mehr'), w = e.querySelector('.gr-w'), p = e.querySelector('p'), z = ms => reduziert ? 0 : ms; w.innerHTML = ''; w.classList.remove('da', 'echt'); p.classList.remove('da');
+    m.t.forEach((t, i) => { const d = document.createElement('div'), s = document.createElement('span'); d.className = 'gr-b'; d.textContent = t; if (m.i.includes(i)) { d.classList.add('mehr'); d.style.setProperty('--mehr', m.s); s.className = 'gr-rand'; } const k = document.createElement('div'); k.className = 'gr-k'; k.append(d, s); w.appendChild(k); });
+    const sag = (t, u) => { plan(() => p.classList.remove('da'), z(u)); plan(() => { p.innerHTML = ''; t.forEach((x, i) => { if (i) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(x)); }); p.classList.add('da'); }, z(u + 1000)); };
+    knopf.classList.remove('da'); bil.style.transition = 'opacity .7s'; bil.style.opacity = '0';
+    plan(() => { bil.style.display = 'none'; e.style.display = ''; void e.offsetWidth; w.querySelectorAll('.mehr').forEach(g => { const r = g.nextSibling, B = g.offsetWidth, H = g.offsetHeight; r.style.width = B + 'px'; r.style.height = g.parentNode.style.height = H + 'px'; }); w.classList.add('da'); }, z(900));
+    sag([T('groesser_1', 'Fällt dir was auf?')], 2000);
+    plan(() => { w.classList.add('echt'); ton('klick'); }, z(6600)); sag([m.i.length > 1 ? T('groesser_2b', 'Zwei waren größer.') : T('groesser_2', 'Eine war größer.')], 6000);
+    const wort = oft(m.n), G = wort[0].toUpperCase() + wort.slice(1);
+    sag([T('groesser_3', '{mal} ging es ums Handy, und jedes Mal war die Handy-Antwort ein Stück größer.').replace('{mal}', G), T('groesser_4', 'Genommen hast du sie {mal}.').replace('{mal}', m.ja === m.n ? 'jedes Mal' : oft(m.ja))], 9600);
+    sag([T('groesser_5', 'Das war Absicht. Apps machen das den ganzen Tag.'), T('groesser_6', 'Eigentlich verboten. Art. 25 DSA.')], 16200);   // Digital Services Act: Abs. 3 nennt genau das als Beispiel (bestimmte Auswahl stärker hervorheben)
+    plan(() => knopf.classList.add('da'), z(19600));
+    return new Promise(r => plan(() => { knopf.onclick = ev => { ev.stopPropagation(); knopf.onclick = null; w.classList.remove('da'); p.classList.remove('da'); knopf.classList.remove('da'); plan(() => { e.style.display = 'none'; r(); }, z(900)); }; }, z(19600)));
   }
   // PROBE spuren: Das Display geht aus. Ein Licht wandert darüber, und auf dem Glas sind alle Tipps dieses Durchgangs zu sehen.
   function spurenZeigen(bil, knopf) {
@@ -621,6 +637,9 @@ const Rahmen = (() => {
     async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
       zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
       await echtzeitZeigen(bil, $('k-bweiter')); zeitVor = null; bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
+    },
+    async mehrVor(m) {   // PROBE groesser: Vorführung nach einer echten Frage
+      zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); await mehrZeigen(bil, $('k-bweiter'), m || api.mehr()); bil.style.display = bil.style.opacity = bil.style.transition = ''; bw.classList.remove('bilanz-an', 'ende-an'); zeige(null); zumMenue();
     },
     async spurenVor() {
       if (Glas.zahl() < 30) { let s = 7; const z = () => (s = s * 16807 % 2147483647) / 2147483647, n = () => (z() + z() + z()) / 1.5 - 1; Glas._setze(Array.from({ length: 214 }, () => { const w = z(); return w < .62 ? [1480 + n() * 420, 790 + n() * 260] : w < .8 ? [420 + n() * 330, 850 + n() * 200] : w < .94 ? [960 + n() * 240, 640 + n() * 130] : [260 + n() * 40, 60 + n() * 30]; }).map(p => p.map(Math.round)), matchMedia('(pointer:coarse)').matches ? 214 : 0); }
