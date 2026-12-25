@@ -231,6 +231,11 @@ const Ton = (() => {
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
     musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setTargetAtTime(p[1], t, .3);
   }
+  // PROBE gehen: zwischen zwei Stufen, p = 0 bis 1 (Lautstärke gerade, Klang nach Gehör)
+  function naeher(a, b, p) {
+    if (!ctx || !musik) return; const [v1, f1] = STUFEN[a], [v2, f2] = STUFEN[b], t = now();
+    musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime((v1 + (v2 - v1) * p) * .7, t, .15); musikFilter.frequency.cancelScheduledValues(t); musikFilter.frequency.setTargetAtTime(f1 * Math.pow(f2 / f1, p), t, .15);
+  }
   let miaAb = 21;
   function spurDazu(m, nr, k, o) {
     const starte = () => { if (nr !== musikNr || !musik || musik !== m || gesperrt) return; const q = quelle(k, musikBus, o); if (q) m.qs.push(q); };
@@ -332,7 +337,7 @@ const Ton = (() => {
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
     schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
-    loop, filmSchritt,
+    loop, filmSchritt, naeher,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {

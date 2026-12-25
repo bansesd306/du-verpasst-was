@@ -464,9 +464,10 @@ const Spiel = (() => {
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's'; if (gr && gr.os.includes(o)) { b.classList.add('mehr'); b.style.setProperty('--mehr', gr.s); }
         if (alt && alt.includes(o)) { b.classList.add('schon'); b.setAttribute('aria-description', Sprache.wort('Das hattest du schon.')); }
-        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
+        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell && !b.classList.contains('geht')) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
+      Gehen.wahl(liste, wahlEl);   // PROBE gehen
     }).then(o => { pruef(g); return o; });
   }
   // PROBE groesser: Die Antwort, die zum Handy führt, ist jedes Mal ein Stück größer als die andere (erst 5 %, am Ende 17 %). Am Schluss verrät es das Spiel (Rahmen.mehrZeigen).
@@ -674,7 +675,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
-    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); Daneben.lege(innen, code); Spalt.lege(innen, code); Flur.lege(innen, code); } } if (!schnell) Nachbild.lege(innen, code); void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
+    welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); Daneben.lege(innen, code); Spalt.lege(innen, code); Flur.lege(innen, code); } } if (!schnell) { Nachbild.lege(innen, code); Gehen.lege(neu, code, szeneJetzt, () => aufTippen({ target: B })); } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
     if (modus === 'ran') alt.forEach(a => { const h = a.querySelector('.innen'); if (h) { h.style.transition = 'transform .7s ease-in'; h.style.transform = 'scale(1.1)'; } });
@@ -1342,6 +1343,7 @@ const Spiel = (() => {
       case 'schema': await schema(a); break;
       case 'tipp': await tipp(); break;
       case 'ton': case 'ton!': {
+        if (teile[0] === 'schritte' && Gehen.kam()) break;   // PROBE gehen: die eigenen Schritte waren schon zu hören
         if (teile[1] === 'aus') { Ton.stoppe(teile[0], .3); break; }   // Übergänge Ü5 (30.11.): @ton NAME aus – gemerkten Ton (z. B. PR3_stift) beenden
         let n = teile[0]; const o = { leise: teile.includes('leise'), dumpf: teile.includes('dumpf') };
         if (teile.includes('fenster')) { o.lp = 1100; o.vol = .8; }
@@ -1688,7 +1690,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Dran.weg(); Gehen.weg(); Nachbild.neu(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;

@@ -1605,3 +1605,5 @@ Tim’s downfall on Lena’s carpet
 You’ve done this one.
 = WIRKLICH
 ACTUALLY
+= Halten, um zu gehen
+Hold to walk

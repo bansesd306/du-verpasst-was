@@ -129,6 +129,7 @@
     album: () => Rahmen.albumVor(),
     freitag: () => Spiel._debug.neustart('FREITAG_NEU', null, true),
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
+    gehen: () => Spiel._debug.neustart('W0', V => { V.uhr = 1330; V.uhr_zeigen = true; V.abmarsch = 1325; V.weg = 'A'; }, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); dann(() => { document.getElementById('verlaufknopf').click(); dann(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
@@ -174,7 +175,7 @@
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('gehen chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });
@@ -205,7 +206,7 @@
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };
   [karte, spalte].forEach(el => el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (b && rund) TUN[b.dataset.r](); }));
   // Die beiden kurzen Rundgänge zeigen dasselbe wie die zwei Ideenfilme
-  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'endlos groesser dran schon eilig'.split(' ')] };
+  const TOUR = { zwoelf: ['die zwölf stärksten', 'breit hinein selbst kraft hinlegen tanzen bescheid band zugleich spuren jonashandy freitag'.split(' ')], neu: ['die zehn neuen', 'ueberlauf daneben spalt beide hinterdir suche nachbild chatlog flur saal'.split(' ')], danach: ['die neuen seit dem Film', 'gehen endlos groesser dran schon eilig'.split(' ')] };
   const los = kurz => {   // das Sehenswerte zuerst, nur was noch nicht entschieden ist (ist alles entschieden: alles noch mal)
     const alle = (kurz ? TOUR[kurz][1].map(k => Probe.LISTE.find(x => x.k === k)) : ['Idee', 'Inhalt', 'Vorschlag'].flatMap(a => Probe.LISTE.filter(x => x.art === a)).sort((a, b) => (b.k === 'breit') - (a.k === 'breit'))), offen = alle.filter(x => !(e[x.k] || {}).w);
     if (!geholt) { geholt = true; hole(); }
