@@ -32,6 +32,11 @@ const Rahmen = (() => {
   function plan(fn, ms) { const p = { aus: false }; plaene.push(p); Spiel.sichtWarte(ms).then(() => { if (!p.aus) fn(); }); return p; }
   function planStopp() { plaene.forEach(p => { p.aus = true; }); plaene = []; }
 
+  // Handy, Tablet, Safari: weniger Grafikspeicher im Anfangsscreen (N43). Die Randabdunklung liegt als kleines, großgezogenes Bild da statt als bildschirmgroße Ebene
+  if (window.SPARMODUS) {
+    bw.classList.add('spar'); const v = $('vignette'), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 256; c.height = 144;
+    x.setTransform(128, 0, 0, 72, 128, 72); const g = x.createRadialGradient(0, 0, 0, 0, 0, Math.SQRT2); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.62)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); v.appendChild(c);
+  }
   // ---------------- Draußen ----------------
   const farben = ['#ff9a3c', '#ff4fa3', '#ffd27a', '#9a5cff', '#3cf0ff', '#7dff8a', '#ff6a3c', '#ffe14d'];
   let aktiv = false, feuerRate = .025, vorbeiT = null, flackZ = 0;
