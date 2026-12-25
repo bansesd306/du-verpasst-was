@@ -2477,6 +2477,12 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .pr-tuer.dunkel.an .tu-licht{opacity:.86}
 .tu-fuss{opacity:0}
 
+/* PROBE vormittag: Die Uhr läuft mit, solange er am Handy ist. Danach schaut er hin */
+#uhr{transform-origin:100% 0}
+.handyoffen #uhr.an.eilt{opacity:.95;transition:opacity .25s;color:#ffdf9e}
+#uhr.blick{animation:pr-uhrblick 3.4s ease-in-out}
+@keyframes pr-uhrblick{0%,100%{transform:none}22%,72%{transform:scale(1.45);color:#ffdf9e;background:rgba(0,0,0,.6)}}
+
 </style>
 </head>
 <body>
@@ -6011,7 +6017,8 @@ Ich bin auf keinem Foto. !3
 # V8.9 (Patrick 24.11.): die Zahl passt zum Handy – 214 ungelesen in der Liste, Trenner und Durchrauschen im Chat
 @handy ungelesen gruppe | 214 | Mia: 😂😂
 @handy gruppe
-@handy flut 214
+# PROBE vormittag: Die Uhr stand den ganzen Vormittag auf 10:32. Jetzt läuft sie mit, solange er am Handy ist
+@handy flut 214 +20
 214 neue Nachrichten.
 @nachricht Jonas: leute gestern 😭😭
 # V8.5: Balkonfoto (Lena, Tim, Lynn) – muss auf jedem Weg vorkommen
@@ -6115,6 +6122,9 @@ Ich bin auf keinem Foto. !3
 -> M4
 
 == M4
+@wenn probe_vormittag
+  @uhr +7
+@ende
 @handy hinweis Instagram | lynn | hat eine Story gepostet
 …
 ? „Anschauen.“ -> M4_ANSCHAUEN +handy wenn typ!="gluecklich"
@@ -6273,6 +6283,9 @@ Glaub ich.
 # ---- M5: Jonas ----
 == M5
 @bild SO_ICH
+@wenn probe_vormittag
+  @uhr +12
+@ende
 @handy chat Jonas
 @wenn zugesagt && typ=="zuhause"
   @nachricht Jonas: du lebst ja noch 😂
@@ -6319,6 +6332,9 @@ Glaub ich.
 @ton bzzz
 @warte 1.2
 @handy chat Lena
+@wenn probe_vormittag
+  @uhr +9
+@ende
 @wenn typ=="zuhause" && lenaGesendet
   @nachricht Lena: danke nochmal für deine nachricht gestern 🥹 hat mich voll gefreut
 @ende
@@ -6331,12 +6347,22 @@ Glaub ich.
 @tipp
 # V9.1 (Patrick 26.11., B7): er bleibt am Handy, scrollt woanders – und es kommt nichts
 @handy feed
+@wenn probe_vormittag
+  @uhr +20
+@ende
 @warte 3.5
 # Gemini-Prüfung 29.11. (Punkt 3, Philip okay): „gruppe“ wartete auf eine neue Nachricht – kurz auf die Liste schauen, es kommt nichts
 @handy liste
 @warte 1.8
 @handy zu
 Ich leg das Handy weg. Zwei Tage noch.
+# PROBE vormittag (Entwurf von Claude): ein Blick auf die Uhr
+@wenn probe_vormittag
+  @uhr blick
+  … !1.5
+  ~ Ich wollte nur kurz gucken.
+  … !2
+@ende
 # V9.1 (Patrick 26.11., B9): der Samstag vergeht sichtbar – ohne Text
 @wenn typ=="afterparty"
   # Karteikarten am Schreibtisch, er nickt darüber ein
@@ -9363,6 +9389,34 @@ Ich: „Rot ist fast leer.“
 @loop wind aus
 @zum_menue
 
+== PROBE_VORMITTAG
+@setze typ = "zuhause"
+@uhr Sa 10:32
+@bild SO_ICH
+@raum tag
+@warte 1
+@handy ungelesen gruppe | 214 | Mia: 😂😂
+@handy gruppe
+@handy flut 214 +20
+@nachricht Jonas: leute gestern 😭😭
+@warte 1.2
+@uhr +20
+@handy feed
+@warte 3.5
+@uhr +19
+@warte 1.5
+@handy zu
+Ich leg das Handy weg. Zwei Tage noch.
+@uhr blick
+… !1.5
+~ Ich wollte nur kurz gucken.
+… !2
+@leer
+@warte 1
+@schwarz langsam
+@warte 1.2
+@zum_menue
+
 == PROBE_TUER
 @setze sophieGefragt
 @uhr Fr 22:05
@@ -10194,6 +10248,7 @@ const Probe = (() => {
     { k: 'offline', art: 'Idee', t: 'Ohne Internet spielbar', i: 'Einmal ganz geladen, läuft das Spiel auch ohne Netz und lässt sich wie eine App auf den Startbildschirm legen. Geht nur auf der eigenen Internetseite, nicht hier im Test-Link.', los: null },
     { k: 'keiner', rat: 1, art: 'Inhalt', t: 'Keiner war überall', i: 'Samstag im Gruppenchat, nach Tim auf dem Sofa: Mia hat die Torte verpasst, Lena vor Heulen ihr eigenes Lied, Ben war kurz draußen, Tim weiß ab eins nichts mehr. Dann: „Alle waren da.“ „Und keiner war überall.“ FoMO haben alle, auch die, die auf der Party waren.', los: 'keiner' },
     { k: 'zuletzt', rat: 1, art: 'Inhalt', t: 'Zuletzt geschaut: gerade eben', i: 'Wer von selbst aufs Handy schaut, sieht unter der Uhrzeit, wann er zuletzt geschaut hat, in Spielzeit gemessen. Wer oft schaut, liest oft „gerade eben“. Das Spiel sagt nichts dazu.', los: 'zuletzt' },
+    { k: 'vormittag', rat: 1, art: 'Inhalt', t: 'Nur kurz gucken', i: 'Am Samstag liest er 214 Nachrichten, sieht Storys und scrollt durch den Feed, und die Uhr bleibt die ganze Zeit auf 10:32 stehen. Jetzt läuft sie mit, während die Nachrichten durchrauschen. Legt er das Handy weg, ist es fast Mittag. Dann schaut er auf die Uhr: „Ich wollte nur kurz gucken.“', los: 'vormittag' },
     { k: 'nudeln', rat: 1, art: 'Inhalt', t: 'Sophie hat zu viele Nudeln gemacht', i: 'Sonntag, nur nach „Ich lern.“: Sophie klopft noch mal. Kommst du, sagt sie: „Du hast Freitag gefehlt.“ „Ich hab die Fotos gesehen.“ „Nee. Hier.“ Sagst du „Gleich.“, steht der Teller später kalt vor der Tür. Einmal fehlt nicht dir etwas, sondern du fehlst jemandem.', los: 'nudeln' },
     { k: 'ergebnis', rat: 1, art: 'Inhalt', t: 'Sechs Wochen später', i: 'Wer ein Ende gefunden hat, bekommt im Hauptmenü zwischen den unscharfen Nachrichten eine echte: „Prüfungsamt: Ihr Ergebnis liegt vor.“ Antippen startet eine kurze Szene. Ob er bestanden hat, verrät das Spiel nicht. Dann spürt man es selbst.', los: 'ergebnis' },
     { k: 'freitag', rat: 1, art: 'Inhalt', t: 'Nächster Freitag', i: 'Wer alle drei Enden gefunden hat, bekommt im Hauptmenü noch eine Nachricht von Jonas: „bist du dabei??“ Eine Woche später, dieselbe Uhrzeit, dieselbe Frage. „Diesmal hab ich keine Klausur. Diesmal hab ich keine Ausrede.“ Sagst du ab, schreibt Jonas: „du verpasst was“. Gehst du hin, steht Sophie in der Küche: „Du verpasst was.“ Beide Male ist die Antwort: „Ich weiß.“ Danach ist das Hauptmenü still. „Keine neuen Nachrichten.“', los: 'freitag' },
@@ -11690,8 +11745,9 @@ const Handy = (() => {
       if (sch) setTimeout(() => r.classList.add('fokus'), 1700);
     },
     // V8.9 (Patrick 24.11.): „214 neue Nachrichten“ – Trenner wie WhatsApp und sichtbar viele Nachrichten, die durchrauschen (nur Fotos, Videos, Emojis, Sprachnachrichten)
-    async flut(n) {
-      await this.rein(); if (app !== 'chat') return; const box = $('.c-msgs');
+    zeigeZeit(t) { $('.szeit').textContent = t; },   // PROBE vormittag: die Uhr im Handy zählt mit
+    async flut(n, los) {
+      await this.rein(); if (app !== 'chat') return; if (los) los(); const box = $('.c-msgs');
       box.insertAdjacentHTML('beforeend', `<div class="c-ungelesen"><span>${n} ungelesene Nachrichten</span></div>`);
       const LEUTE = ['Mia', 'Jonas', 'Tim', 'Lena', 'Ben', 'Sophie', 'Max', 'Leo'];
       const FUELL = [['f', 'N32a'], ['t', '😂😂😂'], ['t', '🔥🔥🔥'], ['f', 'N32c'], ['t', '🎤 Sprachnachricht (0:14)'], ['t', '😭😭'], ['f', 'TORTE'], ['t', '🎉🎉'], ['v', 'N32b'], ['t', '💀'], ['f', 'N32d'], ['t', '😂'], ['f', 'A1'], ['t', '🙈'], ['t', '🥳🥳🥳'], ['f', 'B12A'], ['t', '😭😭😭'], ['t', '🎤 Sprachnachricht (0:31)'], ['t', '❤️'], ['t', '🍕'], ['f', 'FEUER'], ['t', '😂😂']];
@@ -14407,6 +14463,17 @@ const Spiel = (() => {
     Handy.aktualisiereZeit();
   }
 
+  function uhrPlus(n) {
+    const von = V.uhr, z = V.uhr += n; zeigeUhr();
+    if (!(n > 0 && n <= 20 && V.uhr_zeigen && !schnell)) return;
+    const g = gen; uhrAnim = g; uhrEl.textContent = uhrText(von);
+    const imHandy = Probe.an('vormittag') && B.classList.contains('handyoffen'); if (imHandy) { uhrEl.classList.add('eilt'); Handy.zeigeZeit(uhrText(von)); }   // PROBE vormittag: auch oben im Handy
+    (async () => {
+      for (let m = von + 1; m <= z && g === gen && uhrAnim === g && V.uhr === z; m++) { uhrEl.textContent = uhrText(m); if (imHandy) Handy.zeigeZeit(uhrText(m)); await new Promise(r => setTimeout(r, 110)); }
+      if (V.uhr === z) uhrEl.textContent = uhrText(); uhrEl.classList.remove('eilt');
+    })();
+  }
+
   // ---------------- Ausdrücke ----------------
   const RESERV = new Set(['true', 'false', 'null', 'undefined']);
   const exprCache = {};
@@ -15616,7 +15683,8 @@ const Spiel = (() => {
         if (teile[0] === 'mind') { V.uhr = Math.max(V.uhr, zeit(teile.slice(1).join(' '))); zeigeUhr(); break; }
         if (teile[0] === 'springe') { await uhrSpringe(zeit(teile.slice(1).join(' '))); break; }
         if (teile[0] === 'laufen') { await uhrLaufen(zeit(teile.slice(1).join(' '))); break; }
-        if (a.startsWith('+')) { const n = +wert(a.slice(1)) || 0; const von = V.uhr; V.uhr += n; zeigeUhr(); if (n > 0 && n <= 20 && V.uhr_zeigen && !schnell) { const g = gen, z = V.uhr; uhrAnim = g; uhrEl.textContent = uhrText(von); (async () => { for (let m = von + 1; m <= z && g === gen && uhrAnim === g && V.uhr === z; m++) { uhrEl.textContent = uhrText(m); await new Promise(r => setTimeout(r, 110)); } if (V.uhr === z) uhrEl.textContent = uhrText(); })(); } break; }   // Patrick 26.11. (B8): kurze Sprünge laufen sichtbar (im Hintergrund, hält nichts auf)
+        if (a === 'blick') { V.uhr_zeigen = true; zeigeUhr(); if (!schnell) { uhrEl.classList.remove('blick'); void uhrEl.offsetWidth; uhrEl.classList.add('blick'); } break; }   // PROBE vormittag: er schaut auf die Uhr
+        if (a.startsWith('+')) { uhrPlus(+wert(a.slice(1)) || 0); break; }   // Patrick 26.11. (B8): kurze Sprünge laufen sichtbar (im Hintergrund, hält nichts auf)
         { const z = zeit(a); if (!(V.uhr > z && V.uhr - z <= blickPlus)) V.uhr = z; blickPlus = 0; } zeigeUhr(); break;   // V9.3: Handy-Minuten nicht wieder zurückdrehen
       }
       case 'karte': PR('karte', a); await karte(a); break;
@@ -15777,7 +15845,7 @@ const Spiel = (() => {
       case 'liveloeschen': await Handy.liveLoeschen(); break;
       case 'gruppe': zeigeTextbox(false); await Handy.vorChat('gruppe'); await warte(.2); break;
       case 'liste': zeigeTextbox(false); Handy.liste(); await warte(.6); break;
-      case 'flut': await Handy.flut(+t[1] || 100); break;
+      case 'flut': await Handy.flut(+t[1] || 100, () => { if (t[2] && Probe.an('vormittag')) uhrPlus(+t[2]); }); break;   // PROBE vormittag: @handy flut 214 +20 = so viele Minuten laufen dabei mit
       case 'ungelesen': { const [n, z, v] = t.slice(1).join(' ').split('|').map(x => x.trim()); Handy.ungelesen(n, +z, v); break; }
       case 'zu': { const nx = naechsterSichtbarer(); if (nx && nx.name === 'schwarz' && nx.arg !== 'schnitt') { const sw = $('#schwarz'); sw.style.transition = ''; sw.classList.remove('langsam'); sw.classList.add('an'); zeigeTextbox(false); } }   // ⚑17: erst (zügig) schwarz, dann Handy weg – das alte Bild taucht nicht mehr auf
         Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
@@ -16552,6 +16620,7 @@ const Zurueck = (() => {
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
+    vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),

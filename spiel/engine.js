@@ -52,6 +52,17 @@ const Spiel = (() => {
     Handy.aktualisiereZeit();
   }
 
+  function uhrPlus(n) {
+    const von = V.uhr, z = V.uhr += n; zeigeUhr();
+    if (!(n > 0 && n <= 20 && V.uhr_zeigen && !schnell)) return;
+    const g = gen; uhrAnim = g; uhrEl.textContent = uhrText(von);
+    const imHandy = Probe.an('vormittag') && B.classList.contains('handyoffen'); if (imHandy) { uhrEl.classList.add('eilt'); Handy.zeigeZeit(uhrText(von)); }   // PROBE vormittag: auch oben im Handy
+    (async () => {
+      for (let m = von + 1; m <= z && g === gen && uhrAnim === g && V.uhr === z; m++) { uhrEl.textContent = uhrText(m); if (imHandy) Handy.zeigeZeit(uhrText(m)); await new Promise(r => setTimeout(r, 110)); }
+      if (V.uhr === z) uhrEl.textContent = uhrText(); uhrEl.classList.remove('eilt');
+    })();
+  }
+
   // ---------------- Ausdrücke ----------------
   const RESERV = new Set(['true', 'false', 'null', 'undefined']);
   const exprCache = {};
@@ -1261,7 +1272,8 @@ const Spiel = (() => {
         if (teile[0] === 'mind') { V.uhr = Math.max(V.uhr, zeit(teile.slice(1).join(' '))); zeigeUhr(); break; }
         if (teile[0] === 'springe') { await uhrSpringe(zeit(teile.slice(1).join(' '))); break; }
         if (teile[0] === 'laufen') { await uhrLaufen(zeit(teile.slice(1).join(' '))); break; }
-        if (a.startsWith('+')) { const n = +wert(a.slice(1)) || 0; const von = V.uhr; V.uhr += n; zeigeUhr(); if (n > 0 && n <= 20 && V.uhr_zeigen && !schnell) { const g = gen, z = V.uhr; uhrAnim = g; uhrEl.textContent = uhrText(von); (async () => { for (let m = von + 1; m <= z && g === gen && uhrAnim === g && V.uhr === z; m++) { uhrEl.textContent = uhrText(m); await new Promise(r => setTimeout(r, 110)); } if (V.uhr === z) uhrEl.textContent = uhrText(); })(); } break; }   // Patrick 26.11. (B8): kurze Sprünge laufen sichtbar (im Hintergrund, hält nichts auf)
+        if (a === 'blick') { V.uhr_zeigen = true; zeigeUhr(); if (!schnell) { uhrEl.classList.remove('blick'); void uhrEl.offsetWidth; uhrEl.classList.add('blick'); } break; }   // PROBE vormittag: er schaut auf die Uhr
+        if (a.startsWith('+')) { uhrPlus(+wert(a.slice(1)) || 0); break; }   // Patrick 26.11. (B8): kurze Sprünge laufen sichtbar (im Hintergrund, hält nichts auf)
         { const z = zeit(a); if (!(V.uhr > z && V.uhr - z <= blickPlus)) V.uhr = z; blickPlus = 0; } zeigeUhr(); break;   // V9.3: Handy-Minuten nicht wieder zurückdrehen
       }
       case 'karte': PR('karte', a); await karte(a); break;
@@ -1422,7 +1434,7 @@ const Spiel = (() => {
       case 'liveloeschen': await Handy.liveLoeschen(); break;
       case 'gruppe': zeigeTextbox(false); await Handy.vorChat('gruppe'); await warte(.2); break;
       case 'liste': zeigeTextbox(false); Handy.liste(); await warte(.6); break;
-      case 'flut': await Handy.flut(+t[1] || 100); break;
+      case 'flut': await Handy.flut(+t[1] || 100, () => { if (t[2] && Probe.an('vormittag')) uhrPlus(+t[2]); }); break;   // PROBE vormittag: @handy flut 214 +20 = so viele Minuten laufen dabei mit
       case 'ungelesen': { const [n, z, v] = t.slice(1).join(' ').split('|').map(x => x.trim()); Handy.ungelesen(n, +z, v); break; }
       case 'zu': { const nx = naechsterSichtbarer(); if (nx && nx.name === 'schwarz' && nx.arg !== 'schnitt') { const sw = $('#schwarz'); sw.style.transition = ''; sw.classList.remove('langsam'); sw.classList.add('an'); zeigeTextbox(false); } }   // ⚑17: erst (zügig) schwarz, dann Handy weg – das alte Bild taucht nicht mehr auf
         Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;

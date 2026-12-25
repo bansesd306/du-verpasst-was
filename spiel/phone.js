@@ -730,8 +730,9 @@ const Handy = (() => {
       if (sch) setTimeout(() => r.classList.add('fokus'), 1700);
     },
     // V8.9 (Patrick 24.11.): „214 neue Nachrichten“ – Trenner wie WhatsApp und sichtbar viele Nachrichten, die durchrauschen (nur Fotos, Videos, Emojis, Sprachnachrichten)
-    async flut(n) {
-      await this.rein(); if (app !== 'chat') return; const box = $('.c-msgs');
+    zeigeZeit(t) { $('.szeit').textContent = t; },   // PROBE vormittag: die Uhr im Handy zählt mit
+    async flut(n, los) {
+      await this.rein(); if (app !== 'chat') return; if (los) los(); const box = $('.c-msgs');
       box.insertAdjacentHTML('beforeend', `<div class="c-ungelesen"><span>${n} ungelesene Nachrichten</span></div>`);
       const LEUTE = ['Mia', 'Jonas', 'Tim', 'Lena', 'Ben', 'Sophie', 'Max', 'Leo'];
       const FUELL = [['f', 'N32a'], ['t', '😂😂😂'], ['t', '🔥🔥🔥'], ['f', 'N32c'], ['t', '🎤 Sprachnachricht (0:14)'], ['t', '😭😭'], ['f', 'TORTE'], ['t', '🎉🎉'], ['v', 'N32b'], ['t', '💀'], ['f', 'N32d'], ['t', '😂'], ['f', 'A1'], ['t', '🙈'], ['t', '🥳🥳🥳'], ['f', 'B12A'], ['t', '😭😭😭'], ['t', '🎤 Sprachnachricht (0:31)'], ['t', '❤️'], ['t', '🍕'], ['f', 'FEUER'], ['t', '😂😂']];

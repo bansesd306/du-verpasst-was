@@ -782,3 +782,9 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .pr-tuer.an .tu-licht{opacity:1;transition-duration:.1s}
 .pr-tuer.dunkel.an .tu-licht{opacity:.86}
 .tu-fuss{opacity:0}
+
+/* PROBE vormittag: Die Uhr läuft mit, solange er am Handy ist. Danach schaut er hin */
+#uhr{transform-origin:100% 0}
+.handyoffen #uhr.an.eilt{opacity:.95;transition:opacity .25s;color:#ffdf9e}
+#uhr.blick{animation:pr-uhrblick 3.4s ease-in-out}
+@keyframes pr-uhrblick{0%,100%{transform:none}22%,72%{transform:scale(1.45);color:#ffdf9e;background:rgba(0,0,0,.6)}}

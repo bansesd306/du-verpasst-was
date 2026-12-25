@@ -3524,7 +3524,8 @@ Ich bin auf keinem Foto. !3
 # V8.9 (Patrick 24.11.): die Zahl passt zum Handy – 214 ungelesen in der Liste, Trenner und Durchrauschen im Chat
 @handy ungelesen gruppe | 214 | Mia: 😂😂
 @handy gruppe
-@handy flut 214
+# PROBE vormittag: Die Uhr stand den ganzen Vormittag auf 10:32. Jetzt läuft sie mit, solange er am Handy ist
+@handy flut 214 +20
 214 neue Nachrichten.
 @nachricht Jonas: leute gestern 😭😭
 # V8.5: Balkonfoto (Lena, Tim, Lynn) – muss auf jedem Weg vorkommen
@@ -3628,6 +3629,9 @@ Ich bin auf keinem Foto. !3
 -> M4
 
 == M4
+@wenn probe_vormittag
+  @uhr +7
+@ende
 @handy hinweis Instagram | lynn | hat eine Story gepostet
 …
 ? „Anschauen.“ -> M4_ANSCHAUEN +handy wenn typ!="gluecklich"
@@ -3786,6 +3790,9 @@ Glaub ich.
 # ---- M5: Jonas ----
 == M5
 @bild SO_ICH
+@wenn probe_vormittag
+  @uhr +12
+@ende
 @handy chat Jonas
 @wenn zugesagt && typ=="zuhause"
   @nachricht Jonas: du lebst ja noch 😂
@@ -3832,6 +3839,9 @@ Glaub ich.
 @ton bzzz
 @warte 1.2
 @handy chat Lena
+@wenn probe_vormittag
+  @uhr +9
+@ende
 @wenn typ=="zuhause" && lenaGesendet
   @nachricht Lena: danke nochmal für deine nachricht gestern 🥹 hat mich voll gefreut
 @ende
@@ -3844,12 +3854,22 @@ Glaub ich.
 @tipp
 # V9.1 (Patrick 26.11., B7): er bleibt am Handy, scrollt woanders – und es kommt nichts
 @handy feed
+@wenn probe_vormittag
+  @uhr +20
+@ende
 @warte 3.5
 # Gemini-Prüfung 29.11. (Punkt 3, Philip okay): „gruppe“ wartete auf eine neue Nachricht – kurz auf die Liste schauen, es kommt nichts
 @handy liste
 @warte 1.8
 @handy zu
 Ich leg das Handy weg. Zwei Tage noch.
+# PROBE vormittag (Entwurf von Claude): ein Blick auf die Uhr
+@wenn probe_vormittag
+  @uhr blick
+  … !1.5
+  ~ Ich wollte nur kurz gucken.
+  … !2
+@ende
 # V9.1 (Patrick 26.11., B9): der Samstag vergeht sichtbar – ohne Text
 @wenn typ=="afterparty"
   # Karteikarten am Schreibtisch, er nickt darüber ein
@@ -6874,6 +6894,34 @@ Ich: „Rot ist fast leer.“
 @effekt wackeln
 @warte 3
 @loop wind aus
+@zum_menue
+
+== PROBE_VORMITTAG
+@setze typ = "zuhause"
+@uhr Sa 10:32
+@bild SO_ICH
+@raum tag
+@warte 1
+@handy ungelesen gruppe | 214 | Mia: 😂😂
+@handy gruppe
+@handy flut 214 +20
+@nachricht Jonas: leute gestern 😭😭
+@warte 1.2
+@uhr +20
+@handy feed
+@warte 3.5
+@uhr +19
+@warte 1.5
+@handy zu
+Ich leg das Handy weg. Zwei Tage noch.
+@uhr blick
+… !1.5
+~ Ich wollte nur kurz gucken.
+… !2
+@leer
+@warte 1
+@schwarz langsam
+@warte 1.2
 @zum_menue
 
 == PROBE_TUER

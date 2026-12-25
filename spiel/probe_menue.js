@@ -124,6 +124,7 @@
     kraft: () => Spiel._debug.neustart('PROBE_KRAFT', null, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); setTimeout(() => { document.getElementById('verlaufknopf').click(); setTimeout(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
     tuerlicht: () => Spiel._debug.neustart('PROBE_TUER', null, true),
+    vormittag: () => Spiel._debug.neustart('PROBE_VORMITTAG', V => { V.uhr_zeigen = true; }, true),
     herz: () => Spiel._debug.neustart('PROBE_HERZ', null, true),
     bescheid: () => Rahmen.echtzeitVor({ bescheid: 1 }),
     hinlegen: () => Spiel._debug.neustart('PROBE_HINLEGEN', null, true),
