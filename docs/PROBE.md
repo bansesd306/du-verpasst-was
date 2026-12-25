@@ -144,7 +144,8 @@ Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bis
 ## Reste nach einem Neustart
 `spiel/t_reste.py [--teil 0/3] [KÜRZEL …]` bricht jede Vorführung mittendrin ab, startet neu und vergleicht mit einer frischen Seite. Neue Punkte dort einmal laufen lassen. `lesen` meldet sich immer (das Fenster schließt nur der Spieler). Verzögerte Schritte in Vorführungen (`VOR` in probe_menue.js) mit `dann(f, ms)` statt `setTimeout`, dann verfallen sie beim Weiterklicken.
 
-## Fehler, die hier ohne Schalter behoben sind (fehlen noch in `verbesserungen`)
+## Fehler, die hier ohne Schalter behoben sind
+Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handytaste, ✕ im Verlauf, Wind vor dem Haus und Tonlader auch in `verbesserungen` (N32–N38 in FEHLERLISTE.md dort). Die übrigen Punkte betreffen nur Teile der Probefassung.
 - 25.12.: Harte Schnitte statt Schwarzblende. `@effekt farbe` ließ seinen Übergang am Bild stehen, danach verschwand das Bild bei jedem `@schwarz` sofort, statt unter dem Schwarz auszulaufen (mit Lynn ab dem Balkon 11 von 18 Stellen, Weg B ab Sonntag alle). Jetzt steht die Wartezeit in `--schwarzzeit` und hat Vorrang (style.css, engine.js), Regel L07. Steckt auch in der Abgabe-Fassung.
 - 25.12.: `atem.js`: Beim Bildwechsel blieb eine alte Wolke an der falschen Stelle stehen (vor Lynns Auge) und im Schwarz hing sie allein in der Luft. Jetzt verfliegt sie mit dem Bild.
 - 25.12.: Dunkler Fleck über Mias Gesicht beim Tanzen (⚑2 vom 29.11.). War nur in N35f, MM und MK abgestellt, lief aber in 23 weiteren Bildern mit ihrem Gesicht vorn alle elf Sekunden durch. `tanznah` in engine.js, Regel L05.
