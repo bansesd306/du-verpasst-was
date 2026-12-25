@@ -722,7 +722,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #lichtshow i.an{animation:lsblitz .42s ease-out}
 @keyframes lsblitz{0%{opacity:0}12%{opacity:.62}100%{opacity:0}}
 /* 25.12.: Solange das Menü davor steht (undurchsichtig, z 52), zeichnet das Handy das Spiel dahinter nicht mit. Spart Grafikspeicher: Wird er knapp, fehlen sonst Tisch oder Fenster (t_knapp.py) */
-#buehne:has(>#zimmer.an:not(.weg))>:is(#koernung,#lichtshow,#vignette,#strobo,#rufe,#blitz,#textbox,#topbar,#handy,#analoguhr,#klausur,#karte){visibility:hidden}
+#buehne:has(>#zimmer.an:not(.weg))>:is(#koernung,#lichtshow,#vignette,#strobo,#rufe,#blitz,#weiss,#textbox,#topbar,#handy,#analoguhr,#klausur,#karte){visibility:hidden}
 #buehne:has(>#zimmer.an:not(.weg))>#koernung{animation:none}
 
 /* ---------- Handy (Samsung / One UI, Dunkelmodus) ---------- */
@@ -1322,7 +1322,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
   --leise:#8d9ab5;
   --pink:#ff4fa3;
 }
-#zimmer{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;overflow:clip;z-index:52;display:none;
+#zimmer{--korn:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;overflow:clip;z-index:52;display:none;
   background:var(--nacht);cursor:default;color:var(--text);text-align:left;
   font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none}
 #zimmer.an{display:block}
@@ -1335,8 +1336,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
    radial-gradient(ellipse 760px 620px at 1450px 360px,rgba(255,150,60,.20),transparent 70%),
    radial-gradient(ellipse 1100px 520px at 0% 108%,rgba(70,120,255,.20),transparent 70%),
    linear-gradient(180deg,#121a2e 0,#0b1121 60%,#080c18 100%)}
-#zimmer .raum::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 900px 420px at 1450px 360px,rgba(255,170,90,.10),transparent 70%);
+#zimmer .raum::after{content:"";position:absolute;left:820px;top:66px;width:1260px;height:588px;
+  background:radial-gradient(ellipse 900px 420px at 50% 50%,rgba(255,170,90,.10),transparent 70%);
   animation:z_beat .98s ease-out infinite}
 @keyframes z_beat{0%{opacity:1}100%{opacity:.35}}#zimmer #z-boden{position:absolute;left:0;right:0;top:860px;bottom:0;
   background:linear-gradient(180deg,#070a14 0,#0a0f1d 100%);box-shadow:0 -1px 0 rgba(160,185,235,.08)}
@@ -1367,8 +1368,8 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #zimmer #z-f3d .fl-r{left:276px}
 #zimmer #z-f3d .fluegel::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(118deg,rgba(255,255,255,.10) 0,transparent 24%,transparent 60%,rgba(255,255,255,.05) 70%,transparent 80%)}
-#zimmer #z-mief{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 620px 380px at 830px 760px,rgba(190,200,120,.10),transparent 70%)}
+#zimmer #z-mief{position:absolute;left:396px;top:494px;width:868px;height:532px;pointer-events:none;
+  background:radial-gradient(ellipse 620px 380px at 50% 50%,rgba(190,200,120,.10),transparent 70%)}
 #zimmer #z-tisch{position:absolute;left:540px;top:690px;width:560px;height:250px}
 #zimmer #z-tisch .platte{position:absolute;left:0;top:50px;width:560px;height:52px;
   background:linear-gradient(180deg,#2a2c2f,#34362f);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
@@ -1513,11 +1514,15 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 #zimmer .zov{position:absolute;inset:0;pointer-events:none}
 #zimmer #z-vignette{z-index:2;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.62) 100%)}
 #zimmer #z-korn{z-index:2;opacity:.05;animation:z_korn .6s steps(5) infinite;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image:var(--korn);
   inset:-60px}
-@keyframes z_korn{0%{transform:translate(0,0)}20%{transform:translate(-40px,20px)}40%{transform:translate(30px,-30px)}60%{transform:translate(-20px,-40px)}80%{transform:translate(40px,30px)}}#zimmer #z-blitz{z-index:2;background:#fff;opacity:0}
+#zimmer.spar #z-korn{display:none}
+#zimmer.spar #z-vignette{background:none}
+#zimmer #z-vignette canvas{position:absolute;inset:0;width:100%;height:100%}
+#zimmer.spar .raum::before{content:"";position:absolute;inset:0;opacity:.05;background-image:var(--korn)}
+@keyframes z_korn{0%{transform:translate(0,0)}20%{transform:translate(-40px,20px)}40%{transform:translate(30px,-30px)}60%{transform:translate(-20px,-40px)}80%{transform:translate(40px,30px)}}#zimmer #z-blitz{z-index:2;background:#fff;opacity:0;visibility:hidden}
 #zimmer #z-blitz.an{animation:z_blitz .45s ease-out}
-@keyframes z_blitz{0%{opacity:.55}100%{opacity:0}}#zimmer #z-scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s,background 1s;
+@keyframes z_blitz{0%{opacity:.55;visibility:visible}100%{opacity:0;visibility:visible}}#zimmer #z-scrim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s,background 1s;
   background:linear-gradient(90deg,rgba(6,9,18,.9) 0,rgba(6,9,18,.72) 45%,rgba(6,9,18,.15) 62%,transparent 75%)}
 #zimmer #z-toenung{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
 #zimmer.ende-an #z-scrim{opacity:1}
@@ -2058,7 +2063,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.breit #zimmer{overflow:visible}
 #buehne.breit #zimmer .raum,#buehne.breit #zimmer .zdeckel,#buehne.breit #zimmer .zov,#buehne.breit #z-toenung,#buehne.breit #z-scrim,#buehne.breit #z-nacht{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
 #buehne.breit #zimmer .raum{background:radial-gradient(ellipse 760px 620px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,150,60,.20),transparent 70%),radial-gradient(ellipse 1100px 520px at 0% 108%,rgba(70,120,255,.20),transparent 70%),linear-gradient(180deg,#121a2e 0,#0b1121 60%,#080c18 100%)}
-#buehne.breit #zimmer .raum::after{background:radial-gradient(ellipse 900px 420px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,170,90,.10),transparent 70%)}
+#buehne.breit #zimmer .raum::after{left:calc(820px + var(--rx));top:calc(66px + var(--ry))}
 #buehne.breit #z-boden{left:calc(-1*var(--rx));right:calc(-1*var(--rx));bottom:calc(-1*var(--ry))}
 #buehne.breit #zimmer #z-korn{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))}
 #buehne.breit #z-scrim{background:linear-gradient(90deg,rgba(6,9,18,.9) 0,rgba(6,9,18,.9) var(--rx),rgba(6,9,18,.72) calc(864px + var(--rx)),rgba(6,9,18,.15) calc(1190px + var(--rx)),transparent calc(1440px + var(--rx)))}
@@ -16449,6 +16454,11 @@ const Rahmen = (() => {
   function plan(fn, ms) { const p = { aus: false }; plaene.push(p); Spiel.sichtWarte(ms).then(() => { if (!p.aus) fn(); }); return p; }
   function planStopp() { plaene.forEach(p => { p.aus = true; }); plaene = []; }
 
+  // Handy, Tablet, Safari: weniger Grafikspeicher im Anfangsscreen (N43). Die Randabdunklung liegt als kleines, großgezogenes Bild da statt als bildschirmgroße Ebene
+  if (window.SPARMODUS) {
+    bw.classList.add('spar'); const v = $('vignette'), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 256; c.height = 144;
+    x.setTransform(128, 0, 0, 72, 128, 72); const g = x.createRadialGradient(0, 0, 0, 0, 0, Math.SQRT2); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.62)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); v.appendChild(c);
+  }
   // ---------------- Draußen ----------------
   const farben = ['#ff9a3c', '#ff4fa3', '#ffd27a', '#9a5cff', '#3cf0ff', '#7dff8a', '#ff6a3c', '#ffe14d'];
   let aktiv = false, feuerRate = .025, vorbeiT = null, flackZ = 0;

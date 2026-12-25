@@ -359,7 +359,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #buehne.breit #zimmer{overflow:visible}
 #buehne.breit #zimmer .raum,#buehne.breit #zimmer .zdeckel,#buehne.breit #zimmer .zov,#buehne.breit #z-toenung,#buehne.breit #z-scrim,#buehne.breit #z-nacht{inset:calc(-1*var(--ry)) calc(-1*var(--rx))}
 #buehne.breit #zimmer .raum{background:radial-gradient(ellipse 760px 620px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,150,60,.20),transparent 70%),radial-gradient(ellipse 1100px 520px at 0% 108%,rgba(70,120,255,.20),transparent 70%),linear-gradient(180deg,#121a2e 0,#0b1121 60%,#080c18 100%)}
-#buehne.breit #zimmer .raum::after{background:radial-gradient(ellipse 900px 420px at calc(1450px + var(--rx)) calc(360px + var(--ry)),rgba(255,170,90,.10),transparent 70%)}
+#buehne.breit #zimmer .raum::after{left:calc(820px + var(--rx));top:calc(66px + var(--ry))}
 #buehne.breit #z-boden{left:calc(-1*var(--rx));right:calc(-1*var(--rx));bottom:calc(-1*var(--ry))}
 #buehne.breit #zimmer #z-korn{inset:calc(-60px - var(--ry)) calc(-60px - var(--rx))}
 #buehne.breit #z-scrim{background:linear-gradient(90deg,rgba(6,9,18,.9) 0,rgba(6,9,18,.9) var(--rx),rgba(6,9,18,.72) calc(864px + var(--rx)),rgba(6,9,18,.15) calc(1190px + var(--rx)),transparent calc(1440px + var(--rx)))}
