@@ -2266,6 +2266,7 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 .p-licht #wahl{transition:all .5s,--licht1 1.4s ease,--licht2 1.4s ease,--licht3 1.4s ease}
 .p-licht #textbox:not(.schwarzmodus):not(.rueckblick)::after,.p-licht #wahl button::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;pointer-events:none;
   background:linear-gradient(90deg,var(--licht1),var(--licht2),var(--licht3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:calc(.6 + var(--beat,0)*.4)}
+.p-licht #textbox #name{z-index:1}   /* sonst lief die leuchtende Kante des Kastens quer durch den Namen */
 .p-licht #textbox:not(.schwarzmodus):not(.rueckblick){border-color:transparent;background:radial-gradient(75% 120% at 0% 0%,color-mix(in srgb,var(--licht1) 17%,transparent),transparent 70%),radial-gradient(75% 120% at 100% 0%,color-mix(in srgb,var(--licht3) 17%,transparent),transparent 70%),linear-gradient(180deg,rgba(10,12,22,.66),rgba(6,8,16,.88))}
 .p-licht #wahl button{position:relative;border-color:transparent}
 .p-licht #wahl button::after{opacity:.5}
@@ -15866,13 +15867,14 @@ const Tiefe = (() => {
       gl_FragColor=vec4(texture2D(b,q).rgb,1.);}`;
   // Party: zwei farbige Scheinwerfer, die über Gesichter, Haare und Wände wandern (Richtung der Flächen aus der Tiefenkarte).
   // Eigene kleine Fläche über Mund und Augen, sonst blieben die unbeleuchtet. Ergebnis L/(1+L) mit „color-dodge“ = Bild × (1+L)
-  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D b,t;uniform vec4 l1,l2,s4;uniform vec3 c1,c2;   // s4 (PROBE tuerauf): Ort, Stärke und halbe Breite des Schattens, Breite des Lichtstreifens (0 = kein Tor)
+  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D b,t;uniform vec4 l1,l2,s4;uniform vec3 c1,c2;uniform vec2 rd;   // rd (PROBE breit): Neben dem Bild geht es weiter, also läuft das Licht zum Bildrand hin aus, sonst hört es dort wie abgeschnitten auf. s4 (PROBE tuerauf): Ort, Stärke und halbe Breite des Schattens, Breite des Lichtstreifens (0 = kein Tor)
     float d(vec2 q){return texture2D(t,q).r;}
     vec3 schein(vec4 l,vec3 c,vec2 q,float z,vec3 n){vec3 r=vec3((l.xy-q)*vec2(1.78,1.),l.z-z*.6);float a=dot(r,r);return c*l.w*max(dot(n,r/sqrt(a)),0.)/(.25+a*2.2);}
     void main(){vec2 e=vec2(1./240.,1./135.);float z=d(u);vec2 g=vec2(d(u-vec2(e.x,0.))-d(u+vec2(e.x,0.)),d(u-vec2(0.,e.y))-d(u+vec2(0.,e.y)));float s=1.-smoothstep(.03,.13,length(g));vec3 n=normalize(vec3(g*s,.16));   // s: an Umrissen flach beleuchten, sonst entsteht ein heller Saum
      
       vec3 l=schein(l1,c1,u,z,n)+schein(l2,c2,u,z,n);
       if(s4.w>0.){float x=u.x-z*.05,k=length(vec2((x-s4.x)*1.78,max(0.,.30-u.y))/s4.z);l*=(1.-s4.y*(1.-smoothstep(.62,1.35,k)))*smoothstep(s4.w,s4.w-.22,x+u.y*.06)*smoothstep(.30,.62,z);}
+      vec2 rn=min(u,1.-u);l*=mix(1.,smoothstep(0.,.16,rn.x),rd.x)*mix(1.,smoothstep(0.,.16,rn.y),rd.y);
       gl_FragColor=${SUMME ? 'vec4(l*texture2D(b,u).rgb,0.)' : 'vec4(l/(1.+l),1.)'};}`;
   function flaeche(licht) {
     const c = document.createElement('canvas'); c.className = licht ? 'tiefenlicht' + (SUMME ? ' summe' : '') : 'tiefe'; c.width = licht ? 480 : 16; c.height = licht ? 270 : 9;
@@ -15882,7 +15884,7 @@ const Tiefe = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     const tex = i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); };
     tex(0); tex(1); const ort = n => gl.getUniformLocation(p, n); gl.uniform1i(ort('b'), 0); gl.uniform1i(ort('t'), 1);
-    const o = { c, gl, k: ort('k'), f: ort('f'), l1: ort('l1'), l2: ort('l2'), c1: ort('c1'), c2: ort('c2'), s4: ort('s4'), frei: true, weg: false };
+    const o = { c, gl, k: ort('k'), f: ort('f'), l1: ort('l1'), l2: ort('l2'), c1: ort('c1'), c2: ort('c2'), s4: ort('s4'), rd: ort('rd'), frei: true, weg: false };
     c.addEventListener('webglcontextlost', e => { e.preventDefault(); o.weg = true; c.remove(); [vorrat, lampen].forEach(v => { const i = v.indexOf(o); if (i >= 0) v.splice(i, 1); }); });
     return o;
   }
@@ -15946,7 +15948,7 @@ const Tiefe = (() => {
   // Farben wie die Lichtanlage auf der Party; Takt vom Lied (124 Schläge pro Minute), nie ein Blitz: höchstens zwei weiche Wellen pro Sekunde
   const FARBEN = [[1, .18, .75], [.25, .45, 1], [1, .5, .15], [.5, .2, 1]];
   function lichter(o, t) {
-    const { gl } = o; if (o.weg || gl.isContextLost()) return; const tor = Tuerauf.licht(t);
+    const { gl } = o; if (o.weg || gl.isContextLost()) return; gl.uniform2f(o.rd, Breit.rx > 2 ? 1 : 0, Breit.ry > 2 ? 1 : 0); const tor = Tuerauf.licht(t);
     if (tor) { gl.uniform4fv(o.l1, tor.l1); gl.uniform4fv(o.l2, tor.l2); gl.uniform3fv(o.c1, tor.c1); gl.uniform3fv(o.c2, tor.c2); gl.uniform4fv(o.s4, tor.s); gl.drawArrays(gl.TRIANGLES, 0, 3); o.tor = true; return; }   // PROBE tuerauf
     if (o.tor) { o.tor = false; gl.uniform4f(o.s4, 0, 0, 0, 0); if (!o.party) { o.c.remove(); return; } }
     if (!o.party) {   // das Handy leuchtet auf: Das Licht fällt von dort auf Decke, Kissen, Wand
@@ -16180,12 +16182,14 @@ const Breit = (() => {
   let rx = 0, ry = 0, meta = false; const an = () => Probe.an('breit');
   // Nur ein schmales Stück der Kante, in die Breite gezogen: Beim einfachen Spiegeln stand neben Lynn am Bildrand ein Zwilling
   const DEHNUNG = .3;
+  // Viele Bilder haben vom Hochrechnen außen drei Spalten, die ein wenig heller sind. Am schwarzen Rand fiel das nicht auf, mitten im Bild wäre es ein Strich. Also liegt der Rand so weit über dem Bild
+  const SAUM = 5;
   // Rand: Spiegelbild der Kante, nach außen weicher
   function rand(bild, seite, breite, dunkel) {
     const quer = seite === 'l' || seite === 'r', W = quer ? breite : 1920, H = quer ? 1080 : breite, m = .4, c = document.createElement('canvas'), w = c.width = Math.max(2, Math.round(W * m)), h = c.height = Math.max(2, Math.round(H * m)), x = c.getContext('2d');
-    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + 4}px;top:0` : seite === 'r' ? 'left:1916px;top:0' : seite === 'o' ? `left:0;top:${-H + 4}px` : 'left:0;top:1076px');   // 4 px unter das Bild: weniger wäre auf kleinen Bildschirmen kein ganzer Pixel, dann bliebe an der Kante eine dunkle Linie
+    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + SAUM}px;top:0` : seite === 'r' ? `left:${1920 - SAUM}px;top:0` : seite === 'o' ? `left:0;top:${-H + SAUM}px` : `left:0;top:${1080 - SAUM}px`);
     const nw = bild.naturalWidth || bild.videoWidth, nh = bild.naturalHeight || bild.videoHeight, zeichne = (z, w, h) => {
-      z.save(); z.imageSmoothingQuality = 'high'; if (quer) { z.translate(w, 0); z.scale(-1, 1); const t = nw * W / 1920 * DEHNUNG; z.drawImage(bild, seite === 'l' ? 0 : nw - t, 0, t, nh, 0, 0, w, h); } else { z.translate(0, h); z.scale(1, -1); const t = nh * H / 1080 * DEHNUNG; z.drawImage(bild, 0, seite === 'o' ? 0 : nh - t, nw, t, 0, 0, w, h); } z.restore();
+      z.save(); z.imageSmoothingQuality = 'high'; if (quer) { z.translate(w, 0); z.scale(-1, 1); const t = nw * W / 1920 * DEHNUNG, e = nw * SAUM / 1920; z.drawImage(bild, seite === 'l' ? e : nw - t - e, 0, t, nh, 0, 0, w, h); } else { z.translate(0, h); z.scale(1, -1); const t = nh * H / 1080 * DEHNUNG, e = nh * SAUM / 1080; z.drawImage(bild, 0, seite === 'o' ? e : nh - t - e, nw, t, 0, 0, w, h); } z.restore();
     };
     zeichne(x, w, h);
     const lauf = (z, w, h, a, b, fa, fb) => { const g = seite === 'l' ? z.createLinearGradient(w * (1 - a), 0, w * (1 - b), 0) : seite === 'r' ? z.createLinearGradient(w * a, 0, w * b, 0) : seite === 'o' ? z.createLinearGradient(0, h * (1 - a), 0, h * (1 - b)) : z.createLinearGradient(0, h * a, 0, h * b); g.addColorStop(0, fa); g.addColorStop(1, fb); return g; };
@@ -16198,7 +16202,8 @@ const Breit = (() => {
     return c;
   }
   function saum(ziel, bild, datei) {
-    try { (rx > 2 ? ['l', 'r'] : []).concat(ry > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, (s === 'l' || s === 'r' ? rx : ry) + 14, s === 'o' ? (BREIT_KOEPFE[datei] || [1])[0] < .05 : s === 'l' && /N14g3/.test(datei))   /* Lynn geht links aus dem Bild: Ihr Gesicht soll nicht verschmiert weitergehen */; c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; ziel.insertBefore(c, bild.parentNode === ziel ? bild : null); }); } catch (_) { }
+    let vor = null; if (bild.parentNode === ziel) { vor = bild.nextSibling; while (vor && vor.nodeType === 1 && vor.matches('video,canvas.tiefe')) vor = vor.nextSibling; }   // über Bild und Tiefenbild, unter allem, was darauf liegt
+    try { (rx > 2 ? ['l', 'r'] : []).concat(ry > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, (s === 'l' || s === 'r' ? rx : ry) + 14, s === 'o' ? (BREIT_KOEPFE[datei] || [1])[0] < .05 : s === 'l' && /N14g3/.test(datei))   /* Lynn geht links aus dem Bild: Ihr Gesicht soll nicht verschmiert weitergehen */; c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; ziel.insertBefore(c, vor); }); } catch (_) { }
   }
   const api = {
     an, get rx() { return rx; }, get ry() { return ry; },

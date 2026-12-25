@@ -26,13 +26,14 @@ const Tiefe = (() => {
       gl_FragColor=vec4(texture2D(b,q).rgb,1.);}`;
   // Party: zwei farbige Scheinwerfer, die über Gesichter, Haare und Wände wandern (Richtung der Flächen aus der Tiefenkarte).
   // Eigene kleine Fläche über Mund und Augen, sonst blieben die unbeleuchtet. Ergebnis L/(1+L) mit „color-dodge“ = Bild × (1+L)
-  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D b,t;uniform vec4 l1,l2,s4;uniform vec3 c1,c2;   // s4 (PROBE tuerauf): Ort, Stärke und halbe Breite des Schattens, Breite des Lichtstreifens (0 = kein Tor)
+  const FS_LICHT = `precision highp float;varying vec2 u;uniform sampler2D b,t;uniform vec4 l1,l2,s4;uniform vec3 c1,c2;uniform vec2 rd;   // rd (PROBE breit): Neben dem Bild geht es weiter, also läuft das Licht zum Bildrand hin aus, sonst hört es dort wie abgeschnitten auf. s4 (PROBE tuerauf): Ort, Stärke und halbe Breite des Schattens, Breite des Lichtstreifens (0 = kein Tor)
     float d(vec2 q){return texture2D(t,q).r;}
     vec3 schein(vec4 l,vec3 c,vec2 q,float z,vec3 n){vec3 r=vec3((l.xy-q)*vec2(1.78,1.),l.z-z*.6);float a=dot(r,r);return c*l.w*max(dot(n,r/sqrt(a)),0.)/(.25+a*2.2);}
     void main(){vec2 e=vec2(1./240.,1./135.);float z=d(u);vec2 g=vec2(d(u-vec2(e.x,0.))-d(u+vec2(e.x,0.)),d(u-vec2(0.,e.y))-d(u+vec2(0.,e.y)));float s=1.-smoothstep(.03,.13,length(g));vec3 n=normalize(vec3(g*s,.16));   // s: an Umrissen flach beleuchten, sonst entsteht ein heller Saum
      
       vec3 l=schein(l1,c1,u,z,n)+schein(l2,c2,u,z,n);
       if(s4.w>0.){float x=u.x-z*.05,k=length(vec2((x-s4.x)*1.78,max(0.,.30-u.y))/s4.z);l*=(1.-s4.y*(1.-smoothstep(.62,1.35,k)))*smoothstep(s4.w,s4.w-.22,x+u.y*.06)*smoothstep(.30,.62,z);}
+      vec2 rn=min(u,1.-u);l*=mix(1.,smoothstep(0.,.16,rn.x),rd.x)*mix(1.,smoothstep(0.,.16,rn.y),rd.y);
       gl_FragColor=${SUMME ? 'vec4(l*texture2D(b,u).rgb,0.)' : 'vec4(l/(1.+l),1.)'};}`;
   function flaeche(licht) {
     const c = document.createElement('canvas'); c.className = licht ? 'tiefenlicht' + (SUMME ? ' summe' : '') : 'tiefe'; c.width = licht ? 480 : 16; c.height = licht ? 270 : 9;
@@ -42,7 +43,7 @@ const Tiefe = (() => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     const tex = i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); };
     tex(0); tex(1); const ort = n => gl.getUniformLocation(p, n); gl.uniform1i(ort('b'), 0); gl.uniform1i(ort('t'), 1);
-    const o = { c, gl, k: ort('k'), f: ort('f'), l1: ort('l1'), l2: ort('l2'), c1: ort('c1'), c2: ort('c2'), s4: ort('s4'), frei: true, weg: false };
+    const o = { c, gl, k: ort('k'), f: ort('f'), l1: ort('l1'), l2: ort('l2'), c1: ort('c1'), c2: ort('c2'), s4: ort('s4'), rd: ort('rd'), frei: true, weg: false };
     c.addEventListener('webglcontextlost', e => { e.preventDefault(); o.weg = true; c.remove(); [vorrat, lampen].forEach(v => { const i = v.indexOf(o); if (i >= 0) v.splice(i, 1); }); });
     return o;
   }
@@ -106,7 +107,7 @@ const Tiefe = (() => {
   // Farben wie die Lichtanlage auf der Party; Takt vom Lied (124 Schläge pro Minute), nie ein Blitz: höchstens zwei weiche Wellen pro Sekunde
   const FARBEN = [[1, .18, .75], [.25, .45, 1], [1, .5, .15], [.5, .2, 1]];
   function lichter(o, t) {
-    const { gl } = o; if (o.weg || gl.isContextLost()) return; const tor = Tuerauf.licht(t);
+    const { gl } = o; if (o.weg || gl.isContextLost()) return; gl.uniform2f(o.rd, Breit.rx > 2 ? 1 : 0, Breit.ry > 2 ? 1 : 0); const tor = Tuerauf.licht(t);
     if (tor) { gl.uniform4fv(o.l1, tor.l1); gl.uniform4fv(o.l2, tor.l2); gl.uniform3fv(o.c1, tor.c1); gl.uniform3fv(o.c2, tor.c2); gl.uniform4fv(o.s4, tor.s); gl.drawArrays(gl.TRIANGLES, 0, 3); o.tor = true; return; }   // PROBE tuerauf
     if (o.tor) { o.tor = false; gl.uniform4f(o.s4, 0, 0, 0, 0); if (!o.party) { o.c.remove(); return; } }
     if (!o.party) {   // das Handy leuchtet auf: Das Licht fällt von dort auf Decke, Kissen, Wand

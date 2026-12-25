@@ -52,6 +52,7 @@ REGELN = {
  'L07': 'Schwarzblende: das Bild bleibt stehen, bis das Schwarz ganz da ist, auch nach „@effekt farbe“ (25.12.: dessen Übergang blieb am Bild stehen, danach war jedes @schwarz ein harter Schnitt, ab dem Balkon mit Lynn 11 von 18)',
  'L08': 'Ruck, Wackeln und Zittern sind jedes Mal zu sehen, und kein Lichtblitz kommt von selbst (25.12.: Die Klassen blieben nach der Bewegung stehen. Nach dem ersten Ruck war jedes Zittern beim Vibrieren unsichtbar, und beim Verlassen der Tanzfläche blitzte es noch einmal weiß)',
  'L09': 'Der langsame Zoom schiebt keinen Kopf oben aus dem Bild (Philip 24.12.: „keine abgeschnittenen Köpfe“; 25.12.: Er ging von der Bildmitte aus, bei rund 100 Bildern verschwanden am Ende bis 34 px Scheitel, am stärksten bei Lynn auf dem Balkon)',
+ 'L10': 'Kein Bild wird vergrößert, um den Bildschirm zu füllen: Es liegt genau auf der Bühne, daneben gehen nur die Ränder weiter (Philip 25.12.: „das sieht einfach so vergrößert komisch aus. Da geht viel verloren vom Bild“)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -194,6 +195,10 @@ async def browser_statisch(pg):
     r['W10'] = (a >= 95, f'Akku Mo 06:40 = {a} %')
     ms = await pg.evaluate("Handy.LIVE_MUND_MS || 280")
     r['W05'] = (ms >= 560, f'Lenas Live-Mund: {ms} ms pro Phase')
+    # L10 (25.12.): ein Bild wie die Engine einhängen und nachmessen, Bühne gegen Bild
+    m = await pg.evaluate("""async()=>{const B=document.getElementById('buehne'),k=BILDER.N14,e=document.createElement('div');e.className='ebene an';e.style.cssText='opacity:0;transition:none';e.innerHTML=`<div class="innen"><div class="innen"><img src="${k.datei}"></div></div>`;B.appendChild(e);const i=e.querySelector('img');await i.decode();if(typeof Breit!=='undefined')Breit.lege(e,k.datei);await new Promise(f=>setTimeout(f,120));
+      const g=x=>{const r=x.getBoundingClientRect();return[r.left,r.top,r.width,r.height]},b=g(B),l=g(i),n=e.querySelectorAll('canvas.rand').length;e.remove();return{ab:Math.max(...b.map((x,q)=>Math.abs(x-l[q]))),n,frei:Math.round(b[0])}}""")
+    r['L10'] = (m['ab'] < 1, f"Bild weicht {m['ab']:.1f} px von der Bühne ab, {m['n']} gefüllte Ränder, links {m['frei']} px frei")
     return r
 
 async def spiel(pg, prefs, immer=()):

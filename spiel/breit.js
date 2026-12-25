@@ -7,12 +7,14 @@ const Breit = (() => {
   let rx = 0, ry = 0, meta = false; const an = () => Probe.an('breit');
   // Nur ein schmales Stück der Kante, in die Breite gezogen: Beim einfachen Spiegeln stand neben Lynn am Bildrand ein Zwilling
   const DEHNUNG = .3;
+  // Viele Bilder haben vom Hochrechnen außen drei Spalten, die ein wenig heller sind. Am schwarzen Rand fiel das nicht auf, mitten im Bild wäre es ein Strich. Also liegt der Rand so weit über dem Bild
+  const SAUM = 5;
   // Rand: Spiegelbild der Kante, nach außen weicher
   function rand(bild, seite, breite, dunkel) {
     const quer = seite === 'l' || seite === 'r', W = quer ? breite : 1920, H = quer ? 1080 : breite, m = .4, c = document.createElement('canvas'), w = c.width = Math.max(2, Math.round(W * m)), h = c.height = Math.max(2, Math.round(H * m)), x = c.getContext('2d');
-    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + 4}px;top:0` : seite === 'r' ? 'left:1916px;top:0' : seite === 'o' ? `left:0;top:${-H + 4}px` : 'left:0;top:1076px');   // 4 px unter das Bild: weniger wäre auf kleinen Bildschirmen kein ganzer Pixel, dann bliebe an der Kante eine dunkle Linie
+    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + SAUM}px;top:0` : seite === 'r' ? `left:${1920 - SAUM}px;top:0` : seite === 'o' ? `left:0;top:${-H + SAUM}px` : `left:0;top:${1080 - SAUM}px`);
     const nw = bild.naturalWidth || bild.videoWidth, nh = bild.naturalHeight || bild.videoHeight, zeichne = (z, w, h) => {
-      z.save(); z.imageSmoothingQuality = 'high'; if (quer) { z.translate(w, 0); z.scale(-1, 1); const t = nw * W / 1920 * DEHNUNG; z.drawImage(bild, seite === 'l' ? 0 : nw - t, 0, t, nh, 0, 0, w, h); } else { z.translate(0, h); z.scale(1, -1); const t = nh * H / 1080 * DEHNUNG; z.drawImage(bild, 0, seite === 'o' ? 0 : nh - t, nw, t, 0, 0, w, h); } z.restore();
+      z.save(); z.imageSmoothingQuality = 'high'; if (quer) { z.translate(w, 0); z.scale(-1, 1); const t = nw * W / 1920 * DEHNUNG, e = nw * SAUM / 1920; z.drawImage(bild, seite === 'l' ? e : nw - t - e, 0, t, nh, 0, 0, w, h); } else { z.translate(0, h); z.scale(1, -1); const t = nh * H / 1080 * DEHNUNG, e = nh * SAUM / 1080; z.drawImage(bild, 0, seite === 'o' ? e : nh - t - e, nw, t, 0, 0, w, h); } z.restore();
     };
     zeichne(x, w, h);
     const lauf = (z, w, h, a, b, fa, fb) => { const g = seite === 'l' ? z.createLinearGradient(w * (1 - a), 0, w * (1 - b), 0) : seite === 'r' ? z.createLinearGradient(w * a, 0, w * b, 0) : seite === 'o' ? z.createLinearGradient(0, h * (1 - a), 0, h * (1 - b)) : z.createLinearGradient(0, h * a, 0, h * b); g.addColorStop(0, fa); g.addColorStop(1, fb); return g; };
@@ -25,7 +27,8 @@ const Breit = (() => {
     return c;
   }
   function saum(ziel, bild, datei) {
-    try { (rx > 2 ? ['l', 'r'] : []).concat(ry > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, (s === 'l' || s === 'r' ? rx : ry) + 14, s === 'o' ? (BREIT_KOEPFE[datei] || [1])[0] < .05 : s === 'l' && /N14g3/.test(datei))   /* Lynn geht links aus dem Bild: Ihr Gesicht soll nicht verschmiert weitergehen */; c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; ziel.insertBefore(c, bild.parentNode === ziel ? bild : null); }); } catch (_) { }
+    let vor = null; if (bild.parentNode === ziel) { vor = bild.nextSibling; while (vor && vor.nodeType === 1 && vor.matches('video,canvas.tiefe')) vor = vor.nextSibling; }   // über Bild und Tiefenbild, unter allem, was darauf liegt
+    try { (rx > 2 ? ['l', 'r'] : []).concat(ry > 2 ? ['o', 'u'] : []).forEach(s => { const c = rand(bild, s, (s === 'l' || s === 'r' ? rx : ry) + 14, s === 'o' ? (BREIT_KOEPFE[datei] || [1])[0] < .05 : s === 'l' && /N14g3/.test(datei))   /* Lynn geht links aus dem Bild: Ihr Gesicht soll nicht verschmiert weitergehen */; c.className += ' ' + bild.className; if (bild.style.filter) c.style.filter = bild.style.filter; ziel.insertBefore(c, vor); }); } catch (_) { }
   }
   const api = {
     an, get rx() { return rx; }, get ry() { return ry; },
