@@ -122,6 +122,7 @@ Speichern der Story-Karte läuft dort über die Fähigkeit `downloads` (normale 
 `tools/trailer/` (Reihenfolge: `fang.py`, `texte.py`, `ton.py`, `film.py`; hochkant mit `HOCH=1` und `texte.py hoch`). Fertige Videos im Projektordner unter `trailer/`.
 
 ## Rundgang im Probe-Menü
+Zwei kurze Rundgänge („Die zwölf stärksten“, „Die sieben neuen“, Listen in `TOUR`, gleich mit den zwei Ideenfilmen) und einer durch alles.
 Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGLEICH` in probe_menue.js), nehmen oder weglassen, nächste Karte. Zeigt nur, was noch nicht entschieden ist. Stand in `sessionStorage` (`dvw-rundgang`), weil manche Vorführungen neu laden. Neue Schalter mit sinnvollem Vorher in `VERGLEICH` eintragen.
 
 Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
@@ -129,6 +130,7 @@ Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bis
 ## Fehler, die hier ohne Schalter behoben sind (fehlen noch in `verbesserungen`)
 - 25.12.: Dunkler Fleck über Mias Gesicht beim Tanzen (⚑2 vom 29.11.). War nur in N35f, MM und MK abgestellt, lief aber in 23 weiteren Bildern mit ihrem Gesicht vorn alle elf Sekunden durch. `tanznah` in engine.js, Regel L05.
 - 25.12.: `tiefe.js` gibt den Grafikspeicher unbenutzter Flächen nach vier Sekunden zurück (`ruhen`).
+- 25.12.: `atem.js` atmet erst, wenn das Bild zu sehen ist (vorher hing beim Aufblenden eine Wolke im Schwarz); `tiefe.js` übersetzt sein Grafikprogramm schon im Menü (`vorwaermen`), das erste Bild stockte sonst rund 0,4 s.
 - Früher: Tonlader fragt am Listenende eine Datei an, die es nicht gibt (404); gedrückte Handytaste bleibt hell; ✕ im Verlauf liegt bei 16:9-Handys unter dem Vollbild-Knopf.
 
 ## Ideenfilm
