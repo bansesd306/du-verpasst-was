@@ -12,13 +12,17 @@ NOTIZEN = os.environ.get('NOTIZEN') != 'aus'   # NOTIZEN=aus: ohne interne Komme
 # PROBE_FEST=regen,name: nur diese Vorschläge sind fest an, ohne Schalter („linkbild“ = Vorschau beim Teilen). Die öffentliche Fassung ohne Angabe: alles aus, nichts Unentschiedenes kommt mit.
 import json, re
 PROBE_FEST = os.environ.get('PROBE_FEST', '' if os.environ.get('ABGABE') == '1' else None)
+# PROBE_FEST=empfohlen: alles mit `rat: 1` außer den neuen Szenen, wie der Knopf „Alle empfohlenen nehmen“. PROBE_FEST=alles: jeder Punkt.
+if PROBE_FEST in ('empfohlen', 'alles'):
+    punkte = re.findall(r"\{ k: '(\w+)',(.*?)art: '(\w+)'", (pathlib.Path(__file__).parent / 'probe.js').read_text(encoding='utf-8'))
+    PROBE_FEST = ','.join(k for k, davor, art in punkte if PROBE_FEST == 'alles' or 'rat: 1' in davor and art != 'Inhalt'); print(PROBE_FEST.count(',') + 1, 'Punkte fest an')
 # Jeder Punkt der Probe-Liste sagt mit los, womit man ihn ansieht (Name in VOR in probe_menue.js), oder ausdrücklich null. Fehlt das, gäbe es im Menü still keinen Knopf „Ansehen“
 VOR = (H / 'probe_menue.js').read_text(encoding='utf-8')
 for zeile in re.findall(r"^\s*\{ k: '.*$", (H / 'probe.js').read_text(encoding='utf-8'), re.M):
     los = re.search(r", los: (null|'(\w+)')", zeile); assert los and (los[1] == 'null' or re.search(rf"\b{los[2]}(:|\()", VOR)), 'probe.js: kein los oder keine Vorführung: ' + zeile[:60]
-def r(n, ersetze=None):
+def r(n, *ersetzen):
     t = (H / n).read_text(encoding='utf-8')
-    if ersetze: assert ersetze[0] in t; t = t.replace(*ersetze)
+    for alt, neu in ersetzen: assert t.count(alt) == 1, (n, alt); t = t.replace(alt, neu)   # vor dem Entfernen der Notizen: Platzhalter sind selbst Kommentare
     return t if NOTIZEN else ohne_notizen.datei(n, t)
 
 OEFF = os.environ.get('ABGABE') == '1'
@@ -44,13 +48,12 @@ def spieldateien():
 def paare(n):
     z = (H / n).read_text(encoding='utf-8').splitlines(); return {a[2:]: b for a, b in zip(z, z[1:]) if a.startswith('= ')}
 def sprache_js():
-    t = r('sprache.js')
-    if PROBE_FEST is not None and 'englisch' not in PROBE_FEST.split(','): return t
-    p, u, zeilen = paare('englisch.txt'), paare('englisch_ui.txt'), geschichte().split('\n'); da = {z.strip() for z in zeilen}
+    if PROBE_FEST is not None and 'englisch' not in PROBE_FEST.split(','): return r('sprache.js')
+    p, u, zeilen = paare('englisch.txt'), paare('englisch_ui.txt'), geschichte().split('\n'); da = {z.strip() for z in (H / 'story.txt').read_text(encoding='utf-8').split('\n')}
     for w in [a for a in p if a not in da][:20]: print('ACHTUNG: englisch.txt, die deutsche Zeile gibt es nicht mehr:', w[:90])
     kurz = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # +1: im gebauten Skript steht vor der ersten Zeile ein Umbruch
-    return t.replace('/*EN_ZEILEN*/{}', kurz({i + 1: p[z.strip()] for i, z in enumerate(zeilen) if z.strip() in p})).replace('/*EN_UI*/{}', kurz(u))
+    return r('sprache.js', ('/*EN_ZEILEN*/{}', kurz({i + 1: p[z.strip()] for i, z in enumerate(zeilen) if z.strip() in p})), ('/*EN_UI*/{}', kurz(u)))
 rahmen_html = rahmen_build.html(r('rahmen.html'))
 buehne = f'''<div id="rahmen"><div id="buehne">
   <div id="kamera"><div id="welt"></div><div id="fenster" class="ov"></div><div id="handylicht" class="ov"><div class="g"></div><div class="raum"></div></div><div id="autolicht" class="ov"><i></i></div><canvas id="partikel" class="ov"></canvas></div>
