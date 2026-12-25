@@ -1308,7 +1308,7 @@ const Spiel = (() => {
       }
       case 'karte': PR('karte', a); await karte(a); break;
       case 'bild': { const gt = teile.find(x => x.startsWith('+gesicht=')); const m = teile.slice(1).find(x => !x.startsWith('+')) || ''; if ((m === 'geste' && LYNN_POSEN.includes(teile[0])) || LYNN_POSEN.includes(teile[0]) || teile[0] === 'N14ru' || teile[0] === 'N14c') gesteGeskriptet = true; await zeigeBild(teile[0], Probe.modus(teile[0], m), gt ? gt.slice(9) : ''); break; }
-      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.transition = ''; break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
+      case 'schwarz': if (a === 'sehrlangsam') { zeigeTextbox(false); const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.setProperty('--schwarzzeit', '3.3s'); sw.classList.add('an'); await warte(3.4); sw.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); break; }   // Philip 29.11.: Lynn-Ende, Zimmer ganz langsam weg
       zeigeTextbox(false); $('#schwarz').classList.toggle('langsam', a === 'langsam'); $('#schwarz').style.transition = a === 'schnitt' ? 'none' : ''; $('#schwarz').classList.add('an'); await warte(a === 'langsam' ? 1.8 : a === 'schnitt' ? .05 : .5); $('#schwarz').style.transition = ''; break;
       case 'zeitraffer': if (!schnell) {   // ⚑1 (Philip 28.11.): am Handy kam der Woosh vor dem (noch ladenden) Bild → erst alle Bilder fertig laden und dekodieren, dann Ton und Bild gleichzeitig
           const fertig = teile.map(c => lade(eintrag(c).datei));
@@ -1562,8 +1562,8 @@ const Spiel = (() => {
     // fliessend
     Ton.ausklingen(3.2);
     hd.style.transition = 'opacity 3s ease-in-out'; hd.style.opacity = '0';
-    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.transition = 'visibility 0s 3.3s'; sw.classList.add('an');
-    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.transition = '';
+    sw.classList.remove('langsam'); sw.style.transition = 'opacity 3.2s ease-in-out'; welt.style.setProperty('--schwarzzeit', '3.3s'); sw.classList.add('an');
+    await warte(3.4); pruef(g); sw.style.transition = ''; welt.style.removeProperty('--schwarzzeit');
     Handy.zu(); Ton.stille(); setTimeout(() => { hd.style.transition = ''; hd.style.opacity = ''; }, 800);
     await warte(.4); pruef(g); Ton.klangZurueck && Ton.klangZurueck(); zeigeUhr();
     // Karte mit dem Restaurant dahinter (unscharf), Lied/Restaurant-Ton blenden schon ein
@@ -1589,7 +1589,7 @@ const Spiel = (() => {
       sp.style.transform = 'none'; sp.style.opacity = 0; sp.classList.add('durch'); ti.classList.add('an'); void sp.offsetWidth;
       zeigeTextbox(false); Ton.ausklingen && Ton.ausklingen(3);
       const sw = $('#schwarz'); sw.classList.remove('langsam'); sw.style.transition = 'opacity 2s ease'; sw.style.opacity = '.28'; sw.classList.add('an');   // nur leicht abdunkeln, damit der Titel lesbar ist
-      welt.style.transition = 'visibility 0s 999s';
+      welt.style.setProperty('--schwarzzeit', '999s');
       await warte(1.2);
       sp.style.transition = 'opacity 1.8s ease'; sp.style.opacity = 1;
       await warte(2.6);
@@ -1599,7 +1599,7 @@ const Spiel = (() => {
       await warte(3.5);
       sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
       { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
-      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.transition = '';
+      await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.removeProperty('--schwarzzeit');
       await tipp(); sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;
     }
     if (art === 'durch') {
@@ -1707,7 +1707,7 @@ const Spiel = (() => {
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
     ['#schwarz', '#karte', '#zettel', '#banner', '#anrufmini', '#grossuhr', '#titel', '#toast', '#klausur', '#karteikarten', '#lernplan', '#handylicht'].forEach(s => $(s).classList.remove('an'));
     $('#karte').classList.remove('vorspann', 'langsam'); ersteKarte = true; letzterCountdown = null; karteUhr = null; pModus = '';
-    { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
+    { const sw = $('#schwarz'); sw.style.transition = ''; sw.style.opacity = ''; } welt.style.transition = ''; welt.style.removeProperty('--schwarzzeit'); B.style.removeProperty('--farbe');   // 24.12.: vom Endbildschirm blieb „ohne Übergang“ stehen → beim zweiten Spielen kam das erste Bild als harter Schnitt
     $('#schwarz').classList.add('an'); wahlEl.innerHTML = ''; wahlEl.classList.remove('schonneu'); zeigeTextbox(false); Handy.reset(); Ton.stille(); fensterOverlay(false); zeigeUhr();
   }
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter

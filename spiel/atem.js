@@ -10,7 +10,7 @@ const Atem = (() => {
   'N14 N14hh N14gr N14ru N14zg N14zb N14r N14m N14h N14rz N14b N14t N14s N14k N14lb N14la'.split(' ').forEach(k => { MUND[k] = TOTALE; });
   'LNS LNSt LNSl1 LNSl2 LNSn LNSe'.split(' ').forEach(k => { MUND[k] = NAH; }); 'N34L N34Ll N34Lm'.split(' ').forEach(k => { MUND[k] = SITZT; });
   const ICH = { x: .47, y: 1.03, g: 2.6, r: 0 };   // er selbst: von unten herein, man sieht ja durch seine Augen
-  let wer = null, naechst = 0, vor = 0, wolken = [], bilder = null;
+  let wer = null, naechst = 0, vor = 0, wolken = [], bilder = null, dort = null;
   // Drei Wolkenformen, einmal gemalt: Rauschen aus vier Schichten, dünne Schwaden statt eines Flecks, am Rand ausgefranst
   function formen() {
     const N = 128;
@@ -35,22 +35,24 @@ const Atem = (() => {
   const steht = ebene => !!ebene && +getComputedStyle(ebene).opacity > .7 && !document.getElementById('schwarz').classList.contains('an');
   function hauch(p, ebene, flaeche, kraft) {
     const o = stelle(p, ebene, flaeche); if (!o) return; const n = p === ICH ? 1 : 2;
-    for (let i = 0; i < n; i++) wolken.push({ x: o[0] + p.r * 9 * p.g, y: o[1] + 4 * p.g, vx: (p === ICH ? -30 : p.r * (150 + Math.random() * 70)) * p.g, vy: p === ICH ? -110 : (10 + Math.random() * 16) * p.g, g: p.g * (.85 + Math.random() * .4), w: Math.random() * 6.28, d: (Math.random() - .5) * .7, t: -i * .2, dauer: 2.5 + Math.random() * 1.3, a: kraft * (p === ICH ? .7 : 1), b: Math.floor(Math.random() * 3) });
+    for (let i = 0; i < n; i++) wolken.push({ ich: p === ICH, x: o[0] + p.r * 9 * p.g, y: o[1] + 4 * p.g, vx: (p === ICH ? -30 : p.r * (150 + Math.random() * 70)) * p.g, vy: p === ICH ? -110 : (10 + Math.random() * 16) * p.g, g: p.g * (.85 + Math.random() * .4), w: Math.random() * 6.28, d: (Math.random() - .5) * .7, t: -i * .2, dauer: 2.5 + Math.random() * 1.3, a: kraft * (p === ICH ? .7 : 1), b: Math.floor(Math.random() * 3) });
   }
   return {
     an: () => Probe.an('atem'), MUND,
     redet(name) { if (name !== wer) naechst = Math.min(naechst, performance.now() + 140); wer = name; },
     leer() { wolken = []; }, wolken: () => bilder || formen(),
     schritt(x, flaeche, bild, ebene) {
-      const t = performance.now(), dt = Math.min(.25, (t - vor) / 1000); vor = t; const m = bild && MUND[bild.code], p = wer === 'Ich' ? m && bild.code !== 'N34S5' && ICH : m;   // in den Bildern von außen sieht man ihn selbst, da kommt nichts von unten
+      const t = performance.now(), dt = Math.min(.25, (t - vor) / 1000); vor = t; const m = bild && MUND[bild.code] || null; if (m !== dort) { dort = m; wolken.forEach(w => { if (!w.ich) w.weg = w.weg || t; }); }   // rückt sie im nächsten Bild woandershin, verfliegt die alte Wolke sofort: Sonst hing sie ihr vor dem Auge
+      const p = wer === 'Ich' ? m && bild.code !== 'N34S5' && ICH : m;   // in den Bildern von außen sieht man ihn selbst, da kommt nichts von unten
       if (t > naechst) {   // beim Reden stoßweise, sonst ruhig durch die Nase
         const spricht = wer === 'Ich' || wer === 'Lynn'; if (p && (spricht || !wer) && steht(ebene)) hauch(p, ebene, flaeche, spricht ? 1 : .4); naechst = t + (spricht ? 620 + Math.random() * 700 : 3000 + Math.random() * 1500);
       }
       if (!wolken.length) return; if (!bilder) formen();
+      const sw = document.getElementById('schwarz'), hell = sw.classList.contains('an') ? 1 - +getComputedStyle(sw).opacity : 1; if (hell < .03) { wolken = []; return; }   // die Wolken liegen über dem Schwarz: Sie gehen mit dem Bild aus
       wolken = wolken.filter(w => {
-        w.t += dt; if (w.t < 0) return true; const f = w.t / w.dauer; if (f >= 1) return false;
+        w.t += dt; if (w.t < 0) return true; const f = w.t / w.dauer; if (f >= 1) return false; const rest = w.weg ? 1 - (t - w.weg) / 280 : 1; if (rest <= 0) return false;
         const zaeh = Math.exp(-1.9 * dt); w.vx *= zaeh; w.vy = w.vy * zaeh - 17 * dt; w.x += w.vx * dt; w.y += w.vy * dt; w.w += w.d * dt;
-        const r = (12 + 84 * Math.pow(f, .62)) * w.g; x.save(); x.globalAlpha = w.a * Math.min(1, w.t / .4) * Math.pow(1 - f, .95); x.translate(w.x, w.y); x.rotate(w.w); x.drawImage(bilder[w.b], -r, -r, r * 2, r * 2); x.restore(); return true;
+        const r = (12 + 84 * Math.pow(f, .62)) * w.g; x.save(); x.globalAlpha = hell * rest * w.a * Math.min(1, w.t / .4) * Math.pow(1 - f, .95); x.translate(w.x, w.y); x.rotate(w.w); x.drawImage(bilder[w.b], -r, -r, r * 2, r * 2); x.restore(); return true;
       });
     },
   };

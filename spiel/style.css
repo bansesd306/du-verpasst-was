@@ -670,7 +670,7 @@ button:focus-visible{outline:3px solid rgba(127,176,255,.95);outline-offset:4px}
 /* V9.0: niedrige Bildschirme (Handy quer) – ganzes Menü scrollt, damit die Szenenliste nicht zu klein wird */
 @media (max-height:520px){#sprungmenue{overflow:auto}#sprungmenue .liste{overflow:visible;flex:none}#sprungmenue .wegstart{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 /* Patrick 26.11.: bei Schwarz am Handy blieb am Rand eine dünne Bildlinie stehen – Bild darunter nach dem Abblenden ganz ausblenden */
-#buehne:has(#schwarz.an) #welt{visibility:hidden;transition:visibility 0s 2s}
+#buehne:has(#schwarz.an) #welt{visibility:hidden;transition:visibility 0s var(--schwarzzeit,2s),filter 1.5s!important}   /* 25.12.: !important, weil „@effekt farbe“ hier seinen eigenen Übergang stehen lässt. Danach war das Bild bei jedem Schwarz sofort weg, statt dunkel zu werden */
 
 /* V9.3: Haken hinter „Kausalität?!“ auf der alten Klausur */
 #klausur .kl-haken{position:absolute;left:72.6%;top:36.5%;width:6.5%;z-index:3}

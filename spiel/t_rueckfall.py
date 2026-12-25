@@ -44,6 +44,7 @@ REGELN = {
  'G01': 'Gemini-Prüfung 29.11.: kein @ton! hält das Spiel länger als 5 s an (Badtür 11 s, Gelächter 11 s); kein @bild … sehrlangsam, das vor dem nächsten Schnitt/Sprung keine 5 s stehen darf; „scroll“-Text nie auf dem Sperrbildschirm',
  'L01': 'Handy, Tablet und Safari (Sparmodus): jeder Ton, den das Skript oder der Code mit spiele() abspielt, ist höchstens 300 KB groß – größere lädt der Sparmodus nicht vor, sie bleiben dort stumm (24.12.: Treppe, Teller, Aufräumen, Straße)',
  'L06': 'Kapitelkarten: das unscharfe Bild dahinter füllt die ganze Karte, ohne Kante (25.12.: „#karte div“ begrenzte auch das Hintergrundbild auf 1400 von 2000 px, rechts blieb ein Drittel leer)',
+ 'L07': 'Schwarzblende: das Bild bleibt stehen, bis das Schwarz ganz da ist, auch nach „@effekt farbe“ (25.12.: dessen Übergang blieb am Bild stehen, danach war jedes @schwarz ein harter Schnitt, ab dem Balkon mit Lynn 11 von 18)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -115,6 +116,8 @@ def statisch():
     r['L04'] = (bool(muster) and not fremd, f'{len(muster)} Muster aus engine.js' + (f', nicht verstanden: {fremd}' if fremd else ', alle Angaben verstanden'))
     css = (SRC / 'style.css').read_text(encoding='utf-8'); hg = ' '.join(re.findall(r'#karte \.k-hg\{([^}]*)\}', css)); schranke = re.search(r'#karte div\{[^}]*max-width', css)
     r['L06'] = ('max-width:none' in hg or not schranke, 'Hintergrundbild ohne Breitengrenze' if 'max-width:none' in hg else 'Hintergrundbild erbt max-width aus „#karte div“')
+    sb = ' '.join(re.findall(r'#buehne:has\(#schwarz\.an\) #welt\{([^}]*)\}', css)); haelt = re.search(r'visibility 0s var\(--schwarzzeit,\s*([\d.]+)s\)[^;}]*!important', sb); direkt = [nr for nr, z in enumerate(ej.split('\n'), 1) if re.search(r"welt\.style\.transition = 'visibility", z)]
+    r['L07'] = (bool(haelt) and float(haelt.group(1)) >= 1.8 and not direkt, ('Bild wartet ' + haelt.group(1) + ' s unter dem Schwarz, fester Vorrang' if haelt else 'Übergang am Bild kann die Wartezeit überschreiben') + (f', noch von Hand gesetzt in engine.js Zeile {direkt}' if direkt else ''))
     # L05 (25.12.): beide Muster kommen aus engine.js; nur die drei weiten Bilder dürfen die Gestalt haben
     flaeche = re.search(r"toggle\('tanzflaeche', /(.+?)/\.test", ej); nah = re.search(r"toggle\('tanznah', (!?)/(.+?)/\.test", ej)
     codes = {m.group(1) for m in re.finditer(r'^\s*@bild\s+(\S+)', st, re.M)}
