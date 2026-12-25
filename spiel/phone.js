@@ -136,10 +136,11 @@ const Handy = (() => {
     return (!eil.an || Spiel.schnell ? w : eil.flott ? Promise.resolve() : Promise.race([w, new Promise(r => { eil.los = r; })]))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
-  // PROBE eilig: Im Gruppenchat holt ein Tipp die nächste Nachricht sofort. Nur die Pausen vor einer Nachricht fallen weg, danach bleibt immer eine kleine.
-  // Nicht zu zweit und nicht, wenn er selbst gerade etwas geschrieben hat: Da gehört das Warten zur Geschichte.
+  // PROBE eilig: Läuft ein Chat von selbst, holt ein Tipp die nächste Nachricht sofort. Nur die Pausen vor einer Nachricht fallen weg, danach bleibt immer eine kleine.
+  // Nicht zwischen ihm und Lynn (auch nicht auf ihrem oder Jonas’ Handy), nicht bei @schreibt und nicht, bis eine eigene Nachricht gelesen ist: Da gehört das Warten zur Geschichte.
+  const WARTEN = /^(Lynn|Stift|Anwalt)/;
   const eil = { an: false, flott: false, los: null, aus: 0 };
-  function eilAn() { eil.flott = false; eil.los = null; eil.an = !Spiel.schnell && app === 'chat' && istGruppe(aktChat) && Probe.an('eilig'); if (eil.an) { clearTimeout(eil.aus); $('.c-runter').classList.add('da'); } }
+  function eilAn() { eil.flott = false; eil.los = null; eil.an = !Spiel.schnell && app === 'chat' && !WARTEN.test(aktChat) && Probe.an('eilig'); if (eil.an) { clearTimeout(eil.aus); $('.c-runter').classList.add('da'); } }
   function eilAus() { if (!eil.an) return; eil.an = eil.flott = false; eil.los = null; clearTimeout(eil.aus); eil.aus = setTimeout(() => $('.c-runter').classList.remove('da', 'druck'), 1900); }
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
   const TAKT = [.33, .26, .23, .15, .19, .10, .18, .35, .18, .16, .11, .18, .22, .18, .14, .10, .13, .13, .15, .17, .14, .24, .22, .22, .14, .16, .12, .14, .16, .20, .27];
@@ -705,7 +706,7 @@ const Handy = (() => {
       if (app !== 'chat') await this.chat(von);
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');
-        if (offeneHaken.length) { await warteZ(20, 1200 + Math.random() * 1200); offeneHaken.forEach(x => setHaken(x, 'blau')); await warteZ(20, 900 + Math.random() * 700); }
+        if (offeneHaken.length) { await warteZ(20, 1200 + Math.random() * 1200); offeneHaken.forEach(x => setHaken(x, 'blau')); eilAn(); await warteZ(20, 900 + Math.random() * 700); }
         else { eilAn(); await warteZ(20, 800 + Math.random() * 900); }
         const lang = Math.min(4.5, 1.1 + text.length * .05);
         if (text.length > 18 && Math.random() < .35) { await schreibt(von, lang * .45); await warte(700 + Math.random() * 700); await schreibt(von, lang * .65); }

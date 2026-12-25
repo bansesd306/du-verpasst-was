@@ -10653,7 +10653,7 @@ const Probe = (() => {
     { k: 'zurueck', rat: 1, art: 'Vorschlag', t: 'Zurück-Taste am Handy', i: 'Wer im Spiel die Zurück-Taste drückt oder zurückwischt, war sofort draußen. Jetzt schließt es erst das Handy im Spiel, den Verlauf oder die Seite im Menü. Mitten in der Szene fragt es nach: „Noch mal zurück beendet das Spiel.“', los: null },
     { k: 'aufhoeren', rat: 1, art: 'Vorschlag', t: 'Aufhören ist erlaubt', i: 'Mitten im Spiel kam man nur durch Neuladen ins Hauptmenü. Jetzt steht oben im Verlauf (die drei Striche) „Aufhören“. Das Spiel hält dich nicht fest: „Klar. Leg’s weg. Du verpasst nichts. Später geht es weiter ab Samstag.“ Im Menü steht dann „Weiter: Samstag“.', los: 'aufhoeren' },
     { k: 'schnellstart', rat: 1, art: 'Vorschlag', t: 'Schneller starten', i: 'Der Ladebildschirm wartet nur noch auf den Anfang der Geschichte. Der Rest lädt beim Spielen.', los: 'vorspann' },
-    { k: 'eilig', rat: 1, art: 'Vorschlag', t: 'Tippen holt die nächste Nachricht', i: 'Samstag läuft der Gruppenchat bis zu 100 Sekunden von selbst, und Tippen hat nichts bewirkt. Jetzt holt jeder Tipp die nächste Nachricht sofort, unten rechts steht dafür der Pfeil aus WhatsApp. Wer nicht tippt, sieht alles wie bisher. In Chats zu zweit bleibt das Warten.', los: 'eilig' },
+    { k: 'eilig', rat: 1, art: 'Vorschlag', t: 'Tippen holt die nächste Nachricht', i: 'Samstag läuft der Gruppenchat bis zu 100 Sekunden von selbst, und Tippen hat nichts bewirkt. Jetzt holt jeder Tipp die nächste Nachricht sofort, unten rechts steht dafür der Pfeil aus WhatsApp. Wer nicht tippt, sieht alles wie bisher. Bei Lynn bleibt das Warten, da gehört es zur Geschichte.', los: 'eilig' },
     { k: 'texte', rat: 1, art: 'Vorschlag', t: 'Drei Textstellen', i: '„Schuldrecht AT“ heißt „Schuldrecht BT“ (gelernt wird Delikt und Bereicherung), „ca. 20 Minuten“ heißt „ca. 30 Minuten“ (gemessen 24 bis 39), „Nach vorne gehen“ und „Umdrehen“ bekommen einen Punkt.', los: 'vorspann' },
     { k: 'folgen', rat: 1, art: 'Vorschlag', t: 'Was auf dem Spiel steht', i: 'Nach „Alles hängt an Montag.“ zwei Sätze: „Klappt’s wieder nicht, war’s das.“ „Dann darf ich das nirgends mehr studieren.“ So wiegt jeder Griff zum Handy schwerer.', los: 'folgen' },
     { k: 'kreis', rat: 1, art: 'Vorschlag', t: '„Freitag konnt ich das noch.“', i: 'Wer sonntags Deliktsrecht durchstreicht („Kommt eh nicht dran.“), bekommt montags genau das. Im Prolog konnte er es. Das Spiel sagt es bisher nicht, hier merkt er es in drei Sätzen.', los: 'kreis' },
@@ -11619,10 +11619,11 @@ const Handy = (() => {
     return (!eil.an || Spiel.schnell ? w : eil.flott ? Promise.resolve() : Promise.race([w, new Promise(r => { eil.los = r; })]))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
-  // PROBE eilig: Im Gruppenchat holt ein Tipp die nächste Nachricht sofort. Nur die Pausen vor einer Nachricht fallen weg, danach bleibt immer eine kleine.
-  // Nicht zu zweit und nicht, wenn er selbst gerade etwas geschrieben hat: Da gehört das Warten zur Geschichte.
+  // PROBE eilig: Läuft ein Chat von selbst, holt ein Tipp die nächste Nachricht sofort. Nur die Pausen vor einer Nachricht fallen weg, danach bleibt immer eine kleine.
+  // Nicht zwischen ihm und Lynn (auch nicht auf ihrem oder Jonas’ Handy), nicht bei @schreibt und nicht, bis eine eigene Nachricht gelesen ist: Da gehört das Warten zur Geschichte.
+  const WARTEN = /^(Lynn|Stift|Anwalt)/;
   const eil = { an: false, flott: false, los: null, aus: 0 };
-  function eilAn() { eil.flott = false; eil.los = null; eil.an = !Spiel.schnell && app === 'chat' && istGruppe(aktChat) && Probe.an('eilig'); if (eil.an) { clearTimeout(eil.aus); $('.c-runter').classList.add('da'); } }
+  function eilAn() { eil.flott = false; eil.los = null; eil.an = !Spiel.schnell && app === 'chat' && !WARTEN.test(aktChat) && Probe.an('eilig'); if (eil.an) { clearTimeout(eil.aus); $('.c-runter').classList.add('da'); } }
   function eilAus() { if (!eil.an) return; eil.an = eil.flott = false; eil.los = null; clearTimeout(eil.aus); eil.aus = setTimeout(() => $('.c-runter').classList.remove('da', 'druck'), 1900); }
   // gemessene Abstände zwischen zwei Anschlägen (WhatsApp-Aufnahme), Sekunden
   const TAKT = [.33, .26, .23, .15, .19, .10, .18, .35, .18, .16, .11, .18, .22, .18, .14, .10, .13, .13, .15, .17, .14, .24, .22, .22, .14, .16, .12, .14, .16, .20, .27];
@@ -12188,7 +12189,7 @@ const Handy = (() => {
       if (app !== 'chat') await this.chat(von);
       if (!sofort && !schonGewartet) {
         const offeneHaken = chatListe(aktChat).filter(x => x.von === 'Ich' && x.haken !== 'blau');
-        if (offeneHaken.length) { await warteZ(20, 1200 + Math.random() * 1200); offeneHaken.forEach(x => setHaken(x, 'blau')); await warteZ(20, 900 + Math.random() * 700); }
+        if (offeneHaken.length) { await warteZ(20, 1200 + Math.random() * 1200); offeneHaken.forEach(x => setHaken(x, 'blau')); eilAn(); await warteZ(20, 900 + Math.random() * 700); }
         else { eilAn(); await warteZ(20, 800 + Math.random() * 900); }
         const lang = Math.min(4.5, 1.1 + text.length * .05);
         if (text.length > 18 && Math.random() < .35) { await schreibt(von, lang * .45); await warte(700 + Math.random() * 700); await schreibt(von, lang * .65); }
