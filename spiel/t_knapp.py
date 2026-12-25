@@ -13,6 +13,8 @@ def opt(n, d):
     if n in a: i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
     return d
 PORT, MB, Q, SEK, AUS = opt('--port', '8820'), opt('--mb', '24'), opt('--q', 'probe=an'), float(opt('--sek', '9')), opt('--aus', '')
+# Mit Android-Kennung, sonst läuft das Spiel ohne Sparmodus und misst etwas anderes als am Handy
+UA = 'Mozilla/5.0 (Linux; Android 14; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
 ARG = ['--no-sandbox', '--mute-audio', '--override-use-software-gl-for-tests', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization']
 
 def leer(b):
@@ -20,7 +22,7 @@ def leer(b):
 
 async def film(p, name, mb):
     b = await p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=ARG + [f'--force-gpu-mem-available-mb={mb}'])
-    c = await b.new_context(viewport={'width': 833, 'height': 385}, has_touch=True, is_mobile=True, device_scale_factor=2.8125); s = await c.new_page(); fehler = []; s.on('pageerror', lambda e: fehler.append(str(e)[:120]))
+    c = await b.new_context(viewport={'width': 833, 'height': 385}, has_touch=True, is_mobile=True, device_scale_factor=2.8125, user_agent=UA); s = await c.new_page(); fehler = []; s.on('pageerror', lambda e: fehler.append(str(e)[:120]))
     await s.goto(f'http://localhost:{PORT}/index.html?{Q}&vorspann=aus'); await s.wait_for_timeout(2000); cd = await c.new_cdp_session(s); F = []
     async def ack(e):
         F.append((time.time(), e['data']))
