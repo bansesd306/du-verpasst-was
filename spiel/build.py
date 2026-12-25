@@ -97,7 +97,7 @@ buehne = f'''<div id="rahmen"><div id="buehne">
 '''
 
 # Manche Ideen zeigen sich nur mit einer anderen zusammen: beim festen Einbauen darauf hinweisen
-for k, mit in (('handyzeit', 'uhrzeit'), ('abhier', 'fenster')):
+for k, mit in re.findall(r"\{ k: '(\w+)', mit: '(\w+)'", r('probe.js')):
     if PROBE_FEST is not None and k in PROBE_FEST.split(',') and mit not in PROBE_FEST.split(','): print(f'ACHTUNG: „{k}“ ist ohne „{mit}“ nicht zu sehen')
 # PROBE linkbild (ohne Schalter): Vorschau beim Teilen und Symbol im Browser-Tab
 LINKBILD = '' if PROBE_FEST is not None and 'linkbild' not in PROBE_FEST.split(',') else f'''<link rel="icon" href="app/icon-192.png">

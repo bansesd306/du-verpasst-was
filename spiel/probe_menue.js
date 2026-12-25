@@ -8,7 +8,8 @@
   const knopf = document.createElement('button'), panel = document.createElement('div');
   knopf.id = 'probeknopf'; knopf.type = 'button'; knopf.textContent = 'Probe'; knopf.title = 'Vorschläge und Ideen an- und ausschalten';
   panel.id = 'probemenue'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Probe');
-  const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</b><small>${x.i}</small></span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
+  const mitText = x => `Man sieht es nur zusammen mit „${Probe.LISTE.find(y => y.k === x.mit).t}“.`;   // mit: ohne diesen anderen Punkt bleibt er unsichtbar
+  const zeile = x => `<div class="pm-z${x.bild ? ' pm-fest' : ''}" data-k="${x.k}"><div class="pm-o"><label class="pm-s">${x.bild ? '' : `<input type="checkbox"${Probe.an(x.k) ? ' checked' : ''}><i></i>`}<span><b>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</b><small>${x.i}</small>${x.mit ? `<small class="pm-mit">${mitText(x)}</small>` : ''}</span></label>${x.los ? '<button type="button" class="pm-los">Ansehen</button>' : ''}</div>${x.bild ? `<img class="pm-bild" src="${x.bild}" alt="Vorschaubild" loading="lazy" width="300" height="158">` : ''}
     <div class="pm-e" role="group" aria-label="${x.t}: Entscheidung"><button type="button" data-w="ja" aria-pressed="false">Nehmen</button><button type="button" data-w="nein" aria-pressed="false">Weglassen</button></div></div>`;
   const liste = art => Probe.LISTE.filter(x => x.art === art).map(zeile).join('');
   panel.innerHTML = `<div class="pm-kopf"><b>Probe</b><button type="button" class="pm-zu" aria-label="Schließen">✕</button></div>
@@ -28,7 +29,9 @@
   knopf.onclick = () => panel.classList.toggle('an');
   panel.querySelector('.pm-zu').onclick = zu;
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('an')) zu(); });
-  function setze(k, an) { Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
+  function setze(k, an) {
+    const mit = an && (Probe.LISTE.find(x => x.k === k) || {}).mit; if (mit && !Probe.an(mit)) { Probe.setze(mit, true); panel.querySelector(`.pm-z[data-k="${mit}"] input`).checked = true; }
+    Probe.setze(k, an); Rahmen.probeKnoepfe(); beschrifte(); }
   panel.querySelector('.pm-fass').addEventListener('click', ev => { if (ev.target.dataset.f) fassung(ev.target.dataset.f); });
   function fassung(f) {
     schaltbar.forEach(x => { const an = !!FASSUNG[f](x); panel.querySelector(`.pm-z[data-k="${x.k}"] input`).checked = an; if (Probe.an(x.k) !== an) Probe.setze(x.k, an); }); Rahmen.probeKnoepfe(); beschrifte();
@@ -41,6 +44,7 @@
   const merke = () => { try { localStorage.setItem(MERK, JSON.stringify(e)); } catch (x) { } };
   function zeige(hinweis) {
     panel.querySelectorAll('.pm-e button').forEach(b => b.setAttribute('aria-pressed', String(((e[b.closest('.pm-z').dataset.k] || {}).w || '') === b.dataset.w)));
+    panel.querySelectorAll('.pm-mit').forEach(m => { const x = Probe.LISTE.find(y => y.k === m.closest('.pm-z').dataset.k), w = k => (e[k] || {}).w; m.classList.toggle('fehlt', w(x.k) === 'ja' && w(x.mit) !== 'ja'); });
     if (document.activeElement !== notiz) notiz.value = (e.notiz || {}).w || '';
     const n = Probe.LISTE.filter(x => (e[x.k] || {}).w).length; jaKnopf.textContent = eben ? 'Rückgängig machen' : 'Alle empfohlenen nehmen'; jaKnopf.hidden = !eben && !Probe.LISTE.some(x => x.rat && x.art !== 'Inhalt' && !(e[x.k] || {}).w); stand.textContent = `${n} von ${Probe.LISTE.length} entschieden.` + (hinweis ? ' ' + hinweis : ''); beschrifte();
   }
@@ -177,7 +181,7 @@
     if (!x) {
       const ja = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'ja').length, nein = Probe.LISTE.filter(y => (e[y.k] || {}).w === 'nein').length;
       karte.innerHTML = `<div><h2>${rund.kurz ? `Das waren ${TOUR[rund.kurz][0]}.` : 'Das war alles.'}</h2><p>${ja} genommen, ${nein} weggelassen, ${Probe.LISTE.length - ja - nein} noch offen. Im Menü „Probe“ kannst du alles noch ändern.</p><nav>${rund.kurz && ja + nein < Probe.LISTE.length ? '<button type="button" data-r="rest">Den Rest auch ansehen</button>' : ''}<button type="button" data-r="ende"${ja ? '' : ' class="haupt"'}>Zurück ins Spiel</button>${ja ? '<button type="button" data-r="meine" class="haupt">Mit meiner Auswahl spielen</button>' : ''}</nav></div>`;
-    } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
+    } else if (!rund.schau) karte.innerHTML = `<div><span class="rk-n">${n}</span><button type="button" data-r="ende" class="rk-zu" aria-label="Rundgang beenden">✕</button><h2>${x.t}${x.rat ? ' <em>empfohlen</em>' : ''}</h2><p>${x.i}${x.mit ? ' ' + mitText(x) : ''}</p>${x.bild ? `<img src="${x.bild}" alt="Vorschaubild">` : ''}<nav>${x.los ? `<button type="button" data-r="schau"${rund.fertig ? '' : ' class="haupt"'}>${rund.fertig ? 'Noch mal ansehen' : 'Ansehen'}</button>` : ''}<button type="button" data-r="ja"${rund.fertig ? ' class="haupt"' : ''}>Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter" class="leise">Später</button></nav></div>`;
     else spalte.innerHTML = `<b>${x.t}</b>${VERGLEICH.has(x.k) ? `<div class="rs-v"><button type="button" data-r="vorher" aria-pressed="${rund.war !== undefined}">Vorher</button><button type="button" data-r="neu" aria-pressed="${rund.war === undefined}">Neu</button></div>` : '<button type="button" data-r="schau">Noch mal</button>'}<button type="button" data-r="ja" class="ja">Nehmen</button><button type="button" data-r="nein">Weglassen</button><button type="button" data-r="spaeter">Später</button><button type="button" data-r="ende" class="leise">Beenden</button>`;
     const h = karte.querySelector('.haupt'); if (!rund.schau && h) h.focus({ preventScroll: true });
   }
