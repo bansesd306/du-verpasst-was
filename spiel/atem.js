@@ -31,6 +31,8 @@ const Atem = (() => {
     const b = img.getBoundingClientRect(), f = flaeche.getBoundingClientRect(); if (!b.width || !f.width) return null;
     return [(b.left + b.width * p.x - f.left) / f.width * flaeche.width, (b.top + b.height * p.y - f.top) / f.height * flaeche.height];
   }
+  // Erst atmen, wenn das Bild wirklich da ist: Beim Aufblenden aus Schwarz hing sonst kurz eine Wolke im Dunkeln
+  const steht = ebene => !!ebene && +getComputedStyle(ebene).opacity > .7 && !document.getElementById('schwarz').classList.contains('an');
   function hauch(p, ebene, flaeche, kraft) {
     const o = stelle(p, ebene, flaeche); if (!o) return; const n = p === ICH ? 1 : 2;
     for (let i = 0; i < n; i++) wolken.push({ x: o[0] + p.r * 9 * p.g, y: o[1] + 4 * p.g, vx: (p === ICH ? -30 : p.r * (150 + Math.random() * 70)) * p.g, vy: p === ICH ? -110 : (10 + Math.random() * 16) * p.g, g: p.g * (.85 + Math.random() * .4), w: Math.random() * 6.28, d: (Math.random() - .5) * .7, t: -i * .2, dauer: 2.5 + Math.random() * 1.3, a: kraft * (p === ICH ? .7 : 1), b: Math.floor(Math.random() * 3) });
@@ -42,7 +44,7 @@ const Atem = (() => {
     schritt(x, flaeche, bild, ebene) {
       const t = performance.now(), dt = Math.min(.25, (t - vor) / 1000); vor = t; const m = bild && MUND[bild.code], p = wer === 'Ich' ? m && bild.code !== 'N34S5' && ICH : m;   // in den Bildern von außen sieht man ihn selbst, da kommt nichts von unten
       if (t > naechst) {   // beim Reden stoßweise, sonst ruhig durch die Nase
-        const spricht = wer === 'Ich' || wer === 'Lynn'; if (p && (spricht || !wer)) hauch(p, ebene, flaeche, spricht ? 1 : .4); naechst = t + (spricht ? 620 + Math.random() * 700 : 3000 + Math.random() * 1500);
+        const spricht = wer === 'Ich' || wer === 'Lynn'; if (p && (spricht || !wer) && steht(ebene)) hauch(p, ebene, flaeche, spricht ? 1 : .4); naechst = t + (spricht ? 620 + Math.random() * 700 : 3000 + Math.random() * 1500);
       }
       if (!wolken.length) return; if (!bilder) formen();
       wolken = wolken.filter(w => {

@@ -48,6 +48,9 @@ const Tiefe = (() => {
     let o = vorrat.find(x => !x.c.isConnected && !x.belegt); if (!o && vorrat.length < 3) { o = flaeche(); if (o) vorrat.push(o); else tot = true; }
     return o;
   }
+  // Das Grafikprogramm einmal übersetzen lassen, solange noch das Menü steht: Beim ersten Bild stockte sonst die Blende
+  function vorwaermen() { if (!an() || vorrat.length) return; try { const o = nimm(); if (o) { o.gl.viewport(0, 0, 16, 9); o.gl.drawArrays(o.gl.TRIANGLES, 0, 3); o.gl.flush(); } } catch (e) { tot = true; } }
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(vorwaermen), 1200));
   function lampe() { let o = lampen.find(x => !x.c.isConnected); if (!o && lampen.length < 2) { o = flaeche(true); if (o) lampen.push(o); } return o; }
   function anknipsen(o) {
     const l = o.lampe = lampe(); if (!l) return; const g = l.gl; if (SUMME && o.klein) { g.activeTexture(g.TEXTURE0); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, o.klein); } g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, g.LUMINANCE, g.UNSIGNED_BYTE, o.karteBild); g.viewport(0, 0, 480, 270); l.party = false; o.innen.appendChild(l.c);
