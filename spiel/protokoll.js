@@ -103,6 +103,21 @@
   addEventListener('unhandledrejection', e => { if (e.reason && String(e.reason) === 'Symbol(abbruch)') return; log('js-fehler', String(e.reason && e.reason.message || e.reason)); });
   log('start', { sitzung, ua: navigator.userAgent.slice(0, 160), bildschirm: `${screen.width}x${screen.height}` });
 
+  // ---- Wie flüssig läuft es auf dem echten Gerät? (25.12.2026: Philip sah am Handy Dinge verschwinden, die am Rechner nie fehlten) ----
+  // Alle 15 s wird 2,5 s lang gezählt: Bilder pro Sekunde und längste Lücke. Dazu einmal Schärfe/Speicherklasse und jedes Drehen des Handys.
+  const lage = () => `${innerWidth}x${innerHeight}`; let letzteLage = lage();
+  log('geraet', { fenster: letzteLage, dpr: devicePixelRatio, speicher: navigator.deviceMemory || null, spar: !!window.SPARMODUS });
+  addEventListener('resize', () => { clearTimeout(lage.t); lage.t = setTimeout(() => { if (lage() !== letzteLage) { letzteLage = lage(); log('dreh', letzteLage); } }, 400); });
+  function takt() {
+    if (document.hidden) return; let n = 0, letzter = 0, start = 0, luecke = 0;
+    const ort = () => { try { const z = document.getElementById('zimmer'); return z && z.classList.contains('an') && !z.classList.contains('weg') ? 'menue' : 'spiel'; } catch (e) { return ''; } }, wo = ort();
+    const bild = t => {
+      if (document.hidden) return; if (!start) start = t; else { n++; luecke = Math.max(luecke, t - letzter); } letzter = t;
+      if (t - start < 2500) requestAnimationFrame(bild); else log('takt', { ort: wo, bps: Math.round(n / (t - start) * 1000), luecke: Math.round(luecke) });
+    }; requestAnimationFrame(bild);
+  }
+  setTimeout(takt, 1500); setInterval(takt, 15000);
+
   // ---- Oberfläche: Knopf ⚑ + Eingabe ----
   const knopf = document.createElement('button'); knopf.id = 'fehlerknopf'; knopf.type = 'button'; knopf.textContent = '⚑'; knopf.title = 'Fehler markieren (Testversion)';
   const box = document.createElement('div'); box.id = 'fehlerbox';
