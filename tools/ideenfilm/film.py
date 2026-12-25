@@ -1,4 +1,5 @@
 # Kurzfilm zu den zwölf stärksten Ideen: spielt jede Vorführung aus der Probefassung Bild für Bild ab (25 B/s, unabhängig davon, wie langsam der Rechner ist).
+# Marken (szenen.py) legen Bild und Ton aneinander: NAME.bmarke = im Bildlauf, NAME.marke = im Echtzeitlauf
 # python3 film.py bild NAME…   → NAME/00000.jpg …      python3 film.py ton NAME…   → NAME.webm (Echtzeit, gleiche Handgriffe)
 import asyncio,sys,os,json,base64,time
 from playwright.async_api import async_playwright
@@ -47,10 +48,11 @@ async def griff(s,h,g):
 async def bild(b,n):
     sz=SZENEN[n]; s=await seite(b,False); h=Hand(s); Z=f'{AUS}/{n}'; os.makedirs(Z,exist_ok=True); cdp=await s.context.new_cdp_session(s); L=plan(sz); t0=time.time()
     if sz.get('css'): await s.add_style_tag(content=sz['css'])
-    await s.evaluate('__uhr.halt()'); await s.evaluate('()=>{'+sz['los']+f";__auto({sz.get('auto',1.3)*1000})"+'}'); t=0.0; dt=float(os.environ.get('DT','0'))/1000 or 1/FPS; ST=sz['stuecke']; bis=ST[-1][1]; k=0; i=0; probe=float(os.environ.get('NUR','0'))
+    await s.evaluate('__uhr.halt()'); await s.evaluate('()=>{'+sz['los']+f";__auto({sz.get('auto',1.3)*1000})"+'}'); t=0.0; dt=float(os.environ.get('DT','0'))/1000 or 1/FPS; ST=sz['stuecke']; bis=ST[-1][1]; k=0; i=0; bm=None; probe=float(os.environ.get('NUR','0'))
     while t<bis-1e-6:
         while i<len(L) and L[i][0]<=t+1e-6: await griff(s,h,L[i]); i+=1
-        d=dt if any(a-1.2<=t<=e for a,e in ST) else max(dt,.12); await s.evaluate('d=>__uhr.schritt(d)',d*1000); t=round(t+d,4)
+        if sz.get('marke') and bm is None and await s.evaluate('q=>!!document.querySelector(q)',sz['marke']): bm=t; open(f'{AUS}/{n}.bmarke','w').write(str(t))
+        d=dt if bm is None and sz.get('marke') or any(a-1.2<=t<=e for a,e in ST) else max(dt,.12); await s.evaluate('d=>__uhr.schritt(d)',d*1000); t=round(t+d,4)
         if not any(a-1e-6<=t<=e+1e-6 for a,e in ST):
             if round(t*10)%4==0: await s.evaluate('__uhr.luft(20)')
             continue

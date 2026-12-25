@@ -7041,7 +7041,9 @@ Morgen 4 Grad.
 
 == PROBE_NACHBILD
 @uhr Mo 01:47
+@raum nacht
 @bild N02D
+@loop herzschlag an
 @warte 1
 @handy sperr
 Ich schau nur, wie spät es ist.
@@ -7051,6 +7053,7 @@ Ich schau nur, wie spät es ist.
 ~ Noch fünf Stunden.
 ~ Wenn ich jetzt einschlafe.
 … !3
+@loop herzschlag aus
 @zum_menue
 
 == PROBE_SPALT

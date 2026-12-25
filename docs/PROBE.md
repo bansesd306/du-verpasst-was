@@ -127,7 +127,7 @@ Knopf „Rundgang starten“: Karte lesen, ansehen (mit Vorher/Neu, Liste `VERGL
 Oben im Menü „So spielt es gerade“: fünf Fassungen auf einen Tipp (wie bisher, mit den fünf wichtigsten = die fünf aus dem Berichtskopf, mit den empfohlenen, mit allem, mit meiner Auswahl = alles mit „Nehmen“). Am Ende des Rundgangs führt „Mit meiner Auswahl spielen“ direkt dorthin.
 
 ## Ideenfilm
-`tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILM`). Vorschau mit `NUR=.5 DT=100`.
+`tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILME`; mit `FILM=neu` entsteht der zweite Film „Sieben neue Ideen“, ohne Angabe der erste). Vorschau mit `NUR=.5 DT=100`.
 
 ## Andere Browser
 `spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.

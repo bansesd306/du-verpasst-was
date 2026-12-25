@@ -1,5 +1,6 @@
 # Je Idee: los = Startbefehl, stuecke = Ausschnitte in Sekunden ab Start, tut = Handgriffe (Zeit ab Start), auto = so lange steht ein Text, bis er weitergetippt wird
 N=lambda l:f"Spiel._debug.neustart('{l}',null,true)"
+U=lambda l,u:f"Spiel._debug.neustart('{l}',V=>{{V.uhr={u};V.uhr_zeigen=true;V.typ='party';V.ankunft=1300}},true)"
 LAGE=lambda b:f"dispatchEvent(new DeviceOrientationEvent('deviceorientation',{{alpha:0,beta:{b},gamma:0}}))"
 # Mias Lied: die Seite steht beim Filmen still, der Ton nicht. Deshalb zählt hier die Uhr der Seite; ein Finger tippt auf jeden Schlag
 TANZ="""let t0=null,p0=0;const M=Ton.musik,S=Ton.miaSpring;Ton.musik=function(n,s,...r){if(n==='mia'&&t0===null){p0=parseFloat(s)||21;t0=performance.now()}else if(n==='aus')t0=null;return M.call(Ton,n,s,...r)};
@@ -19,4 +20,12 @@ SZENEN={
  'spuren':dict(titel='Deine Fingerabdrücke',text='Jeder Tipp deines Durchgangs, sichtbar auf dem Glas.',los="Rahmen.spurenVor()",stuecke=[(1.2,8)],tut=[]),
  'jonashandy':dict(titel='Jonas’ Handy',text='Derselbe Freitag von der anderen Seite. Was er schreibt und wieder löscht.',los=N('EPILOG_JONAS'),stuecke=[(18,27.2)],tut=[]),
  'freitag':dict(titel='Nächster Freitag',text='Nach jedem Ende: dieselbe Uhrzeit, dieselbe Frage. Nur keine Klausur mehr.',los=N('FREITAG_NEU'),stuecke=[(25,28.6),(31.6,45)],tut=[(34.6+i*.23,'klick','.selbst .k.dran||.selbst .tastatur||.tastatur') for i in range(30)]),
+ # --- zweiter Film „Sieben neue Ideen“ (25.12.); marke = daran werden Bild und Ton aneinandergelegt
+ 'ueberlauf':dict(los="Spiel._debug.neustart('B_UEBER',V=>{V.weg='B';V.uhr=1365;V.uhr_zeigen=true},true)",marke='#ueberlauf',stuecke=[(10.8,21.8)],tut=[]),
+ 'daneben':dict(los=U('PROBE_DANEBEN',1355),marke='#buehne.pr-daneben',stuecke=[(6.0,23.4)],tut=[]),
+ 'spalt':dict(los=U('PROBE_SPALT',1415),marke='#welt[style*="scale"]',stuecke=[(3.0,14.0)],tut=[]),
+ 'beide':dict(los=U('PROBE_BEIDE',1415),marke='#beide',stuecke=[(12.6,24.6)],tut=[]),
+ 'suche':dict(los=U('PROBE_SUCHE',1514),marke='.pr-suche',stuecke=[(19.0,37.6)],tut=[]),
+ 'nachbild':dict(los=U('PROBE_NACHBILD',4427),marke='#nachbild',stuecke=[(5.4,13.4)],tut=[]),
+ 'saal':dict(los=U('PROBE_SAAL',4860),marke='.pr-saal',stuecke=[(3.6,15.0)],tut=[]),
 }

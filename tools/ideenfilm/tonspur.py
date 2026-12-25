@@ -1,9 +1,11 @@
 # Tonspur zum Ideenfilm aus den Echtzeit-Aufnahmen (film.py ton): gleiche Stücke, gleiche Überblendungen wie im Schnitt
 import subprocess,os,sys,numpy as np
-from schnitt import ST,UE,ENDE,A
+from schnitt import ST,UE,ENDE,A,WAS
 SR=48000; m=np.zeros((int(ENDE*SR)+SR,2),np.float32); roh={}
-BILD={'band':6.76,'hinein':7.88}   # wann die Stelle im Bild beginnt; der Echtzeitlauf hat seine eigene Marke (NAME.marke)
-LAUT={'kraft':12,'freitag':7,'selbst':3,'hinlegen':-2}   # Name: dB, falls ein Stück heraussticht
+BILD={'band':6.76,'hinein':7.88}
+for n in {s[0] for s in ST}:
+    if os.path.exists(f'{A}/{n}.bmarke'): BILD[n]=float(open(f'{A}/{n}.bmarke').read())   # wann die Stelle im Bild beginnt; der Echtzeitlauf hat seine eigene Marke (NAME.marke)
+LAUT={'kraft':12,'freitag':7,'selbst':3,'hinlegen':-2,'suche':9,'saal':6}   # Name: dB, falls ein Stück heraussticht
 def lade(n):
     if n not in roh: roh[n]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{A}/{n}.webm','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2)
     return roh[n]
@@ -18,6 +20,6 @@ def menue(von,bis,ab,db,ein=.8,aus=.6):
     x=M[int(ab*SR):int((ab+bis-von)*SR)].copy(); k,l=int(ein*SR),int(aus*SR); x[:k]*=np.linspace(0,1,k)[:,None]; x[-l:]*=np.linspace(1,0,l)[:,None]; m[int(von*SR):int(von*SR)+len(x)]+=x*10**(db/20)
 S={}
 for n,a,e,b,i in ST: S.setdefault(n,[]).append((b,b+e-a))
-menue(S['bescheid'][1][0],S['bescheid'][1][1],4,-3); menue(S['band'][0][1]-1.2,S['zugleich'][0][1],8,-3); menue(S['freitag'][-1][1]-.6,ENDE,12,-3,1.2,1.5)
+if WAS=='zwoelf': menue(S['bescheid'][1][0],S['bescheid'][1][1],4,-3); menue(S['band'][0][1]-1.2,S['zugleich'][0][1],8,-3); menue(S['freitag'][-1][1]-.6,ENDE,12,-3,1.2,1.5)
 sp=np.abs(m).max(); m*=min(1,.89/sp) if sp else 1
 m[:int(ENDE*SR)].tofile(f'{A}/ton.f32'); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i',f'{A}/ton.f32','-c:a','aac','-b:a','192k',f'{A}/ton.m4a'],check=True); print('ok',round(ENDE,1))

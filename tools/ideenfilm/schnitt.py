@@ -3,7 +3,7 @@ import sys,os,subprocess,asyncio,glob,numpy as np,cv2
 from PIL import Image
 cv2.setNumThreads(2)
 A=os.environ.get('AUS','/tmp/w/p/film'); FPS=25; W,H=1920,1080; HS=887; UE=.45   # UE = Überblendung
-FILM=[
+FILME={'zwoelf':dict(vor=('Die zwölf stärksten Ideen','Alle spielbar. Eingebaut wird nur, was du nimmst.'),nach=('Was kommt rein?','Im Test-Link rechts auf „Probe“, dann „Die zwölf stärksten“.<br>Nach jeder Idee: Nehmen oder Weglassen.'),teile=[
  ('Das ganze Handy ist Bild','Erst bisher, dann neu: kein Schwarz am Rand, kein Kopf abgeschnitten.',[('breit0',6.8,9.0),('breit',7.0,12.4)]),
  ('Vom Foto in die Szene','Das Bild wächst aus dem Handy heraus.',[('hinein',7.0,12.6)]),
  ('Du tippst selbst','Seine Nachrichten schreibst du mit. Welche Taste, ist egal.',[('selbst',7.9,14.0)]),
@@ -16,7 +16,17 @@ FILM=[
  ('Deine Fingerabdrücke','Jeder Tipp deines Durchgangs, sichtbar auf dem Glas.',[('spuren',1.6,8.0)]),
  ('Jonas’ Handy','Derselbe Freitag von der anderen Seite: was er schreibt und wieder löscht.',[('jonashandy',18.2,27.0)]),
  ('Nächster Freitag','Nach jedem Ende dieselbe Frage. Nur ohne Klausur.',[('freitag',25.7,28.2),('freitag',32.0,34.2),('freitag',36.6,44.6)]),
-]
+]),
+'neu':dict(vor=('Sieben neue Ideen','Dazugekommen seit dem ersten Film. Kein Text geändert.'),nach=('Was kommt rein?','Im Test-Link rechts auf „Probe“. Jede Idee hat ihren eigenen Schalter.<br>Eingebaut wird nur, was du nimmst.'),teile=[
+ ('Es passt nicht mehr aufs Handy','Freitag, 22:45, im Bett. Alle schreiben gleichzeitig.',[('ueberlauf',11.2,21.4)]),
+ ('Daneben','Er schaut nur kurz aufs Wetter. Lynn steht daneben.',[('daneben',6.6,14.2),('daneben',16.8,23.0)]),
+ ('Unter der Badtür','Draußen geht der Feuerlöscher los. Er sieht nur den Spalt.',[('spalt',3.2,13.4)]),
+ ('An beiden Orten','Tims Wohnzimmer oder die Party hier. Er sitzt im Bad.',[('beide',12.9,24.2)]),
+ ('Bin ich drauf?','Nach der Party sucht er sich auf den Fotos, Gesicht für Gesicht.',[('suche',19.4,37.2)]),
+ ('Es brennt sich ein','Nachts legt er das Handy weg. Und sieht es immer noch.',[('nachbild',5.6,13.0)]),
+ ('Der Saal leert sich','Drei Stunden Prüfung in zehn Sekunden.',[('saal',4.0,14.6)]),
+])}
+WAS=os.environ.get('FILM','zwoelf'); FILM=FILME[WAS]['teile']
 VOR,NACH=2.6,5.0
 # Zeitleiste: jedes Stück (Name, a, e, Beginn im Film, Nummer); Stücke überlappen um UE
 ST=[]; t=VOR-UE
@@ -37,8 +47,7 @@ def texte():   # Streifen und Tafeln in der Spielschrift rendern
             for i,(a,c,_) in enumerate(FILM): 
                 await bild(f'<div id="s"><i>{i+1}</i><div><b>{a}</b><span>{c}</span></div></div>',f's{i}',193)
                 br=await g.evaluate("document.querySelector('#s span').getBoundingClientRect().right"); assert br<1880,(a,br)
-            await bild('<div id="t"><b>Die zwölf stärksten Ideen</b><span>Alle spielbar. Eingebaut wird nur, was du nimmst.</span></div>','vor',1080)
-            await bild('<div id="t"><b>Was kommt rein?</b><span>Im Test-Link rechts auf „Probe“, dann „Die zwölf stärksten“.<br>Nach jeder Idee: Nehmen oder Weglassen.</span></div>','nach',1080)
+            for z in ('vor','nach'): await bild('<div id="t"><b>%s</b><span>%s</span></div>'%FILME[WAS][z],z,1080)
             await b.close()
     asyncio.run(m())
 glatt=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x)))
