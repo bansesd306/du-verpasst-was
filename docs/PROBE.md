@@ -159,6 +159,9 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 ## Ideenfilm
 `tools/ideenfilm/` zeigt die zwölf stärksten Ideen in gut anderthalb Minuten. `film.py bild NAME…` spielt jede Vorführung Bild für Bild (die Seite bekommt mit `uhr.js` eine eigene Uhr, deshalb ruckelt nichts, egal wie langsam der Rechner ist), `film.py ton NAME…` nimmt dieselben Handgriffe in Echtzeit mit Ton auf. `schnitt.py texte|bogen|film` schneidet, `tonspur.py` mischt. Was gezeigt wird, steht in `szenen.py`, die Reihenfolge in `schnitt.py` (`FILME`; mit `FILM=neu` entsteht der zweite Film „Sieben neue Ideen“, ohne Angabe der erste). Vorschau mit `NUR=.5 DT=100`.
 
+## Vorführungen hintereinander (Runde 71)
+`vorfuehren(k)` in probe_menue.js ruft vor jeder Vorführung `Rahmen.vorRaeumen()`. Neue Vorführungen, die eine eigene Seite oder ein eigenes Element im Rahmen öffnen, müssen dort mit abgeräumt werden, sonst liegen zwei Seiten übereinander. Vorführungen mit `await` prüfen danach `nr !== vorNr`. Gefunden beim Filmen aller Vorführungen in 1920×1080 in einem Rutsch, nicht einzeln auf frischer Seite: Einzeln war alles in Ordnung.
+
 ## Andere Browser
 `spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.
 Fallen in WebKit (24.12.): `mix-blend-mode` auf einer WebGL-Fläche und `preserve-3d` mit Animation stehen riesig in der Ecke. Deshalb rechnet das Partylicht dort selbst (`SUMME` in tiefe.js) und die zwei Seiten des Handys bei `hinlegen` drehen sich einzeln.

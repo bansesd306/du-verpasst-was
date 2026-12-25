@@ -75,7 +75,7 @@
   panel.addEventListener('keydown', ev => { if (ev.key !== 'Escape') ev.stopPropagation(); });   // Leertaste in der Notiz soll das Spiel nicht weiterschalten
   // Vorführungen, für die es keine passende Szene zum Hinspringen gibt
   // Verzögerte Schritte einer Vorführung (dann statt setTimeout) verfallen, sobald die nächste anfängt oder das Spiel neu startet. Sonst ging z. B. der Verlauf mitten in der nächsten auf
-  let schritte = []; const dann = (f, ms) => { const nr = Spiel._debug.verlauf(); schritte.push(setTimeout(() => { if (nr === Spiel._debug.verlauf()) f(); }, ms)); }, vorfuehren = k => { schritte.forEach(clearTimeout); schritte = []; VOR[k](); };
+  let schritte = []; const dann = (f, ms) => { const nr = Spiel._debug.verlauf(); schritte.push(setTimeout(() => { if (nr === Spiel._debug.verlauf()) f(); }, ms)); }, vorfuehren = k => { schritte.forEach(clearTimeout); schritte = []; Aufhoeren.zu(); Lesen.zu(); Rahmen.vorRaeumen(); VOR[k](); };   // offene Kästen und angefangene Seiten lagen sonst über der nächsten Vorführung
   const VOR = {
     name: () => Spiel._debug.neustart('PROBE_NAME', null, true),
     wegnicken: () => Spiel._debug.neustart('PROBE_WEGNICKEN', null, true),

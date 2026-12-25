@@ -944,7 +944,7 @@ const Spiel = (() => {
     else if (aktBild && ['party', 'flur', 'balkon', 'bad', 'strasse'].includes(aktBild.stimmung)) ort = 'tasche';
     const d = Ton.vibration(ort, Probe.an('raumklang') ? Object.assign({ wo: Probe.ort(aktBild, Handy.offen && !document.getElementById('handy').classList.contains('weg')) }, o) : o);   // PROBE raumklang
     if (!o.leise && (ort !== 'tasche' || o.phantom)) { kamera.classList.remove('zittern'); void kamera.offsetWidth; kamera.classList.add('zittern'); clearTimeout(bzzz.t); bzzz.t = setTimeout(() => kamera.classList.remove('zittern'), 600); }   // G62
-    const h = document.getElementById('handy'); if (Handy.offen) { h.classList.remove('zittert'); void h.offsetWidth; h.classList.add('zittert'); }
+    const h = document.getElementById('handy'); if (Handy.offen) { h.classList.remove('zittert'); void h.offsetWidth; h.classList.add('zittert'); clearTimeout(bzzz.h); bzzz.h = setTimeout(() => h.classList.remove('zittert'), 620); }   // 25.12.: blieb stehen, dann ruckelte das Handy erst beim Weglegen
     return d;
   }
 

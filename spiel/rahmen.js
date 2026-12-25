@@ -231,11 +231,18 @@ const Rahmen = (() => {
   function auftaktEnde() {
     if (!auftakt) return; clearTimeout(auftaktT); auftakt = 0; bw.classList.add('auftakt-aus'); auftaktT = setTimeout(weg, 1700);
   }
-  function weg() { zeitVor = null; still = false; Album.schliessen(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
+  function weg() { zeitVor = null; still = false; Album.schliessen(); Storykarte.zu(); Falle.stopp(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen();
     if (auftakt === 1) { auftakt = 2; planStopp(); nachrichtenStopp(); handyStopp(); fern.stopp(3500); clearTimeout(auftaktT); auftaktT = setTimeout(weg, 15000); return; }
     clearTimeout(auftaktT); auftakt = 0; bw.classList.remove('auftakt', 'auftakt-aus');
     planStopp(); nachrichtenStopp(); handyStopp(); clearTimeout(vorbeiT);
     aktiv = false; bw.classList.remove('an', 'weg'); laeuft = false; fern.stopp(700);
+  }
+  // PROBE: Reste der vorigen Vorführung wegräumen. Wer mittendrin die nächste startet, sah sonst zwei Seiten übereinander
+  let vorNr = 0, uhrLauf = 0;
+  function vorRaeumen() {
+    vorNr++; planStopp(); clearInterval(uhrLauf); zeitVor = null; Storykarte.zu(); Album.schliessen(); Fenster.schliessen(); Zugleich.schliessen(); Alle.schliessen(); Handys.schliessen(); Band.schliessen();
+    ['echtzeit', 'mehr', 'spuren', 'bescheidwahl'].forEach(x => { const e = $(x); e.style.display = 'none'; e.classList.remove('da'); e.querySelectorAll('.da').forEach(y => y.classList.remove('da')); });
+    const bil = $('bilanz'), k = $('k-bweiter'); if (bil) bil.style.display = bil.style.opacity = bil.style.transition = ''; k.onclick = null; k.style.display = ''; k.classList.remove('da'); bw.classList.remove('bilanz-an');
   }
   function besuch() {
     const l = Math.min(laeufe(), 3);
@@ -246,7 +253,7 @@ const Rahmen = (() => {
   }
   function startZeigen(nachWeg) {
     planStopp(); handyStopp(); zeigen();
-    bw.classList.remove('ende-an', 'licht-aus', 'menue-an', 'sammlung', 'sog');
+    bw.classList.remove('ende-an', 'licht-aus', 'menue-an', 'sammlung', 'sog', 'bilanz-an');   // bilanz-an: wer die Bilanz verlässt, bevor sie fertig ist, sah danach nur Schwarz
     bw.style.setProperty('--sog', 0);
     zeige(null);
     $('toenung').style.background = 'none'; handySetzen(null);
@@ -360,7 +367,7 @@ const Rahmen = (() => {
     const wert = n => zeitVor && n in zeitVor ? zeitVor[n] : api[n] ? api[n]() : 0;
     const e = $('echtzeit'), [p1, p2, p3] = e.querySelectorAll('p'), b = p1.querySelector('b'), z = ms => reduziert ? 0 : ms, min = Math.max(1, Math.round(wert('minuten')));
     const stell = () => { const j = new Date(), t = ('0' + j.getHours()).slice(-2) + ':' + ('0' + j.getMinutes()).slice(-2); if (b.textContent !== t) b.textContent = t; };
-    p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); const lauf = setInterval(stell, 500);
+    p1.querySelector('span').textContent = T('echtzeit_1', 'Es ist'); stell(); clearInterval(uhrLauf); const lauf = uhrLauf = setInterval(stell, 500);
     p2.textContent = T('echtzeit_2', 'Du hast {n} Minuten hier verbracht.').replace('{n}', min).replace(/^(.*)\b1 Minuten/, '$1eine Minute');
     const hm = Probe.an('handyzeit') ? Math.round(wert('handyMinuten')) : 0;   // PROBE handyzeit
     if (hm) { p2.appendChild(document.createElement('br')); p2.appendChild(document.createTextNode(T('echtzeit_handy', 'Davon {n} an einem Handy, das es nicht gibt.').replace('{n}', hm === 1 ? Sprache.wort('eine') : Math.min(hm, min)))); }
@@ -630,10 +637,10 @@ const Rahmen = (() => {
     falleVor() { startZeigen(false); zumMenue(true); Falle.menue('vor'); },
     glanzVor() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); $('toenung').style.background = 'none'; handySetzen(null); abzeichen('vor'); zeige('s-abz'); },   // Vorführungen im Probe-Menü
     albumVor() { startZeigen(false); zumMenue(true); nachrichtenStopp(); Album.oeffnen(Album.vor(), () => nachrichtenStart(1200)); }, fotowand() { nachrichtenStopp(); Album.oeffnen(S(), () => nachrichtenStart(1200)); },   // PROBE album
-    zimmerVor() { Zimmer.vor(); startZeigen(false); setTimeout(() => zumMenue(true), 700); },   // PROBE zimmer: Vorführung
+    zimmerVor() { Zimmer.vor(); startZeigen(false); plan(() => zumMenue(true), 700); }, vorRaeumen,   // PROBE zimmer: Vorführung
     async bandVor() {   // PROBE band: Vorführung
-      startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); await api.bandBeispiel();
-      if (akt !== 's-wusst') return; await Band.zurueck(bw); if (!aktiv) return; startZeigen(true); Band.schliessen();
+      startZeigen(false); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an'); handySetzen(null); $('w-text').textContent = T('nochmal', 'Wusst ich’s doch.'); zeige('s-wusst'); const nr = vorNr; await api.bandBeispiel();
+      if (akt !== 's-wusst' || nr !== vorNr) return; await Band.zurueck(bw); if (!aktiv || nr !== vorNr) return; startZeigen(true); Band.schliessen();
     },
     async echtzeitVor(mehr) {   // PROBE uhrzeit, handyzeit, strom, woanders, bescheid
       zeitVor = Object.assign({ minuten: 34, handyMinuten: 13, stromWeg: 9, woanders: 0 }, mehr); zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'menue-an', 'bilanz-an'); handySetzen(null); zeige('s-bilanz'); const bil = $('bilanz') || document.createElement('p'); bil.style.display = 'none';
