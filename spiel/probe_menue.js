@@ -126,6 +126,14 @@
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
     daneben: () => Spiel._debug.neustart('PROBE_DANEBEN', V => { V.uhr = 1355; V.uhr_zeigen = true; V.typ = 'party'; V.balkon = true; V.ankunft = 1300; }, true),
+    chatlog: () => {
+      Spiel._debug.neustart('PROBE_CHATLOG', V => { V.uhr = 1408; V.uhr_zeigen = true; V.typ = 'party'; }, true);
+      const n = (n, t, u, b) => ({ n, t, u, b }), nr = Spiel._debug.verlauf([
+        { n: '', t: 'Freitag. 22:46. Noch 58 Stunden.', k: 1, u: 1366 }, n('Jonas', '„Schön, dass du da bist. Glaub mir.“', 1370, 'N13'), n('Ich', '„Du bist so hacke.“', 1370, 'N13'), n('Jonas', '„Ich mein’s ernst.“', 1370, 'N13'), n('Ich', '„… Ich weiß.“', 1370, 'N13'),
+        n('', 'Tim lässt sein Bier auf Lenas Teppich fallen.', 1380, 'N30'), n('Jonas', '„Der ist so dicht, der kann nix dafür.“', 1380, 'N30'), { n: '', t: '… doch. § 827 Satz 2.', g: true, u: 1381, b: 'N30' }, { n: '', t: 'Ich sag doch, ich versteh’s.', g: true, u: 1381, b: 'N30' },
+        n('Lynn', '„Na, der Stift.“', 1404, 'N14'), n('Ich', '„Ach so. Klar hab ich den noch.“', 1404, 'N14'), n('Lynn', '„Und? Schon alle vier Farben durch?“', 1405, 'N14'), n('Ich', '„Rot ist fast leer.“', 1405, 'N14'), { w: ['„Ignorieren.“', '„Nur kurz schauen.“'], i: 1, u: 1406, b: 'N14' }]);
+      const w = setInterval(() => { if (nr !== Spiel._debug.verlauf()) return clearInterval(w); if (!document.querySelector('#weiter.an')) return; clearInterval(w); document.getElementById('verlaufknopf').click(); }, 200);
+    },
     nachbild: () => Spiel._debug.neustart('PROBE_NACHBILD', V => { V.uhr = 4427; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
@@ -152,7 +160,7 @@
   });
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
-  const RUND = 'dvw-rundgang', VERGLEICH = new Set('licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
+  const RUND = 'dvw-rundgang', VERGLEICH = new Set('chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog glanz auftakt raumklang leben atem'.split(' '));
   const karte = document.createElement('div'), spalte = document.createElement('div'), html = document.documentElement;
   karte.id = 'rundkarte'; karte.setAttribute('role', 'dialog'); karte.setAttribute('aria-label', 'Rundgang'); spalte.id = 'rundspalte'; spalte.setAttribute('role', 'group'); spalte.setAttribute('aria-label', 'Rundgang');
   document.body.append(karte, spalte); [karte, spalte].forEach(el => { ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click'].forEach(t => el.addEventListener(t, halt)); el.addEventListener('keydown', halt); });

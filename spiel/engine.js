@@ -383,6 +383,10 @@ const Spiel = (() => {
     if (ziel !== aktBild.code) await zeigeBild(ziel, nah || aktBild.code === 'N14c' ? 'schnitt' : 'geste');
     if ((stil === 'C' || stil === 'D') && !schnell) { kamera.style.transformOrigin = '63% 30%'; kamera.style.transition = 'transform 3.5s ease-in-out'; kamera.style.transform = ins.sprecher === 'Lynn' ? 'scale(1.07)' : 'scale(1)'; }
   }
+  // PROBE chatlog: zu jeder Zeile Uhrzeit (nur wenn sie zu sehen ist) und Bild, dazu die Entscheidungen (w = alle Antworten, i = genommen, -1 = getippt und gelöscht)
+  function merke(z) { if (V.uhr_zeigen) z.u = V.uhr; if (aktBild && aktBild.datei) z.b = aktBild.code; verlauf.push(z); while (verlauf.length > Chatlog.max()) verlauf.shift(); }
+  function amHandy(n, t) { if (Handy.fremd()) return; merke(n ? { n, t, h: 1 } : { w: [t], i: -1 }); }   // was er am Handy liest und schreibt, kommt nur im Chat-Verlauf vor (h); getippt und gelöscht wie eine nicht genommene Antwort
+  function naechsterSprecher() { for (let i = pc, n = 0; i < prog.length && n < 14; i++, n++) { const p = prog[i]; if (p.t === 'text') { if (i > pc) return p.sprecher || ''; } else if (p.t !== 'cmd') return ''; } return ''; }
   let textZahl = 0;
   let textSofort = false;
   async function text(ins) {
@@ -396,7 +400,7 @@ const Spiel = (() => {
     textbox.classList.toggle('schwarzmodus', $('#schwarz').classList.contains('an') && !Handy.offen);
     if (ins.sprecher) { nameEl.textContent = ins.sprecher; nameEl.style.background = SPRECHERFARBE[ins.sprecher] || '#2d3550'; nameEl.classList.add('an'); } else nameEl.classList.remove('an');
     zeigeTextbox(true); textEl.textContent = '';
-    verlauf.push({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll); if (verlauf.length > 60) verlauf.shift();
+    merke({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll);
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
     Atem.redet(ins.sprecher || null);   // PROBE atem
     ganzDa(true);
@@ -470,9 +474,10 @@ const Spiel = (() => {
       S.entsch[ins.id + ':' + o.idx] = 1; speichere(S);
       if (o.tipp) {
         const ok = await tippWahl(o);
-        if (!ok) continue;
+        if (!ok) { merke({ w: [o.text || o.label], i: -1 }); continue; }
       }
       if (o.handy) V.punkte = (V.punkte || 0) + 1;
+      merke({ w: opts.map(x => x.text || x.label), i: opts.indexOf(o) });
       springe(o.ziel); return;
     }
   }
@@ -1195,7 +1200,7 @@ const Spiel = (() => {
     let t = arg; const vorher = V.uhr, kurz = arg.startsWith('kurz '); if (kurz) t = arg = arg.slice(5);   // Philip 29.11.: Uhrzeit nur kurz, ohne Tippen
     if (arg.startsWith('auto')) { const z = zeit(arg.slice(4).trim()); V.uhr = Math.max(V.uhr, z); const d = Math.floor(V.uhr / 1440); t = `${TAGE[d]}. ${uhrText()}. Noch ${Math.floor((PRUEFUNG - V.uhr) / 60)} Stunden.`; zeigeUhr(); }
     zeigeTextbox(false); Handy.zu();
-    verlauf.push({ n: '', t, g: false });
+    merke({ n: '', t, g: false, k: 1 });
     // Aufbau: Tag/Datum klein · Uhrzeit groß · „Noch … Stunden“ zählt herunter. Dahinter ahnt man den nächsten Ort.
     const m = t.match(/^(.*?)\.\s*(\d{1,2}:\d{2})\.?\s*(Noch\s+(\d+)\s+(\S+?)\.?)?$/);
     const k = $('#karte'), tag = k.querySelector('.k-tag'), uhr = k.querySelector('.k-uhr'), noch = k.querySelector('.k-noch'), hg = k.querySelector('.k-hg');
@@ -1365,10 +1370,10 @@ const Spiel = (() => {
       case 'benachrichtigung': { const [app, t, x, z] = a.split('|').map(s => s.trim()); Handy.benachrichtigung(app, t, x, z); Ueberlauf.dazu(app, t, x); await warte(.35); break; }
       case 'wohlbefinden': Handy.benachrichtigung('Wohlbefinden', 'Digitales Wohlbefinden', a); bzzz({ leise: true }); await warte(.4); break;
       case 'nachricht': case 'nachricht!': { const m = a.match(/^([^:]+):\s*(.*)$/); const nb = bzzzMs && performance.now() - bzzzMs < 90000;   // Patrick 28.11.: war schon ein Bzzz da, kommt nicht noch ein Nachrichtenton
-         bzzzMs = 0; await Handy.nachricht(m[1].trim(), m[2], ins.name.endsWith('!'), nb); break; }
-      case 'ich': await Handy.ich(a); await warte(.2); break;
-      case 'tippeweg': zeigeTextbox(false); await Handy.tippeUndLoesche(a); await warte(.4); break;
-      case 'tippe': zeigeTextbox(false); await Handy.rein(); await Handy.tippeUndSende(a); await warte(.5); break;
+         bzzzMs = 0; amHandy(m[1].trim(), m[2]); await Handy.nachricht(m[1].trim(), m[2], ins.name.endsWith('!'), nb); break; }
+      case 'ich': amHandy('Ich', a); await Handy.ich(a); await warte(.2); break;
+      case 'tippeweg': zeigeTextbox(false); await Handy.tippeUndLoesche(a); amHandy('', a); await warte(.4); break;
+      case 'tippe': zeigeTextbox(false); await Handy.rein(); await Handy.tippeUndSende(a); amHandy('Ich', a); await warte(.5); break;
       case 'schreibt': await Handy.schreibt(teile[0], +teile[1] || 2); break;
       case 'haken': Handy.haken(a); break;
       case 'foto': await Handy.foto(teile[0], teile[1] || 'Mia'); break;
@@ -1635,7 +1640,7 @@ const Spiel = (() => {
   function standSichern(label) {
     if (!haltName(label) || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: haltName(label), n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
+      S.stand = JSON.parse(JSON.stringify({ label, titel: haltName(label), n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-Math.max(120, Chatlog.max())), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
       speichere(S);
       if (Probe.an('abhier')) localStorage.setItem(HALT + label, JSON.stringify(S.stand));   // PROBE abhier: bleibt auch nach dem Ende, für „Noch mal ab …“ im Haus
     } catch (e) { }
@@ -1725,7 +1730,7 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + verlauf.map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join(''); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf)'), va = v.querySelector('.v-auf'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + (Chatlog.an() ? Chatlog.html(verlauf, c => eintrag(c).datei, naechsterSprecher()) : verlauf.filter(z => !z.w && !z.h).map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join('')); v.classList.toggle('vc', Chatlog.an()); Chatlog.tipp(v); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf)'), va = v.querySelector('.v-auf'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
     if (va) va.onclick = ev => { ev.stopPropagation(); const neben = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_)/.test(szeneJetzt); Aufhoeren.frage({ stand: neben ? null : standDa(), vorn: !neben, weiter: verlaufZu, weg: () => neustart('AUFHOEREN', null, true) }); }; };   // PROBE aufhoeren
   function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
@@ -1885,7 +1890,7 @@ const Spiel = (() => {
     },
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, spielZeit: spielUhr.zeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
+    _debug: { verlauf: l => { if (l) verlauf = l; return gen; }, effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
 })();
 

@@ -455,6 +455,7 @@ const Handy = (() => {
     get app() { return app; },
     online(n) { onlineBei = n || null; if (offen && app === 'chat') setzeKopf(); },
     // PROBE lynnhandy: Handy einer anderen Person – eigene Chats, eigener Hintergrund, eigene Kontaktnamen; ohne Angabe wieder seins
+    fremd: () => /\bvon-(lynn|lena|jonas|mia)\b/.test(el.className),   // gerade das Handy von jemand anderem (nach dem Abspann)
     besitzer(wer) {
       const b = BESITZER[wer]; Object.values(BESITZER).forEach(x => { el.classList.toggle(x.klasse, x === b); Object.keys(x.namen).forEach(k => { if (KONTAKTE[k] && KONTAKTE[k].neu) delete KONTAKTE[k]; }); }); if (b) this.reset();
       KONTAKTE.Lena.name = 'Lena 🌻'; if (b) Object.entries(b.namen).forEach(([k, v]) => { if (KONTAKTE[k]) KONTAKTE[k].name = v.name; else KONTAKTE[k] = Object.assign({ neu: true }, v); });

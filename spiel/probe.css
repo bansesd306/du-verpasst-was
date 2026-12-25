@@ -848,3 +848,31 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 /* PROBE nachbild: das Display bleibt auf der Netzhaut (Lage wie #handy) */
 #nachbild{position:absolute;left:675px;top:14px;width:570px;height:1052px;pointer-events:none}
 #nachbild canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+/* PROBE chatlog: Verlauf als Chat (Farben wie im Handy, phone.css) */
+#verlauf.vc{padding:0 60px;gap:0;background:#0b1014 radial-gradient(circle at 20% 10%,rgba(70,110,160,.13),transparent 55%);animation:vcauf .32s cubic-bezier(.2,.85,.3,1)}
+@keyframes vcauf{from{opacity:0;translate:0 60px}}
+#verlauf.vc .v-kopf{top:24px;margin-top:24px;height:72px;z-index:3}
+#verlauf .vc-kopf{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;gap:26px;margin:-96px -60px 0;padding:18px 60px;height:120px;box-sizing:border-box;background:#141c22;border-bottom:1px solid rgba(255,255,255,.07)}
+.vc-avs{display:flex}.vc-avs .vc-av+.vc-av{margin-left:-26px}.vc-avs .vc-av{box-shadow:0 0 0 5px #141c22}
+.vc-av{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 34px/1 system-ui}
+.vc-wer{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:900px}.vc-wer b{font:600 38px/1.1 system-ui;color:#e9edef}.vc-wer small{font:400 27px/1.2 system-ui;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-liste{flex:1 0 auto;width:1400px;max-width:100%;margin:0 auto;padding:34px 0 60px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end}
+.vc-z{display:flex;align-items:flex-start;gap:16px;margin-top:16px}.vc-z.folge{margin-top:5px}.vc-z.ich{justify-content:flex-end}.vc-z.mitte{justify-content:center;margin:20px 0 4px}.vc-z.mitte.folge{margin-top:6px}
+.vc-z .vc-av{width:60px;height:60px;font-size:28px}.vc-av.leer{background:none}
+.vc-b{max-width:900px;padding:14px 24px 13px;border-radius:24px;background:#1f272a;color:#e9edef;font:400 37px/1.32 system-ui;text-align:left;overflow-wrap:anywhere}
+.vc-z.du:not(.folge) .vc-b{border-top-left-radius:5px}.vc-z.ich .vc-b{background:#184936}.vc-z.ich:not(.folge) .vc-b{border-top-right-radius:5px}
+.vc-b>b{display:block;margin-bottom:2px;font:600 29px/1.2 system-ui}
+.vc-b small{float:right;display:inline-flex;align-items:center;gap:7px;margin:17px -6px -6px 22px;font:400 24px/1 system-ui;color:rgba(233,237,239,.6)}
+.vc-ok{width:30px;height:19px;fill:none;stroke:#53bdeb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vc-z.denkt .vc-b{background:none;box-shadow:inset 0 0 0 2px rgba(134,150,160,.4);color:#aebac1;font-style:italic}.vc-z.denkt .vc-b>b{color:#53c08a;font-style:normal}
+.vc-e{max-width:1000px;padding:9px 26px;border-radius:18px;background:rgba(24,34,41,.9);color:#a5b3bb;font:400 32px/1.35 system-ui;text-align:center}
+.vc-tag{align-self:center;margin:36px 0 12px;padding:12px 30px;border-radius:20px;background:#1d2a33;color:#d1d9de;font:500 30px/1.1 system-ui}
+.vc-foto{padding:7px!important;position:relative}.vc-foto img{display:block;width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:18px}.vc-foto small{position:absolute;right:26px;bottom:24px;float:none;margin:0;color:#fff;text-shadow:0 1px 4px #000}
+#verlauf .vc-nicht{display:flex;align-items:center;gap:16px;border:none;border-radius:24px;padding:14px 26px;background:rgba(24,73,54,.42);color:#8fa39b;font:italic 400 33px/1.3 system-ui;cursor:pointer;transition:color .2s}
+.vc-weg{flex:none;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.8}.vc-nicht.auf span{text-decoration:line-through;text-decoration-thickness:2px;color:#c4d2cb}
+#verlauf .vc-nicht:focus-visible{outline:4px solid #7fb0ff;outline-offset:3px}
+.vc-tippt .vc-b{display:flex;gap:9px;align-items:center;height:62px;padding:0 26px}.vc-tippt i{width:13px;height:13px;border-radius:50%;background:#8696a0;animation:vcpunkt 1.2s infinite}.vc-tippt i:nth-child(2){animation-delay:.18s}.vc-tippt i:nth-child(3){animation-delay:.36s}
+@keyframes vcpunkt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+.l-gross .vc-b{font-size:47px;max-width:1060px}.l-gross .vc-e,.l-gross #verlauf .vc-nicht{font-size:42px}.l-gross .vc-tag{font-size:38px}.l-gross .vc-b small{font-size:30px}.l-gross .vc-b>b{font-size:36px}
+@media (prefers-reduced-motion:reduce){#verlauf.vc{animation:none}.vc-tippt i{animation:none}}
+.vc-h{width:13px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.9}

@@ -7056,6 +7056,15 @@ Ich schau nur, wie spät es ist.
 @loop herzschlag aus
 @zum_menue
 
+== PROBE_CHATLOG
+@uhr Fr 23:28
+@bild N14
+@warte 1.2
+Ich: „Hm? Sorry, was?“
+Lynn: „Schon gut.“
+@warte .6
+@zum_menue
+
 == PROBE_SPALT
 @uhr Fr 23:35
 @musik party dumpf
