@@ -38,7 +38,7 @@ const Atem = (() => {
   return {
     an: () => Probe.an('atem'), MUND,
     redet(name) { if (name !== wer) naechst = Math.min(naechst, performance.now() + 140); wer = name; },
-    leer() { wolken = []; },
+    leer() { wolken = []; }, wolken: () => bilder || formen(),
     schritt(x, flaeche, bild, ebene) {
       const t = performance.now(), dt = Math.min(.25, (t - vor) / 1000); vor = t; const m = bild && MUND[bild.code], p = wer === 'Ich' ? m && bild.code !== 'N34S5' && ICH : m;   // in den Bildern von außen sieht man ihn selbst, da kommt nichts von unten
       if (t > naechst) {   // beim Reden stoßweise, sonst ruhig durch die Nase

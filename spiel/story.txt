@@ -2628,13 +2628,22 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 # Storycheck 3 (Z8): er bleibt eine Weile am Handy im Bad; Feuerlöscher auf allen Wegen 23:35–23:50 (wie auf dem Spät-Weg „vor zehn Minuten“)
 @uhr mind 23:35
 # V8.7: Feuerlöscher durch die Tür (wie bad_vorschau_feuerloescher.mp3: Zischen 1,5 s, Johlen 3,8 s, Gelächter 4,8 s)
+# PROBE spalt: die Kamera fährt an die Tür, man sieht nur den Spalt
+@spalt hin
+@wenn probe_spalt
+  @warte 1.5
+@ende
 @warte 1.5
+@spalt loeschen
 @ton feuerloescher lp1000 vol1.7
 @warte 2.3
+@spalt rennen
 @ton johlen dumpf vol1.6
 @warte 1
+@spalt lachen
 # G01-Ausnahme (Philip 29.11.: das lange Gelächter durch die Tür ist gewollt, ganz ausspielen)
 @ton! gelaechter dumpf vol1.9
+@spalt zurueck
 Was war das?
 ? „Handy weg. Zurück zu den anderen.“ -> BAD_WEG
 ? „Story posten: Beste Party 🎉“ -> BAD_POSTEN +handy
@@ -7028,6 +7037,27 @@ Morgen 4 Grad.
 @musik aus langsam
 @schwarz langsam
 @warte 1.2
+@zum_menue
+
+== PROBE_SPALT
+@uhr Fr 23:35
+@musik party dumpf
+@bild N16
+@warte 1.2
+@spalt hin
+@warte 3
+@spalt loeschen
+@ton feuerloescher lp1000 vol1.7
+@warte 2.3
+@spalt rennen
+@ton johlen dumpf vol1.6
+@warte 1
+@spalt lachen
+# G01-Ausnahme (wie im Bad: das lange Gelächter ist gewollt)
+@ton! gelaechter dumpf vol1.9
+@spalt zurueck
+Was war das? !3
+@tipp
 @zum_menue
 
 == PROBE_BEIDE
