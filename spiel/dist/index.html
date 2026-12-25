@@ -12869,7 +12869,7 @@ const Alle = (() => {
     [1440, z => 'Mitternacht.' + (z.balkon ? ` ${viele(z.balkon, 'merkt', 'merken')} es nicht.` : '')],
     [1470, z => z.zuhause ? `${viele(z.zuhause, 'liegt', 'liegen')} im Bett.` + (z.hand ? ` ${z.hand === z.zuhause ? 'Mit Handy' : (z.hand === 1 ? 'Einer' : z.hand) + ' davon mit Handy'}.` : '') : 'Im Bett liegt noch keiner.'],
     [1500, z => z.tim ? 'Bei Tim geht es weiter.' : 'Bei Tim geht es weiter. Ohne euch.'],
-    [1560, z => z.zuhause === z.n ? 'Alle sind zu Hause.' : `${viele(z.zuhause, 'ist', 'sind')} zu Hause. ${viele(z.n - z.zuhause, 'nicht', 'nicht')}.`],
+    [1560, z => z.zuhause === z.n ? 'Alle sind zu Hause.' : !z.zuhause ? 'Zu Hause ist noch keiner.' : `${viele(z.zuhause, 'ist', 'sind')} zu Hause. ${viele(z.n - z.zuhause, 'nicht', 'nicht')}.`],
   ];
   const N = HALT.length;
 
