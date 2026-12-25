@@ -20,7 +20,7 @@ const Breit = (() => {
   // Rand: Spiegelbild der Kante, nach außen weicher
   function rand(bild, seite, breite) {
     const quer = seite === 'l' || seite === 'r', W = quer ? breite : 1920, H = quer ? 1080 : breite, m = .4, c = document.createElement('canvas'), w = c.width = Math.max(2, Math.round(W * m)), h = c.height = Math.max(2, Math.round(H * m)), x = c.getContext('2d');
-    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + 1}px;top:0` : seite === 'r' ? 'left:1919px;top:0' : seite === 'o' ? `left:0;top:${-H + 1}px` : 'left:0;top:1079px');
+    c.className = 'rand'; c.style.cssText = `width:${W}px;height:${H}px;` + (seite === 'l' ? `left:${-W + 4}px;top:0` : seite === 'r' ? 'left:1916px;top:0' : seite === 'o' ? `left:0;top:${-H + 4}px` : 'left:0;top:1076px');   // 4 px unter das Bild: weniger wäre auf kleinen Bildschirmen kein ganzer Pixel, dann bliebe an der Kante eine dunkle Linie
     const nw = bild.naturalWidth || bild.videoWidth, nh = bild.naturalHeight || bild.videoHeight, zeichne = (z, w, h) => {
       z.save(); z.imageSmoothingQuality = 'high'; if (quer) { z.translate(w, 0); z.scale(-1, 1); const t = Math.min(nw, nw * W / 1920); z.drawImage(bild, seite === 'l' ? 0 : nw - t, 0, t, nh, 0, 0, w, h); } else { z.translate(0, h); z.scale(1, -1); const t = nh * H / 1080; z.drawImage(bild, 0, seite === 'o' ? 0 : nh - t, nw, t, 0, 0, w, h); } z.restore();
     };

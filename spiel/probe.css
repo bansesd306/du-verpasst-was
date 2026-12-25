@@ -323,8 +323,9 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 .ts i{font-style:inherit;visibility:hidden}
 .ts i.da{visibility:visible}
 .ts-w{display:inline-block;white-space:nowrap}
+.ts-laut{transform-origin:50% 88%}
 .ts-laut.fertig{animation:tsLaut .42s cubic-bezier(.2,1.6,.4,1)}
-@keyframes tsLaut{0%{transform:scale(1)}35%{transform:scale(1.2) rotate(-1.2deg)}100%{transform:none}}
+@keyframes tsLaut{0%{transform:scale(1)}35%{transform:scale(1.02,1.36)}100%{transform:none}}   /* in die Höhe, nicht in die Breite: sonst schluckt ein lautes Wort die Lücke zum nächsten */
 .ts-lang i{display:inline-block}
 .ts-lang.fertig i{animation:tsWelle .9s ease-in-out calc(var(--i)*.05s)}
 @keyframes tsWelle{0%,100%{transform:none}35%{transform:translateY(-.16em)}70%{transform:translateY(.05em)}}
