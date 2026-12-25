@@ -1077,3 +1077,25 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 #titel span b.leise{opacity:.62;text-shadow:none}
 #titel span b.aus{opacity:0;transition:opacity 1.8s ease}
 #buehne.nurdu #koernung,#buehne.nurdu #topbar,html:has(#buehne.nurdu) #vollbildknopf{opacity:0!important;pointer-events:none;transition:opacity 1.2s ease}
+/* PROBE balken: Wochenbericht „Digitales Wohlbefinden“. Eine Farbe, nur der gewählte Balken hell */
+[data-app=balken]{background:#0e1013;color:#e9ecf1;font-family:"Samsung Sans","Roboto",system-ui,sans-serif}
+.bk-kopf{display:flex;align-items:center;gap:20px;padding:76px 30px 0;font-size:27px;color:#aeb6c4}.bk-kopf b{font-weight:500}
+.bk-titel{padding:34px 34px 0;font-size:50px;font-weight:600;letter-spacing:-.01em}
+.bk-summe{padding:6px 34px 0;font-size:28px;color:#aeb6c4}
+.bk-karte{margin:26px 22px 0;padding:22px 18px 12px;border-radius:34px;background:#1a1d23}
+.bk-heute{display:flex;justify-content:space-between;align-items:baseline;padding:0 10px;height:52px;opacity:0;transition:opacity .4s}.bk-heute.an{opacity:1}.bk-tag{font-size:28px;color:#8ab4f8;font-weight:500}
+.bk-feld{position:relative;display:flex;height:372px;padding-right:66px;align-items:stretch}
+.bk-linien{position:absolute;left:0;right:0;bottom:54px;height:0}
+.bk-linien i{position:absolute;left:0;right:0;height:2px;background:#2b3039}
+.bk-linien em{position:absolute;right:0;bottom:5px;font:500 20px/1 inherit;font-size:20px;font-style:normal;color:#8d96a6}
+.bk-t{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;padding:0;border:0;background:none;color:#aeb6c4;font:500 25px/54px "Samsung Sans","Roboto",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bk-t i{display:block;width:36px;height:0;border-radius:9px 9px 0 0;background:#5d6b85;transition:height .55s}
+.bk-t span{height:54px}
+html[lang=en] .bk-t{font-size:22px}
+.fertig .bk-t i{transition:background-color .25s}
+.bk-t.an i{background:#8ab4f8}.bk-t.an{color:#fff}
+.bk-t:focus-visible{outline:3px solid #8ab4f8;outline-offset:2px;border-radius:12px}
+.bk-wert{font-size:36px;font-weight:600;font-variant-numeric:tabular-nums}
+.bk-apps{margin:18px 22px 0;padding:8px 26px;border-radius:34px;background:#1a1d23}
+.bk-apps div{display:flex;justify-content:space-between;align-items:center;height:62px;font-size:27px}.bk-apps b{font-weight:500}.bk-apps span{color:#aeb6c4;font-variant-numeric:tabular-nums}
+.bk-apps div+div{border-top:2px solid #2b3039}

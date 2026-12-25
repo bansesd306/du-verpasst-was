@@ -18,6 +18,7 @@ const Sprache = (() => {
     [/\bNoch (\d+) Stunden?\b/g, (m, n) => mz(n, 'hour', 'hours') + ' left'], [/\bNoch (\d+) Minuten?\b/g, (m, n) => mz(n, 'minute', 'minutes') + ' left'],
     [/^Vor (\d+) (h|min)$/, '$1 $2 ago'], [/^(.+) schreibt …$/, '$1 is typing …'], [/^Gefällt ([\d.,]+) Mal$/, (m, n) => n.replace(/\./g, ',') + ' likes'],
     [/\bvor (\d+) Min\.?/g, '$1 min ago'], [/\bvor (\d+) Std\.?/g, '$1 h ago'], [/\bvor (\d+) Stunden?\b/g, (m, n) => mz(n, 'hour', 'hours') + ' ago'], [/\b(\d+) Std\. (\d+) Min\./g, '$1 h $2 min'],
+    [/^(\d+) Std\. Bildschirmzeit$/, '$1 h of screen time'],   // PROBE balken
     [/\b(\d+) Min\./g, '$1 min'], [/\b(\d+) Std\./g, '$1 h'], [/\b(\d+) Aufrufe?\b/g, (m, n) => mz(n, 'view', 'views')], [/\b(\d+) neue Nachricht(?:en)?\b/g, (m, n) => mz(n, 'new message', 'new messages')],
     [/^You spent 1 minutes/, 'You spent one minute'], [/^Alle (\d+) Bilder\. Du hast nichts verpasst\.$/, 'All $1 pictures. You didn’t miss anything.'], [/^(\d+) von (\d+) Bildern\. Den Rest hast du verpasst\.$/, '$1 of $2 pictures. You missed the rest.'],
     [/^Foto (\d+), nicht gesehen$/, 'Photo $1, not seen'], [/^Foto (\d+)$/, 'Photo $1'], [/^Du verpasst nichts\. Später geht es weiter ab (.+)\.$/, (m, w) => 'You’re not missing anything. Later you’ll continue from ' + (w === 'der Party' ? 'the party' : TAG[w] || w) + '.'],

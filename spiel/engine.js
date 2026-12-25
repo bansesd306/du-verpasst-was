@@ -1470,6 +1470,7 @@ const Spiel = (() => {
       case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
       case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
         if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
+      case 'balken': zeigeTextbox(false); V.frMin = Balken.frAn(V); await Handy.balken(V); break;   // PROBE balken: Wochenbericht antippen
       case 'bonus': zeigeTextbox(false); await Handy.bonus(1440 - V.uhr % 1440); break;   // PROBE serie
       case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
       case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku

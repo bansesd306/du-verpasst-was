@@ -1619,3 +1619,21 @@ Then it’s yours.
 Phone down. Turn back to landscape.
 = Handy weglegen
 Put the phone away
+= Deine Woche
+Your week
+= Andere
+Other
+= Mo
+Mon
+= Di
+Tue
+= Mi
+Wed
+= Do
+Thu
+= Fr
+Fri
+= Sa
+Sat
+= So
+Sun

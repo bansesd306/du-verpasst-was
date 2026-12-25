@@ -2637,3 +2637,31 @@ Just saying.
 ? „Stay upright.“ -> PROBE_HOCHKANT2
 = ? „Weglegen.“ -> PROBE_HOCHKANT3
 ? „Put it away.“ -> PROBE_HOCHKANT3
+= ? „Anschauen.“ -> WB_AUF
+? „Look at it.“ -> WB_AUF
+= ? „Wegwischen.“ -> WB_WEG
+? „Swipe it away.“ -> WB_WEG
+= ~ Freitag.
+~ Friday.
+= ~ Der kleinste Balken der Woche.
+~ The smallest bar of the week.
+= ~ Für den Rest vom Abend gibt’s keinen.
+~ The rest of the evening doesn't get one.
+= ~ Freitag war ich zu Hause.
+~ I was home on Friday.
+= ~ Den Rest vom Abend hab ich gelernt.
+~ I spent the rest of the evening studying.
+= ~ Dafür gibt’s keinen Balken.
+~ There's no bar for that.
+= ~ So lang war ich noch nie auf einer Party.
+~ I've never lasted that long at a party.
+= ~ Freitag war ich auf einer Party.
+~ I was at a party on Friday.
+= ~ Freitag war ich auf zwei Partys.
+~ I was at two parties on Friday.
+= ~ Sieht man nicht.
+~ You can't tell.
+= ~ Sieht man.
+~ You can tell.
+= @wohlbefinden Du hast dein Handy letzte Woche 4 Stunden mehr genutzt als zuvor.
+@wohlbefinden You used your phone 4 hours more last week than the week before.

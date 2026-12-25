@@ -200,6 +200,7 @@ const Handy = (() => {
       <div class="ig-tx"><b>Gefällt 2.318 Mal</b></div><div class="ig-tx"><b>studygram.de</b> Speichern für die Prüfungsphase 📌</div></div></div>${IG_NAV}</div>
     <div class="app" data-app="pdf"><div class="pdf-kopf"><span>←</span><b class="pdf-name"></b><span>⋮</span></div><div class="pdf-fenster"><div class="pdf-rolle"></div></div><div class="pdf-seite">1 / 34</div></div>
     ${Serie.html}
+    ${Balken.html}
     <div class="app" data-app="wecker"><div class="w-oben"><div class="w-label">⏰ Wecker</div><div class="w-uhr">06:30</div><div class="w-datum">Mo., 14. Januar</div></div><div class="w-knoepfe"><div class="w-schl">Schlummern</div><div class="w-stopp"><span>✕</span></div></div></div>
     <div class="app" data-app="video"><div class="v-bild"></div><div class="v-balken"><i></i></div><div class="v-ton">🔊</div></div>
     <div class="hhinweis"><span class="h-ic"></span><div><b></b><div class="h-x"></div></div></div>
@@ -491,7 +492,7 @@ const Handy = (() => {
       if (appName === 'Nebelreich') this.appGeoeffnet(appName);   // PROBE serie: die neue Meldung ersetzt die alte
       const sichtbar = offen && !el.classList.contains('weg');
       if (wa && k && meta[k] && meta[k].stumm) { speichere(k, text || '', zeit); if (!/^\d+ neue Nachrichten$/.test(text || '')) merke(k, text || '', zeit || uhrText(), 1); if (app === 'liste' && offen) renderListe(); return; }   // V8.8 (G2): stummer Chat – kein Banner, keine Karte
-      if (sichtbar && ['video', 'anruf', 'story', 'live', 'pdf', 'feed', 'karussell', 'wecker', 'notizen', 'bonus'].includes(app)) {   // V8.8 (G13): kein App-Wechsel, nur Banner oben
+      if (sichtbar && ['video', 'anruf', 'story', 'live', 'pdf', 'feed', 'karussell', 'wecker', 'notizen', 'bonus', 'balken'].includes(app)) {   // V8.8 (G13): kein App-Wechsel, nur Banner oben
         if (k) { speichere(k, text || '', zeit); merke(k, text || '', zeit || uhrText(), 1); } else if (!wa) this.meldung(appName, titel, text, zeit);
         this.hinweis(appName, titel, text || ''); return;
       }
@@ -938,6 +939,7 @@ const Handy = (() => {
     },
     // PROBE serie: Tagesbonus des Handyspiels
     async bonus(minuten) { this.appGeoeffnet('Nebelreich'); oeffne(); Ton.spiele('tipp', { vol: .5 }); Serie.zeige(el, minuten); zeige('bonus'); await warte(500); },
+    async balken(V) { const n = $('.sp-notifs .nk'); if (n) this._wegKarte(n); direktVonSperr = true; oeffne(); Balken.zeige(el, V); zeige('balken'); await warte(650); await Balken.steige(warte); },   // PROBE balken
     async bonusAuf() { await Serie.auf(el, warte); },
     async aufladen() {
       const d = $('.akkuleer'); if (!d.classList.contains('an')) return; Ton.spiele('klick', { vol: .5 }); d.classList.add('laedt', 'zeigt'); await warte(2600); aktualisiereZeit(); d.classList.remove('an', 'zeigt'); await warte(700); d.classList.remove('laedt');

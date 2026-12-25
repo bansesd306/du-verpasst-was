@@ -172,6 +172,7 @@ html = f'''<!DOCTYPE html>
 </script>
 <script>
 {r('serie.js')}
+{r('balken.js')}
 {r('phone.js')}
 </script>
 <script>

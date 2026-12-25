@@ -5130,12 +5130,69 @@ Ich schau nur, wie spät es ist.
 @ende
 # Gemini 29.11.: Meldung erst lesbar, dann wegwischen
 @warte 1.2
-@tipp
-@handy wegwischen
+# PROBE balken: Inhaltsvorschlag 25.12., Entwurf von Claude. Der Wochenbericht kommt hier ohnehin, bisher wischt er ihn nur weg
+@wenn probe_balken
+  @rufe WOCHENBERICHT
+@sonst
+  @tipp
+@ende
+@wenn !bericht
+  @handy wegwischen
+@ende
 @warte 1.5
 @handy zu
 # V9.3 (Patrick 27.11.): Kaffee für alle, auch Lernweg
 -> MO_MORGEN
+
+# PROBE balken: Inhaltsvorschlag 25.12., Entwurf von Claude
+== WOCHENBERICHT
+@setze bericht = 0
+? „Anschauen.“ -> WB_AUF
+? „Wegwischen.“ -> WB_WEG
+
+== WB_WEG
+@zurueck
+
+== WB_AUF
+@setze bericht = 1
+@handy balken
+@warte 1.4
+@wenn typ=="gluecklich"
+  ~ Freitag.
+  … !1.5
+  ~ Der kleinste Balken der Woche.
+  … !2
+  ~ Für den Rest vom Abend gibt’s keinen.
+@ende
+@wenn typ=="zuhause" && frMin<200
+  ~ Freitag war ich zu Hause.
+  … !1.5
+  ~ Den Rest vom Abend hab ich gelernt.
+  … !1.8
+  ~ Dafür gibt’s keinen Balken.
+@ende
+@wenn typ=="zuhause" && frMin>=200
+  ~ Freitag war ich zu Hause.
+  … !2
+  ~ So lang war ich noch nie auf einer Party.
+@ende
+@wenn typ=="party"
+  ~ Freitag war ich auf einer Party.
+@ende
+@wenn typ=="afterparty"
+  ~ Freitag war ich auf zwei Partys.
+@ende
+@wenn typ=="party" || typ=="afterparty"
+  … !2
+  @wenn frMin>=160
+    ~ Sieht man nicht.
+  @sonst
+    ~ Sieht man.
+  @ende
+@ende
+… !2.2
+@leer
+@zurueck
 
 # ---- Montag ----
 == MONTAG
@@ -7724,6 +7781,28 @@ Lynn: „Dass du kommst.“
 @loop restaurant aus
 @schwarz langsam
 @warte 1.5
+@zum_menue
+
+== PROBE_BALKEN
+@stille
+@setze handyweit = 1
+@uhr Mo 06:40
+@bild N02D langsam
+@warte .8
+@handy sperr
+@wenn typ=="gluecklich"
+  @wohlbefinden Du hast dein Handy letzte Woche {ZEIT_LYNN} Stunden weniger genutzt als zuvor.
+@sonst
+  @wohlbefinden Du hast dein Handy letzte Woche 4 Stunden mehr genutzt als zuvor.
+@ende
+@warte 1.2
+@rufe WOCHENBERICHT
+@wenn !bericht
+  @handy wegwischen
+@ende
+@warte .8
+@handy zu
+@warte 1
 @zum_menue
 
 == PROBE_ZEHN
