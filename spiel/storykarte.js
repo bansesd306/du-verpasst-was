@@ -20,7 +20,7 @@ const Storykarte = (() => {
     if (e.y) { g = c.createLinearGradient(0, e.y, 0, e.y + 170); g.addColorStop(0, '#0a0d18'); g.addColorStop(1, 'rgba(10,13,24,0)'); c.fillStyle = g; c.fillRect(0, 0, W, e.y + 170); }
     // oben wie bei einer Story: drei Balken (gefundene Enden sind voll), darunter das Spiel
     const x0 = 70; for (let i = 0; i < 3; i++) { c.fillStyle = i < d.enden ? '#fff' : 'rgba(255,255,255,.32)'; c.beginPath(); if (c.roundRect) c.roundRect(x0 + i * 317, 56, 303, 7, 4); else c.rect(x0 + i * 317, 56, 303, 7); c.fill(); }   // iPhones vor iOS 16 kennen roundRect nicht
-    if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; c.font = `800 62px ${SCHRIFT}`; let tx = x0; [['DU ', ''], ['VERPASST', 'italic '], [' WAS', '']].forEach(([t, k2]) => { c.font = `${k2}800 62px ${SCHRIFT}`; c.fillText(t, tx, 148); tx += c.measureText(t).width + (k2 ? 10 : 0); }); if ('fontStretch' in c) c.fontStretch = 'normal';
+    if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; c.font = `800 62px ${SCHRIFT}`; let tx = x0; (Sprache.en ? [['YOU’RE ', ''], ['MISSING', 'italic '], [' OUT', '']] : [['DU ', ''], ['VERPASST', 'italic '], [' WAS', '']]).forEach(([t, k2]) => { c.font = `${k2}800 62px ${SCHRIFT}`; c.fillText(t, tx, 148); tx += c.measureText(t).width + (k2 ? 10 : 0); }); if ('fontStretch' in c) c.fontStretch = 'normal';
     c.font = `500 38px ${SCHRIFT}`; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText(`${d.enden} von 3 Enden`, x0, 200);
     let y = 1080;
     if ('fontStretch' in c) c.fontStretch = 'condensed'; c.fillStyle = '#fff'; const n = d.zahl === 0 ? 'Null' : String(d.zahl); c.font = `800 ${n.length > 2 ? 250 : 300}px ${SCHRIFT}`; let nb = c.measureText(n).width; const nmax = 500; if (nb > nmax) { c.font = `800 ${Math.floor((n.length > 2 ? 250 : 300) * nmax / nb)}px ${SCHRIFT}`; nb = c.measureText(n).width; }   // Safari kann die schmale Schrift hier nicht: dann kleiner statt aus dem Bild
@@ -29,7 +29,7 @@ const Storykarte = (() => {
     y += 146; c.font = `500 48px ${SCHRIFT}`; c.fillStyle = '#ffb469'; c.fillText(d.zahl === 0 ? 'Geschaut hat er trotzdem.' : d.leer ? `${d.leer === d.zahl ? (d.zahl === 1 ? 'Da' : 'Jedes Mal') : d.leer + '-mal'} war gar nichts.` : 'Es war jedes Mal was.', x0, y);
     y += 100; if (d.verpasst.length || d.lynn) {
       c.font = `500 40px ${SCHRIFT}`; c.fillStyle = 'rgba(255,255,255,.6)'; c.fillText('Verpasst:', x0, y); y += 62; c.font = `700 48px ${SCHRIFT}`; c.fillStyle = '#fff';
-      const L = d.verpasst.slice(0, d.lynn ? 3 : 4); L.forEach(t => { c.fillText(zeilen(c, t, W - 2 * x0)[0], x0, y); y += 62; });
+      const L = d.verpasst.slice(0, d.lynn ? 3 : 4); L.forEach(t => { c.fillText(zeilen(c, Sprache.wort(t), W - 2 * x0)[0], x0, y); y += 62; });
       const rest = d.verpasst.length - L.length; if (d.lynn || rest) { c.fillStyle = 'rgba(255,255,255,.75)'; c.font = `500 48px ${SCHRIFT}`; c.fillText(d.lynn ? '… und Lynn.' : `… und noch ${rest}.`, x0, y); y += 62; }
     }
     c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(x0, 1690, W - 2 * x0, 2);

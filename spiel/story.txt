@@ -6602,6 +6602,31 @@ Das Handy liegt da seit Mittag.
 @schwarz langsam
 @groesser
 
+== PROBE_SCHON
+@stille
+@musik party mittel
+@bild N36 langsam
+@warte 1.4
+Und jetzt?
+? „Küche.“ -> PROBE_SCHON2
+? „Tanzfläche.“ -> PROBE_SCHON2
+? „Balkon.“ -> PROBE_SCHON2
+
+== PROBE_SCHON2
+@leer
+@setze vorSchon = "0"
+@musik aus
+@bild N31d langsam
+@warte 1.4
+? „Handy mitnehmen.“ -> PROBE_SCHON3
+? „Handy liegen lassen.“ -> PROBE_SCHON3
+
+== PROBE_SCHON3
+@leer
+@schwarz langsam
+@warte 1.4
+@zum_menue
+
 == PROBE_NACHHALL
 @stille
 @raum nacht

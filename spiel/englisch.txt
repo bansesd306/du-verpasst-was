@@ -2473,3 +2473,15 @@ And at the desk, the lamp again.
 @nachricht! Tim: afterparty at mine later?? 🔥
 = Was war das? !3
 What was that? !3
+= ? „Küche.“ -> PROBE_SCHON2
+? „Kitchen.“ -> PROBE_SCHON2
+= ? „Tanzfläche.“ -> PROBE_SCHON2
+? „Dance floor.“ -> PROBE_SCHON2
+= ? „Balkon.“ -> PROBE_SCHON2
+? „Balcony.“ -> PROBE_SCHON2
+= Und jetzt?
+Now what?
+= ? „Handy mitnehmen.“ -> PROBE_SCHON3
+? „Take the phone.“ -> PROBE_SCHON3
+= ? „Handy liegen lassen.“ -> PROBE_SCHON3
+? „Leave the phone.“ -> PROBE_SCHON3

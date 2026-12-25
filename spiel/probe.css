@@ -971,3 +971,11 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 
 /* PROBE englisch */
 html[lang=en] #karteikarten.wartet::after{content:'tap'}
+
+/* PROBE schon: schon einmal genommene Antwort, zwei blaue Haken wie im Menü und im Chat */
+#wahl button.schon{position:relative}
+#wahl button.schon::before{content:'✓✓';position:absolute;right:26px;bottom:9px;font:500 27px/1 'Bricolage Grotesque',system-ui;letter-spacing:-9px;padding-right:9px;color:var(--kalt,#7fb0ff);opacity:0;animation:schonhak .35s .55s ease-out forwards}
+.handyoffen #wahl button.schon::before{right:16px;bottom:5px;font-size:23px;letter-spacing:-8px;padding-right:8px}
+@keyframes schonhak{from{opacity:0;translate:-10px 0}to{opacity:1;translate:0 0}}
+#wahl.schonneu::before{content:'✓✓\2002' attr(data-schon);position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font:500 28px/1.2 'Bricolage Grotesque',system-ui;color:var(--kalt,#9fc3ff);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;animation:schonhak .5s 1s ease-out forwards}
+@media (prefers-reduced-motion:reduce){#wahl button.schon::before,#wahl.schonneu::before{animation:none;opacity:1}}

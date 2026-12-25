@@ -24,6 +24,7 @@ const Spiel = (() => {
   function ladeSpeicher() { try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; } }
   function speichere(d) { try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) { } }
   let S = Object.assign({ abz: [], enden: [], entsch: {}, durchgaenge: 0 }, ladeSpeicher());
+  let entschVor = {}, schonGesagt = false;   // PROBE schon: Antworten aus früheren Durchgängen, Stand beim Start
   S.enden = (S.enden || []).filter(e => ['Leiser', 'Blaues Licht', 'Montagabend'].includes(e));   // V8.9: alte Namen („Hier oder da“) aus früheren Läufen nicht mitzählen
 
   // ---------------- Zeit ----------------
@@ -455,12 +456,14 @@ const Spiel = (() => {
 
   // ---------------- Wahl ----------------
   let wahlFrist = null;   // PROBE zuspaet: { sek, ziel } – so lange steht die nächste Wahl da
-  function knoepfe(liste, gr) {
+  function knoepfe(liste, gr, alt) {
+    wahlEl.classList.toggle('schonneu', !!(alt && alt.length && !schonGesagt)); if (alt && alt.length) { wahlEl.dataset.schon = Sprache.wort('Das hattest du schon.'); schonGesagt = true; }
     wahlEl.innerHTML = ''; const g = gen, frist = !schnell && wahlFrist; wahlFrist = null; wahlEl.classList.remove('vergeht');
     return new Promise(res => {
       if (frist) { wahlEl.style.setProperty('--frist', frist.sek + 's'); wahlEl.classList.add('vergeht'); let vorbei = false; spielWarte(frist.sek * 1000).then(() => { if (vorbei || g !== gen || !wahlEl.firstChild) return; Bewegung.zerfall([...wahlEl.children], null, true); wahlEl.innerHTML = ''; r1({ label: '(gezögert)', ziel: frist.ziel }); }); const r1 = o => { vorbei = true; wahlEl.classList.remove('vergeht'); r0(o); }, r0 = res; res = r1; }
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's'; if (gr && gr.os.includes(o)) { b.classList.add('mehr'); b.style.setProperty('--mehr', gr.s); }
+        if (alt && alt.includes(o)) { b.classList.add('schon'); b.setAttribute('aria-description', Sprache.wort('Das hattest du schon.')); }
         b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
@@ -478,9 +481,11 @@ const Spiel = (() => {
     const opts = ins.opts.filter(o => !o.wenn || wert(o.wenn));
     if (!opts.length) { pc++; return; }
     const gr = groesser(opts);
+    // PROBE schon: diese Antwort gab es in einem früheren Durchgang → zwei blaue Haken wie bei einer gelesenen Nachricht. Bei der ersten steht dabei, was sie heißen.
+    const alt = Probe.an('schon') ? opts.filter(o => entschVor[ins.id + ':' + o.idx] || (V.vorSchon || '').includes(o.idx)) : [];
     while (true) {
       weiterEl.classList.remove('an');
-      const o = await knoepfe(opts, gr);
+      const o = await knoepfe(opts, gr, alt);
       rueck = []; rueckZu(); PR('wahl', o.label + (opts.length > 1 ? '  [von: ' + opts.map(x => x.label).join(' / ') + ']' : ''));
       S.entsch[ins.id + ':' + o.idx] = 1; speichere(S);
       if (o.tipp) {
@@ -1695,7 +1700,7 @@ const Spiel = (() => {
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
   function neustart(label, vorab, ohneVorbild) {
-    spielAb = sichtZeit(); spielVor = 0; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
+    spielAb = sichtZeit(); spielVor = 0; entschVor = Object.assign({}, S.entsch); schonGesagt = false; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
     gen++; Hinlegen.weg(); Kraft.weg(); Strom.start(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter

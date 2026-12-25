@@ -1557,3 +1557,49 @@ off
 on
 = … und
 … and
+= Jedes Mal war gar nichts.
+Every time there was nothing.
+= Da war gar nichts.
+There was nothing.
+= Montagabend hab ich was vor.
+I’ve got plans for Monday night.
+= Ein Spiel über FoMO
+A game about FOMO
+= Codes der anderen
+The others’ codes
+= Nächstes Foto
+Next photo
+= Voriges Foto
+Previous photo
+= Eigentlich: Display nach unten. Hier: Finger auf dem Bildschirm lassen.
+Normally: screen down. Here: keep your finger on the screen.
+= Am Handy: Display nach unten. Hier: Leertaste gedrückt halten.
+On a phone: screen down. Here: hold the space bar.
+= wie gehts dir
+how are you doing
+= Mal aufs Handy
+looks at
+= geschaut.
+the phone.
+= Es war jedes Mal was.
+There was something every time.
+= Montag gab’s Pizza.
+Pizza on Monday.
+= Verpasst:
+Missed:
+= Null
+Zero
+= … und Lynn.
+… and Lynn.
+= Lenas Party des Jahres
+Lena’s party of the year
+= Lena heult bei Happy Birthday
+Lena crying at Happy Birthday
+= Die Feuerlöscher-Eskalation
+The fire extinguisher incident
+= Mias Crashout auf der Tanzfläche
+Mia’s meltdown on the dance floor
+= Tims Absturz auf Lenas Teppich
+Tim’s downfall on Lena’s carpet
+= Das hattest du schon.
+You’ve done this one.
