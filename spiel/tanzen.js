@@ -5,24 +5,29 @@
 // =====================================================================
 const Tanz = (() => {
   const FARBE = ['#ff3fa4', '#7a5cff', '#00d1ff', '#ffb000'], ANLAUF = 1000;
-  let el = null, an = false, schlag = [], schritt = null, treffer = 0, zahl = 0, letzter = 0, gezaehlt = -1, aus = 0;
+  let el = null, an = false, schlag = [], schritt = null, treffer = 0, zahl = 0, letzter = 0, gezaehlt = -1, aus = 0, bis = 0;
   const $ = s => el.querySelector(s), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function baue() {
     el = document.createElement('div'); el.id = 'tanzen'; el.innerHTML = '<div class="tz-licht"></div><div class="tz-ziel"><i></i><b></b></div><p>Tippen. Im Takt.</p>'; document.getElementById('handy').before(el);
   }
+  // Stand das Spiel zwischendurch (andere App, hochkant), stand auch das Lied: Ringe neu auf die Uhr des Lieds stellen
+  function neu() { if (!an) return; clearTimeout(aus); if (Ton.steht()) { aus = setTimeout(neu, 40); return; } const p = Ton.miaPos(); if (p < 0 || p >= bis) return ende(); ringe(p); }
   function ende() { if (!an) return; an = false; clearTimeout(aus); el.classList.remove('an'); el.querySelectorAll('.tz-ring').forEach(r => r.getAnimations().forEach(a => a.cancel())); }
+  function ringe(p) {
+    el.querySelectorAll('.tz-ring').forEach(r => { r.getAnimations().forEach(a => a.cancel()); r.remove(); });
+    schlag.forEach((t, k) => {
+      const vor = (t - p) * 1000 - ANLAUF; if (vor < -ANLAUF * .5) return; const r = document.createElement('u'); r.className = 'tz-ring'; r.style.borderColor = FARBE[k % 4]; $('.tz-ziel').appendChild(r);
+      const a = r.animate([{ transform: `scale(${ruhig ? 1.6 : 3.1})`, opacity: 0 }, { opacity: .85, offset: .35 }, { transform: 'scale(1)', opacity: 1 }], { duration: ANLAUF, delay: vor, easing: 'linear', fill: 'both' }); a.onfinish = a.oncancel = () => r.remove();
+    });
+    aus = setTimeout(() => Ton.steht() ? 0 : ende(), Math.max(0, (bis - p) * 1000));   // steht gerade alles, räumt neu() auf
+  }
   return {
-    // liste = Zeitpunkte der Schläge im Lied, bis = Ende der Tanzstelle, was(gut) = ein Schritt im Bild
-    start(liste, bis, was) {
-      if (!el) baue(); const p = Ton.miaPos(); if (p < 0) return; ende(); an = true; schlag = liste; schritt = was; treffer = zahl = 0; gezaehlt = -1; letzter = 0;
-      el.querySelectorAll('.tz-ring').forEach(r => r.remove()); el.style.setProperty('--kraft', 0); $('p').className = ''; void el.offsetWidth; el.classList.add('an');
-      liste.forEach((t, k) => {
-        const vor = (t - p) * 1000 - ANLAUF; if (vor < -ANLAUF * .5) return; const r = document.createElement('u'); r.className = 'tz-ring'; r.style.borderColor = FARBE[k % 4]; $('.tz-ziel').appendChild(r);
-        const a = r.animate([{ transform: `scale(${ruhig ? 1.6 : 3.1})`, opacity: 0 }, { opacity: .85, offset: .35 }, { transform: 'scale(1)', opacity: 1 }], { duration: ANLAUF, delay: vor, easing: 'linear', fill: 'both' }); a.onfinish = a.oncancel = () => r.remove();
-      });
-      aus = setTimeout(ende, Math.max(0, (bis - p) * 1000));
+    // liste = Zeitpunkte der Schläge im Lied, schluss = Ende der Tanzstelle, was(gut) = ein Schritt im Bild
+    start(liste, schluss, was) {
+      if (!el) baue(); const p = Ton.miaPos(); if (p < 0) return; ende(); an = true; schlag = liste; bis = schluss; schritt = was; treffer = zahl = 0; gezaehlt = -1; letzter = 0;
+      el.style.setProperty('--kraft', 0); $('p').className = ''; void el.offsetWidth; el.classList.add('an'); ringe(p);
     },
-    ende, get an() { return an; }, get treffer() { return treffer; }, get zahl() { return zahl; },
+    neu, ende, get an() { return an; }, get treffer() { return treffer; }, get zahl() { return zahl; },
     eben: () => an && performance.now() - letzter < 720,   // gerade selbst getanzt: der Schritt von allein setzt aus
     tipp() {
       if (!an) return false; const jetzt = performance.now(); if (jetzt - letzter < 180) return true; letzter = jetzt; zahl++;

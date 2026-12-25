@@ -362,6 +362,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 /* PROBE zuspaet: die Wahl verblasst, während man zögert */
 #wahl.vergeht button{animation:rein .5s both,wahlVergeht var(--frist) linear forwards}
 @keyframes wahlVergeht{0%,25%{opacity:1;filter:none}100%{opacity:.4;filter:saturate(.3)}}
+#wahl.vergeht.steht button,#wahl.vergeht.steht::after{animation-play-state:paused}
 #wahl.vergeht::after{content:'';width:620px;height:5px;border-radius:3px;background:#ffb469;transform-origin:50% 50%;animation:wahlUhr var(--frist) linear forwards}
 @keyframes wahlUhr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* PROBE ergebnis: die eine echte Nachricht im Menü */

@@ -26,7 +26,7 @@ const Kraft = (() => {
   async function ruck() { if (!an) return; stille = 0; rucke++; if (rucke > 1) return gibtNach(); setze(80, 110, 'ease-out'); brumm(8); const l = lauf; await pause(130); if (an && l === lauf && !druck) setze(0, 420); }
   const mass = () => 1080 / (id('buehne').getBoundingClientRect().height || 1080);
   addEventListener('pointerdown', e => {
-    if (!an || Rahmen.sichtbar || !e.target.closest('#buehne') || e.target.closest('button,input,select,a')) return;
+    if (!an || Spiel.steht || Rahmen.sichtbar || !e.target.closest('#buehne') || e.target.closest('button,input,select,a')) return;
     e.preventDefault(); e.stopPropagation(); druck = { id: e.pointerId, y0: e.clientY, weit: 0 }; stille = stufe = 0;
   }, true);
   addEventListener('pointermove', e => {
@@ -43,7 +43,7 @@ const Kraft = (() => {
       el = id('handy'); if (!hin) { hin = document.createElement('div'); hin.id = 'krafthin'; hin.innerHTML = '<i></i><i></i><i></i><span>Runterziehen</span>'; el.after(hin); }
       schluss(); an = true; zurueck = wieder; halt = .82 - .3 * Math.min(1, punkte / 14); rucke = stille = stufe = 0; id('buehne').classList.add('kraft'); setze(0);
       const zeigen = gekonnt ? 1900 : 450; let t = 0;
-      takt = setInterval(() => { if (document.hidden || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
+      takt = setInterval(() => { if (Spiel.steht || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
       return new Promise(r => { fertig = r; });
     },
   };

@@ -347,6 +347,7 @@ const Ton = (() => {
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
     speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
+    zeit: () => ctx ? now() : 0, steht: () => !ctx || ctx.state !== 'running',   // PROBE herz: Uhr des Tons
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
     miaSpring(ab) {
       if (!ctx || !musik || musik.art !== 'mia') return;

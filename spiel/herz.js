@@ -5,9 +5,11 @@
 const Herz = (() => {
   const ERSTER = .27, ABSTAND = 1.1247, ZWEITER = .36;   // gemessen in ton/herzschlag.mp3, Sekunden; die Schleife (.25 bis 10.372) ist genau neun Schläge lang
   let t = 0, seit = 0, ab = 0, el = null;
-  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, jetzt = () => performance.now() / 1000;
+  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, jetzt = () => Ton.zeit();   // Uhr des Tons: bleibt im Takt, auch wenn das Spiel zwischendurch stand
   function schlag() {
-    if (!document.hidden && !Rahmen.sichtbar) {
+    if (Ton.steht()) { t = setTimeout(schlag, 300); return; }
+    const p = phase(); if (p > .2 && p < ABSTAND - .2) return naechster();   // der Ton stand zwischendurch: erst wieder in den Takt finden
+    if (!Rahmen.sichtbar) {
       Ton.puls([24, Math.round(ZWEITER * 1000) - 24, 13]);
       if (!el) { el = document.createElement('div'); el.id = 'herzrand'; el.className = 'ov'; document.getElementById('sogrand').after(el); }
       const a = el.getAnimations()[0]; if (a) a.cancel();
@@ -16,7 +18,8 @@ const Herz = (() => {
     }
     naechster();
   }
-  function naechster() { const p = ab + jetzt() - seit - ERSTER, rest = ABSTAND - ((p % ABSTAND) + ABSTAND) % ABSTAND; t = setTimeout(schlag, (rest < .2 ? rest + ABSTAND : rest) * 1000); }
+  const phase = () => { const p = ab + jetzt() - seit - ERSTER; return ((p % ABSTAND) + ABSTAND) % ABSTAND; };   // Sekunden seit dem letzten Schlag
+  function naechster() { const rest = ABSTAND - phase(); t = setTimeout(schlag, (rest < .2 ? rest + ABSTAND : rest) * 1000); }
   return {
     an(stelle) { clearTimeout(t); if (!Probe.an('herz') || Spiel.schnell) return; ab = stelle; seit = jetzt(); naechster(); },
     aus() { clearTimeout(t); },

@@ -2056,6 +2056,7 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 /* PROBE zuspaet: die Wahl verblasst, während man zögert */
 #wahl.vergeht button{animation:rein .5s both,wahlVergeht var(--frist) linear forwards}
 @keyframes wahlVergeht{0%,25%{opacity:1;filter:none}100%{opacity:.4;filter:saturate(.3)}}
+#wahl.vergeht.steht button,#wahl.vergeht.steht::after{animation-play-state:paused}
 #wahl.vergeht::after{content:'';width:620px;height:5px;border-radius:3px;background:#ffb469;transform-origin:50% 50%;animation:wahlUhr var(--frist) linear forwards}
 @keyframes wahlUhr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* PROBE ergebnis: die eine echte Nachricht im Menü */
@@ -10668,6 +10669,7 @@ const Ton = (() => {
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
     speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
+    zeit: () => ctx ? now() : 0, steht: () => !ctx || ctx.state !== 'running',   // PROBE herz: Uhr des Tons
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
     miaSpring(ab) {
       if (!ctx || !musik || musik.art !== 'mia') return;
@@ -12255,24 +12257,29 @@ const Selbst = (() => {
 // =====================================================================
 const Tanz = (() => {
   const FARBE = ['#ff3fa4', '#7a5cff', '#00d1ff', '#ffb000'], ANLAUF = 1000;
-  let el = null, an = false, schlag = [], schritt = null, treffer = 0, zahl = 0, letzter = 0, gezaehlt = -1, aus = 0;
+  let el = null, an = false, schlag = [], schritt = null, treffer = 0, zahl = 0, letzter = 0, gezaehlt = -1, aus = 0, bis = 0;
   const $ = s => el.querySelector(s), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function baue() {
     el = document.createElement('div'); el.id = 'tanzen'; el.innerHTML = '<div class="tz-licht"></div><div class="tz-ziel"><i></i><b></b></div><p>Tippen. Im Takt.</p>'; document.getElementById('handy').before(el);
   }
+  // Stand das Spiel zwischendurch (andere App, hochkant), stand auch das Lied: Ringe neu auf die Uhr des Lieds stellen
+  function neu() { if (!an) return; clearTimeout(aus); if (Ton.steht()) { aus = setTimeout(neu, 40); return; } const p = Ton.miaPos(); if (p < 0 || p >= bis) return ende(); ringe(p); }
   function ende() { if (!an) return; an = false; clearTimeout(aus); el.classList.remove('an'); el.querySelectorAll('.tz-ring').forEach(r => r.getAnimations().forEach(a => a.cancel())); }
+  function ringe(p) {
+    el.querySelectorAll('.tz-ring').forEach(r => { r.getAnimations().forEach(a => a.cancel()); r.remove(); });
+    schlag.forEach((t, k) => {
+      const vor = (t - p) * 1000 - ANLAUF; if (vor < -ANLAUF * .5) return; const r = document.createElement('u'); r.className = 'tz-ring'; r.style.borderColor = FARBE[k % 4]; $('.tz-ziel').appendChild(r);
+      const a = r.animate([{ transform: `scale(${ruhig ? 1.6 : 3.1})`, opacity: 0 }, { opacity: .85, offset: .35 }, { transform: 'scale(1)', opacity: 1 }], { duration: ANLAUF, delay: vor, easing: 'linear', fill: 'both' }); a.onfinish = a.oncancel = () => r.remove();
+    });
+    aus = setTimeout(() => Ton.steht() ? 0 : ende(), Math.max(0, (bis - p) * 1000));   // steht gerade alles, räumt neu() auf
+  }
   return {
-    // liste = Zeitpunkte der Schläge im Lied, bis = Ende der Tanzstelle, was(gut) = ein Schritt im Bild
-    start(liste, bis, was) {
-      if (!el) baue(); const p = Ton.miaPos(); if (p < 0) return; ende(); an = true; schlag = liste; schritt = was; treffer = zahl = 0; gezaehlt = -1; letzter = 0;
-      el.querySelectorAll('.tz-ring').forEach(r => r.remove()); el.style.setProperty('--kraft', 0); $('p').className = ''; void el.offsetWidth; el.classList.add('an');
-      liste.forEach((t, k) => {
-        const vor = (t - p) * 1000 - ANLAUF; if (vor < -ANLAUF * .5) return; const r = document.createElement('u'); r.className = 'tz-ring'; r.style.borderColor = FARBE[k % 4]; $('.tz-ziel').appendChild(r);
-        const a = r.animate([{ transform: `scale(${ruhig ? 1.6 : 3.1})`, opacity: 0 }, { opacity: .85, offset: .35 }, { transform: 'scale(1)', opacity: 1 }], { duration: ANLAUF, delay: vor, easing: 'linear', fill: 'both' }); a.onfinish = a.oncancel = () => r.remove();
-      });
-      aus = setTimeout(ende, Math.max(0, (bis - p) * 1000));
+    // liste = Zeitpunkte der Schläge im Lied, schluss = Ende der Tanzstelle, was(gut) = ein Schritt im Bild
+    start(liste, schluss, was) {
+      if (!el) baue(); const p = Ton.miaPos(); if (p < 0) return; ende(); an = true; schlag = liste; bis = schluss; schritt = was; treffer = zahl = 0; gezaehlt = -1; letzter = 0;
+      el.style.setProperty('--kraft', 0); $('p').className = ''; void el.offsetWidth; el.classList.add('an'); ringe(p);
     },
-    ende, get an() { return an; }, get treffer() { return treffer; }, get zahl() { return zahl; },
+    neu, ende, get an() { return an; }, get treffer() { return treffer; }, get zahl() { return zahl; },
     eben: () => an && performance.now() - letzter < 720,   // gerade selbst getanzt: der Schritt von allein setzt aus
     tipp() {
       if (!an) return false; const jetzt = performance.now(); if (jetzt - letzter < 180) return true; letzter = jetzt; zahl++;
@@ -12497,7 +12504,7 @@ const Kraft = (() => {
   async function ruck() { if (!an) return; stille = 0; rucke++; if (rucke > 1) return gibtNach(); setze(80, 110, 'ease-out'); brumm(8); const l = lauf; await pause(130); if (an && l === lauf && !druck) setze(0, 420); }
   const mass = () => 1080 / (id('buehne').getBoundingClientRect().height || 1080);
   addEventListener('pointerdown', e => {
-    if (!an || Rahmen.sichtbar || !e.target.closest('#buehne') || e.target.closest('button,input,select,a')) return;
+    if (!an || Spiel.steht || Rahmen.sichtbar || !e.target.closest('#buehne') || e.target.closest('button,input,select,a')) return;
     e.preventDefault(); e.stopPropagation(); druck = { id: e.pointerId, y0: e.clientY, weit: 0 }; stille = stufe = 0;
   }, true);
   addEventListener('pointermove', e => {
@@ -12514,7 +12521,7 @@ const Kraft = (() => {
       el = id('handy'); if (!hin) { hin = document.createElement('div'); hin.id = 'krafthin'; hin.innerHTML = '<i></i><i></i><i></i><span>Runterziehen</span>'; el.after(hin); }
       schluss(); an = true; zurueck = wieder; halt = .82 - .3 * Math.min(1, punkte / 14); rucke = stille = stufe = 0; id('buehne').classList.add('kraft'); setze(0);
       const zeigen = gekonnt ? 1900 : 450; let t = 0;
-      takt = setInterval(() => { if (document.hidden || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
+      takt = setInterval(() => { if (Spiel.steht || Rahmen.sichtbar || druck) return; t += 100; stille += 100; if (t >= zeigen && !rucke && y < 30) hin.classList.add('an'); if (stille >= RUHE) gibtNach(); }, 100);
       return new Promise(r => { fertig = r; });
     },
   };
@@ -12527,9 +12534,11 @@ const Kraft = (() => {
 const Herz = (() => {
   const ERSTER = .27, ABSTAND = 1.1247, ZWEITER = .36;   // gemessen in ton/herzschlag.mp3, Sekunden; die Schleife (.25 bis 10.372) ist genau neun Schläge lang
   let t = 0, seit = 0, ab = 0, el = null;
-  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, jetzt = () => performance.now() / 1000;
+  const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, jetzt = () => Ton.zeit();   // Uhr des Tons: bleibt im Takt, auch wenn das Spiel zwischendurch stand
   function schlag() {
-    if (!document.hidden && !Rahmen.sichtbar) {
+    if (Ton.steht()) { t = setTimeout(schlag, 300); return; }
+    const p = phase(); if (p > .2 && p < ABSTAND - .2) return naechster();   // der Ton stand zwischendurch: erst wieder in den Takt finden
+    if (!Rahmen.sichtbar) {
       Ton.puls([24, Math.round(ZWEITER * 1000) - 24, 13]);
       if (!el) { el = document.createElement('div'); el.id = 'herzrand'; el.className = 'ov'; document.getElementById('sogrand').after(el); }
       const a = el.getAnimations()[0]; if (a) a.cancel();
@@ -12538,7 +12547,8 @@ const Herz = (() => {
     }
     naechster();
   }
-  function naechster() { const p = ab + jetzt() - seit - ERSTER, rest = ABSTAND - ((p % ABSTAND) + ABSTAND) % ABSTAND; t = setTimeout(schlag, (rest < .2 ? rest + ABSTAND : rest) * 1000); }
+  const phase = () => { const p = ab + jetzt() - seit - ERSTER; return ((p % ABSTAND) + ABSTAND) % ABSTAND; };   // Sekunden seit dem letzten Schlag
+  function naechster() { const rest = ABSTAND - phase(); t = setTimeout(schlag, (rest < .2 ? rest + ABSTAND : rest) * 1000); }
   return {
     an(stelle) { clearTimeout(t); if (!Probe.an('herz') || Spiel.schnell) return; ab = stelle; seit = jetzt(); naechster(); },
     aus() { clearTimeout(t); },
@@ -14300,9 +14310,9 @@ const Spiel = (() => {
     return { zeit: () => (seit || performance.now()) - summe, pruefe() { const s = steht(); if (s && !seit) seit = performance.now(); else if (!s && seit) { summe += performance.now() - seit; seit = 0; } } };
   }
   const sichtUhr = haltUhr(unsichtbar), spielUhr = haltUhr(() => pausiert || unsichtbar()), sichtZeit = sichtUhr.zeit;
-  function halt(an) { pausiert = an; spielUhr.pruefe(); }
+  function halt(an) { pausiert = an; spielUhr.pruefe(); wahlEl.classList.toggle('steht', pausiert || unsichtbar()); }   // steht: der Balken bei „wahlzeit“ hält mit an
   function sichtWechsel() {
-    const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); Ton.schlaf(weg);
+    const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); wahlEl.classList.toggle('steht', pausiert || weg); Ton.schlaf(weg); if (!weg) Tanz.neu();
     if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
   }
   // PROBE woanders: zählt, wie oft man mitten im Spiel etwas anderes aufmacht (oder das Handy weglegt). Hochkant zählt nicht.
@@ -16011,7 +16021,7 @@ const Spiel = (() => {
       if (Handy.fotoOffen) Handy.fotoGrossZu(); else if (Handy.app === 'chat') Handy.lesenZuListe(); else blickZu();
       return true;
     },
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };

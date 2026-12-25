@@ -151,9 +151,9 @@ const Spiel = (() => {
     return { zeit: () => (seit || performance.now()) - summe, pruefe() { const s = steht(); if (s && !seit) seit = performance.now(); else if (!s && seit) { summe += performance.now() - seit; seit = 0; } } };
   }
   const sichtUhr = haltUhr(unsichtbar), spielUhr = haltUhr(() => pausiert || unsichtbar()), sichtZeit = sichtUhr.zeit;
-  function halt(an) { pausiert = an; spielUhr.pruefe(); }
+  function halt(an) { pausiert = an; spielUhr.pruefe(); wahlEl.classList.toggle('steht', pausiert || unsichtbar()); }   // steht: der Balken bei „wahlzeit“ hält mit an
   function sichtWechsel() {
-    const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); Ton.schlaf(weg);
+    const weg = unsichtbar(); sichtUhr.pruefe(); spielUhr.pruefe(); wahlEl.classList.toggle('steht', pausiert || weg); Ton.schlaf(weg); if (!weg) Tanz.neu();
     if (!weg) B.querySelectorAll('video[autoplay]').forEach(v => { if (v.paused) v.play().catch(() => { }); });
   }
   // PROBE woanders: zählt, wie oft man mitten im Spiel etwas anderes aufmacht (oder das Handy weglegt). Hochkant zählt nicht.
@@ -1862,7 +1862,7 @@ const Spiel = (() => {
       if (Handy.fotoOffen) Handy.fotoGrossZu(); else if (Handy.app === 'chat') Handy.lesenZuListe(); else blickZu();
       return true;
     },
-    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; },
+    ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
     _debug: { effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
