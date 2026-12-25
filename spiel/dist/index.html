@@ -2634,6 +2634,19 @@ body:has(#buehne.ganzda) #vollbildknopf{opacity:0;transition:opacity 3.5s ease-i
 #z-mehr p.da{opacity:1}
 #z-mehr:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}
 
+/* PROBE endlos: Der Feed rastet Beitrag für Beitrag ein. Haken und „Vorgeschlagene Beiträge“ wie in der App */
+.ig-stand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;padding:0 60px 40px;text-align:center;color:#fff}
+.ig-stand svg{width:120px;height:120px;margin-bottom:10px;fill:none;stroke:url(#igst);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ig-stand b{font-size:30px;line-height:1.25}.ig-stand span{color:#a8a8a8;font-size:23px;line-height:1.35}
+.ig-vor{padding:26px 22px 20px;border-top:1px solid #262626;font-size:27px;font-weight:700;color:#fff}
+#endloshin{position:absolute;left:960px;top:700px;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;padding:30px 34px 24px;border-radius:34px;background:rgba(8,11,24,.8);opacity:0;pointer-events:none;transition:opacity .35s}
+#endloshin.an{opacity:1}
+#endloshin span{margin-top:14px;font:600 34px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;white-space:nowrap}
+#endloshin i{width:30px;height:30px;margin-top:-10px;border:solid #fff;border-width:7px 0 0 7px;border-radius:4px;transform:rotate(45deg);opacity:.25}
+#endloshin.an i{animation:krzugh 1.35s infinite}#endloshin.an i:nth-child(2){animation-delay:-.16s}#endloshin.an i:nth-child(1){animation-delay:.16s}
+@keyframes krzugh{0%,100%{opacity:.2}35%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#endloshin.an i{animation:none;opacity:.8}}
+
 </style>
 </head>
 <body>
@@ -6087,6 +6100,19 @@ Ich bin auf keinem Foto. !3
 == NP_SCROLL
 # V8.8 (A5/J1-12): dazwischen Tims Feier (Tim filmt, Mias Selfies)
 @handy storys lena.xo=H36a tim_k97=TIM_FEIER_1 nightcrew=N32a x.mia.x=TIM_FEIER_3 jule.mxn=B16 lena.xo=TORTE x.mia.x=TIM_FEIER_4 lena.xo=A1
+# PROBE endlos: Inhaltsvorschlag 25.12., Entwurf von Claude. Der Spieler scrollt selbst, jeder Beitrag kostet Zeit, und es geht erst weiter, wenn er das Handy weglegt
+@wenn probe_endlos
+  @endlos
+  @handy zu
+  @uhr blick
+  … !2
+  @wenn endlos>7
+    Was hab ich da gerade alles gesehen?
+    … !2
+    Keine Ahnung.
+  @ende
+  -> MONOLOG
+@ende
 @handy zu
 # V8.9 (Patrick 24.11.): die Uhr rast sichtbar hoch – das Scrollen hat Zeit gefressen
 @uhr laufen Sa 01:52
@@ -9166,6 +9192,22 @@ Aufgabe 1.
 @loop pruefung aus
 @zum_menue
 
+== PROBE_ENDLOS
+@uhr Sa 01:18
+@raum nacht
+@bild N02D langsam
+@warte 1
+@endlos
+@handy zu
+@uhr blick
+… !2
+@wenn endlos>7
+  Was hab ich da gerade alles gesehen?
+  … !2
+  Keine Ahnung.
+@ende
+@zum_menue
+
 == PROBE_GROESSER
 @stille
 @loop regen an
@@ -10709,6 +10751,7 @@ const Probe = (() => {
     { k: 'chatlog', rat: 1, art: 'Idee', t: 'Der Verlauf als Chat', i: 'Der Verlauf (Knopf oben links) war eine einfache Textliste. Jetzt sieht dein Wochenende aus wie ein Gruppenchat: Was er sagt, steht rechts. Was er nur denkt, bleibt ein Entwurf. Und was du bei einer Wahl nicht genommen hast, steht da als „Du hast diese Nachricht gelöscht.“ Antippen zeigt, was es gewesen wäre.', los: 'chatlog' },
     { k: 'flur', rat: 1, art: 'Idee', t: 'Was die anderen können', i: 'Montag, 08:40, vor der Prüfung: Aus den Heften der anderen steigen Stichworte in die Luft, jedes in einer anderen Handschrift. Was er gelernt hat, bekommt einen lila Haken und löst sich auf. Was ihm fehlt, bleibt hängen und kommt näher. Man sieht also, wie der Sonntag war. Bei „Bitte reinkommen“ fällt alles herunter.', los: 'flur' },
     { k: 'hinterdir', rat: 1, art: 'Idee', t: 'Hinter dir', i: 'Auf Tims Feier scrollt er durch Insta, und hinter ihm lachen alle über irgendwas. Bisher sah man nur den Feed. Jetzt geht das Display aus, und im schwarzen Glas spiegelt sich, was hinter ihm passiert. Er müsste sich nur umdrehen. Dein Tipp macht das Display wieder an. Neigst du dein Handy, bewegt sich das Spiegelbild mit.', los: 'hinterdir' },
+    { k: 'endlos', rat: 1, art: 'Idee', t: 'Es hört nicht auf', i: 'Nach der Party, im Bett: Wer „Weiterscrollen.“ wählt, scrollt wirklich selbst. Jeder Wisch ist ein Beitrag und kostet ein bis drei Minuten, oben läuft die Uhr mit. Irgendwann steht da „Du bist auf dem neuesten Stand“, wie in der echten App, und darunter geht es einfach weiter. Die Geschichte läuft erst weiter, wenn du das Handy weglegst. Die Gedanken dazu sind Entwürfe.', los: 'endlos' },
     { k: 'nachbild', rat: 1, art: 'Idee', t: 'Es brennt sich ein', i: 'Legt er nachts im dunklen Zimmer das Handy weg, sieht er es noch: Das helle Display bleibt ein paar Sekunden auf der Netzhaut, erst grünlich, dann violett, und springt mit dem Blick mit. Man kann die Uhrzeit noch lesen. Das Handy ist weg, aber es ist noch da.', los: 'nachbild' },
     { k: 'spalt', rat: 1, art: 'Idee', t: 'Unter der Badtür', i: 'Im Bad, als draußen der Feuerlöscher losgeht: Bisher steht das Bild 15 Sekunden still, man hört nur zu. Jetzt fährt die Kamera an die Tür. Du siehst nur den Spalt: Füße rennen vorbei, Löschnebel kriecht über die Fliesen, draußen hüpfen welche vor Lachen. Alles passiert, und du siehst zwei Zentimeter davon.', los: 'spalt' },
     { k: 'beide', rat: 1, art: 'Idee', t: 'An beiden Orten', i: 'Im Bad, „Schauen, wer gerade wo ist“: Bei „Kann ich nicht einfach an beiden Orten sein?“ teilt sich der Bildschirm. Links Tims Wohnzimmer, rechts die Party hier, beide ziehen immer stärker. Dazwischen ein schmaler Streifen Bad. Dann rutschen beide weg, und er sitzt noch da.', los: 'beide' },
@@ -13717,6 +13760,51 @@ const Hinterdir = (() => {
 })();
 
 // =====================================================================
+//  ENDLOS (Probe endlos): „Es hört nicht auf.“ – @endlos nach „Weiterscrollen.“ Der Feed gehört dem Spieler: Jeder Wisch (oder Tipp, Mausrad, Leertaste) ist ein Beitrag
+//  und kostet ein bis drei Minuten. Nach ein paar steht rechts „Handy weglegen.“, und nur damit geht die Geschichte weiter. Mittendrin kommt der Haken
+//  „Du bist auf dem neuesten Stand“, wie in der echten App, und darunter geht es einfach weiter: „Vorgeschlagene Beiträge“.
+// =====================================================================
+const Endlos = (() => {
+  const KNOPF_AB = 3, HAKEN = 13, SCHLUSS = 40, WART = 6000, id = s => document.getElementById(s), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const SAGT = { 5: 'Noch einer.', 9: 'Der letzte.', 14: '… Oh. Geht weiter.', 20: 'Der letzte. Wirklich.', 29: 'Warum bin ich eigentlich noch wach?' }; SAGT[HAKEN] = 'Fertig.';
+  let an = false, api = null, fertig = null, hin = null, takt = 0, n = 0, rolle = null, halte = [], druck = null, still = 0, sperre = 0, rad = 0;
+  const mass = () => { const h = id('handy'); return h.getBoundingClientRect().height / (h.offsetHeight || 1) || 1; };
+  const lage = i => -halte[Math.min(i, halte.length - 1)].offsetTop;
+  function fahre(y, ms) { rolle.style.transition = ms && !ruhig ? `transform ${ms}ms cubic-bezier(.16,.84,.3,1)` : 'none'; rolle.style.transform = `translateY(${y.toFixed(1)}px)`; }
+  function baue() {   // Haltepunkte: Beitrag für Beitrag, dann der Haken, danach nur noch Fremde
+    const alle = [...rolle.querySelectorAll('.ig-post')], d = document.createElement('div'), v = document.createElement('div'); d.className = 'ig-stand'; v.className = 'ig-vor';
+    d.innerHTML = '<svg viewBox="0 0 96 96"><defs><linearGradient id="igst" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a33f"/><stop offset=".5" stop-color="#e8406f"/><stop offset="1" stop-color="#9b3fd0"/></linearGradient></defs><circle cx="48" cy="48" r="43"/><path d="M30 49l13 13 24-27"/></svg><b>Du bist auf dem neuesten Stand</b><span>Du hast alle neuen Beiträge der letzten 3 Tage gesehen.</span>';
+    d.style.minHeight = rolle.parentNode.clientHeight + 'px'; v.textContent = 'Vorgeschlagene Beiträge'; const danach = alle.slice(HAKEN); if (!danach.length) { halte = alle; return; }
+    danach.forEach(p => { if (p.querySelector('.grau')) p.remove(); }); const erster = danach.find(p => p.isConnected); erster.before(d, v); halte = [...alle.slice(0, HAKEN), d, v, ...danach.filter(p => p.isConnected && p !== erster)];
+  }
+  function weiter() {
+    const j = performance.now(); if (j < sperre || n >= SCHLUSS) return; sperre = j + 230; still = 0; n++; fahre(lage(n), 460); hin.classList.remove('an'); Ton.spiele('tipp', { vol: .16, rate: .62 }); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) { /* nicht erlaubt */ }
+    if (n !== HAKEN) api.minuten([1, 2, 2, 1, 3, 2, 1, 2][n % 8]); if (SAGT[n]) api.sag(SAGT[n]); if (n === KNOPF_AB) api.knopf(schluss);
+    if (n >= SCHLUSS) { api.sag('Mir fallen die Augen zu.'); const f = fertig; Spiel.spielWarte(2600).then(() => { if (an && f === fertig) schluss(); }); }
+  }
+  function schluss() { if (!an) return; an = false; druck = null; clearInterval(takt); hin.classList.remove('an'); id('buehne').classList.remove('endlos'); const f = fertig; fertig = null; if (f) f(n); }
+  const frei = e => an && !Spiel.steht && !Rahmen.sichtbar && e.target.closest('#buehne') && !e.target.closest('button,input,select,a');
+  addEventListener('pointerdown', e => { if (!frei(e)) return; e.preventDefault(); e.stopPropagation(); druck = { id: e.pointerId, y0: e.clientY, d: 0, t: performance.now() }; still = 0; }, true);
+  addEventListener('pointermove', e => { if (!druck || e.pointerId !== druck.id || !an) return; e.preventDefault(); e.stopPropagation(); druck.d = (e.clientY - druck.y0) / mass(); fahre(lage(n) + (druck.d > 0 ? druck.d * .3 : druck.d), 0); }, true);
+  const lass = e => { if (!druck || e.pointerId !== druck.id) return; e.stopPropagation(); const d = druck.d; druck = null; if (!an) return; if (Math.abs(d) < 8 && e.type === 'pointerup' || d < -46) { sperre = 0; weiter(); } else fahre(lage(n), 300); };
+  addEventListener('pointerup', lass, true); addEventListener('pointercancel', lass, true);
+  addEventListener('wheel', e => { if (!frei(e)) return; e.preventDefault(); e.stopPropagation(); const j = performance.now(); if (e.deltaY < 12 || j < rad) return; rad = j + 420; weiter(); }, { passive: false, capture: true });
+  return {
+    weg() { if (!an) return; fertig = null; schluss(); },
+    tipp() { if (!an) return false; weiter(); return true; },   // Leertaste
+    get an() { return an; }, get zahl() { return n; },
+    // a: { minuten(n), sag(text), knopf(fertig) } · gibt die Zahl der Beiträge zurück
+    los(a) {
+      this.weg(); api = a; n = still = 0; rolle = document.querySelector('#handy .f-rolle'); baue(); an = true; fahre(0, 0); id('buehne').classList.add('endlos');
+      if (!hin) { hin = document.createElement('div'); hin.id = 'endloshin'; hin.innerHTML = '<i></i><i></i><i></i><span>Weiterwischen</span>'; id('handy').after(hin); }
+      // wer nichts tut, sieht erst den Hinweis, dann rutscht es von allein weiter, bis man weglegen kann
+      takt = setInterval(() => { if (Spiel.steht || Rahmen.sichtbar || druck) return; still += 100; if (still >= (n ? 3200 : 900) && n < KNOPF_AB) hin.classList.add('an'); if (still >= WART && n < KNOPF_AB) weiter(); }, 100);
+      return new Promise(r => { fertig = r; });
+    },
+  };
+})();
+
+// =====================================================================
 //  CHATLOG (Probe chatlog): Der Verlauf sieht aus wie ein Gruppenchat. Was er sagt, steht rechts; was er nur denkt, bleibt ein Entwurf;
 //  was du bei einer Wahl nicht genommen hast, steht da als gelöschte Nachricht (antippen zeigt, was es gewesen wäre).
 //  Nachrichten vom Handy stehen dazwischen, mit kleinem Handy-Zeichen neben der Uhrzeit.
@@ -15747,6 +15835,7 @@ const Spiel = (() => {
     if (rueckPos >= 0) { rueckPos++; const ende = textbox.classList.contains('an') ? rueck.length - 1 : rueck.length; if (rueckPos >= ende) rueckZu(); else zeigeRueck(rueck[rueckPos]); return; }
     if (Kraft.tipp()) return;   // PROBE kraft: Leertaste ruckt am Handy
     if (Tanz.tipp()) return;   // PROBE tanzen: im Aufbau vor der Lichtshow ist jeder Tipp ein Schritt
+    if (Endlos.tipp()) return;   // PROBE endlos: Leertaste holt den nächsten Beitrag
     if (Hinterdir.tipp()) return;   // PROBE hinterdir: Das Display ist aus, der Tipp macht es an
     if (Selbst.tipp()) return;   // PROBE selbst: die Tastatur ist offen, der Tipp schreibt
     if (tippt) { ueberspringen = true; return; }
@@ -16844,6 +16933,12 @@ const Spiel = (() => {
         if (ins.name === 'ton!' && !schnell) { textbox.classList.contains('an') && zeigeTextbox(false); await warte(d + .8); }
         break;
       }
+      case 'endlos': {   // PROBE endlos: der Feed gehört dem Spieler, bis er das Handy weglegt
+        if (!Probe.an('endlos')) break; if (schnell || spul.an) { V.uhr = (V.uhr || 0) + 35; V.endlos = 12; zeigeUhr(); break; }
+        const g = gen; zeigeTextbox(false); Handy.feed(true); await warte(.7); let zu = 0;
+        V.endlos = await Endlos.los({ minuten: m => { if (g === gen) uhrPlus(m); }, knopf: f => { knoepfe([{ label: 'Handy weglegen.' }]).then(f, () => { }); },
+          sag: t => { if (g !== gen) return; clearTimeout(zu); gedankeKurz(t); zu = setTimeout(() => { if (g === gen && Endlos.an) zeigeTextbox(false); }, 2600); } });
+        clearTimeout(zu); pruef(g); wahlEl.innerHTML = ''; zeigeTextbox(false); break; }
       case 'groesser': if (V.mehr) { Rahmen.mehrVor(V.mehr); await tipp(); } break;   // PROBE groesser: nur Vorführung
       case 'saal': { const z = zeit(teile.slice(1).join(' ')); if (schnell) V.uhr = z; else { zeigeTextbox(false); const g = gen; await Saal.leeren(+teile[0], z, V, m => { if (g !== gen) return; V.uhr = m; zeigeUhr(); }); pruef(g); await warte(.9); Saal.weiter(); } zeigeUhr(); break; }   // PROBE saal
       case 'beide': if (schnell) break; if (teile[0] === 'an') { const g = gen; await Beide.zeige(teile[1], teile[2]); pruef(g); } else await Beide.zu(); break;   // PROBE beide
@@ -17170,7 +17265,7 @@ const Spiel = (() => {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
     verlauf = []; kapitelZeiten = []; pfad = []; pfadPlus = false; abzNeu = []; abzQueue = []; stack = [];
     blick.offen = false; blick.zahl = 0; blick.leer = 0; blick.neu = 0; blickPlus = 0; blickEnde = null; aufbauEnde = 0; haendeVon = null; kotzenSchon = false; schreiSchon = false; partyZaehler = 0;
-    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
+    welt.innerHTML = ''; aktBild = null; Tuer.neu(); Suche.weg(); Beide.weg(); Daneben.zu(); Spalt.weg(); Flur.weg(); Hinterdir.weg(); Endlos.weg(); Nachbild.weg(); Ueberlauf.weg(true); party(false); effekt('alles_aus'); gesteGeskriptet = false; letzteStory = ''; storyMin = 0; halt(false); welt.style.filter = '';
     B.classList.remove('tanzflaeche', 'handyoffen'); kamera.classList.remove('zittern', 'wackeln', 'ruck', 'zoomrein', 'kurz'); kamera.style.transition = ''; kamera.style.transform = ''; $('#titel').classList.remove('an'); $('#verlauf').classList.remove('an');
     document.querySelectorAll('#stempel, #klausur .kl-haken').forEach(x => x.remove());
     $('#analoguhr').classList.remove('an', 'ecke', 'bleicht', 'sanft', 'ploppt'); auNr++; auMin = null; auZuletzt = null;
@@ -17747,6 +17842,7 @@ const Zurueck = (() => {
         n('Lynn', '„Na, der Stift.“', 1404, 'N14'), n('Ich', '„Ach so. Klar hab ich den noch.“', 1404, 'N14'), n('Lynn', '„Und? Schon alle vier Farben durch?“', 1405, 'N14'), n('Ich', '„Rot ist fast leer.“', 1405, 'N14'), { w: ['„Ignorieren.“', '„Nur kurz schauen.“'], i: 1, u: 1406, b: 'N14' }]);
       const w = setInterval(() => { if (nr !== Spiel._debug.verlauf()) return clearInterval(w); if (!document.querySelector('#weiter.an')) return; clearInterval(w); document.getElementById('verlaufknopf').click(); }, 200);
     },
+    endlos: () => Spiel._debug.neustart('PROBE_ENDLOS', V => { V.uhr = 1518; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     nachbild: () => Spiel._debug.neustart('PROBE_NACHBILD', V => { V.uhr = 4427; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     spalt: () => Spiel._debug.neustart('PROBE_SPALT', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     beide: () => Spiel._debug.neustart('PROBE_BEIDE', V => { V.uhr = 1415; V.uhr_zeigen = true; V.typ = 'party'; }, true),

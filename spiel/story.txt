@@ -3443,6 +3443,19 @@ Ich bin auf keinem Foto. !3
 == NP_SCROLL
 # V8.8 (A5/J1-12): dazwischen Tims Feier (Tim filmt, Mias Selfies)
 @handy storys lena.xo=H36a tim_k97=TIM_FEIER_1 nightcrew=N32a x.mia.x=TIM_FEIER_3 jule.mxn=B16 lena.xo=TORTE x.mia.x=TIM_FEIER_4 lena.xo=A1
+# PROBE endlos: Inhaltsvorschlag 25.12., Entwurf von Claude. Der Spieler scrollt selbst, jeder Beitrag kostet Zeit, und es geht erst weiter, wenn er das Handy weglegt
+@wenn probe_endlos
+  @endlos
+  @handy zu
+  @uhr blick
+  … !2
+  @wenn endlos>7
+    Was hab ich da gerade alles gesehen?
+    … !2
+    Keine Ahnung.
+  @ende
+  -> MONOLOG
+@ende
 @handy zu
 # V8.9 (Patrick 24.11.): die Uhr rast sichtbar hoch – das Scrollen hat Zeit gefressen
 @uhr laufen Sa 01:52
@@ -6520,6 +6533,22 @@ Aufgabe 1.
 ~ Das liegt da vorne. Aus.
 … !2
 @loop pruefung aus
+@zum_menue
+
+== PROBE_ENDLOS
+@uhr Sa 01:18
+@raum nacht
+@bild N02D langsam
+@warte 1
+@endlos
+@handy zu
+@uhr blick
+… !2
+@wenn endlos>7
+  Was hab ich da gerade alles gesehen?
+  … !2
+  Keine Ahnung.
+@ende
 @zum_menue
 
 == PROBE_GROESSER
