@@ -149,7 +149,7 @@
         n('Lynn', '„Na, der Stift.“', 1404, 'N14'), n('Ich', '„Ach so. Klar hab ich den noch.“', 1404, 'N14'), n('Lynn', '„Und? Schon alle vier Farben durch?“', 1405, 'N14'), n('Ich', '„Rot ist fast leer.“', 1405, 'N14'), { w: ['„Ignorieren.“', '„Nur kurz schauen.“'], i: 1, u: 1406, b: 'N14' }]);
       const w = setInterval(() => { if (nr !== Spiel._debug.verlauf()) return clearInterval(w); if (!document.querySelector('#weiter.an')) return; clearInterval(w); document.getElementById('verlaufknopf').click(); }, 200);
     },
-    englisch: () => Sprache.setze(Sprache.en ? 'de' : 'en'),
+    englisch: () => Sprache.setze(Sprache.en ? 'de' : 'en', !Sprache.en),
     dran: () => Spiel._debug.neustart('PROBE_DRAN', V => { V.uhr = 4865; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     endlos: () => Spiel._debug.neustart('PROBE_ENDLOS', V => { V.uhr = 1518; V.uhr_zeigen = true; V.typ = 'party'; }, true),
     nachbild: () => Spiel._debug.neustart('PROBE_NACHBILD', V => { V.uhr = 4427; V.uhr_zeigen = true; V.typ = 'party'; }, true),
@@ -184,8 +184,10 @@
   };
   panel.addEventListener('click', e => {
     const b = e.target.closest('.pm-los'); if (!b) return; const k = b.closest('.pm-z').dataset.k, x = Probe.LISTE.find(y => y.k === k);
-    Ton.init(); panel.classList.remove('an'); vorfuehren(x.los);
+    Ton.init(); panel.classList.remove('an'); if (x.los !== 'englisch' && Sprache.nurKurz()) { try { sessionStorage.setItem('dvw-danach', x.los); } catch (f) { } Sprache.setze('de'); return; } vorfuehren(x.los);
   });
+  // Nach der Vorführung „Auf Englisch“ geht es mit der nächsten wieder auf Deutsch weiter; dafür lädt die Seite neu (N58)
+  try { const d = sessionStorage.getItem('dvw-danach'); sessionStorage.removeItem('dvw-danach'); if (d && VOR[d]) { const u = setInterval(() => { if (Rahmen.imMenue()) { clearInterval(u); vorfuehren(d); } }, 200); } } catch (f) { }
   // ---------------- Rundgang: Karte lesen → ansehen (mit Vorher/Nachher) → nehmen oder weglassen → nächste Karte ----------------
   // Der Stand liegt in sessionStorage, weil manche Vorführungen die Seite neu laden (vorspann).
   const RUND = 'dvw-rundgang', VERGLEICH = new Set('gehen umdrehen chatlog licht hinein reaktion breit regen name weich mund blinzeln zittern rascheln blitzhinweis texte folgen kreis nachhall feed live abspann tiefe uhrwerk zerfall textspiel sog schein nurdu tuerauf glanz raumklang leben atem'.split(' '));
@@ -208,12 +210,12 @@
   }
   const gibZurueck = () => { if (rund && rund.geliehen) { setze(rund.geliehen, false); const z = panel.querySelector(`.pm-z[data-k="${rund.geliehen}"] input`); if (z) z.checked = false; delete rund.geliehen; } };   // war der Punkt ausgeschaltet, ist er nur für die Vorführung an
   const schau = () => { const k = ding().k; if (rund.war === undefined && !Probe.an(k)) { rund.geliehen = k; setze(k, true); } Ton.init(); rund.schau = true; rundZeigen(); vorfuehren(ding().los); };
-  function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
+  function weiter() { vergleichEnde(); gibZurueck(); const lief = rund.schau; rund.i++; rund.schau = rund.fertig = false; rundZeigen(); if (Sprache.nurKurz()) return Sprache.setze('de'); if (lief) Spiel._debug.neustart('PROBE_LEER', null, true); }   // PROBE_LEER räumt die Vorführung weg, dahinter bleibt Schwarz
   const TUN = {
     schau, ja() { entscheide(ding().k, 'ja'); weiter(); }, nein() { entscheide(ding().k, 'nein'); weiter(); }, spaeter: weiter,
     vorher() { if (rund.war === undefined) { rund.war = Probe.an(ding().k); setze(ding().k, false); } schau(); }, neu() { vergleichEnde(); setze(ding().k, true); schau(); },
     meine() { fassung('ich'); TUN.ende(); },
-    ende() { vergleichEnde(); gibZurueck(); rund = null; rundZeigen(); Rahmen.menue(); },
+    ende() { vergleichEnde(); gibZurueck(); rund = null; rundZeigen(); if (Sprache.nurKurz()) return Sprache.setze('de'); Rahmen.menue(); },
   };
   // Ist die Vorführung zu Ende (@zum_menue), kommt statt des Hauptmenüs wieder die Karte: jetzt nehmen oder weglassen
   const insMenue = Rahmen.menue; Rahmen.menue = function (ruhe) { if (!rund || !rund.schau) return insMenue.call(Rahmen, ruhe); vergleichEnde(); rund.schau = false; rund.fertig = true; rundZeigen(); };

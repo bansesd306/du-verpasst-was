@@ -6,7 +6,7 @@
 // =====================================================================
 const Tiefe = (() => {
   const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, SPAR = typeof SPARMODUS !== 'undefined' && SPARMODUS;
-  const TAKT = SPAR ? 33 : 24; let BREITE = SPAR ? 1440 : 1920;
+  const TAKT = SPAR ? 33 : 24; let BREITE = SPAR && !(navigator.deviceMemory >= 8) ? 1440 : 1920;   // 26.12.: Mit 1440 war auf Philips Handy jedes Bild messbar weicher (Schärfe 11,7 statt 18,8). Geräte mit viel Speicher rechnen voll, wer nicht mitkommt, geht unten stufenweise zurück
   let karten = null, laeuft = false, tot = false, da = [], neigX = 0, neigY = 0, zielX = 0, zielY = 0, letzte = 0;
   // Safari und alle Browser auf dem iPhone verrechnen eine Grafikfläche mit „color-dodge“ falsch (das Bild stand riesig in der Ecke, nur noch als Lichtfleck). Dort rechnet die Lampe selbst Bild × L aus und wird nur dazugezählt
   const SUMME = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent);
@@ -123,13 +123,13 @@ const Tiefe = (() => {
     if (o.mit) o.mit.forEach(([e, k, x, y]) => { e.style.translate = `${((kam[0] + x * kam[2]) * k * 1920).toFixed(1)}px ${((kam[1] + y * kam[2]) * k * 1080).toFixed(1)}px`; });
   }
   // Kommt das Gerät nicht mit (unter 22 Bilder je Sekunde, zweimal 3 s lang, oder unter 11 nach knapp zwei Sekunden), rechnet es erst gröber; reicht das nicht, läuft die Fahrt aus und das normale Bild bleibt stehen
-  let fensterAb = 0, fensterN = 0, schlecht = 0, stufe = 0, aus = 0, immer = false; document.addEventListener('visibilitychange', () => { fensterAb = 0; });
+  let fensterAb = 0, fensterN = 0, schlecht = 0, aus = 0, immer = false; document.addEventListener('visibilitychange', () => { fensterAb = 0; });
   function tempo(t) {
     if (immer || fest) return; if (aus) { kraft = Math.max(0, 1 - (t - aus) / 1200); if (!kraft) tot = true; return; }
     if (!fensterAb) { fensterAb = t; fensterN = 0; return; } fensterN++; const kriecht = t - fensterAb > 1800 && fensterN / (t - fensterAb) * 1000 < 11;   // kriecht: sofort handeln
     if (t - fensterAb < 3000 && !kriecht) return;
     schlecht = kriecht ? 2 : fensterN / (t - fensterAb) * 1000 < 22 ? schlecht + 1 : 0; fensterAb = 0; if (schlecht < 2) return; schlecht = 0;
-    if (!stufe++) { BREITE = 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
+    if (BREITE > 1024) { BREITE = BREITE > 1440 ? 1440 : 1024; da.forEach(o => { const H = Math.round(BREITE * o.c.height / o.c.width); o.c.width = BREITE; o.c.height = H; o.gl.viewport(0, 0, BREITE, H); }); } else aus = t;
   }
   // Eine Fläche, die gerade kein Bild zeigt, gibt nach vier Sekunden ihren Grafikspeicher zurück (rund 20 MB je Fläche; auf Handys knapp). Das nächste `lege` legt ihn neu an.
   // Eigener Zeitgeber, weil `takt` aufhört, sobald kein Bild mit Tiefe mehr da ist

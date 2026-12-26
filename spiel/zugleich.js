@@ -44,14 +44,14 @@ const Zugleich = (() => {
   function griff(V) { if (!V || !(V.uhr >= VON && V.uhr < BIS)) return; const g = spur(V).griff, m = Math.round(V.uhr); if (g[g.length - 1] !== m) g.push(m); }
 
   // ---------------- Die Seite ----------------
-  let el = null, daten = null, t = VON, laeuft = false, vorher = 0, bild = 0, anteil = .5, fertig = false, zieht = false;
+  let el = null, daten = null, t = VON, laeuft = false, vorher = 0, bild = 0, anteil = .5, fertig = false, zieht = false, breite = 1920, lage = '';
   const $ = s => el.querySelector(s), klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
   const letzte = (liste, m, f) => { let r = liste[0]; for (const x of liste) { if (f(x) <= m) r = x; else break; } return r; };
   const uhr = m => { m = Math.round(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const reduziert = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function setzeBild(seite, code, x, y, aus) {
     const h = $('.zg-' + seite), k = code + (aus ? '-' : ''); if (h.dataset.b === k) return; h.dataset.b = k;
-    const i = new Image(), e = BILDER[code]; i.alt = ''; i.style.objectPosition = `${x}% ${y === undefined ? 50 : y}%`; if (aus) i.className = 'aus'; const g = ++bild; i.dataset.n = g;
+    const i = new Image(), e = BILDER[code]; i.alt = ''; i.style.objectPosition = `${x}% ${y === undefined ? 50 : y}%`; i.style.setProperty('--x', seite === 'l' ? x / 100 : 1 - x / 100); if (aus) i.className = 'aus'; const g = ++bild; i.dataset.n = g;
     i.onload = () => { if (h.dataset.b !== k) return; h.querySelector('.zg-b').appendChild(i); void i.offsetWidth; i.classList.add('an'); setTimeout(() => h.querySelectorAll('img').forEach(z => { if (+z.dataset.n < g) z.remove(); }), 700); };
     i.src = Probe.datei(code, e.datei);
   }
@@ -65,7 +65,7 @@ const Zugleich = (() => {
     if (!daheim && ich[2] !== 'tim' && t > 1428) da.delete('Lynn');
     el.querySelectorAll('.zg-n').forEach(n => n.classList.toggle('an', da.has(n.dataset.n)));
     $('.zg-uhr').textContent = uhr(t); const p = (t - VON) / (BIS - VON) * 100; $('.zg-knopf').style.left = p + '%'; const r = $('input'); r.value = Math.round(t); r.setAttribute('aria-valuetext', uhr(t) + ' Uhr');
-    const ziel = daheim ? .58 : .42; if (reduziert) anteil = ziel; el.style.setProperty('--n', (anteil * 100).toFixed(2) + '%');
+    const ziel = daheim ? .58 : .42; if (reduziert) anteil = ziel; const nx = (anteil * breite).toFixed(1); if (nx !== lage) { lage = nx; el.style.setProperty('--zn', nx + 'px'); el.style.setProperty('--dl', ((anteil - .58) * breite).toFixed(1) + 'px'); el.style.setProperty('--dr', ((anteil - .42) * breite).toFixed(1) + 'px'); }
     return ziel;
   }
   function takt(jetzt) {
@@ -73,12 +73,13 @@ const Zugleich = (() => {
     if (!zieht && !fertig && !el.classList.contains('halt')) { t += (BIS - VON) / DAUER * dt; if (t >= BIS) { t = BIS; schluss(); } }
     const ziel = zeichne(); anteil += (ziel - anteil) * Math.min(1, dt * 3.2); requestAnimationFrame(takt);
   }
+  const messe = () => { if (el && el.clientWidth) { breite = el.clientWidth; lage = ''; } }; addEventListener('resize', () => { if (laeuft) setTimeout(messe, 300); });
   function schluss() { if (fertig) return; fertig = true; klang('lichtschalter', .4); $('.zg-ende').classList.add('an'); setTimeout(() => { if (fertig) $('.zg-noch').focus({ preventScroll: true }); }, 3000); }
   const wieder = () => { fertig = false; $('.zg-ende').classList.remove('an'); };
   function setze(m) { if (fertig) wieder(); t = Math.max(VON, Math.min(BIS, m)); el.classList.add('halt'); pause(); }
   const pause = () => { const b = $('.zg-pause'), h = el.classList.contains('halt'); b.textContent = h ? '▶' : '❚❚'; b.setAttribute('aria-label', h ? 'Weiterlaufen lassen' : 'Anhalten'); };
   function baue() {
-    el.innerHTML = `<div class="zg-l"><div class="zg-b"></div><p class="zg-t"></p></div><div class="zg-r"><div class="zg-b"></div><p class="zg-t"></p></div><i class="zg-naht"></i><div class="zg-uhr"></div>
+    el.innerHTML = `<div class="zg-l"><div class="zg-i"><div class="zg-b"></div><p class="zg-t"></p></div></div><div class="zg-r"><div class="zg-i"><div class="zg-b"></div><p class="zg-t"></p></div></div><i class="zg-naht"></i><div class="zg-uhr"></div>
       <div class="zg-unten"><button class="knopf zg-zurueck" type="button">Zurück</button><button class="knopf zg-pause" type="button"></button>
       <div class="zg-leiste"><div class="zg-spur"></div><div class="zg-std"></div><i class="zg-knopf"></i><input type="range" min="${VON}" max="${BIS}" step="1" aria-label="Uhrzeit"></div>
       <div class="zg-namen"><small>Am Handy</small>${NAMEN.map(n => `<span class="zg-n" data-n="${n}">${n}</span>`).join('')}</div></div>
@@ -104,7 +105,7 @@ const Zugleich = (() => {
     oeffnen(ziel, spur) {
       el = ziel; if (!el.dataset.fertig) { el.dataset.fertig = 1; baue(); } daten = spur && spur.bild && spur.bild.length ? { bild: spur.bild.filter(x => BILDER[x[1]] && BILDER[x[1]].datei), griff: spur.griff || [] } : BEISPIEL;
       el.querySelectorAll('.zg-l,.zg-r').forEach(h => { delete h.dataset.b; h.querySelectorAll('img').forEach(i => i.remove()); }); wieder(); t = VON; anteil = .5; el.classList.toggle('halt', reduziert); pause(); leiste();
-      DORT.concat(ZIMMER).forEach(x => { new Image().src = Probe.datei(x.b, BILDER[x.b].datei); }); laeuft = true; vorher = performance.now(); requestAnimationFrame(takt);
+      DORT.concat(ZIMMER).forEach(x => { new Image().src = Probe.datei(x.b, BILDER[x.b].datei); }); messe(); laeuft = true; vorher = performance.now(); requestAnimationFrame(takt);
     },
     schliessen() { laeuft = false; },
   };

@@ -662,7 +662,7 @@ const Rahmen = (() => {
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin
       if (!bw.classList.contains('an')) return 'spiel';
       if (Album.offen()) { if (!nurFragen) Album.zurueck(); return 'zu'; }   // PROBE album
-      const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === 'Zurück' && x.offsetParent);
+      const b = akt && [...$(akt).querySelectorAll('button')].find(x => x.textContent.trim() === Sprache.wort('Zurück') && x.offsetParent);
       if (b) { if (!nurFragen) b.click(); return 'zu'; }
       return bw.classList.contains('ende-an') ? 'spiel' : 'menue';
     },

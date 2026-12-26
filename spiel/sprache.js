@@ -79,7 +79,9 @@ const Sprache = (() => {
     story: t => !en ? t : t.split('\n').map((z, i) => ZEILEN[i] || z).join('\n'),
     // im englischen Text stehen beim Einlesen noch „ “ (daran erkennt das Skript wörtliche Rede), gezeigt werden die englischen Zeichen
     zeichen: t => !en || !t ? t : t.replace(/„([^“„]*)“/g, '“$1”').replace(/„/g, '“').replace(/‚([^‘‚]*)‘/g, '‘$1’'),
-    setze(s) {
+    nurKurz() { try { return en && !!sessionStorage.getItem('dvw-nurkurz'); } catch (e) { return false; } },   // Englisch nur wegen der Vorführung, danach wieder Deutsch
+    setze(s, kurz) {
+      try { kurz ? sessionStorage.setItem('dvw-nurkurz', '1') : sessionStorage.removeItem('dvw-nurkurz'); } catch (e) { }
       let ok = false; try { localStorage.setItem(SPEICHER, s); ok = localStorage.getItem(SPEICHER) === s; } catch (e) { /* kein Speicher */ }
       if (ok && !url) return location.reload();
       const p = new URLSearchParams(location.search); p.set('sprache', s); location.search = p;   // ohne Speicher (oder mit Sprache im Link) steht die Wahl in der Adresse

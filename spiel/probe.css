@@ -464,22 +464,23 @@ canvas.rand{position:absolute;filter:saturate(.94) contrast(1.03);pointer-events
 #z-spuren:not([style*="none"])~.knopf{position:absolute;left:810px;bottom:120px;translate:-50% 0}
 
 /* PROBE zugleich: „Zur selben Zeit“ – zwei schräg geteilte Bilder; --n = Lage der Naht, rückt zu der Seite, auf der man nicht war */
-@property --n{syntax:'<percentage>';inherits:true;initial-value:50%}
 #zimmer #z-s-zugleich{left:0;width:1920px;padding:0;transform:none;display:block;z-index:8;background:#05070e;overflow:hidden}
 #buehne.breit #zimmer #z-s-zugleich{left:calc(-1*var(--rx));top:calc(-1*var(--ry));width:calc(1920px + 2*var(--rx));height:calc(1080px + 2*var(--ry))}
+/* 26.12. (N55): Früher schnitten drei bildschirmgroße clip-paths und eine Maske, bei jedem Bild neu. Bei wenig Grafikspeicher wurde die linke Hälfte schwarz, die rechte beige.
+   Jetzt liegt links einfach darunter, rechts steckt in einem schrägen Kasten (skewX und zurück), und alles bewegt sich nur per transform. --zn = Naht in px, --dl/--dr = so weit ist sie von der größten Hälfte weg */
 #z-s-zugleich>div:is(.zg-l,.zg-r){position:absolute;inset:0;touch-action:none;cursor:ew-resize}
-#z-s-zugleich .zg-l{clip-path:polygon(0 0,calc(var(--n) + 3.4%) 0,calc(var(--n) - 3.4%) 100%,0 100%)}
-#z-s-zugleich .zg-r{clip-path:polygon(calc(var(--n) + 3.4%) 0,100% 0,100% 100%,calc(var(--n) - 3.4%) 100%)}
-#z-s-zugleich .zg-b{position:absolute;top:0;bottom:0;pointer-events:none}
-#z-s-zugleich .zg-l .zg-b{left:0;width:calc(var(--n) + 3.4%)}#z-s-zugleich .zg-r .zg-b{right:0;width:calc(103.4% - var(--n))}
-#z-s-zugleich .zg-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+#z-s-zugleich>div.zg-r{overflow:hidden;right:-90px;transform:translateX(var(--zn)) skewX(-8deg)}
+#z-s-zugleich .zg-i{position:absolute;inset:0}#z-s-zugleich .zg-r .zg-i{right:90px;background:#04060d;transform:skewX(8deg) translateX(calc(0px - var(--zn)))}
+#z-s-zugleich .zg-b{position:absolute;top:0;bottom:0;width:calc(58% + 80px);pointer-events:none;overflow:hidden}
+#z-s-zugleich .zg-l .zg-b{left:0}#z-s-zugleich .zg-r .zg-b{right:0}
+#z-s-zugleich .zg-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease;transform:translateX(calc(var(--dl) * var(--x)))}#z-s-zugleich .zg-r .zg-b img{transform:translateX(calc(var(--dr) * var(--x)))}
 #z-s-zugleich .zg-b img.an{opacity:1}#z-s-zugleich .zg-b img.aus{filter:brightness(.46) saturate(.55) hue-rotate(12deg)}
-#z-s-zugleich>div:is(.zg-l,.zg-r)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,13,.55) 0,transparent 24%,transparent 46%,rgba(4,6,13,.9) 78%,#04060d 100%);transition:background-color .6s}
-#z-s-zugleich.daheim .zg-r::after,#z-s-zugleich:not(.daheim) .zg-l::after{background-color:rgba(4,6,13,.1)}
-#z-s-zugleich .zg-naht{position:absolute;inset:0;pointer-events:none;background:#ffe6c4;clip-path:polygon(calc(var(--n) + 3.3%) 0,calc(var(--n) + 3.5%) 0,calc(var(--n) - 3.3%) 100%,calc(var(--n) - 3.5%) 100%);opacity:.85;-webkit-mask-image:linear-gradient(#000 58%,transparent 76%);mask-image:linear-gradient(#000 58%,transparent 76%)}
-#z-s-zugleich .zg-uhr{position:absolute;left:var(--n);top:44px;margin-left:46px;transform:translateX(-50%);padding:10px 34px 6px;border-radius:26px;background:rgba(5,7,14,.82);color:#fff;font:800 92px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:78%;font-variant-numeric:tabular-nums;pointer-events:none}
+#z-s-zugleich .zg-i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,13,.55) 0,transparent 24%,transparent 46%,rgba(4,6,13,.9) 78%,#04060d 100%);transition:background-color .6s}
+#z-s-zugleich.daheim .zg-r .zg-i::after,#z-s-zugleich:not(.daheim) .zg-l .zg-i::after{background-color:rgba(4,6,13,.1)}#z-s-zugleich .zg-l .zg-i::after{right:calc(42% - 80px)}#z-s-zugleich .zg-r .zg-i::after{left:calc(42% - 80px)}
+#z-s-zugleich .zg-naht{position:absolute;left:-2px;top:0;bottom:0;width:4px;pointer-events:none;background:linear-gradient(#ffe6c4 58%,rgba(255,230,196,0) 76%);opacity:.85;transform:translateX(var(--zn)) skewX(-8deg)}
+#z-s-zugleich .zg-uhr{position:absolute;left:0;top:44px;margin-left:46px;transform:translateX(calc(var(--zn) - 50%));padding:10px 34px 6px;border-radius:26px;background:rgba(5,7,14,.82);color:#fff;font:800 92px/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:78%;font-variant-numeric:tabular-nums;pointer-events:none}
 #z-s-zugleich .zg-t{position:absolute;bottom:236px;margin:0;z-index:1;pointer-events:none;font:500 44px/1.24 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);text-wrap:balance}
-#z-s-zugleich .zg-l .zg-t{left:calc(70px + var(--rx,0px));right:calc(100% - var(--n) + 60px)}#z-s-zugleich .zg-r .zg-t{left:calc(var(--n) + 60px);right:calc(70px + var(--rx,0px));text-align:right}
+#z-s-zugleich .zg-l .zg-t{left:calc(70px + var(--rx,0px));right:calc(58% + 60px)}#z-s-zugleich .zg-r .zg-t{left:calc(58% + 60px);right:calc(70px + var(--rx,0px));text-align:right}
 #z-s-zugleich .zg-t small{display:block;margin-bottom:8px;font-size:32px;font-weight:600;color:#ffc27d}#z-s-zugleich .zg-l .zg-t small{color:#9dc0ff}
 #z-s-zugleich .zg-t .du{color:#c9d2e6}
 #z-s-zugleich .zg-t{animation:none}#z-s-zugleich .zg-t span{animation:zgsatz .5s ease}

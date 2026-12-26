@@ -15,8 +15,11 @@ const Zurueck = (() => {
     hinweis.textContent = 'Noch mal zurück beendet das Spiel.'; void hinweis.offsetWidth; hinweis.classList.add('an');
     clearTimeout(uhr); uhr = setTimeout(() => { hinweis.classList.remove('an'); setze(); }, FRIST);
   }
+  // Fenster, die über allem liegen, auch über dem Menü. Solange eins offen ist, braucht es den Puffer, sonst ging mit dem ersten Zurück die ganze App zu (N56)
+  const fenster = () => Lesen.offen() || Platz.offen() || Aufhoeren.offen() || !!document.querySelector('#probemenue.an,#fehlerbox.an');
   // Offenes schließen; true = es war etwas offen
   function schliesse() {
+    const fb = document.querySelector('#fehlerbox.an .ab'); if (fb) { fb.click(); return true; }
     if (Lesen.offen()) { Lesen.zu(); return true; }
     if (Platz.offen()) { Platz.zurueck(); return true; }
     if (Aufhoeren.offen()) { Aufhoeren.zu(); return true; }
@@ -29,6 +32,6 @@ const Zurueck = (() => {
     if (Rahmen.zurueck() === 'menue') { history.back(); return; }
     zeige();
   });
-  ['pointerup', 'keydown'].forEach(t => addEventListener(t, () => setTimeout(() => { if (!(hinweis && hinweis.classList.contains('an')) && Rahmen.zurueck(true) !== 'menue') setze(); }, 60), { capture: true, passive: true }));
+  ['pointerup', 'keydown'].forEach(t => addEventListener(t, () => setTimeout(() => { if (!(hinweis && hinweis.classList.contains('an')) && (fenster() || Rahmen.zurueck(true) !== 'menue')) setze(); }, 60), { capture: true, passive: true }));
   return { schliesse };
 })();

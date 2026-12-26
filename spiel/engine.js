@@ -220,9 +220,9 @@ const Spiel = (() => {
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
   }
   // PROBE einstellungen: „von selbst“ – ein Tipp geht immer, sonst geht es nach der Lesezeit weiter. Der Bildschirm bleibt dabei wach.
-  function tippOder(ms) {
+  function tippOder(ms, darf) {
     const p = tipp(), w = tippWarter;
-    if (w && !schnell && Lesen.selbst()) { zuletztGetippt = Date.now(); spielWarte(ms).then(() => { if (w === tippWarter) w(); }); }
+    if (w && !schnell && Lesen.selbst()) { zuletztGetippt = Date.now(); spielWarte(ms).then(() => { if (w === tippWarter && (!darf || darf())) w(); }); }
     return p;
   }
   let rueck = [], rueckPos = -1;
@@ -313,7 +313,7 @@ const Spiel = (() => {
   blickKnopf.addEventListener('click', e => { e.stopPropagation(); if (blick.offen) blickZu(); else if (blickMoeglich()) blickAuf(); });
   // Solange man selbst nachschaut: Tippen aufs Handy blättert zu den Chats, Tippen daneben legt es weg (die Story läuft nicht weiter)
   B.addEventListener('pointerdown', e => {
-    if (!blick.offen || e.target.closest('#handyknopf,#hochweg')) return;
+    if (!blick.offen || e.target.closest('#handyknopf,#hochweg,#hochkantknopf')) return;
     e.stopPropagation(); e.preventDefault();
     if (e.target.closest('#handy') && !(aktBild && aktBild.stimmung === 'pruefung' && aktBild.code !== 'N25V')) {
       // V8.9 (Patrick 24.11.): Sperrbildschirm – wischen = Meldungen durchscrollen, Tippen auf einen Chat = lesen, sonst = WhatsApp
@@ -333,7 +333,7 @@ const Spiel = (() => {
     }
     blickZu();
   }, true);
-  B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf,#hochweg')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  B.addEventListener('click', e => { if (blick.offen && !e.target.closest('#handyknopf,#hochweg,#hochkantknopf')) { e.stopPropagation(); e.preventDefault(); } }, true);
   // Philip 29.11. nachts: beim Jonas-Anruf auch die grünen/roten Knöpfe im Handy antippbar (lösen „Rangehen.“/„Ablehnen.“ aus)
   document.addEventListener('click', ev => {
     const k = ev.target && ev.target.closest && ev.target.closest('.a-gruen, .a-rot'); if (!k) return;
@@ -1052,8 +1052,8 @@ const Spiel = (() => {
     zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.remove('geht'); el.classList.add('an');
     await warte(.4);
     if (selbst) { const g = gen; V.dran = (V.dran || 0) + await Dran.los(n, warte); pruef(g); }
-    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal|Causation/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
-    if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
+    else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tippOder(3000); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal|Causation/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
+    if (still) { el.classList.add('wartet'); await tippOder(3000); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
     if (n < lis.length) {
       await warte(.6); if (/phantom/.test(arg)) bzzz({ dumpf: true, phantom: true }); else bzzz(); await warte(1.3);
       lis.forEach(l => l.classList.add('blass')); await warte(1.1); lis.forEach(l => l.classList.remove('ok', 'blass')); if (selbst) Dran.leeren();
@@ -1072,7 +1072,7 @@ const Spiel = (() => {
     const ks = [...el.querySelectorAll('.kk')];
     for (let i = 0; i < ks.length; i++) {
       if (arg === 'auto') await warte(.5);          // sie dreht sich von selbst um, bevor man tippen kann
-      else { ks[i].classList.add('dran'); el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); ks[i].classList.remove('dran'); }
+      else { ks[i].classList.add('dran'); el.classList.add('wartet'); await tippOder(3000); el.classList.remove('wartet'); ks[i].classList.remove('dran'); }
       ks[i].classList.add('um'); Ton.spiele(arg === 'auto' ? 'blaettern' : 'haken', { vol: arg === 'auto' ? .35 : 1 }); await warte(.55);
     }
     await warte(.6);
@@ -1286,7 +1286,7 @@ const Spiel = (() => {
     }
     if (zahl !== null) letzterCountdown = { z: zahl, e: einheit };
     await abzeichenZeigen();
-    if (kurz) await warte(1.3); else { await warte(erste ? 2.2 : 1.2); await tipp(); } Ton.introAus(erste ? 6 : 2.4);
+    if (kurz) await warte(1.3); else { await warte(erste ? 2.2 : 1.2); await tippOder(2500); } Ton.introAus(erste ? 6 : 2.4);
     // W03 (Patrick 28.11., „Er spannt schon wieder im Bett“): kommt nach der Karte ein anderes Bild, blendet die Karte in Schwarz aus
     // (nicht zurück auf das alte Bild, das dann hart umspringt). Das neue Bild kommt danach aus dem Schwarz.
     { const nb2 = bildVorText(); if (nb2 && (!aktBild || nb2 !== aktBild.code)) { const sw = $('#schwarz'); sw.style.transition = 'none'; sw.classList.add('an'); void sw.offsetWidth; sw.style.transition = ''; } }
@@ -1492,14 +1492,14 @@ const Spiel = (() => {
       case 'sperr': { if (bzzzMs && !schnell) { const rest = 2600 - (performance.now() - bzzzMs); if (rest > 0) await warte(rest / 1000); }   // Patrick 28.11.: erst Ton/Vibration, kurze Pause, dann nimmt er das Handy
         Handy.sperr(); zeigeTextbox(false); await warte(.5); break; }
       case 'sprachi': {   // PROBE sprachi: kommt an und wartet. Antippen spielt sie ab, Tippen daneben geht weiter. V.gehoert = 1, wenn man mindestens vier Sekunden gehört hat
-        if (!Probe.an('sprachi')) break; zeigeTextbox(false); const m = await Handy.sprachi(t[1], +t[2], t[3], () => { if (tippWarter) tippWarter(); }); pruef(gen); await tipp(); V.gehoert = (m.lang || 0) >= 4 ? 1 : 0; Sprachi.halt(); break; }
+        if (!Probe.an('sprachi')) break; zeigeTextbox(false); const m = await Handy.sprachi(t[1], +t[2], t[3], () => { if (tippWarter) tippWarter(); }); pruef(gen); await tippOder(5000, () => !Sprachi.laeuft()); V.gehoert = (m.lang || 0) >= 4 ? 1 : 0; Sprachi.halt(); break; }
       case 'geladen': Handy.geladen(); break;   // PROBE volumen: über Nacht im WLAN fertig geladen
       case 'hinein': await Hinein.los(t[1] === 'lang'); break;   // PROBE hinein: das Foto auf dem Display wird zur Szene
       case 'reaktion': {   // PROBE reaktion: @handy reaktion 😂 5 ❤️ 2 [an 2] – an der letzten (zweitletzten) Nachricht
         if (!Probe.an('reaktion')) break; const x = t.slice(1), nr = x.indexOf('an') > -1 ? +x.splice(x.indexOf('an'), 2)[1] : 1, paare = []; for (let i = 0; i + 1 < x.length; i += 2) paare.push([x[i], +x[i + 1]]); Handy.reaktion(paare, nr); break; }
       case 'balken': zeigeTextbox(false); V.frMin = Balken.frAn(V); await Handy.balken(V); break;   // PROBE balken: Wochenbericht antippen
       case 'bonus': zeigeTextbox(false); await Handy.bonus(1440 - V.uhr % 1440); break;   // PROBE serie
-      case 'bonusauf': zeigeTextbox(false); await tipp(); await Handy.bonusAuf(); break;
+      case 'bonusauf': zeigeTextbox(false); await tippOder(2500); await Handy.bonusAuf(); break;
       case 'leer': zeigeTextbox(false); await Handy.leer(); break;   // PROBE akku
       case 'laden': V.akkuAb = V.uhr; zeigeTextbox(false); await Handy.aufladen(); break;
       case 'wehrt': if (Probe.an('kraft') && !schnell && !spul.an && Handy.offen) { zeigeTextbox(false); const g = gen; await Kraft.los(t[1] === 'zurueck', V.punkte || 0); pruef(g); } break;   // PROBE kraft
@@ -1632,7 +1632,7 @@ const Spiel = (() => {
       sw.style.transition = 'opacity 4s ease-in-out'; sw.style.opacity = '1';
       { const g = gen; setTimeout(() => { if (g !== gen) return; Handy.zu(); }, 600); }
       await warte(4.2); sw.style.transition = ''; sw.style.opacity = ''; welt.style.removeProperty('--schwarzzeit');
-      await tipp(); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
+      await tippOder(5000); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
     }
     if (art === 'durch') {
       // Lynn-Ende: Titel blendet ein, ein Rotstift streicht ihn durch, 2 s Stille, dann erst die Musik
@@ -1645,7 +1645,7 @@ const Spiel = (() => {
       await warte(2.4);
       sp.classList.add('zieh'); Ton.spiele('haken', { vol: 1.1 }); await warte(.9);   // Patrick 26.11.: Check-Ton statt Schreiben
       await warte(2); if (!Ton.outroLauter(.57, 4)) Ton.outro('warm');
-      await warte(4); await tipp(); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
+      await warte(4); await tippOder(3000); if (await NurDu.los(sp, warte, S.enden.length)) return; sp.style.transition = 'opacity 1.2s ease'; sp.style.opacity = 0; await warte(1.4); return;   // PROBE nurdu
     }
     ti.classList.add('an'); void sp.offsetWidth;
     zeigeTextbox(false); Ton.outro(); Ton.ausklingen(5);

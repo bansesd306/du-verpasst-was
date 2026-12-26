@@ -1,14 +1,16 @@
 # Einstellungen prüfen (Probe einstellungen): Wirkt jeder Schalter wirklich, bleibt er nach dem Neuladen, und ist ohne den Probe-Punkt alles wie vorher?
-#   python3 t_einst.py [PORT]     (gegen den laufenden Server auf dist/)
+#   python3 t_einst.py [PORT] [app]     (gegen den laufenden Server auf dist/, mit „app“ gegen den Ordner aus app_bauen.py: dort heißen die Einträge im Speicher anders)
 import sys, json
 from playwright.sync_api import sync_playwright
-PORT = sys.argv[1] if len(sys.argv) > 1 else '8820'; schlecht = []
+APP = 'app' in sys.argv; Z = [x for x in sys.argv[1:] if x.isdigit()]; PORT = Z[0] if Z else '8820'; schlecht = []
 UA = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36'
 VOR = r'''(()=>{window.VIB=[];Navigator.prototype.vibrate=function(m){VIB.push(m);return true};window.LAUT={};
  const alt=AudioNode.prototype.connect;AudioNode.prototype.connect=function(z,...r){try{if(z instanceof AudioDestinationNode&&!window.MESS){window.MESS=1;const c=this.context,a=c.createAnalyser();a.fftSize=2048;alt.call(this,a);window.PEGEL=()=>{const d=new Float32Array(2048);a.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((x,y)=>x+y*y,0)/2048)}}}catch(e){}return alt.call(this,z,...r)}})()'''
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=['--no-sandbox', '--mute-audio', '--autoplay-policy=no-user-gesture-required'])
-    c = b.new_context(viewport={'width': 832, 'height': 384}, has_touch=True, is_mobile=True, user_agent=UA); c.add_init_script(VOR); s = c.new_page(); f = []; s.on('pageerror', lambda e: f.append(str(e)[:200]))
+    c = b.new_context(viewport={'width': 832, 'height': 384}, has_touch=True, is_mobile=True, user_agent=UA); c.add_init_script(VOR)
+    if APP: c.add_init_script("(()=>{const m=window.matchMedia;window.matchMedia=q=>/display-mode: fullscreen/.test(q)?{matches:true,media:q,addEventListener(){},addListener(){},removeEventListener(){}}:m.call(window,q)})()")
+    s = c.new_page(); f = []; s.on('pageerror', lambda e: f.append(str(e)[:200]))
     def ok(name, gut, mehr=''):
         print(('ok   ' if gut else 'FALSCH ') + name + (f'  ({mehr})' if mehr != '' else ''), flush=True)
         if not gut: schlecht.append(name)
@@ -29,7 +31,7 @@ with sync_playwright() as p:
     # Vibration
     s.evaluate("VIB.length=0;navigator.vibrate(30)"); x = s.evaluate("VIB.length"); stell('vibration', 'aus'); s.evaluate("VIB.length=0;navigator.vibrate(30)"); y = s.evaluate("VIB.length"); ok('Vibration aus', x == 1 and y == 0, f'{x} / {y}')
     # nach dem Neuladen noch da
-    auf(); w = s.evaluate("JSON.parse(localStorage.duverpasstwas_lesen)"); s.evaluate("VIB.length=0;navigator.vibrate(30)"); ok('Bleibt nach dem Neuladen', w['geraeusche'] == 'aus' and w['vibration'] == 'aus' and s.evaluate("VIB.length") == 0)
+    auf(); w = s.evaluate("JSON.parse(localStorage.getItem('duverpasstwas_lesen'))"); s.evaluate("VIB.length=0;navigator.vibrate(30)"); ok('Bleibt nach dem Neuladen', w['geraeusche'] == 'aus' and w['vibration'] == 'aus' and s.evaluate("VIB.length") == 0)
     s.evaluate("Ton.spiele('johlen')"); s.wait_for_timeout(250); ok('Geräusche aus auch nach dem Neuladen', pegel(900) < .0005)
     # Bild wackelt nicht
     s.evaluate("document.querySelector('#kamera').classList.add('wackeln')"); x = s.evaluate("getComputedStyle(document.querySelector('#kamera')).animationName"); stell('wackeln', 'aus'); y = s.evaluate("getComputedStyle(document.querySelector('#kamera')).animationName"); s.evaluate("document.querySelector('#kamera').classList.remove('wackeln')"); ok('Bild wackelt nicht', x != 'none' and y == 'none', f'{x} / {y}')
@@ -41,9 +43,9 @@ with sync_playwright() as p:
     n0 = lauf(20); stell('weiter', 'selbst'); n1 = lauf(20); ok('Von selbst weiter', n1[0] > 2 * n0[0], f'antippen: {n0[0]} Zeilen in 20 s, von selbst: {n1[0]} Zeilen'); n1 = lauf(30, 'L3'); ok('… bis zur Entscheidung', n1[1], f'Antworten nach {n1[2]:.0f} s')
     s.wait_for_timeout(4000); ok('Die Entscheidung bleibt beim Spieler', s.evaluate("!!document.querySelector('#wahl button')"))
     # Fortschritt löschen: erst fragen, dann ist alles weg, Einstellungen bleiben
-    s.evaluate("Platz.auto()"); s.wait_for_timeout(200); vorher = s.evaluate("Object.keys(localStorage).filter(k=>/^duverpasstwas_(v1$|halt_|platz_)/.test(k))"); auf(); s.wait_for_timeout(1800); WEITER = "getComputedStyle(document.querySelector('#z-menue .weiter')).display!=='none'"; da = s.evaluate(WEITER); s.evaluate("Lesen.oeffnen()"); s.wait_for_timeout(200)
-    s.tap('.le-leeren'); s.wait_for_timeout(200); n = s.evaluate("Object.keys(localStorage).filter(k=>/platz_|halt_/.test(k)).length"); s.tap('.le-leeren'); s.wait_for_timeout(1800); rest = s.evaluate("Object.keys(localStorage).filter(k=>/^duverpasstwas_(halt_|platz_)/.test(k))")
-    ok('Fortschritt löschen fragt erst und löscht dann', bool(vorher) and n > 0 and not rest, f'vorher {vorher}, danach {rest}'); ok('Einstellungen bleiben dabei', s.evaluate("JSON.parse(localStorage.duverpasstwas_lesen).weiter") == 'selbst')
+    s.evaluate("Platz.auto()"); s.wait_for_timeout(200); vorher = s.evaluate("Object.keys(localStorage).filter(k=>/duverpasstwas_(v1$|halt_|platz_)/.test(k))"); auf(); s.wait_for_timeout(1800); WEITER = "getComputedStyle(document.querySelector('#z-menue .weiter')).display!=='none'"; da = s.evaluate(WEITER); s.evaluate("Lesen.oeffnen()"); s.wait_for_timeout(200)
+    s.tap('.le-leeren'); s.wait_for_timeout(200); n = s.evaluate("Object.keys(localStorage).filter(k=>/platz_|halt_/.test(k)).length"); s.tap('.le-leeren'); s.wait_for_timeout(1800); rest = s.evaluate("Object.keys(localStorage).filter(k=>/duverpasstwas_(halt_|platz_)/.test(k))")
+    ok('Fortschritt löschen fragt erst und löscht dann', bool(vorher) and n > 0 and not rest, f'vorher {vorher}, danach {rest}'); ok('Einstellungen bleiben dabei', s.evaluate("JSON.parse(localStorage.getItem('duverpasstwas_lesen')).weiter") == 'selbst')
     s.mouse.click(300, 370); s.wait_for_timeout(2200); ok('„Weiter“ stand im Menü und ist danach weg', da and not s.evaluate(WEITER), f'vorher {da}')
     # ohne den Probe-Punkt gilt nichts davon
     auf('lesen'); s.evaluate("VIB.length=0;navigator.vibrate(30)"); ok('Ohne den Punkt „einstellungen“ gelten nur die alten Fragen', s.evaluate("VIB.length") == 1 and not s.evaluate("Lesen.selbst()") and s.evaluate("Lesen.titel()") == 'Lesen und Hören' and not s.evaluate("document.documentElement.classList.contains('l-still')"))

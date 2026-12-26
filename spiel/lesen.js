@@ -63,7 +63,8 @@ const Lesen = (() => {
   let reiter = 'Lesen', imSpiel = false;
   function leere(b) {   // alles vergessen, was das Spiel sich gemerkt hat; die Einstellungen bleiben
     if (!b.dataset.sicher) { b.dataset.sicher = '1'; b.textContent = 'Wirklich? Enden, Abzeichen, Fotos und Spielstände sind dann weg.'; return; }
-    try { Object.keys(localStorage).filter(k => /^duverpasstwas_(v1$|halt_|platz_)/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) { } location.reload();
+    try { new Set(Object.keys(localStorage).map(k => k.replace(/^probe:/, '')).filter(k => /^duverpasstwas_(v1$|halt_|platz_|spuren$)/.test(k))).forEach(k => localStorage.removeItem(k)); } catch (e) { }   // In der App steht „probe:“ davor (kopf.js), removeItem setzt es dort selbst davor (N54)
+    location.reload();
   }
   function male() {
     const m = mehr(); el.classList.toggle('mehr', m); el.querySelector('h2').textContent = titel(); el.querySelectorAll('.le-reiter button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.r === reiter)));
