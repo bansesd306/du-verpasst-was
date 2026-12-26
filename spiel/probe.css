@@ -282,9 +282,24 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 .l-gross #lesen .le-satz{font-size:60px;line-height:1.2}
 #lesen .le-zu{align-self:flex-end;height:84px;padding:0 48px;border:none;border-radius:42px;background:#f0b35a;color:#20180a;font:600 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 #lesen button:focus-visible{outline:4px solid #7fb0ff;outline-offset:2px}
+/* PROBE einstellungen: drei Reiter, feste Höhe, damit das Fenster beim Wechseln nicht springt */
+#lesen [hidden]{display:none!important}
+#lesen .le-kopf{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:8px}
+#lesen .le-kopf h2{margin:0}
+#lesen .le-reiter,#lesen:not(.mehr) .le-leeren{display:none}
+#lesen.mehr .le-karte{height:812px;box-sizing:border-box}
+#lesen.mehr .le-reiter{display:flex;gap:6px}
+#lesen .le-reiter button{height:80px;padding:0 34px;border:none;border-radius:40px;background:none;color:#aab4cc;font:500 38px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+#lesen .le-reiter button[aria-selected=true]{background:rgba(159,179,255,.16);color:#fff}
+#lesen .le-fuss{display:flex;align-items:center;justify-content:flex-end;gap:30px}
+#lesen.mehr .le-fuss{margin-top:auto;justify-content:space-between}
+#lesen .le-fuss .le-zu{margin-left:auto;align-self:auto;flex:none}
+#lesen .le-leeren{min-height:84px;padding:10px 0;border:none;background:none;color:#aab4cc;font:400 32px/1.25 'Bricolage Grotesque',system-ui,sans-serif;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer}
+#lesen .le-leeren[data-sicher]{color:#ffb4a4}
+.l-still #kamera,.l-still #handy.zittert .geraet{animation:none!important}
 /* PROBE aufhoeren */
 #verlauf .v-auf{border-color:rgba(240,179,90,.45);color:#ffe2b4}
-#aufhoeren{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.86);text-align:center}
+#aufhoeren{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.95);text-align:center}
 #aufhoeren.an{display:flex;animation:gerein .25s ease-out}
 #aufhoeren h2{margin:0 0 26px;font:600 104px/1.05 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
 #aufhoeren p{margin:0 auto 66px;max-width:1240px;font:400 44px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:#c3cbe0;text-wrap:balance}
@@ -294,7 +309,7 @@ html.rundgang :is(#probeknopf,#sprungknopf,#fehlerknopf,#vollbildknopf){display:
 #aufhoeren .ah-weg{border:none;background:#f0b35a;color:#20180a}
 #aufhoeren button:focus-visible{outline:4px solid #7fb0ff;outline-offset:3px}
 /* PROBE spielstand */
-#platz{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.84);text-align:left}
+#platz{position:absolute;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.96);text-align:left}
 #platz.an{display:flex;animation:gerein .2s ease-out}
 #platz .pl-karte{width:1720px;font-family:'Bricolage Grotesque',system-ui,sans-serif}
 #platz .pl-kopf{display:flex;align-items:center;gap:36px;margin:0 6px 30px}
@@ -1019,7 +1034,7 @@ html[lang=en] #karteikarten.wartet::after{content:'tap'}
 #wahl button.schon::before{content:'✓✓';position:absolute;right:26px;bottom:9px;font:500 27px/1 'Bricolage Grotesque',system-ui;letter-spacing:-9px;padding-right:9px;color:var(--kalt,#7fb0ff);opacity:0;animation:schonhak .35s .55s ease-out forwards}
 .handyoffen #wahl button.schon::before{right:16px;bottom:5px;font-size:23px;letter-spacing:-8px;padding-right:8px}
 @keyframes schonhak{from{opacity:0;translate:-10px 0}to{opacity:1;translate:0 0}}
-#wahl.schonneu::before{content:'✓✓\2002' attr(data-schon);position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font:500 28px/1.2 'Bricolage Grotesque',system-ui;color:var(--kalt,#9fc3ff);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;animation:schonhak .5s 1s ease-out forwards}
+#wahl.schonneu:not(:empty)::before{content:'✓✓\2002' attr(data-schon);position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font:500 28px/1.2 'Bricolage Grotesque',system-ui;color:var(--kalt,#9fc3ff);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;animation:schonhak .5s 1s ease-out forwards}
 @media (prefers-reduced-motion:reduce){#wahl button.schon::before,#wahl.schonneu::before{animation:none;opacity:1}}
 
 /* PROBE gehen: Finger halten heißt gehen */

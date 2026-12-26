@@ -5,7 +5,7 @@
 const Ton = (() => {
   let dampf = null;   // PROBE vorspulen
   let motor = null;   // laufendes Vibrieren (siehe vibration)
-  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus, raumFilter, raumLaut;
+  let ctx = null, master, sfx, musikBus, musikFilter, musikGain, loopsBus, raumFilter, raumLaut, rMusik, rMusikDirekt, rBass, rLoops, rSfx;   // r…: PROBE einstellungen, Regler für Musik und Geräusche
   // Spitzenschutz (N28): treffen Musik und ein lautes Geräusch zusammen (Herzschlag, zwei Haken, Umarmung), lief die Summe über 1 und verzerrte.
   // Bis .85 geht der Ton unverändert durch, darüber wird er weich abgerundet statt abgeschnitten. Die Kurve deckt −2 … 2 ab, darum erst halbieren, dann verdoppeln.
   function spitzenschutz() {
@@ -37,13 +37,14 @@ const Ton = (() => {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     master = ctx.createGain(); master.gain.value = 0.9; dampf = ctx.createGain(); master.connect(dampf); dampf.connect(spitzenschutz());   // PROBE vorspulen: eigener Regler, lautMaster bleibt frei fürs Spiel
-    sfx = ctx.createGain(); sfx.connect(master);
+    const dreh = (k, ziel) => { const g = ctx.createGain(); g.gain.value = Lesen.laut(k); g.connect(ziel); return g; };
+    rSfx = dreh('geraeusche', master); rMusikDirekt = dreh('musik', master); sfx = ctx.createGain(); sfx.connect(rSfx);
     raumFilter = ctx.createBiquadFilter(); raumFilter.type = 'lowpass'; raumFilter.Q.value = .5; raumFilter.frequency.value = 20000; raumLaut = ctx.createGain(); if (Probe.an('sog')) { raumFilter.connect(raumLaut); raumLaut.connect(master); }   // PROBE sog
     const raum = Probe.an('sog') ? raumFilter : master;
-    loopsBus = ctx.createGain(); loopsBus.connect(raum);
+    loopsBus = ctx.createGain(); loopsBus.connect(raum); rLoops = dreh('geraeusche', loopsBus); rBass = dreh('musik', loopsBus); rMusik = dreh('musik', raum);
     musikFilter = ctx.createBiquadFilter(); musikFilter.type = 'lowpass'; musikFilter.frequency.value = 18000;
     musikGain = ctx.createGain(); musikGain.gain.value = 0;
-    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(raum);
+    musikBus = ctx.createGain(); musikBus.connect(musikFilter); musikFilter.connect(musikGain); musikGain.connect(rMusik);
     analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .55; musikGain.connect(analyser); fftDaten = new Uint8Array(analyser.frequencyBinCount);
     // v5: leichte Geräusche + Start/Prolog sofort laden; große Musikstücke gezielt nachladen
     const SPAET_MUSIK = /^M\d|^mia$|lofi|lernflow|restaurant|club2|ende_warm|lied|tim_party|party_fern/;
@@ -139,7 +140,7 @@ const Ton = (() => {
     o1.connect(f); o2.connect(m); m.connect(f); f.connect(g); g.connect(ziel || sfx);
     [o1, o2, lfo].forEach(o => { o.start(t); o.stop(t + dauer + .05); });
   }
-  function tinnitus() { const t = now(); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.02, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 4); g.connect(master); const o = ctx.createOscillator(); o.frequency.value = 7200; o.connect(g); o.start(t); o.stop(t + 4.2); }
+  function tinnitus() { const t = now(); const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.02, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + 4); g.connect(rSfx); const o = ctx.createOscillator(); o.frequency.value = 7200; o.connect(g); o.start(t); o.stop(t + 4.2); }
 
   // ---------- Schleifen ----------
   const LOOPS = {
@@ -186,7 +187,7 @@ const Ton = (() => {
   function bassNeu(schnellAus) {
     if (!ctx) return;
     const ziel = musik && musik.art === 'party' ? null : BASS.find(b => bassAn.has(b));
-    if (!bassG) { bassG = ctx.createGain(); bassG.gain.value = 0; bassF = ctx.createBiquadFilter(); bassF.type = 'lowpass'; bassF.Q.value = .7; bassF.frequency.value = 160; bassF.connect(bassG); bassG.connect(loopsBus); }
+    if (!bassG) { bassG = ctx.createGain(); bassG.gain.value = 0; bassF = ctx.createBiquadFilter(); bassF.type = 'lowpass'; bassF.Q.value = .7; bassF.frequency.value = 160; bassF.connect(bassG); bassG.connect(rBass); }
     const t = now(); bassG.gain.cancelScheduledValues(t); bassG.gain.setValueAtTime(bassG.gain.value, t);
     if (!ziel || gesperrt) { bassG.gain.setTargetAtTime(0, t, schnellAus || !ziel && musik ? .15 : .35); return; }
     bassF.frequency.setTargetAtTime(BASS_LP[ziel], t, .3);
@@ -201,7 +202,7 @@ const Ton = (() => {
     if (an && loops[name]) return;
     if (loops[name]) { loops[name](); delete loops[name]; if (name === 'herzschlag') Herz.aus(); }   // PROBE herz
     if (!an || gesperrt) return;
-    const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
+    const g = ctx.createGain(); g.connect(rLoops); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
     loopGain[name] = g; delete loopVol[name];
     let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
@@ -271,7 +272,7 @@ const Ton = (() => {
     const nr = ++liedNr;
     const lp = modus === 'dumpf' ? 700 : modus === 'telefon' ? 1500 : 0;
     const vol = modus === 'dumpf' ? .55 : modus === 'telefon' ? .3 : 1;
-    const go = () => { if (nr !== liedNr || gesperrt) return; liedNode = quelle('lied', master, { lp: lp || undefined, vol, ab: (eintrag('lied').start || 0), einblenden: .4 }); };
+    const go = () => { if (nr !== liedNr || gesperrt) return; liedNode = quelle('lied', rMusikDirekt, { lp: lp || undefined, vol, ab: (eintrag('lied').start || 0), einblenden: .4 }); };
     if (P.lied) go(); else lade('lied').then(go);
   }
   function liedStopp() { liedNr++; if (liedNode) { liedNode.stop(1.2); liedNode = null; } }
@@ -327,19 +328,20 @@ const Ton = (() => {
       if (Spiel.flug) return 0;   // PROBE spielstand: beim Nachspielen stumm
       Lesen.ton(name, o);   // PROBE lesen: Geräusche als Text
       if (!ctx || gesperrt) return 0;
-      if (name === 'tinnitus') { if (P.tinnitus) { const q = quelle('tinnitus', master, { vol: .45 }); return q ? q.laenge : 4; } tinnitus(); return 4; }   // V8.8 (G36): Datei (7,4 kHz mit Unterton) statt reinem Sinus
+      if (name === 'tinnitus') { if (P.tinnitus) { const q = quelle('tinnitus', rSfx, { vol: .45 }); return q ? q.laenge : 4; } tinnitus(); return 4; }   // V8.8 (G36): Datei (7,4 kHz mit Unterton) statt reinem Sinus
       if (name === 'tipp' && P.tipp) { const i = Math.floor(Math.random() * 8); return (quelle('tipp', sfx, Object.assign({ ab: i * .25, dauer: .09 }, o)) || {}).laenge || 0; }
       const sp = eintrag(name).sprite; if (sp && P[name]) { const [ab, d] = sp[Math.floor(Math.random() * sp.length)]; return (quelle(name, sfx, Object.assign({ ab, dauer: d }, o)) || {}).laenge || 0; }
       if (name === 'bzzz') vibriere(o.dumpf ? [] : [300, 120, 300]);
       // 24.12.: noch nicht geladen (langsames Netz, Sparmodus) → nachladen und nachholen, wenn es höchstens 1,2 s dauert; sonst bleibt der Ton weg statt zu spät zu kommen
       if (!P[name] && eintrag(name).datei && !o.nachgeholt) { const t0 = performance.now(), nr = stilleNr, mein = nachholen[name] = {}; lade(name).then(b => { if (b && nr === stilleNr && nachholen[name] === mein && performance.now() - t0 < 1200) this.spiele(name, Object.assign({}, o, { nachgeholt: true })); }); return 0; }
-      const q = quelle(name, o.ziel === 'master' ? master : sfx, o);
+      const q = quelle(name, o.ziel === 'master' ? rSfx : sfx, o);
       if (q && o.merke) gemerkt[name] = q;
       return q ? q.laenge : 0;
     },
     stoppe(name, weich = .2) { const q = gemerkt[name]; if (q) { q.stop(weich); delete gemerkt[name]; }
     },
     schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
+    regler() { if (!ctx) return; const t = now(); [[rMusik, 'musik'], [rMusikDirekt, 'musik'], [rBass, 'musik'], [rLoops, 'geraeusche'], [rSfx, 'geraeusche']].forEach(([g, k]) => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(Lesen.laut(k), t, .12); }); },   // PROBE einstellungen
     loop, filmSchritt, naeher,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
     loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; loopVol[name] = v; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
@@ -404,7 +406,7 @@ const Ton = (() => {
       vibriere(dumpf ? [180] : [350, 90, 350]); return d;
     },
     // Titelmusik im Hauptmenü: ab Sekunde 0, ohne Einblenden
-    intro() { if (!ctx || introNode) return; introSoll = true; const go = () => { if (!introNode && introSoll) introNode = quelle('Outro', master, { vol: .8 }); }; if (P.Outro) go(); else lade('Outro').then(go); },
+    intro() { if (!ctx || introNode) return; introSoll = true; const go = () => { if (!introNode && introSoll) introNode = quelle('Outro', rMusikDirekt, { vol: .8 }); }; if (P.Outro) go(); else lade('Outro').then(go); },
     get introLaeuft() { return !!introNode; },
     introAus(weich = 2.4) { introSoll = false; if (introNode) { introNode.stop(weich); introNode = null; } },
     // echtes Tippen: Abschnitt der Aufnahme abspielen
@@ -413,13 +415,13 @@ const Ton = (() => {
     outro(welche) {
       if (!ctx) return; musikStopp(true); liedStopp(); this.introAus(); if (outroNode) { outroNode.stop(.8); outroNode = null; }
       const k = welche === 'warm' ? 'ende_warm' : 'Outro'; const nr = ++outroNr;
-      const go = () => { if (nr !== outroNr || outroNode) return; outroNode = welche === 'warm' ? quelle('ende_warm', master, { vol: .57, einblenden: 4, loop: true }) : quelle('Outro', master, { vol: .85, ab: eintrag('Outro').endeAb || 65, einblenden: 1.5, loop: true }); };
+      const go = () => { if (nr !== outroNr || outroNode) return; outroNode = welche === 'warm' ? quelle('ende_warm', rMusikDirekt, { vol: .57, einblenden: 4, loop: true }) : quelle('Outro', rMusikDirekt, { vol: .85, ab: eintrag('Outro').endeAb || 65, einblenden: 1.5, loop: true }); };
       if (P[k]) go(); else lade(k).then(go);   // V8.8 (G6): Datei noch nicht geladen → nach dem Laden starten
     },
     // 28.11. (Patrick): der warme Endsong setzt nach dem „Ja.“ ganz leise ein und wird am Ende lauter
     outroLeise() {
       if (!ctx || outroNode) return; const nr = ++outroNr;
-      const go = () => { if (nr !== outroNr || outroNode) return; outroNode = quelle('ende_warm', master, { vol: .05, einblenden: 6, loop: true }); };
+      const go = () => { if (nr !== outroNr || outroNode) return; outroNode = quelle('ende_warm', rMusikDirekt, { vol: .05, einblenden: 6, loop: true }); };
       if (P.ende_warm) go(); else lade('ende_warm').then(go);
     },
     outroLauter(vol = .57, sek = 4) { if (!ctx || !outroNode) return false; const g = outroNode.g, t = now(); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime((eintrag('ende_warm').vol || 1) * vol, t + sek); return true; },

@@ -52,10 +52,12 @@ async def main():
         await s.evaluate("(async()=>{window.G=0;await Handy.chat('gruppe');Kraft.los(false,3).then(()=>{window.G=1})})()"); await bis(an % 'kraft', 6, False); await s.wait_for_timeout(300); await s.evaluate('AB.length=0'); await finger(420, 60, 6, 290); await s.wait_for_timeout(1500)
         ok('Kraft im Chat: ein Zug reicht', await s.evaluate('window.G'), await s.evaluate('AB.join()'))
         # Schnelles Weitertippen trifft keine Antwort, die gerade erst erscheint; ein ruhiger Tipp danach schon
-        await szene('L1', "{uhr:1260,uhr_zeigen:true,weg:'A'}", 1200); await s.evaluate("window.K=[];document.addEventListener('click',e=>{const b=e.target.closest('#wahl button');if(b)K.push(b.isConnected)},false)")
-        await s.evaluate("window.TT=setInterval(()=>{if(document.querySelector('#wahl button'))clearInterval(TT);else Spiel._debug.tippen()},150)"); await s.wait_for_function("()=>document.querySelector('#wahl button')", polling='raf', timeout=40000); q = await s.evaluate("(()=>{const b=document.querySelector('#wahl button').getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2,document.querySelectorAll('#wahl button').length]})()")
-        await finger(q[0], q[1]); await s.wait_for_timeout(60); noch = await s.evaluate("document.querySelectorAll('#wahl button').length"); ok('Antwort: Tipp gleich nach dem Erscheinen zählt nicht', noch == q[2])
-        await s.wait_for_timeout(1500); await finger(q[0], q[1]); await s.wait_for_timeout(300); ok('Antwort: ruhiger Tipp zählt', await s.evaluate("document.querySelectorAll('#wahl button:not(.geht)').length") == 0 or await s.evaluate("[...document.querySelectorAll('#wahl button')].map(b=>b.textContent).join()") != '')
+        await szene('L1', "{uhr:1260,uhr_zeigen:true,weg:'A'}", 1200)
+        await s.evaluate("window.L=[];new MutationObserver(()=>{const n=document.querySelectorAll('#wahl button').length;if(!L.length||L[L.length-1][1]!==n)L.push([performance.now(),n])}).observe(document.querySelector('#wahl'),{childList:true})")
+        for _ in range(140):   # im Takt weitertippen, genau da, wo die Antworten erscheinen
+            await finger(416, 233, halten=.02); await s.wait_for_timeout(330)
+            if await s.evaluate("L.filter(x=>x[1]===0).length>0&&L[0][1]>0"): break
+        q = await s.evaluate("L"); ok('Antwort: im Takt tippen nimmt keine, die eben erst erscheint', len(q) > 1 and q[1][0] - q[0][0] > 1000, f'{q[1][0] - q[0][0]:.0f} ms nach dem Erscheinen' if len(q) > 1 else q)
         # Fotowand: Foto antippen, es bleibt groß; zweiter Tipp macht es klein
         await s.goto(f'http://localhost:{PORT}/index.html?vorspann=aus&probe=an'); await s.wait_for_timeout(900); await s.evaluate("(()=>{const S=JSON.parse(localStorage.duverpasstwas_v1||'{}');S.bilder={};Object.keys(BILDER).forEach(k=>S.bilder[k]=1);localStorage.duverpasstwas_v1=JSON.stringify(S)})()"); await s.reload(); await s.wait_for_timeout(1200)
         await s.evaluate("Rahmen.albumVor()"); await s.wait_for_timeout(1800); q = await s.evaluate("(()=>{const a=document.querySelector('#album.an');if(!a)return null;const f=[...a.querySelectorAll('.fw-foto')].map(x=>x.getBoundingClientRect()).find(r=>r.left>250&&r.top>60&&r.right<600);return f?[f.left+f.width/2,f.top+f.height/2]:null})()"); ok('Fotowand offen', q)

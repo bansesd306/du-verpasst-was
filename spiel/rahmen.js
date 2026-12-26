@@ -116,7 +116,7 @@ const Rahmen = (() => {
     const START_VOL = .4;   // Gemini-Prüfung 26.11.: Startbildschirm −8 dB, damit die Titelmusik nicht leiser wirkt
     // 24.12.: Die Übernahme durch Web Audio lief nie (geprüft wurde window.Ton, das es nicht gibt). Bewusst aus gelassen: das Element ist
     // schon richtig gemischt (−23 LUFS wie die Web-Audio-Fassung) und spart auf dem iPhone rund 39 MB entpackten Ton.
-    const WEB_UEBERNAHME = false;
+    const WEB_UEBERNAHME = false, vol = () => { const f = Lesen.laut('musik'); if (el) el.muted = !f; return START_VOL * f; };   // PROBE einstellungen; muted, weil iPhones die Lautstärke nicht ändern lassen
     let el = null, soll = false, fadeT = null, web = false, webT = null;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     const mach = () => { if (!el) { el = new Audio('ton/muffled_party_start.mp3'); el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); } return el; };
@@ -134,15 +134,16 @@ const Rahmen = (() => {
       }, 250);
     }
     return {
+      leiser() { if (el && soll && !el.paused) blende(vol(), 250); },
       vorladen() { try { mach().load(); } catch (e) { } },
       start() {
         soll = true;
         if (WEB_UEBERNAHME && Ton.bereit) { webAn(); if (web && Ton.hat('muffled_party')) return; }
         const e = mach();
-        if (!e.paused) { blende(START_VOL, 600); return; }
+        if (!e.paused) { blende(vol(), 600); return; }
         try { e.volume = 0; } catch (x) { }
         const p = e.play(); if (p && p.catch) p.catch(() => { });
-        blende(START_VOL, 900);
+        blende(vol(), 900);
       },
       stopp(ms = 900) {
         soll = false; clearInterval(webT);
@@ -285,7 +286,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', Zimmer.enden(S()));
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none'; $('platzk').style.display = Platz.an() && Platz.etwasDa() ? '' : 'none'; $('sprachek').style.display = Probe.an('englisch') ? '' : 'none'; $('sprachek').textContent = Sprache.en ? 'Deutsch' : 'English'; $('sprachek').lang = Sprache.en ? 'de' : 'en';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none'; $('lesenk').firstChild.textContent = Lesen.titel(); $('platzk').style.display = Platz.an() && Platz.etwasDa() ? '' : 'none'; $('sprachek').style.display = Probe.an('englisch') ? '' : 'none'; $('sprachek').textContent = Sprache.en ? 'Deutsch' : 'English'; $('sprachek').lang = Sprache.en ? 'de' : 'en';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -655,6 +656,7 @@ const Rahmen = (() => {
     },
     storyZeigen(d) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); zeige(null); Storykarte.oeffnen($('storykarte'), d || storyDaten()); $('storykarte').querySelector('.sk-zu').addEventListener('click', () => { bw.classList.remove('ende-an', 'sammlung'); }, { once: true }); },   // PROBE
     weg,
+    leiser: () => fern.leiser(),   // PROBE einstellungen
     get sichtbar() { return bw.classList.contains('an'); },
     imMenue: () => bw.classList.contains('an') && bw.classList.contains('menue-an') && !bw.classList.contains('ende-an') && !istStill(),   // PROBE bescheid
     zurueck(nurFragen) {   // PROBE zurueck: 'zu' = Unterseite geschlossen, 'menue' = Hauptmenü, 'spiel' = mittendrin

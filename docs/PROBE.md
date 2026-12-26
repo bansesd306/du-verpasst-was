@@ -111,6 +111,8 @@ Im Code steht an jeder Stelle `PROBE <kürzel>`; `grep -rn "PROBE" spiel/*.js sp
 | `balken` | Inhalt: Montag 06:40 (story.txt `EN2` → `WOCHENBERICHT`): Der Wochenbericht lässt sich antippen („Anschauen.“ / „Wegwischen.“). `@handy balken` baut sieben Balken; Fr bis So rechnet `woche(V)` aus typ, weg, lernstand und punkte, `V.frMin` wählt den Satz. Balken antippbar. balken.js, phone.js, probe.css `.bk-`, Vorführung `PROBE_BALKEN` (fünf Fassungen nacheinander) |
 | `dienstag` | Inhalt: Lynn-Ende (story.txt `EL_BEREUST`): „Bereust du’s?“ ist eine Frage an den Spieler, „Nein.“ (wie bisher) oder „Frag mich Dienstag.“ Danach läuft ENDE_LYNN unverändert weiter |
 | `erinnerung` | Inhalt: Rückblick „Heute vor einem Jahr“ am Sonntag | story.txt `ERINNERUNG`, phone.js `rueck`, `proc/v106_rueckblick.py` |
+| spielstand | Acht eigene Plätze (Verlauf → „Speichern“, Menü → „Spielstände“) und eine Sicherung von selbst; „Weiter“ geht an genau die Stelle zurück. Einzelheiten unten bei „Spielstände“ | platz.js, zeitraffer.js, engine.js `platzJetzt`/`platzLaden`/`flug…`/`landen` |
+| einstellungen | Aus „Lesen und Hören“ wird „Einstellungen“ (Lesen, Ton, Bild): dazu Musik, Geräusche, Vibration, Text von selbst weiter, Bild wackelt mit, Fortschritt löschen. Braucht `lesen` | lesen.js `FRAGEN`, audio.js `regler`, engine.js `tippOder`, rahmen.js `leiser` |
 | offline | installierbar, läuft ohne Netz | sw_vorlage.js, offline.js, build.py (nur github.io, lokal `?offline=an`) |
 
 **Bauen, während ein Test läuft:** `DIST=/anderer/ordner python3 build.py` (dort `img`, `ton`, `vid`, `fonts`, `app` verlinken).
@@ -164,6 +166,16 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 - 25.12.: `breit.js` holt den gespiegelten Rand nach, wenn ein Bild erst nach dem Einblenden geladen ist (langsames Netz: links und rechts blieb es schwarz).
 - 25.12.: `tiefe.js` gibt den Grafikspeicher unbenutzter Flächen nach vier Sekunden zurück (`ruhen`).
 - 25.12.: `atem.js` atmet erst, wenn das Bild zu sehen ist (vorher hing beim Aufblenden eine Wolke im Schwarz); `tiefe.js` übersetzt sein Grafikprogramm schon im Menü (`vorwaermen`), das erste Bild stockte sonst rund 0,4 s.
+- 26.12. (N44): Feuerwerk, Konfetti, Staub, Regen und Funken liefen auf Handys mit 120 Bildern pro Sekunde doppelt so schnell. Bewegungen in `requestAnimationFrame` immer mit der vergangenen Zeit rechnen, nie pro Bild. Regel L11, Prüfung `t_hz.py`.
+- 26.12. (N45): Nach `@schwarz` ging das Schwarz weg, bevor das neue Bild lag, das alte blitzte auf. Schwarz bleibt jetzt, bis das Bild da ist. Regel L12.
+- 26.12. (N46): `@schema` sprang beim Einblenden zur Seite, weil die Bewegung `rein` das `transform` der Mitte überschrieb. `rein` und `hops` benutzen jetzt `translate`. Regel L13.
+- 26.12. (N47): Ziehen und Wischen brach mit echtem Finger ab (Chrome macht daraus Scrollen, `pointercancel`), beim Runterziehen des Handys hing man fest. Alles, was man zieht, braucht `touch-action:none`; `kraft` gibt nach dem dritten Versuch oder nach 9 s von selbst nach. Prüfen mit echten Berührungen: `t_gesten.py`. `page.mouse` findet das nicht.
+- 26.12. (N48, N49): Wer schnell weitertippt, traf Antworten, Knöpfe auf neuen Seiten und die Fotowand, bevor er sie sah. Antworten gelten erst nach 600 ms (im Tipptakt bis 1,5 s), neue Seiten nach 450 ms, ein Foto schließt frühestens nach 400 ms.
+- 26.12. (N50): `nachbild` lag am Montagmorgen 7 s über der hellen Küche. Im Hellen verschwindet es jetzt in 0,4 s.
+- 26.12. (N51): „Das hattest du schon.“ blieb nach der Antwort im Bild stehen, bis zur nächsten Frage.
+- 26.12. (N52): `atem` lag in N34S5 auf Lynns Gesicht (sie ist dort klein), dort atmet jetzt niemand sichtbar.
+- 26.12. (N53): Nach „Weiter“ fehlte der Raumton (`raum_nacht`), weil nur Musik neu gestartet wurde. Der Kapitelstand merkt sich jetzt `Ton.stand()`.
+- 26.12.: Reißt das Netz mitten in der Seite ab, blieb die App schwarz. Der Dienst liest die Seite erst ganz, sonst nimmt er die gespeicherte. Prüfung `t_app_netz.py`.
 - Früher: Tonlader fragt am Listenende eine Datei an, die es nicht gibt (404); gedrückte Handytaste bleibt hell; ✕ im Verlauf liegt bei 16:9-Handys unter dem Vollbild-Knopf.
 
 ## Ideenfilm
@@ -174,6 +186,13 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 
 ## Wo entscheidet man wie oft (Runde 72)
 `spiel/t_takt.py` misst auf allen Wegen aus t8.py, wann eine Entscheidung kommt. Stand 25.12. (`verbesserungen`, 25 Wege): 16 bis 33 Entscheidungen, Spielzeit 18 bis 28 Minuten. Nach der letzten Entscheidung am Sonntag spät oder in der Nacht laufen immer noch 174 bis 306 s ohne eine. Die längste Strecke davor ist der Balkon mit Lynn (rund 190 s), die ist gewollt.
+
+## Spielstände (26.12.)
+Ein Stand ist kein Abbild des Bildschirms, sondern: letzter Kapitelanfang (`ab`), alles, was seitdem entschieden wurde (`w`: Antworten und Ergebnisse von `@wenn`) und der letzte Satz davor (`z`: Text, wievielte Wiederholung, Variablen, Verlauf). Beim Laden spielt das Spiel vom Kapitelanfang im Zeitraffer hinter „Laden …“ bis zu diesem Satz nach (1,5 bis 3 s) und baut dann das Bild wirklich auf.
+- Deshalb übersteht er Updates: Es zählen Texte und Labels, keine Zeilennummern. Gibt es den Satz nicht mehr, geht es am Kapitelanfang weiter, mit Hinweis.
+- Neue Befehle mit eigener Uhr (`setTimeout`, `requestAnimationFrame`) laufen im Zeitraffer mit, solange sie `Spiel.warte`/`setTimeout` benutzen. Wartet ein neuer Befehl auf einen Finger, muss er im Flug (`Spiel.flug`) von selbst fertig werden.
+- Speicher: `duverpasstwas_platz_1` bis `_8` und `_auto`; größter Stand rund 75 KB.
+- Prüfen: `t_stand.py [--alle 18] WEG…` spielt einen Weg und lädt unterwegs in einem zweiten Browser, danach muss alles gleich sein (Text, Bild, Uhr, Variablen, Verlauf, Handy, Ton). `--skript PORT` = der zweite Browser hat eine andere Fassung (Update-Test). `t_platz.py` macht dasselbe mit echtem Finger, `t_einst.py` prüft die Einstellungen.
 
 ## Probe-App für den Startbildschirm (26.12.)
 Philips Wunsch: einmal tippen, direkt im Vollbild, immer dasselbe Symbol, immer die neueste Fassung. Die Abgabe-Seite bleibt, wie sie ist.

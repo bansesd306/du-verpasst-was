@@ -219,6 +219,12 @@ const Spiel = (() => {
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
   }
+  // PROBE einstellungen: „von selbst“ – ein Tipp geht immer, sonst geht es nach der Lesezeit weiter. Der Bildschirm bleibt dabei wach.
+  function tippOder(ms) {
+    const p = tipp(), w = tippWarter;
+    if (w && !schnell && Lesen.selbst()) { zuletztGetippt = Date.now(); spielWarte(ms).then(() => { if (w === tippWarter) w(); }); }
+    return p;
+  }
   let rueck = [], rueckPos = -1;
   const rb = $('#rueckbox');
   function zeigeRueck(e) {
@@ -460,7 +466,7 @@ const Spiel = (() => {
     if (ins.sperre && schnell) vz += ins.sperre;
     if (ins.sperre && !schnell) { sperreEl.classList.add('an'); const i = sperreEl.querySelector('i'); i.style.transition = 'none'; i.style.width = '0'; void i.offsetWidth; i.style.transition = `width ${ins.sperre}s linear`; i.style.width = '100%'; await warte(ins.sperre); sperreEl.classList.remove('an'); }
     if (ins.auto) { await warte(.35); return; }
-    vz += 1.0; await tipp();
+    vz += 1.0; await tippOder(Lesen.lesezeit(voll));
   }
   function gedankeKurz(t) { textEl.className = 'gedanke'; textEl.textContent = t; nameEl.classList.remove('an'); zeigeTextbox(true); }
   const SPRECHERFARBE = { Jonas: '#b5652a', Lena: '#b03f6e', Tim: '#1f857e', Mia: '#7a4fb8', Lynn: '#46557a', Ich: '#3a4250', Ben: '#3b6aa8', Mama: '#8f7745', Paul: '#5e8f2e', Sophie: '#2a8a96', Senner: '#5a5a66', Mara: '#b0567e' };
@@ -1369,7 +1375,7 @@ const Spiel = (() => {
       case 'analoguhr': await analoguhr(a); break;
       case 'film': await film(a); break;
       case 'schema': await schema(a); break;
-      case 'tipp': await tipp(); break;
+      case 'tipp': await tippOder(Lesen.lesezeit('x'.repeat(45))); break;
       case 'ton': case 'ton!': {
         if (teile[0] === 'schritte' && Gehen.kam()) break;   // PROBE gehen: die eigenen Schritte waren schon zu hören
         if (teile[1] === 'aus') { Ton.stoppe(teile[0], .3); break; }   // Übergänge Ü5 (30.11.): @ton NAME aus – gemerkten Ton (z. B. PR3_stift) beenden
@@ -1763,7 +1769,11 @@ const Spiel = (() => {
     const g = gen; while (flug.i < flug.w.length && flug.w[flug.i][0] !== 'k') flug.i++;
     const x = flug.w[flug.i]; let o = null;
     if (x) { flug.i++; const [, label, ziel] = x; o = liste.find(q => q.label === label && (q.ziel || '') === ziel) || (ziel ? liste.find(q => q.ziel === ziel) : liste.find(q => q.label === label)) || (ziel && label === '(gezögert)' && labels[ziel] !== undefined ? { label, ziel } : null); }
-    if (o) { await imFlug(200); pruef(g); spurWahl(o); return o; }
+    if (o) {
+      await imFlug(200); pruef(g); spurWahl(o);
+      if (flug.da && !flugAntworten()) { await landen(true); pruef(g); }   // P14: Nach der letzten gemerkten Antwort sofort wieder spielen. Was danach ohne Textzeile läuft (Story, Party, Chat), sieht man lieber zweimal als gar nicht
+      return o;
+    }
     await landen(true); pruef(g); return knoepfe(liste, gr, alt);   // dazu ist nichts gemerkt: ab hier spielt wieder der Spieler
   }
   // Ende des Flugs: Das Bild wird jetzt wirklich aufgebaut, Ton und Uhren laufen wieder normal, dann geht der Ladeschirm weg
@@ -1778,7 +1788,7 @@ const Spiel = (() => {
   }
   function platzLaden(p) {   // p: ein Spielstand aus platz.js
     const ab = p.ab, start = ab ? ab.label : ''; if (ab && labels[start] === undefined) { toast('Dieses Kapitel gibt es nicht mehr.'); return false; }
-    if (!p.z) { if (ab && !ab.roh) fortsetzen(ab); else neustart(); Platz.schirmZu(); return true; }
+    if (!p.z) { if (ab && !ab.roh) fortsetzen(ab); else if (ab) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else neustart(); Platz.schirmZu(); return true; }
     const f = flugNeu = { w: p.w || [], i: 0, z: p.z, start, da: false, text: null, ebene: null, dauer: p.dauer || 0 }; Ton.daempfe(0, .02); Zeitraffer.start();
     if (!ab) neustart(null, null, true); else if (ab.roh) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else fortsetzen(ab);
     S.durchgaenge--; if (spur) spur.ab = ab; if (ab && !ab.roh) S.stand = ab; speichere(S); const g = gen;
@@ -1858,8 +1868,8 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Platz.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + (Chatlog.an() ? Chatlog.html(verlauf, c => eintrag(c).datei, naechsterSprecher()) : verlauf.filter(z => !z.w && !z.h).map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join('')); v.classList.toggle('vc', Chatlog.an()); Chatlog.tipp(v); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf):not(.v-platz)'), va = v.querySelector('.v-auf'), vp = v.querySelector('.v-platz'); if (vp) vp.onclick = ev => { ev.stopPropagation(); Platz.oeffnen(true); };   // PROBE spielstand
-    if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Platz.knopf()}${Lesen.dabei() ? `<button class="v-lesen" type="button">${Lesen.titel()}</button>` : ''}<button class="zu">✕</button></div>` + (Chatlog.an() ? Chatlog.html(verlauf, c => eintrag(c).datei, naechsterSprecher()) : verlauf.filter(z => !z.w && !z.h).map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join('')); v.classList.toggle('vc', Chatlog.an()); Chatlog.tipp(v); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf):not(.v-platz)'), va = v.querySelector('.v-auf'), vp = v.querySelector('.v-platz'); if (vp) vp.onclick = ev => { ev.stopPropagation(); Platz.oeffnen(true); };   // PROBE spielstand
+    if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(true); };
     if (va) va.onclick = ev => { ev.stopPropagation(); const neben = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_)/.test(szeneJetzt); Aufhoeren.frage({ hier: !neben && Platz.an() && !!platzJetzt(), stand: neben ? null : standDa(), vorn: !neben, weiter: verlaufZu, weg: () => { Platz.auto(); neustart('AUFHOEREN', null, true); } }); }; };   // PROBE aufhoeren
   function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr

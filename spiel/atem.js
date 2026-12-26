@@ -6,7 +6,7 @@
 const Atem = (() => {
   // Mund als Anteil von Breite und Höhe des Bilds, g = Größe der Wolke, dazu wohin sie schaut (−1 links, 1 rechts)
   const TOTALE = { x: .66, y: .392, g: 1, r: -1 }, NAH = { x: .515, y: .528, g: 1.4, r: -1 }, SITZT = { x: .575, y: .472, g: 1.15, r: -1 };
-  const MUND = { N14w: { x: .473, y: .512, g: 1.4, r: -1 }, N14be: { x: .565, y: .47, g: 1.2, r: -.5 }, N14c: { x: .525, y: .52, g: 1.4, r: -1 }, N14d: { x: .525, y: .52, g: 1.4, r: -1 }, N14e: { x: .655, y: .48, g: 1.35, r: -1 }, N34Ls: { x: .54, y: .475, g: 1.15, r: -.9 }, N34S5: { x: .437, y: .505, g: .5, r: .5 } };
+  const MUND = { N14w: { x: .473, y: .512, g: 1.4, r: -1 }, N14be: { x: .565, y: .47, g: 1.2, r: -.5 }, N14c: { x: .525, y: .52, g: 1.4, r: -1 }, N14d: { x: .525, y: .52, g: 1.4, r: -1 }, N14e: { x: .655, y: .48, g: 1.35, r: -1 }, N34Ls: { x: .54, y: .475, g: 1.15, r: -.9 } };
   'N14 N14hh N14gr N14ru N14zg N14zb N14r N14m N14h N14rz N14b N14t N14s N14k N14lb N14la'.split(' ').forEach(k => { MUND[k] = TOTALE; });
   'LNS LNSt LNSl1 LNSl2 LNSn LNSe'.split(' ').forEach(k => { MUND[k] = NAH; }); 'N34L N34Ll N34Lm'.split(' ').forEach(k => { MUND[k] = SITZT; });
   const ICH = { x: .47, y: 1.03, g: 2.6, r: 0 };   // er selbst: von unten herein, man sieht ja durch seine Augen
@@ -43,7 +43,7 @@ const Atem = (() => {
     leer() { wolken = []; }, wolken: () => bilder || formen(),
     schritt(x, flaeche, bild, ebene) {
       const t = performance.now(), dt = Math.min(.25, (t - vor) / 1000); vor = t; const m = bild && MUND[bild.code] || null; if (m !== dort) { dort = m; wolken.forEach(w => { if (!w.ich) w.weg = w.weg || t; }); }   // rückt sie im nächsten Bild woandershin, verfliegt die alte Wolke sofort: Sonst hing sie ihr vor dem Auge
-      const p = wer === 'Ich' ? m && bild.code !== 'N34S5' && ICH : m;   // in den Bildern von außen sieht man ihn selbst, da kommt nichts von unten
+      const p = wer === 'Ich' ? m && ICH : m;   // N34S5 fehlt oben absichtlich: von außen gesehen, Lynn ist dort zu klein, der Atem lag auf ihrem Gesicht (N52)
       if (t > naechst) {   // beim Reden stoßweise, sonst ruhig durch die Nase
         const spricht = wer === 'Ich' || wer === 'Lynn'; if (p && (spricht || !wer) && steht(ebene)) hauch(p, ebene, flaeche, spricht ? 1 : .4); naechst = t + (spricht ? 620 + Math.random() * 700 : 3000 + Math.random() * 1500);
       }

@@ -685,6 +685,34 @@ large
 Sounds as text
 = Lichtblitze
 Flashing lights
+= Einstellungen
+Settings
+= Lesen
+Reading
+= Ton
+Sound
+= Bild
+Picture
+= Nächster Satz
+Next line
+= antippen
+tap
+= von selbst
+automatic
+= Musik
+Music
+= Geräusche
+Sounds
+= leise
+quiet
+= Vibration
+Vibration
+= Bild wackelt mit
+Camera shake
+= Fortschritt löschen
+Delete progress
+= Wirklich? Enden, Abzeichen, Fotos und Spielstände sind dann weg.
+Really? Endings, badges, photos and saved games will be gone.
 = Lesen und Hören
 Reading and hearing
 = Handy vibriert
