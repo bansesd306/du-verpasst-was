@@ -776,7 +776,7 @@ const Spiel = (() => {
   setInterval(() => {
     if (!aktBild || !aktBild.wechsel || B.classList.contains('einfrieren')) return;
     const w = BILDER[aktBild.wechsel]; const innen = welt.querySelector('.ebene.an .innen .innen') || welt.querySelector('.ebene.an .innen'); if (!w || !innen) return;
-    let e = innen.querySelector('img.wechsel'); if (!e) { e = document.createElement('img'); e.className = 'wechsel'; e.src = w.datei; innen.appendChild(e); }
+    let e = innen.querySelector('img.wechsel'); if (!e) { e = document.createElement('img'); e.className = 'wechsel'; e.src = w.datei; innen.appendChild(e); const los = () => { void e.offsetWidth; e.classList.add('an'); }; e.decode().then(los, los); return; }   // 26.12.: beim ersten Mal erst auspacken und messen, sonst springt es, statt überzublenden
     e.classList.toggle('an');
   }, 3600);
 

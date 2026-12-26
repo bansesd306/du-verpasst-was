@@ -23,11 +23,11 @@ const Suche = (() => {
       el = document.createElement('div'); el.className = 'pr-suche'; el.innerHTML = '<div class="su-kopf"><i></i><span><b></b><small></small></span></div>'; const mein = el;
       const bilder = gut.map(m => { const b = new Image(); b.alt = ''; b.src = BILDER[m.bild].datei; return b; });
       await Promise.race([Promise.all(bilder.map(b => b.decode().catch(() => {}))), Spiel.sichtWarte(3000)]);
-      if (mein !== el) return; screen.appendChild(el); await warte(30); el.classList.add('an');
+      if (mein !== el) return; screen.appendChild(el); void el.offsetWidth; el.classList.add('an');
       for (let i = 0; i < gut.length; i++) {
         const m = gut[i], b = bilder[i], letztes = i === gut.length - 1; if (!b.naturalWidth) continue; if (ruhig && !letztes) continue;
         el.querySelector('b').textContent = m.von; el.querySelector('small').textContent = 'Heute, ' + m.zeit; el.querySelectorAll('img.da').forEach(a => { a.classList.remove('da'); a.classList.add('fort'); setTimeout(() => a.remove(), 500); });
-        el.insertBefore(b, el.firstChild); lage(b, .5, .5, 1, 0); await warte(30); b.classList.add('da'); await warte(i ? 420 : 750);
+        el.insertBefore(b, el.firstChild); lage(b, .5, .5, 1, 0); void b.offsetWidth; b.classList.add('da'); await warte(i ? 420 : 750);
         for (const [x, y, steht, sek] of ruhig ? ORTE[m.bild].slice(-1) : ORTE[m.bild]) { const s = sek || .36; lage(b, x, y, NAH, s); await warte((s + steht) * 1000); }
         if (!letztes) { lage(b, .5, .5, 1, .26); await warte(280); }
       }

@@ -58,6 +58,7 @@ REGELN = {
  'L13': 'Keine Einblendung endet an einer anderen Stelle als das Element selbst (26.12., N46: Die Lernkarte erschien eine halbe Breite zu weit rechts und sprang nach 0,5 s; Zettel und Handy in der Tasche kippten)',
  'L14': 'Eine Story öffnet sich mit fertigem Bild, nie erst schwarz (26.12., N61: „Rückblick“ und zwei Storys am Samstag waren zuerst schwarz, ebenso acht nachts hintereinander und die eigene aus dem Bad; N64: Lenas Live, die Videos im Handy, der Insta-Feed und Fotos im Chat)',
  'L15': 'Auf dem Balkon liegt kein Partylicht über dem Bild (26.12., N60: beim Blick durch die Balkontür blitzte es lila über die Stadt)',
+ 'L16': 'Leute hinter der Partytür (Flur, FL1/FL2) blenden auch beim ersten Mal weich ineinander (26.12., N65: sprang hart)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -228,6 +229,8 @@ async def browser_statisch(pg):
     m = await pg.evaluate("""async()=>{const P=HTMLImageElement.prototype,D=P.decode,w=t=>new Promise(r=>setTimeout(r,t));const fertig=new Set();P.decode=function(){return D.call(this).then(()=>w(250)).then(()=>{fertig.add(this)})};
       if(Handy.bereit)await Handy.bereit('N14');Handy.story('Test','N14');const i=document.querySelector('.st-bild img');P.decode=D;const da=!!i&&i.complete&&fertig.has(i);Handy.zu&&Handy.zu();
       await Spiel._debug.zeige('N36','schnitt');await Spiel._debug.zeige('N36Z','schnitt');const L=()=>+getComputedStyle(document.getElementById('licht')).opacity;for(let n=0;n<25&&L()>0;n++)await w(100);return{da,licht:L()}}""")
+    o = await pg.evaluate('''async () => { await Spiel._debug.zeige('FL1','schnitt'); const t0 = performance.now(); while (performance.now() - t0 < 9000) { const e = document.querySelector('.ebene.an img.wechsel.an'); if (e) { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return +getComputedStyle(e).opacity; } await new Promise(r => requestAnimationFrame(r)); } return -1; }''')
+    r['L16'] = (0 <= o < .5, f'Deckkraft kurz nach dem Start der Überblendung {o:.2f}')
     r['L14'] = (m['da'] and (SRC / 'engine.js').read_text(encoding='utf-8').count("await Handy.bereit(") > 2 and (SRC / 'phone.js').read_text(encoding='utf-8').count("this._vor(") > 5 and "await Handy.feedVor(); pruef(g); } Handy.feed()" in (SRC / 'engine.js').read_text(encoding='utf-8') and "await this.bereit(" in (SRC / 'phone.js').read_text(encoding='utf-8'), 'Bild ist ausgepackt, bevor die Story aufgeht' if m['da'] else 'Story geht auf, bevor das Bild da ist')
     r['L15'] = (m['licht'] == 0, f"Partylicht über N36Z: {m['licht']}")
     # L10 (25.12.): ein Bild wie die Engine einhängen und nachmessen, Bühne gegen Bild
