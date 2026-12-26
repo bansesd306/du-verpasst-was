@@ -63,7 +63,7 @@ async def probe(p):
 async def verlauf(p):
     g = await auf(p, 'SAMSTAG', '{}', 6); s = g.s
     for _ in range(5): await g.finger(600, 200); await asyncio.sleep(.5)
-    for sel, name in ((None, 'Verlauf'), ('.v-lesen:not(.v-platz)', 'Verlauf, Lesen und Hören / Einstellungen')):
+    for sel, name in ((None, 'Verlauf'), ('.v-lesen:not(.v-platz):not(.v-auf)', 'Verlauf, Lesen und Hören / Einstellungen')):
         await g.triff('#verlaufknopf'); await asyncio.sleep(.8)
         if sel: await g.triff(sel); await asyncio.sleep(.8)
         d = await oben(s); n = await taste(g); pruefe(f'{name}: zurück', d != n and n != 'RAUS' and 'hinweis' not in n, f'{d} → {n}')

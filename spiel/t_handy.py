@@ -77,7 +77,7 @@ class Geraet:
 async def spiele(g, weg, start=None, bis=None, lese=.5, dauer=600, voll=False):
     ns = {}; exec((H / 't8.py').read_text(encoding='utf-8').split('async def spiel')[0], ns); SZ, VERBOTEN, stelle = ns['SZ'], ns['VERBOTEN'], ns['stelle']
     prefs, rnd, s = list(SZ.get(weg, [])), random.Random(7), g.s; L = open(g.aus / 'lage.jsonl', 'w', encoding='utf-8'); alt = None; seit = time.time(); ruhig = time.time(); schluss = 0
-    await s.wait_for_function("document.querySelector('#zimmer').classList.contains('an')", timeout=30000)
+    await s.wait_for_function("!!document.querySelector('#zimmer.an')", timeout=60000)
     if start:   # mitten hinein, aber mit echtem Tipp davor (Ton frei)
         await asyncio.sleep(.6); await g.finger(300, 300); await asyncio.sleep(1.1); await g.triff('#z-menue .spielen'); await asyncio.sleep(1.2)
         await s.evaluate("a=>Spiel._debug.neustart(a[0],V=>Object.assign(V,{uhr_zeigen:true},JSON.parse(a[1]||'{}')),true)", start)

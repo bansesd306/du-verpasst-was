@@ -8,7 +8,7 @@ Schnitt = harter Wechsel von einem Bild zum nächsten (Philip: überblenden, Sch
 Hänger  = länger als 5 s bewegt sich nichts, und das Spiel wartet auch auf keinen Tipp
 """
 import json, pathlib, sys
-import numpy as np
+import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 a = sys.argv[1:]
 def opt(n, d):
@@ -20,9 +20,17 @@ ort = lambda t: LG[max(0, int(np.searchsorted(LT, t, 'right')) - 1)] if len(LG) 
 sag = lambda t: (lambda l: f"{t:7.2f} s  {l.get('lab', '')}:{l.get('z', '')} {l.get('uhr', '')} {l.get('bild', '')}{' Handy ' + l['handy'] if l.get('handy') else ''}")(ort(t))
 
 # ---------- Auffälliges ----------
-K = np.zeros((len(F), 12, 26), np.uint8); MI = np.zeros(len(F)); KL = np.zeros((len(F), 48, 104, 3), np.int16)
-for i, f in enumerate(F):
-    b = Image.open(f).convert('RGB'); b = b if b.size == (832, 384) else b.resize((832, 384)); x = np.asarray(b); K[i] = x.max(axis=2).reshape(12, 32, 26, 32).max(axis=(1, 3)); KL[i] = np.asarray(b.resize((104, 48), Image.BILINEAR)); MI[i] = KL[i].mean()
+K = np.zeros((len(F), 12, 26), np.uint8); MI = np.zeros(len(F)); KL = np.zeros((len(F), 24, 52, 3), np.int16)
+alt = O / 'merk.npz'; fertig = 0   # schon gelesene Bilder merken, ein Lauf hat schnell 50.000
+if alt.exists():
+    z = np.load(alt)
+    if len(z['T']) <= len(F) and z['KL'].shape[1] == 24 and np.array_equal(z['T'], T[:len(z['T'])]): fertig = len(z['T']); K[:fertig], KL[:fertig], MI[:fertig] = z['K'], z['KL'], z['MI']
+cv2.setNumThreads(1)
+for i in range(fertig, len(F)):
+    b = cv2.imread(str(F[i]), cv2.IMREAD_REDUCED_COLOR_4)
+    if b is None: K[i], KL[i], MI[i] = K[i - 1], KL[i - 1], MI[i - 1]; continue
+    b = b if b.shape[:2] == (96, 208) else cv2.resize(b, (208, 96), interpolation=cv2.INTER_AREA); K[i] = b.max(axis=2).reshape(12, 8, 26, 8).max(axis=(1, 3)); KL[i] = cv2.resize(b, (52, 24), interpolation=cv2.INTER_AREA); MI[i] = KL[i].mean()
+if fertig < len(F): np.savez(alt, T=T, K=K, KL=KL.astype(np.uint8), MI=MI)
 M = []; d = np.abs(np.diff(KL, axis=0)).mean(axis=(1, 2, 3)) if len(F) > 1 else np.zeros(0)
 schwarz = K <= 12; hell = K >= 60
 for i in range(1, len(F) - 1):   # Loch: davor hell, jetzt schwarz, spätestens nach 1,2 s wieder hell; und nicht das ganze Bild

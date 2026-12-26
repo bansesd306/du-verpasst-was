@@ -175,6 +175,12 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 - 26.12. (N51): „Das hattest du schon.“ blieb nach der Antwort im Bild stehen, bis zur nächsten Frage.
 - 26.12. (N52): `atem` lag in N34S5 auf Lynns Gesicht (sie ist dort klein), dort atmet jetzt niemand sichtbar.
 - 26.12. (N53): Nach „Weiter“ fehlte der Raumton (`raum_nacht`), weil nur Musik neu gestartet wurde. Der Kapitelstand merkt sich jetzt `Ton.stand()`.
+- 26.12. (N54): „Fortschritt löschen“ wirkte in der App nicht: Dort heißen die Einträge `probe:duverpasstwas_…`. Code, der den Speicher durchsucht, muss die Vorsilbe abziehen.
+- 26.12. (N55): `zugleich` brauchte mit großen Masken so viel Grafikspeicher, dass am Handy Flächen schwarz wurden (22 Mal knapp in einem Lauf). Jetzt zwei schräge Kästen und eine schmale Naht, kein einziges Mal knapp. `--n` ist mit `@property` als Prozent registriert, Pixelwerte dort sind ungültig.
+- 26.12. (N56): Die Zurück-Taste verließ bei offenem Spielstand-Fenster über dem Menü gleich das Spiel. Jetzt schließt sie zuerst das Fenster.
+- 26.12. (N57): In der englischen Fassung stand auf dem Rückweg noch „Zurück“.
+- 26.12. (N58): Nach der Vorführung „Englisch“ im Probe-Menü blieb das Spiel englisch.
+- 26.12. (N59): `hochkant`: Der Blick aufs Handy ließ sich mit dem Knopf nicht beenden, der Tipp zählte zugleich als Weitertippen.
 - 26.12.: Reißt das Netz mitten in der Seite ab, blieb die App schwarz. Der Dienst liest die Seite erst ganz, sonst nimmt er die gespeicherte. Prüfung `t_app_netz.py`.
 - Früher: Tonlader fragt am Listenende eine Datei an, die es nicht gibt (404); gedrückte Handytaste bleibt hell; ✕ im Verlauf liegt bei 16:9-Handys unter dem Vollbild-Knopf.
 
