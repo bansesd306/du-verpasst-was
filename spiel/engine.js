@@ -1166,24 +1166,28 @@ const Spiel = (() => {
     if (st === 'nacht' && r < .35) { welt.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.9)', offset: .35 }, { filter: 'brightness(.92)', offset: .65 }, { filter: 'brightness(1)' }], { duration: 7000 + Math.random() * 4000, easing: 'ease-in-out' }); return; }
     // Autolicht automatisch aus (Patrick 24.11.: ergibt im Bild keinen Sinn)
   }
-  function pSchritt() {
+  // N44 (26.12.): Philips Handy zeigt 120 Bilder pro Sekunde, feste Schritte je Bild liefen dort doppelt so schnell. k = vergangene Zeit in 60stel Sekunden, 0 = dieses Bild auslassen
+  let pZeit = 0;
+  function pSchritt(jetzt) {
+    const dt = jetzt - pZeit; if (dt < 12) { requestAnimationFrame(pSchritt); return; } pZeit = jetzt; const k = dt > 250 ? 1 : Math.min(3, dt / 16.67);
     const W = partikel.width, H = partikel.height; pctx.clearRect(0, 0, W, H);
     if (!pModus) { pTeile = []; pLauf = false; return; }
     if (Handy.offen && pModus !== 'regen') { pTeile = []; requestAnimationFrame(pSchritt); return; }   // V8.8 (G20): Schleife läuft weiter
     const ziel = pModus === 'regen' ? 90 : pModus === 'staub' ? 26 : pModus === 'konfetti' ? 70 : 0;
     while (pTeile.length < ziel) pTeile.push({ x: Math.random() * W, y: Math.random() * H, v: pModus === 'regen' ? 7 + Math.random() * 5 : .08 + Math.random() * .15, a: Math.random(), w: Math.random() * 6.28 });
     if (pTeile.length > ziel) pTeile.length = ziel;
-    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v; t.x -= t.v * .18; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
-    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03; t.y += t.v * 7 + .6; t.x += Math.sin(t.w) * .8; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
-    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006; t.x += Math.sin(t.w) * .15; t.y -= t.v; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
+    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v * k; t.x -= t.v * .18 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
+    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03 * k; t.y += (t.v * 7 + .6) * k; t.x += Math.sin(t.w) * .8 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
+    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006 * k; t.x += Math.sin(t.w) * .15 * k; t.y -= t.v * k; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
     if (pModus === 'atem' && Atem.an()) { Atem.schritt(pctx, partikel, aktBild, (aktBild && aktBild.el) || welt.lastElementChild); requestAnimationFrame(pSchritt); return; }   // PROBE atem
-    if (pModus === 'atem' && Math.random() < .004 && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
-    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35; t.r += .5; t.a -= .0012; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
+    if (pModus === 'atem' && Math.random() < .004 * k && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
+    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35 * k; t.r += .5 * k; t.a -= .0012 * k; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
-  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
-  (function takt() {
+  let taktAlt = -1, taktZeit = 0; const taktZiele = [$('#licht'), welt];
+  (function takt(jetzt = 0) {
+    if (jetzt && jetzt - taktZeit < 12) { requestAnimationFrame(takt); return; } taktZeit = jetzt;   // N44: 120-Hz-Handys, das gleitende Mittel in Ton.pegel rechnet mit 60 Bildern pro Sekunde
     // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
     const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
     if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); if (Probe.an('licht')) textbox.style.setProperty('--beat', v); }

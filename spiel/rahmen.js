@@ -68,20 +68,21 @@ const Rahmen = (() => {
   // Feuerwerk (läuft nur, solange das Zimmer zu sehen ist)
   const feuer = (() => {
     const cv = bw.querySelector('#z-draussen canvas'), ctx = cv.getContext('2d'), W = 508, H = 398; cv.width = W; cv.height = H;
-    let teile = [], raketen = [], laeuft = false;
+    let teile = [], raketen = [], laeuft = false, zuletzt = 0;
     function rakete() { raketen.push({ x: 60 + Math.random() * (W - 120), y: H, ziel: 40 + Math.random() * 130, v: 6 + Math.random() * 2, f: farben[Math.floor(Math.random() * farben.length)] }); }
     function knall(x, y, f) { const n = 46 + Math.floor(Math.random() * 30), f2 = farben[Math.floor(Math.random() * farben.length)];
       for (let i = 0; i < n; i++) { const w = Math.random() * 6.283, sp = 1 + Math.random() * 3.2; teile.push({ x, y, vx: Math.cos(w) * sp, vy: Math.sin(w) * sp, l: 1, f: i % 3 ? f : f2 }); } }
-    function bild() {
+    function bild(jetzt) {   // k: vergangene Zeit in 60stel Sekunden, sonst doppelt so schnell auf Handys mit 120 Bildern pro Sekunde (N44)
       if (!aktiv) { laeuft = false; return; }
-      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(0, 0, W, H);
+      const dt = jetzt - zuletzt; if (dt < 12) { requestAnimationFrame(bild); return; } zuletzt = jetzt; const k = dt > 250 ? 1 : Math.min(3, dt / 16.67);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${1 - .78 ** k})`; ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
-      raketen.forEach(r => { r.y -= r.v; r.v *= .985; ctx.fillStyle = 'rgba(255,230,200,.9)'; ctx.fillRect(r.x, r.y, 2, 6); if (r.y <= r.ziel) { r.tot = 1; knall(r.x, r.y, r.f); } });
+      raketen.forEach(r => { r.y -= r.v * k; r.v *= .985 ** k; ctx.fillStyle = 'rgba(255,230,200,.9)'; ctx.fillRect(r.x, r.y, 2, 6); if (r.y <= r.ziel) { r.tot = 1; knall(r.x, r.y, r.f); } });
       raketen = raketen.filter(r => !r.tot);
-      teile.forEach(t => { t.x += t.vx; t.y += t.vy; t.vy += .045; t.vx *= .985; t.l -= .012;
+      teile.forEach(t => { t.x += t.vx * k; t.y += t.vy * k; t.vy += .045 * k; t.vx *= .985 ** k; t.l -= .012 * k;
         ctx.globalAlpha = Math.max(t.l, 0); ctx.fillStyle = t.f; ctx.beginPath(); ctx.arc(t.x, t.y, 1.8, 0, 7); ctx.fill(); });
       ctx.globalAlpha = 1; teile = teile.filter(t => t.l > 0);
-      if (Math.random() < feuerRate) rakete();
+      if (Math.random() < feuerRate * k) rakete();
       requestAnimationFrame(bild);
     }
     return { an() { if (reduziert || laeuft) return; laeuft = true; rakete(); requestAnimationFrame(bild); } };

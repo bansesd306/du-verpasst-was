@@ -18,7 +18,7 @@ const Glas = (() => {
   const maus = e => { if (e.pointerType === 'mouse') ziel = [grenze(e.clientX / innerWidth * 2 - 1), grenze(e.clientY / innerHeight * 2 - 1)]; };
   function folge(fn) {   // fn(x, y) je Bild, x und y von -1 bis 1; Rückgabe = aufhören
     halt(); ziel = ruhe = null; hoerer = true; addEventListener('deviceorientation', lage); addEventListener('pointermove', maus, { passive: true });
-    const lauf = t => { bild = requestAnimationFrame(lauf); if (document.hidden) return; const z = ziel || [Math.sin(t / 2100) * .8, Math.sin(t / 3300) * .5]; x += (z[0] - x) * .08; y += (z[1] - y) * .08; fn(x, y); };
+    let vor = 0; const lauf = t => { bild = requestAnimationFrame(lauf); if (document.hidden) return; const f = 1 - .92 ** Math.min(6, (t - vor) / 16.67); vor = t; const z = ziel || [Math.sin(t / 2100) * .8, Math.sin(t / 3300) * .5]; x += (z[0] - x) * f; y += (z[1] - y) * f; fn(x, y); };
     if (RUHIG) fn(0, 0); else bild = requestAnimationFrame(lauf); return halt;
   }
   function halt() { if (!hoerer) return; hoerer = null; cancelAnimationFrame(bild); removeEventListener('deviceorientation', lage); removeEventListener('pointermove', maus); }

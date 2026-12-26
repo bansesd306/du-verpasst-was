@@ -38,11 +38,12 @@ const Album = (() => {
     e.preventDefault(); e.stopPropagation();
   }
   // Ziehen, Ausrollen, Schwingen: die drei Leinen sind je eine Ebene, die Fotos selbst werden nicht einzeln bewegt
+  let zuletzt = 0;   // k: vergangene Zeit in 60stel Sekunden (N44)
   function starte() { if (!lauf) lauf = requestAnimationFrame(schritt); }
-  function schritt() {
-    lauf = 0; if (!el.classList.contains('an')) return; const links = Math.min(0, 1920 - 2 * RAND - weit);
-    if (!zug) { x += v; v *= .94; if (x > 0) { x *= .82; v *= .6; } else if (x < links) { x = links + (x - links) * .82; v *= .6; } }
-    schwung += (Math.max(-7, Math.min(7, -v * .22)) - schwung) * .12;
+  function schritt(jetzt) {
+    lauf = 0; const dt = jetzt - zuletzt, k = dt > 250 ? 1 : Math.min(3, dt / 16.67); zuletzt = jetzt; if (!el.classList.contains('an')) return; const links = Math.min(0, 1920 - 2 * RAND - weit);
+    if (!zug) { x += v * k; v *= .94 ** k; if (x > 0) { x *= .82 ** k; v *= .6 ** k; } else if (x < links) { x = links + (x - links) * .82 ** k; v *= .6 ** k; } }
+    schwung += (Math.max(-7, Math.min(7, -v * .22)) - schwung) * (1 - .88 ** k);
     el.querySelectorAll('.fw-reihe').forEach((r, i) => { r.style.transform = `translate3d(${(x + RAND + [0, -90, -30][i]).toFixed(1)}px,0,0)${ruhig ? '' : ` skewX(${(schwung * [1, .8, 1.15][i]).toFixed(2)}deg)`}`; });
     if (zug || Math.abs(v) > .05 || Math.abs(schwung) > .02 || x > .5 || x < links - .5) starte();
   }
