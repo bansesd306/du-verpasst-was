@@ -49,6 +49,8 @@ REGELN = {
  'L11': 'Handys mit 120 Bildern pro Sekunde: Feuerwerk, Konfetti, Regen und Staub rechnen nach vergangener Zeit, nicht je Bild (26.12., N44: Philips Handy zeigt 120, alles lief doppelt so schnell).',
  'L12': 'Nach einem Schwarz ist das alte Bild nie noch einmal zu sehen, auch wenn das neue lange zum Auspacken braucht (26.12., N45: Lynn im Seminarraum blitzte bis zu 0,2 s auf)',
  'L13': 'Keine Einblendung endet an einer anderen Stelle als das Element selbst (26.12., N46: Die Lernkarte erschien eine halbe Breite zu weit rechts und sprang nach 0,5 s; Zettel und Handy in der Tasche kippten)',
+ 'L14': 'Eine Story öffnet sich mit fertigem Bild, nie erst schwarz (26.12., N61: zwei Storys am Samstag waren zuerst schwarz, ebenso acht nachts hintereinander und die eigene aus dem Bad)',
+ 'L15': 'Auf dem Balkon liegt kein Partylicht über dem Bild (26.12., N60: beim Blick durch die Balkontür blitzte es lila über die Stadt)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -215,6 +217,12 @@ async def browser_statisch(pg):
       P.decode=function(){return D.call(this).catch(()=>{}).then(()=>w(250))};s.classList.add('an');await w(300);const alt=document.querySelector('#welt .ebene.an');let n=0,ab=performance.now(),p=Spiel._debug.zeige('N14','langsam');
       while(performance.now()-ab<1200){if(!s.classList.contains('an')&&alt.isConnected)n++;await new Promise(requestAnimationFrame)}await p;P.decode=D;return{n,auf:!s.classList.contains('an')}}""")
     r['L12'] = (m['n'] == 0 and m['auf'], f"altes Bild nach dem Schwarz noch {m['n']} Bilder lang zu sehen" if m['n'] else 'altes Bild weg, bevor es hell wird' if m['auf'] else 'bleibt schwarz')
+    # L14, L15 (26.12.): Story mit einem Bild, das 250 ms zum Auspacken braucht; Balkonblick mitten in der Party
+    m = await pg.evaluate("""async()=>{const P=HTMLImageElement.prototype,D=P.decode,w=t=>new Promise(r=>setTimeout(r,t));const fertig=new Set();P.decode=function(){return D.call(this).then(()=>w(250)).then(()=>{fertig.add(this)})};
+      if(Handy.bereit)await Handy.bereit('N14');Handy.story('Test','N14');const i=document.querySelector('.st-bild img');P.decode=D;const da=!!i&&i.complete&&fertig.has(i);Handy.zu&&Handy.zu();
+      await Spiel._debug.zeige('N36','schnitt');await Spiel._debug.zeige('N36Z','schnitt');const L=()=>+getComputedStyle(document.getElementById('licht')).opacity;for(let n=0;n<25&&L()>0;n++)await w(100);return{da,licht:L()}}""")
+    r['L14'] = (m['da'] and (SRC / 'engine.js').read_text(encoding='utf-8').count("await Handy.bereit(") > 1 and "await this.bereit(" in (SRC / 'phone.js').read_text(encoding='utf-8'), 'Bild ist ausgepackt, bevor die Story aufgeht' if m['da'] else 'Story geht auf, bevor das Bild da ist')
+    r['L15'] = (m['licht'] == 0, f"Partylicht über N36Z: {m['licht']}")
     return r
 
 async def spiel(pg, prefs, immer=()):

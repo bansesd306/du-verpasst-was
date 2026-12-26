@@ -70,6 +70,9 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N46 | Die Lernkarte (Prüfungsschema) erschien eine halbe Breite zu weit rechts und sprang nach 0,5 s; Zettel und Handy in der Tasche kippten nach. Beim Weggehen verschwand sie hart | `@keyframes rein`/`hops` überschrieben das eigene `transform` → nehmen jetzt `translate`; Karte blendet in 0,35 s aus | Regel L13 |
 | N48 | Wer den Text schnell weitertippt, traf mit demselben Tipp schon die Antwort oder den Knopf, der gerade erst erschien (89 und 208 ms danach gemessen) | Antworten zählen erst nach 0,6 s (bei weiterem Tippen im Takt nach einer kurzen Pause, spätestens 1,5 s), Knöpfe auf Schlussseiten nach 0,45 s | mit echten Berührungen, `t_gesten.py` im Zweig der Probefassung |
 | N53 | Nach „Weiter: Samstag“ fehlte der Raumton bis zum nächsten Ortswechsel | Er beginnt vor dem Kapitel → der Zwischenstand merkt sich, was gerade läuft (`Ton.stand`/`wieder`) | `t_weiter.py` |
+| N60 | Beim Blick durch die Balkontür (Lynn allein am Geländer) blitzte das lila Partylicht über Himmel und Stadt | Licht hing am Ort „Party“, nicht am Bild → auf Balkonbildern aus | Regel L15 (alt rot, neu grün) |
+| N61 | Storys öffneten sich 0,1 bis 0,8 s schwarz (zwei am Samstag, acht nachts hintereinander, die eigene aus dem Bad) | Bild wurde erst beim Öffnen ausgepackt → jetzt vorher | Regel L14 (alt rot, neu grün) |
+| N63 | Allererster Start bei schlechtem Netz: mehrere Sekunden Schwarz mit Knöpfen, die noch nichts tun | Nachtblau mit dem Titel (`#erst`), bis alles zu sehen ist, höchstens 4 s; bei schnellem Start sieht man ihn nicht | bei 2,5 Mbit/s angesehen |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 

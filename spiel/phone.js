@@ -757,6 +757,9 @@ const Handy = (() => {
     },
     klingelAus() { if (klingelt) { Ton.loop('klingel', false); klingelt = false; } clearInterval(callTimer); },
     // ---- Story ----
+    // N61 (26.12.): Das Bild erst auspacken, dann die Story öffnen. Sonst war sie die ersten 0,1 s schwarz
+    async bereit(code) { const d = document.createElement('div'); d.innerHTML = Spiel.bildHTML(code, true); const i = d.querySelector('img'); if (i && i.decode) await Promise.race([i.decode().catch(() => { }), new Promise(r => setTimeout(r, 700))]); this._bereit = { code, d }; },
+    _bild(sb, code) { const b = this._bereit; this._bereit = null; if (b && b.code === code) sb.replaceChildren(...b.d.childNodes); else sb.innerHTML = Spiel.bildHTML(code, true); },
     async story(name, code, dauer = 5, zeit = null, aufrufe = null, text = null) {
       storyArchiv[name] = [code, zeit, aufrufe, text];
       if (!this._selbstBlaettern) { const l = storyListe[name] || (storyListe[name] = []); if (!l.some(x => x[0] === code)) l.push([code, zeit, aufrufe, text]); }
@@ -765,7 +768,7 @@ const Handy = (() => {
       { const lh = this._letzterHinweis; if ((offen && app === 'sperr') || (lh && lh.k === 'Instagram|' + name && performance.now() - lh.t < 20000)) direktVonSperr = true; this._letzterHinweis = null; }
       oeffne(); zeige('story'); const s = $('[data-app=story]'); this.appGeoeffnet('Instagram', name);
       { const h = s.querySelector('.st-fuss span'); if (h) { h.textContent = '♡'; h.classList.remove('rot'); } }   // V8.9: Herz bei jeder neuen Story wieder leer
-      s.querySelector('.st-name').textContent = name; s.querySelector('.st-bild').innerHTML = Spiel.bildHTML(code, true) + (text ? `<div class="st-text st-text-story">${esc(text)}</div>` : '');   // V8.8: Text auf der Story
+      s.querySelector('.st-name').textContent = name; { const sb = s.querySelector('.st-bild'); this._bild(sb, code); if (text) sb.insertAdjacentHTML('beforeend', `<div class="st-text st-text-story">${esc(text)}</div>`); }   // V8.8: Text auf der Story
       // Querformat-Foto in der Story ganz zeigen (wie Instagram: Bild über die Breite, Farbverlauf dahinter), z. B. das Gruppenfoto N27
       s.querySelector('.st-bild').classList.toggle('ganz', !!(typeof BILDER !== 'undefined' && BILDER[code] && BILDER[code].story === 'ganz'));
       s.querySelector('.av').outerHTML = `<span class="av" style="background:${name.includes('lena') ? '#e0558e' : name.includes('lynn') ? '#3d4a66' : name.includes('mia') ? '#9b6ad8' : name.includes('tim') ? '#22a39a' : `hsl(${[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0)},38%,42%)`}">${name.replace(/[^a-z]/i, '')[0].toUpperCase()}</span>`;
@@ -780,7 +783,7 @@ const Handy = (() => {
       const b = s.querySelector('.st-balken i'); if (b) { b.style.transition = 'none'; b.style.width = '100%'; }
       s.querySelector('.av').outerHTML = '<span class="av" style="background:#3a4660;font-size:21px">Du</span>';
       s.querySelector('.st-name').textContent = 'Deine Story'; s.querySelector('.st-zeit').textContent = 'Gerade eben';
-      s.querySelector('.st-bild').innerHTML = Spiel.bildHTML(code, true) + `<div class="st-text">${esc(text)}</div>`;
+      { const sb = s.querySelector('.st-bild'); this._bild(sb, code); sb.insertAdjacentHTML('beforeend', `<div class="st-text">${esc(text)}</div>`); }
       s.querySelector('.st-views b').textContent = '0'; displayFarbe();
     },
     aufrufe(n) { const b = $('.st-views b'); b.textContent = n; b.parentNode.classList.remove('pop'); void b.offsetWidth; b.parentNode.classList.add('pop'); },
@@ -833,7 +836,7 @@ const Handy = (() => {
     async storyHerz() { const h = el.querySelector('.st-fuss span'); if (!h) return; h.textContent = '❤'; h.classList.add('rot'); await warte(600); },
     async storys(codes) {
       const namen = ['tim_k97', 'nightcrew', 'jule.mxn', 'paulfrnk', 'x.mia.x', 'lea.vbs', 'kai_ontour', 'hannah.lt'];
-      for (let i = 0; i < codes.length; i++) { const m = codes[i].match(/^(.+)=(.+)$/); await this.story(m ? m[1] : namen[i % namen.length], m ? m[2] : codes[i], .9); await warteZ(20, 780 - Math.min(i * 60, 360)); }
+      const g = hGen; for (let i = 0; i < codes.length; i++) { const m = codes[i].match(/^(.+)=(.+)$/); if (!Spiel.schnell) { await this.bereit(m ? m[2] : codes[i]); if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; } await this.story(m ? m[1] : namen[i % namen.length], m ? m[2] : codes[i], .9); await warteZ(20, 780 - Math.min(i * 60, 360)); }
     },
     async notizenDatum() {
       const t = $('.n-tag'); if (!t) return; let s = t.textContent; const ziel = 'Sonntag';

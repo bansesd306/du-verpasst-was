@@ -1034,7 +1034,7 @@ const Spiel = (() => {
   let pModus = '', pTeile = [], pLauf = false, autoT = null;
   let aktCodeNeu = '';
   function umgebung(e) {
-    const st = (e && e.stimmung) || '';
+    const st = (e && e.stimmung) || ''; B.classList.toggle('hinaus', st === 'balkon');   // N60: Blick durch die Balkontür (N36Z), da ist kein Partylicht
     B.classList.toggle('nachtlicht', ['nacht', 'zimmer', 'balkon', 'strasse', 'flur', 'party', 'bad'].includes(st));   // V8.9: Handyschein im Dunkeln stärker
     pModus = st === 'strasse' ? 'regen' : st === 'pruefung' ? 'staub' : st === 'balkon' ? 'atem' : (e && /^(N35|MM|MK|MIA_)/.test(e.code || aktCodeNeu)) ? 'konfetti' : '';
     if (pModus && !pLauf) { pLauf = true; requestAnimationFrame(pSchritt); }
@@ -1343,11 +1343,11 @@ const Spiel = (() => {
         Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
       case 'weg': Handy.weg(); await warte(.5); break;
       case 'her': Handy.fotozoomWeg(); Handy.her(); await warte(.5); break;
-      case 'story': { zeigeTextbox(false); storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
+      case 'story': { zeigeTextbox(false); if (!schnell) { const g = gen; await Handy.bereit(t[2]); pruef(g); } storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
         // V8.8 (G66): Balken so lang, wie die Story wirklich zu sehen ist (nächstes @warte)
         const nx = prog[pc + 1]; const dauer = Math.max(storyMin, nx && nx.t === 'cmd' && nx.name === 'warte' ? (+nx.arg || 1) : 5);
         await Handy.story(t[1], t[2], dauer, zt || null, auf || null, stxt || null); break; }  // V8.7: erste Story einer Person mind. 2,5 s
-      case 'post': zeigeTextbox(false); Handy.post(t[1], t.slice(2).join(' ')); Ton.spiele('senden'); await warte(1.5); break;
+      case 'post': zeigeTextbox(false); if (!schnell) { const g = gen; await Handy.bereit(t[1]); pruef(g); } Handy.post(t[1], t.slice(2).join(' ')); Ton.spiele('senden'); await warte(1.5); break;
       case 'anruf': {
         if (t[1] === 'an') Handy.anrufAn();
         else if (t[1] === 'aufgelegt') await Handy.anrufEnde(false);
@@ -1751,6 +1751,8 @@ const Spiel = (() => {
       ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
       los: () => { LADEN.eilig = false; Rahmen.start(false); },
     });
+    // N63: Das erste Bild der Seite (#erst) geht, sobald alles darunter wirklich zu sehen ist, spätestens nach 4 s
+    { const erst = $('#erst'), offen = [...document.querySelectorAll('#zimmer img')].filter(i => i.src && !i.complete && i.getClientRects().length); if (erst) Promise.race([Promise.all(offen.map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 4000))]).then(() => { erst.classList.add('weg'); setTimeout(() => erst.remove(), 500); }); }
     setTimeout(vorladenAlle, ohneVorspann ? 200 : 50);
   }
 
