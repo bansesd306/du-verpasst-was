@@ -73,6 +73,7 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N60 | Beim Blick durch die Balkontür (Lynn allein am Geländer) blitzte das lila Partylicht über Himmel und Stadt | Licht hing am Ort „Party“, nicht am Bild → auf Balkonbildern aus | Regel L15 (alt rot, neu grün) |
 | N61 | Storys öffneten sich 0,1 bis 0,8 s schwarz (zwei am Samstag, acht nachts hintereinander, die eigene aus dem Bad) | Bild wurde erst beim Öffnen ausgepackt → jetzt vorher | Regel L14 (alt rot, neu grün) |
 | N63 | Allererster Start bei schlechtem Netz: mehrere Sekunden Schwarz mit Knöpfen, die noch nichts tun | Nachtblau mit dem Titel (`#erst`), bis alles zu sehen ist, höchstens 4 s; bei schnellem Start sieht man ihn nicht | bei 2,5 Mbit/s angesehen |
+| N64 | Lenas Live, die Videos im Handy und der Insta-Feed gingen auf, bevor ihr Bild da war (0,1 bis 0,2 s schwarz oder grau) | Bilder werden vorher geholt und ausgepackt (`_vor`, `feedVor`), der Feed zählt jetzt auch beim Vorausladen mit | Regel L14, `t_fertig.py` |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 

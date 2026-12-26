@@ -515,6 +515,7 @@ const Spiel = (() => {
       if (p.t === 'wahl') { p.opts.forEach(o => { if (labels[o.ziel] !== undefined) offen.push(labels[o.ziel]); }); continue; }
       if (p.t === 'sonst') { offen.push(p.ende + 1); continue; }
       if (p.t === 'wenn') offen.push((p.sonst !== undefined ? p.sonst : p.ende) + 1);
+      if (p.t === 'cmd' && p.name === 'handy' && /^(feed|karussell)/.test(p.arg)) Handy.feedBilder().forEach(d => bilder.add(d));
       if (p.t === 'cmd') p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const e = eintrag(c); if (e.datei) { bilder.add(p.name !== 'bild' && e.imHandy || e.datei); if (p.name === 'bild') ovDateien(c).forEach(d => bilder.add(d)); } } else if (labels[c] !== undefined && p.name !== 'text') offen.push(labels[c]); });
       offen.push(i + 1);
     }
@@ -1366,8 +1367,8 @@ const Spiel = (() => {
       case 'livebild': await Handy.liveBild(t[1], +t[2] || 0); break;
       case 'livesprich': await Handy.liveSprich(t[1], t[2], +t[3] || 2); break;
       case 'storys': zeigeTextbox(false); await Handy.storys(t.slice(1)); break;
-      case 'feed': Handy.feed(); break;
-      case 'video': Handy.video(t[1]); break;
+      case 'feed': if (!schnell) { const g = gen; await Handy.feedVor(); pruef(g); } Handy.feed(); break;
+      case 'video': if (!schnell) { const g = gen; await Handy.bereit(t[1]); pruef(g); } Handy.video(t[1]); break;
       case 'stumm': zeigeTextbox(false); await Handy.stumm(); break;
       case 'pdf': zeigeTextbox(false); await Handy.pdf(t[1], t[2]); break;
       case 'pdfweiter': await Handy.pdfWeiter(t[1]); break;
