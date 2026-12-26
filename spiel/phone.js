@@ -273,6 +273,7 @@ const Handy = (() => {
   }
   let direktVonSperr = false;
   function zeige(name) {
+    if (name === 'home') Handy.feedVor();
     el.querySelectorAll('.flug-ic').forEach(f => f.remove());
     const alt = app, famAlt = frischAuf ? null : APPFAMILIE[alt]; frischAuf = false; uebergang.forEach(clearTimeout); uebergang = [];
     el.querySelectorAll('.app').forEach(a => a.classList.remove('wartet', 'waechst', 'schrumpft', 'drunter', 'kommt', 'weiter')); el.querySelectorAll('.hm-app.tipp').forEach(a => a.classList.remove('tipp'));
@@ -644,24 +645,23 @@ const Handy = (() => {
     },
     // Lena ist live: wackeliges Partybild, Zuschauer, Kommentare laufen hoch
     async live(code, zuschauer) {
-      oeffne(); zeige('live'); const l = $('[data-app=live]'); this.appGeoeffnet('Instagram', 'lena.xo');
-      l.querySelector('.lv-bild').innerHTML = Spiel.bildHTML(code, true); l.querySelector('.lv-k').innerHTML = '';
+      const bild = await this._vor(code); oeffne(); zeige('live'); const l = $('[data-app=live]'); this.appGeoeffnet('Instagram', 'lena.xo');
+      l.querySelector('.lv-bild').replaceChildren(...bild); l.querySelector('.lv-k').innerHTML = '';
       l.querySelector('.lv-z b').textContent = zuschauer; this._live = { z: +zuschauer };
       await warteZ(20, 900);
     },
-    async liveDrehen(code) { const b = $('[data-app=live] .lv-bild'); b.classList.add('dreht'); Ton.spiele('whoosh_kurz', { vol: .25 }); await warteZ(60, 260); b.innerHTML = Spiel.bildHTML(code, true); await warteZ(60, 40); b.classList.remove('dreht'); await warteZ(60, 500); },
+    async liveDrehen(code) { const b = $('[data-app=live] .lv-bild'), bild = this._vor(code); b.classList.add('dreht'); Ton.spiele('whoosh_kurz', { vol: .25 }); await warteZ(60, 260); b.replaceChildren(...await bild); await warteZ(60, 40); b.classList.remove('dreht'); await warteZ(60, 500); },
     // V8.8 (7b B): Lena spricht ins Live – zwei Bilder wechseln wie beim Reden
     // W05 (Patrick 28.11., „Zu schnelle Mundbewegungen bei Lena, ganz langsam“): Mund wechselt alle 0,64 s (vorher 0,28 s) und blendet weich über
     LIVE_MUND_MS: 640,
     // B25 (Philip 28.11.): Live-Bild weich wechseln statt springen; danach SEK stehen lassen
     async liveBild(code, sek) {
-      const el2 = $('[data-app=live] .lv-bild'); const alt = [...el2.children]; const t = document.createElement('div'); t.innerHTML = Spiel.bildHTML(code, true);
-      const n = t.firstElementChild; if (!n) return; n.style.opacity = '0'; n.style.transition = 'opacity .45s ease'; el2.appendChild(n); void n.offsetWidth; n.style.opacity = '1';
+      const el2 = $('[data-app=live] .lv-bild'); const [n] = await this._vor(code), alt = [...el2.children]; if (!n) return; n.style.opacity = '0'; n.style.transition = 'opacity .45s ease'; el2.appendChild(n); void n.offsetWidth; n.style.opacity = '1';
       await warteZ(20, 480); alt.forEach(x => x.remove()); n.dataset.code = code; if (sek) await warteZ(20, sek * 1000);
     },
     async liveSprich(a, b, sek) {
       { const e0 = $('[data-app=live] .lv-bild').firstElementChild; if (e0 && e0.dataset.code !== a && $('[data-app=live] .lv-bild').children.length === 1) await this.liveBild(a); }
-      const el2 = $('[data-app=live] .lv-bild'); el2.innerHTML = Spiel.bildHTML(a, true) + Spiel.bildHTML(b, true);
+      const el2 = $('[data-app=live] .lv-bild'); el2.replaceChildren(...await this._vor(a), ...await this._vor(b));
       const ob = el2.lastElementChild; if (ob) { ob.style.transition = 'opacity .24s ease'; ob.style.opacity = '0'; }
       const n = Math.max(2, Math.round((sek || 2) * 1000 / this.LIVE_MUND_MS));
       for (let i = 0; i < n; i++) { if (ob) ob.style.opacity = i % 2 ? '1' : '0'; await warteZ(20, this.LIVE_MUND_MS); }
@@ -726,10 +726,10 @@ const Handy = (() => {
       await warte(450);
     },
     async ich(text, haken) { await this.rein(); if (app !== 'chat') return; anhaengen({ von: 'Ich', text, zeit: uhrText(), haken: haken || 'grau2' }); },
-    async foto(code, von, typ = 'foto', klotz = '') { if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); eilAn(); await warte(400); await schreibt(von, 1.3); eilAus(); }
+    async foto(code, von, typ = 'foto', klotz = '') { const da = this._vor(code); if (app === 'liste' && warteAuf) await this.geier(von, typ === 'video' ? '🎥 Video' : '📷 Foto', 1.3); else { if (app !== 'chat') await this.chat('gruppe'); eilAn(); await warte(400); await schreibt(von, 1.3); eilAus(); }
       // V8.8: der Platzhalter aus der Benachrichtigung („🎥 Video“) wird durch das echte Foto/Video ersetzt
       { const l = chatListe(aktChat); const i = l.findIndex(x => x.vorab && x.von === von && /^(📷|🎥)/.test(x.text)); if (i >= 0) { const alt = l.splice(i, 1)[0]; if (alt.el) alt.el.remove(); } }
-      anhaengen({ von, typ, bild: code, klotz, zeit: uhrText() });  await warte(500); },   // PROBE volumen: klotz = grob, noch nicht geladen
+      await da; anhaengen({ von, typ, bild: code, klotz, zeit: uhrText() });  await warte(500); },   // PROBE volumen: klotz = grob, noch nicht geladen
     geladen() { let neu = false; chatListe('gruppe').forEach(m => { if (m.klotz) { m.klotz = ''; neu = true; } }); return neu; },   // PROBE volumen: ab jetzt steht das Foto auch im Chat scharf da
     // PROBE sprachi: Sprachnachricht kommt an; fertig wird gerufen, wenn sie ganz gelaufen ist. Gibt die Nachricht zurück (lang = gehörte Sekunden)
     async sprachi(von, dauer, ton, fertig) { if (app !== 'chat') await this.chat(von); await warte(500); await schreibt(von, 3.2, true); const m = { von, typ: 'sprachi', text: '', dauer, ton, fertig, zeit: uhrText() }; anhaengen(m); await warte(400); return m; },
@@ -813,6 +813,8 @@ const Handy = (() => {
     klingelAus() { if (klingelt) { Ton.loop('klingel', false); klingelt = false; } clearInterval(callTimer); },
     // ---- Story ----
     // N61 (26.12.): Das Bild erst auspacken, dann die Story öffnen. Sonst war sie die ersten 0,1 s schwarz
+    // wie bereit(), gibt die fertig ausgepackten Bilder aber gleich zurück (Lenas Live)
+    async _vor(code) { const d = document.createElement('div'), g = hGen; d.innerHTML = Spiel.bildHTML(code, true); const i = d.querySelector('img'); if (i && i.decode && !Spiel.schnell) { await Promise.race([i.decode().catch(() => { }), new Promise(r => setTimeout(r, 700))]); if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; } return [...d.children]; },
     async bereit(code) { const d = document.createElement('div'); d.innerHTML = Spiel.bildHTML(code, true); const i = d.querySelector('img'); if (i && i.decode) await Promise.race([i.decode().catch(() => { }), new Promise(r => setTimeout(r, 700))]); this._bereit = { code, d }; },
     _bild(sb, code) { const b = this._bereit; this._bereit = null; if (b && b.code === code) sb.replaceChildren(...b.d.childNodes); else sb.innerHTML = Spiel.bildHTML(code, true); },
     async story(name, code, dauer = 5, zeit = null, aufrufe = null, text = null) {
@@ -878,14 +880,14 @@ const Handy = (() => {
     },
     // Weg B: ein Karussell-Post, einmal nach rechts gewischt, dann sofort weitergescrollt
     async karussell(modus) {
-      const k = $('[data-app=karussell]'); const p = k.querySelectorAll('.ka-punkte i');
-      if (modus === 'weiter') { k.classList.add('weg'); Ton.spiele('whoosh_kurz', { vol: .35 }); await warteZ(20, 350); this.feed(); await warteZ(20, 1600); return; }
+      const k = $('[data-app=karussell]'); const p = k.querySelectorAll('.ka-punkte i'), vor = this.feedVor();
+      if (modus === 'weiter') { k.classList.add('weg'); Ton.spiele('whoosh_kurz', { vol: .35 }); await warteZ(20, 350); await vor; this.feed(); await warteZ(20, 1600); return; }
       oeffne(); zeige('karussell'); k.classList.remove('wisch', 'wisch2', 'weg');
       const zl = k.querySelector('.ka-zahl'); zl.textContent = '1/5';
       p.forEach((x, i) => x.classList.toggle('an', i === 0)); await warteZ(20, 2200);
       k.classList.add('wisch'); p[0].classList.remove('an'); p[1].classList.add('an'); zl.textContent = '2/5'; await warteZ(20, 1500);
       if (modus === 'zwei') { k.classList.add('wisch2'); p[1].classList.remove('an'); p[2].classList.add('an'); zl.textContent = '3/5'; await warteZ(20, 1300); return; }
-      k.classList.add('weg'); Ton.spiele('whoosh_kurz', { vol: .35 }); await warteZ(20, 350); this.feed(); await warteZ(20, 1600);
+      k.classList.add('weg'); Ton.spiele('whoosh_kurz', { vol: .35 }); await warteZ(20, 350); await vor; this.feed(); await warteZ(20, 1600);
     },
     // Storys fremder Leute im Schnelldurchlauf
     // V8.9: Herz auf der Story wird rot und poppt kurz
@@ -898,6 +900,12 @@ const Handy = (() => {
       const t = $('.n-tag'); if (!t) return; let s = t.textContent; const ziel = 'Sonntag';
       while (s.length) { s = s.slice(0, -1); t.textContent = s; Ton.spiele('tipp', { rate: .8, vol: .55 }); await warte(70); }
       for (const z of ziel) { s += z; t.textContent = s; Ton.spiele('tipp'); await warte(110); }
+    },
+    // die Bilder, die im Feed zuerst zu sehen sind (die zwei neuesten Beiträge und die Profilbilder); ausgepackt, bevor er aufgeht, sonst ist er kurz grau
+    feedBilder() { const jetzt = Spiel.V.uhr || 0; return [...IG_FEED.filter(x => x[2] <= jetzt).slice(-2).map(x => x[1]), 'LENA_SELFIE', 'MIA_SELFIE', 'TIM2'].map(c => (Spiel.bildHTML(c, true).match(/src="([^"]+)"/) || [])[1]).filter(Boolean); },
+    async feedVor() {
+      if (Spiel.schnell) return; const g = hGen, b = this._feedHalt = this.feedBilder().map(q => { const i = new Image(); i.src = q; return i; });
+      await Promise.race([Promise.all(b.map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 700))]); if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH;
     },
     feed(selbst) {
       oeffne(); zeige('feed'); const r = $('.f-rolle'); this.appGeoeffnet('Instagram'); const jetzt = Spiel.V.uhr || 0;
@@ -928,7 +936,7 @@ const Handy = (() => {
       r.innerHTML = h + h.replace(/<div class="ig-storys">.*?<\/div>(?=<div class="ig-post">)/s, ''); /* 30.11.: zweite Hälfte ohne Story-Leiste */ this._feedY = null; r.style.transform = '';
       r.style.animationDuration = Math.max(24, Math.round((posts.length + zn) * .92)) + 's'; r.classList.remove('rollt'); void r.offsetWidth; if (selbst) { this._feedY = 0; r.style.transform = 'translateY(0px)'; } else r.classList.add('rollt');   // Philip 29.11.: selbst geöffnet = oben stehen bleiben (Story-Ringe antippen, selbst scrollen)
     },
-    video(code) { oeffne(); zeige('video'); $('.v-bild').innerHTML = Spiel.bildHTML(code, true); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
+    video(code) { oeffne(); zeige('video'); this._bild($('.v-bild'), code); const b = $('.v-balken i'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = 'width 12s linear'; b.style.width = '100%'; },
     async stumm() {
       oeffne(); el.classList.add('schnapp'); zeige('sperr'); await warte(250); el.classList.remove('schnapp');
       Ton.spiele('klick'); const t = $('.stummtoast'); t.classList.add('an'); $('.sp-stumm').classList.add('an'); el.classList.add('handy-stumm'); await warte(1300);

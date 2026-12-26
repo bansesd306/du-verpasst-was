@@ -627,6 +627,7 @@ const Spiel = (() => {
       if (p.t === 'wahl') { p.opts.forEach(o => { if (labels[o.ziel] !== undefined) offen.push(labels[o.ziel]); }); continue; }
       if (p.t === 'sonst') { offen.push(p.ende + 1); continue; }
       if (p.t === 'wenn') offen.push((p.sonst !== undefined ? p.sonst : p.ende) + 1);
+      if (p.t === 'cmd' && p.name === 'handy' && /^(feed|karussell)/.test(p.arg)) Handy.feedBilder().forEach(d => bilder.add(d));
       if (p.t === 'cmd') p.arg.split(/[\s|]+/).forEach(c => { if (BILDER[c]) { const e = eintrag(c); if (e.datei) { bilder.add(p.name !== 'bild' && e.imHandy || e.datei); if (p.name === 'bild') ovDateien(c).forEach(d => bilder.add(d)); } } else if (labels[c] !== undefined && p.name !== 'text') offen.push(labels[c]); });
       offen.push(i + 1);
     }
@@ -1394,7 +1395,7 @@ const Spiel = (() => {
       }
       case 'endlos': {   // PROBE endlos: der Feed gehört dem Spieler, bis er das Handy weglegt
         if (!Probe.an('endlos')) break; if (schnell || spul.an) { V.uhr = (V.uhr || 0) + 35; V.endlos = 12; zeigeUhr(); break; }
-        const g = gen; zeigeTextbox(false); Handy.feed(true); await warte(.7); let zu = 0;
+        const g = gen; zeigeTextbox(false); await Handy.feedVor(); pruef(g); Handy.feed(true); await warte(.7); let zu = 0;
         V.endlos = await Endlos.los({ minuten: m => { if (g === gen) uhrPlus(m); }, knopf: f => { knoepfe([{ label: 'Handy weglegen.' }]).then(f, () => { }); },
           sag: t => { if (g !== gen) return; clearTimeout(zu); gedankeKurz(t); zu = setTimeout(() => { if (g === gen && Endlos.an) zeigeTextbox(false); }, 2600); } });
         clearTimeout(zu); pruef(g); wahlEl.innerHTML = ''; zeigeTextbox(false); break; }
@@ -1548,8 +1549,8 @@ const Spiel = (() => {
       case 'livebild': await Handy.liveBild(t[1], +t[2] || 0); break;
       case 'livesprich': await Handy.liveSprich(t[1], t[2], +t[3] || 2); break;
       case 'storys': zeigeTextbox(false); await Handy.storys(t.slice(1)); break;
-      case 'feed': Handy.feed(); break;
-      case 'video': Handy.video(t[1]); break;
+      case 'feed': if (!schnell) { const g = gen; await Handy.feedVor(); pruef(g); } Handy.feed(); break;
+      case 'video': if (!schnell) { const g = gen; await Handy.bereit(t[1]); pruef(g); } Handy.video(t[1]); break;
       case 'stumm': zeigeTextbox(false); await Handy.stumm(); break;
       case 'pdf': zeigeTextbox(false); await Handy.pdf(t[1], t[2]); break;
       case 'pdfweiter': await Handy.pdfWeiter(t[1]); break;
