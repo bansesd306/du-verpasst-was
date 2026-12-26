@@ -219,8 +219,10 @@ const Rahmen = (() => {
 
   // ---------------- Zustände ----------------
   let akt = null, tippAb = 0, laeuft = false, ersterTipp = true, weiterWarter = null;
+  let seiteAb = 0;
+  bw.addEventListener('click', ev => { if (ev.detail && performance.now() - seiteAb < 450 && ev.target.closest('.schirm2 button')) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // N48: Ein Tipp, der noch der Seite davor galt, drückt hier nichts
   function zeige(id) {
-    akt = id;
+    akt = id; seiteAb = performance.now();
     bw.querySelectorAll('.schirm2').forEach(s => s.classList.toggle('an', s.id === 'z-' + id));
     const tipp = (id === 's-ende' || id === 's-wusst');
     bw.classList.toggle('tippbar', tipp);
@@ -266,7 +268,7 @@ const Rahmen = (() => {
   }
   // 24.12.: „Weiter: Samstag“ steht nur da, wenn ein angefangener Durchgang gespeichert ist (Seite mitten im Spiel neu geladen)
   const wk = bw.querySelector('#z-menue .weiter');
-  function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel); }
+  function weiterKnopf() { const s = api && api.stand && api.stand(); wk.style.display = s ? '' : 'none'; if (s) wk.querySelector('.mt').textContent = T('menue_weiter', 'Weiter: {k}').replace('{k}', s.titel + (s.z && s.uhr ? ', ' + s.uhr : '')); }
   // PROBE hinter, lynnhandy: erst nach einem gefundenen Ende bzw. nach dem Lynn-Ende
   const fk = bw.querySelector('#z-menue [data-t="Fenster"]'), hk = bw.querySelector('#z-menue [data-t="Hinter"]'), lk = bw.querySelector('#z-menue [data-t="Lynn"]');
   const nurZeit = () => !Probe.an('fenster') && Probe.an('zugleich') && !!S().spur, nurAlle = () => !Probe.an('hinter') && !nurZeit() && !(Probe.an('fenster') && Probe.an('zugleich')) && Probe.an('alle');
@@ -283,7 +285,7 @@ const Rahmen = (() => {
     bw.classList.add('menue-an'); bw.classList.remove('tippbar');
     if (!leise) blitz();
     const en = $('enden'); en.textContent = T('menue_enden', 'Enden gefunden: {n} von 3').replace('{n}', Zimmer.enden(S()));
-    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none'; $('sprachek').style.display = Probe.an('englisch') ? '' : 'none'; $('sprachek').textContent = Sprache.en ? 'Deutsch' : 'English'; $('sprachek').lang = Sprache.en ? 'de' : 'en';   // PROBE offline, lesen
+    en.classList.remove('neu'); weiterKnopf(); probeKnoepfe(); Zimmer.einrichten(S()); Zimmer.entwickeln(S(), sichern); if (!istStill()) Falle.menue(); Offline.frage(); $('lesenk').style.display = Lesen.dabei() ? '' : 'none'; $('platzk').style.display = Platz.an() && Platz.etwasDa() ? '' : 'none'; $('sprachek').style.display = Probe.an('englisch') ? '' : 'none'; $('sprachek').textContent = Sprache.en ? 'Deutsch' : 'English'; $('sprachek').lang = Sprache.en ? 'de' : 'en';   // PROBE offline, lesen
     if (S().enden.length > (S().endenGezeigt || 0)) { void en.offsetWidth; en.classList.add('neu'); S().endenGezeigt = S().enden.length; sichern(); }
   }
 
@@ -582,6 +584,7 @@ const Rahmen = (() => {
   fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });
   $('sprachek').addEventListener('click', ev => { ev.stopPropagation(); Sprache.setze(Sprache.en ? 'de' : 'en'); });   // PROBE englisch
+  $('platzk').addEventListener('click', ev => { ev.stopPropagation(); Platz.oeffnen(false, () => { $('platzk').style.display = Platz.an() && Platz.etwasDa() ? '' : 'none'; }); });   // PROBE spielstand
   $('lesenk').addEventListener('click', ev => { ev.stopPropagation(); Lesen.oeffnen(); });
   const zurueckInsMenue = ev => { ev.stopPropagation(); planStopp(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); nachrichtenStart(1200); if (!istStill()) Falle.menue(); };
   $('k-zurueck').addEventListener('click', zurueckInsMenue);

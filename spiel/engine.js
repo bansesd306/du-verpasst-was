@@ -15,10 +15,12 @@ const Spiel = (() => {
   let V = {}; let prog = [], labels = {}, pc = 0, stack = [];
   let gen = 0; let schnell = false; const DEBUG = /debug=1/.test(location.search) || location.hash === '#debug';
   let tippWarter = null, tippt = false, ueberspringen = false;
+  // PROBE spielstand: spur = was seit dem letzten Kapitelanfang geschah (ab: Kapitelanfang, w: Antworten und @wenn, p: Stand vor der letzten Textzeile). flug = ein Stand wird gerade nachgespielt
+  let spur = null, flug = null, flugNeu = null;
   let letzteStory = '', storyMin = 0;
   let verlauf = [], kapitelZeiten = [], pfad = [], pfadPlus = false, abzQueue = [], abzNeu = [];
   let aktBild = null, partyAn = false, partyZaehler = 0, poolAktiv = null, t0 = performance.now();
-  const PR = (t, x) => { if (window.Protokoll) try { Protokoll.log(t, x); } catch (e) { } };   // V8.8 (H): Test-Protokoll
+  const PR = (t, x) => { if (window.Protokoll && !flug) try { Protokoll.log(t, x); } catch (e) { } };   // V8.8 (H): Test-Protokoll
   const ABBRUCH = Symbol('abbruch'); const besuchtL = new Set(); const fehlerLog = [];
   window.addEventListener('unhandledrejection', e => { if (e.reason === ABBRUCH) e.preventDefault(); });   // V9.0: abgebrochene Abläufe beim Springen sind kein Fehler
 
@@ -158,7 +160,7 @@ const Spiel = (() => {
   // → Ablauf anhalten. Vorher lief er weiter, und man verpasste Nachrichten und Texte, die von selbst weitergehen.
   const hochkant = matchMedia('(orientation:portrait)');
   const unsichtbar = () => document.hidden || (hochkant.matches && !Hochkant.an);   // PROBE hochkant: mit dem Handy in der Hand läuft es auch hochkant
-  const pause = async () => { while (pausiert || unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
+  const pause = async () => { while (!flug && (pausiert || unsichtbar())) await new Promise(r => setTimeout(r, 120)); };
   const sichtbar = async () => { while (unsichtbar()) await new Promise(r => setTimeout(r, 120)); };
   // Zwei Uhren in ms: sichtUhr steht, solange man das Spiel nicht sieht; spielUhr steht außerdem, solange es angehalten ist (Verlauf, Zurück, Handy-Blick).
   // Vorher galt eine Pause danach als abgelaufen: ein Text, der 3 s stehen soll, war beim Zurückkommen sofort weg.
@@ -185,9 +187,9 @@ const Spiel = (() => {
   });
   document.addEventListener('visibilitychange', sichtWechsel); hochkant.addEventListener('change', sichtWechsel);
   async function warteUhr(ms, uhr, frei) { const bis = uhr.zeit() + ms; let rest = ms; do { await new Promise(r => setTimeout(r, rest)); await frei(); rest = bis - uhr.zeit(); } while (rest > 4); }
-  const sichtWarte = ms => warteUhr(ms, sichtUhr, sichtbar), spielWarte = ms => warteUhr(ms, spielUhr, pause);
+  const imFlug = ms => new Promise(r => setTimeout(r, ms)), sichtWarte = ms => flug ? imFlug(ms) : warteUhr(ms, sichtUhr, sichtbar), spielWarte = ms => flug ? imFlug(ms) : warteUhr(ms, spielUhr, pause);
   let vz = 0;
-  function warte(sek) { vz += sek; const g = gen; return spielWarte(sek * 1000 * (schnell ? .08 : 1)).then(() => pruef(g)); }
+  function warte(sek) { vz += sek; const g = gen; return spielWarte(sek * 1000 * (schnell && !flug ? .08 : 1)).then(() => pruef(g)); }
   // PROBE vorspulen: Was man in einem früheren Durchgang schon gesehen hat, darf man überspulen. Hält von selbst an: bei jeder Entscheidung, bei der ersten neuen Stelle, beim Antippen.
   // Nach einer Entscheidung geht es weiter, solange noch alles bekannt ist. Gemerkt wird je Skript-Zeile ein Bit; ändert sich das Skript, fängt das Merken neu an.
   const spul = { an: false, bits: null, kennung: '', neu: false, bekannt: false };
@@ -207,11 +209,12 @@ const Spiel = (() => {
     if (!spul.an) return; spul.an = schnell = false; B.classList.remove('spult'); Ton.daempfe(1, leise ? .05 : .4); spulKnopf();
   }
   function spulSchritt(ins, i) {   // vor jeder Zeile: kennt man sie schon? Dann merken.
-    if (!spul.bits) spulLaden(); if (ins.t === 'label') { spulSichern(); return; }
+    if (flug) return; if (!spul.bits) spulLaden(); if (ins.t === 'label') { spulSichern(); return; }
     if (ins.t !== 'text' && ins.t !== 'wahl' && !(ins.t === 'cmd' && !['setze', 'uhr', 'leer', 'warte', 'kapitel'].includes(ins.name))) return;
     spul.bekannt = spulKennt(i); spulMerke(i); if (spul.an && !spul.bekannt) spulAus(); else if (ins.t === 'text') spulKnopf();
   }
   function tipp() {
+    if (flug) { const g = gen; return imFlug(70).then(() => pruef(g)); }
     if (spul.an) { const g = gen; return spielWarte(70).then(() => pruef(g)); }
     const g = gen; weiterEl.classList.add('an');
     return new Promise(r => { tippWarter = () => { tippWarter = null; weiterEl.classList.remove('an'); r(); }; }).then(() => pruef(g));
@@ -400,6 +403,8 @@ const Spiel = (() => {
   let textSofort = false;
   async function text(ins) {
     const g = gen; textZahl++;
+    if (flug) { await flugText(ins); pruef(g); }
+    if (!flug) spurText(ins);
     if (partyAn) partyWechsel();
     await lynnGeste(ins);
     let roh = ersetze(ins.text);
@@ -411,6 +416,7 @@ const Spiel = (() => {
     zeigeTextbox(true); textEl.textContent = '';
     merke({ n: ins.sprecher, t: voll, g: !!ins.stil }); PR('text', (ins.sprecher ? ins.sprecher + ': ' : ins.stil ? '~ ' : '') + voll);
     rueck.push({ ins, voll, bild: aktBild && aktBild.code !== 'film' ? (aktBild.ersatzFuer || aktBild.code) : null, gesicht: gesichtFest, schwarz: $('#schwarz').classList.contains('an'), handy: B.classList.contains('handyoffen'), uhr: $('#uhr').textContent });
+    if (flug) { flug.text = { ins, voll }; await tipp(); return; }
     Atem.redet(ins.sprecher || null);   // PROBE atem
     ganzDa(true);
     tippt = true; ueberspringen = Lesen.sofort(); if (textSofort) { ueberspringen = true; textSofort = false; } let s = '';   // PROBE lesen: Text sofort
@@ -465,16 +471,20 @@ const Spiel = (() => {
   function knoepfe(liste, gr, alt) {
     wahlEl.classList.toggle('schonneu', !!(alt && alt.length && !schonGesagt)); if (alt && alt.length) { wahlEl.dataset.schon = Sprache.wort('Das hattest du schon.'); schonGesagt = true; }
     wahlEl.innerHTML = ''; const g = gen, frist = !schnell && wahlFrist; wahlFrist = null; wahlEl.classList.remove('vergeht');
+    if (flug) return flugWahl(liste, gr, alt);
+    // N48 (26.12.): Wer den Text schnell weitertippt, traf mit demselben Tipp schon die Antwort, die gerade erst erschien (gemessen: 89 und 208 ms danach). Zählt erst nach 0,6 s;
+    // tippt jemand einfach weiter im Takt, erst nach einer kurzen Pause, spätestens nach 1,5 s. Tastatur (detail 0) nicht betroffen
+    const ab = performance.now(); let davor = ab; const zuFrueh = ev => { if (!ev.detail) return false; const j = performance.now(), x = j - ab < 600 || j - ab < 1500 && j - davor < 520; davor = j; return x; };
     return new Promise(res => {
       if (frist) { wahlEl.style.setProperty('--frist', frist.sek + 's'); wahlEl.classList.add('vergeht'); let vorbei = false; spielWarte(frist.sek * 1000).then(() => { if (vorbei || g !== gen || !wahlEl.firstChild) return; Bewegung.zerfall([...wahlEl.children], null, true); wahlEl.innerHTML = ''; r1({ label: '(gezögert)', ziel: frist.ziel }); }); const r1 = o => { vorbei = true; wahlEl.classList.remove('vergeht'); r0(o); }, r0 = res; res = r1; }
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = Probe.wort(o.label); b.style.animationDelay = (i * .07) + 's'; if (gr && gr.os.includes(o)) { b.classList.add('mehr'); b.style.setProperty('--mehr', gr.s); }
         if (alt && alt.includes(o)) { b.classList.add('schon'); b.setAttribute('aria-description', Sprache.wort('Das hattest du schon.')); }
-        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell && !b.classList.contains('geht')) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
+        b.onclick = ev => { ev.stopPropagation(); if (g !== gen || zuFrueh(ev)) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } if (!schnell && !b.classList.contains('geht')) Bewegung.zerfall([...wahlEl.children], b); wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
       Gehen.wahl(liste, wahlEl);   // PROBE gehen
-    }).then(o => { pruef(g); return o; });
+    }).then(o => { pruef(g); spurWahl(o); return o; });
   }
   // PROBE groesser: Die Antwort, die zum Handy führt, ist jedes Mal ein Stück größer als die andere (erst 5 %, am Ende 17 %). Am Schluss verrät es das Spiel (Rahmen.mehrZeigen).
   // Nur wo es wirklich ums Handy geht: nicht bei „Noch fünf Minuten.“ und nicht, wenn man mit zu Tim geht.
@@ -485,7 +495,7 @@ const Spiel = (() => {
     const m = V.mehr || { n: 0, ja: 0 }; return { os, m, s: +(1.05 + .02 * Math.min(m.n, 6)).toFixed(2) };
   }
   async function wahl(ins) {
-    const opts = ins.opts.filter(o => !o.wenn || wert(o.wenn));
+    const opts = ins.opts.filter(o => flug || !o.wenn || wert(o.wenn));
     if (!opts.length) { pc++; return; }
     const gr = groesser(opts);
     // PROBE schon: diese Antwort gab es in einem früheren Durchgang → zwei blaue Haken wie bei einer gelesenen Nachricht. Bei der ersten steht dabei, was sie heißen.
@@ -635,6 +645,10 @@ const Spiel = (() => {
     const zw = (modus === 'gesicht' || modus === 'sanft') && !schnell && aktBild && typeof ZWISCHEN !== 'undefined' && ZWISCHEN[aktBild.code + '>' + code];
     if (zw && BILDER[zw]) { await zeigeBild(zw, 'gesicht'); await warte(.32); }
     const e = eintrag(code); Album.merke(S, code); Zugleich.merke(V, code, e, szeneJetzt); Band.merke(V, code, e); if (e.stimmung !== 'balkon') ganzDa(false); aktCodeNeu = code; gesichtFest = startGesicht || null; const nr = ++bildNr;
+    if (flug) {   // PROBE spielstand: nur merken; das letzte Bild baut landen() richtig auf
+      $('#schwarz').classList.remove('an', 'langsam'); if (!/^(gesicht|sanft|pool|pose|geste)$/.test(modus)) { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
+      if (modus === 'traum') B.classList.add('traum'); aktBild = Object.assign({ code, modus }, e, { el: flug.ebene }); return;
+    }
     if (e.datei) {   // V8.9: Bild und seine Gesichts-Overlays zusammen abwarten
       const ovs = ovDateien(code);
       if (e.fensterLichter) e.fensterLichter.forEach(k => ovs.push('img/' + k + '.webp'));
@@ -643,7 +657,7 @@ const Spiel = (() => {
     if (nr !== bildNr) return;   // V8.8 (G63): inzwischen kam ein neueres Bild – dieses nicht mehr zeigen
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
-    $('#schwarz').classList.remove('an', 'langsam');
+    // N45 (26.12.): Schwarz bleibt, bis das neue Bild darunter liegt (weiter unten). Bisher ging es hier schon auf, dann schimmerte bis zu 0,2 s das alte Bild durch
     if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
@@ -681,6 +695,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
+    if (ausSchwarz) alt.forEach(a => a.remove()); $('#schwarz').classList.remove('an', 'langsam');
     welt.appendChild(neu); if (!schnell) { Probe.belebe(innen, code, modus); if (szeneJetzt !== 'MONOLOG') { Tuer.lege(innen, code, V); Buch.lege(innen, code, V); Saal.lege(innen, code, V); Daneben.lege(innen, code); Spalt.lege(innen, code); Flur.lege(innen, code); } } if (!schnell) { Nachbild.lege(innen, code); Gehen.lege(neu, code, szeneJetzt, () => aufTippen({ target: B }), V); } void neu.offsetWidth; neu.classList.add('an');   // PROBE regen, leben
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
@@ -951,7 +966,8 @@ const Spiel = (() => {
   // ---------------- Kurzfilm (z. B. Weg zur Party) ----------------
   async function film(name) {
     const src = typeof FILME !== 'undefined' && FILME[name]; if (!src) return;
-    zeigeTextbox(false); $('#schwarz').classList.remove('an', 'langsam');
+    zeigeTextbox(false); const sw = $('#schwarz'), ausSchwarz = sw.classList.contains('an'), hell = () => sw.classList.remove('an', 'langsam'); if (!ausSchwarz || flug) hell();   // N45: aus dem Schwarz erst, wenn der Film läuft
+    if (flug) { aktBild = { code: 'film', stimmung: 'strasse', el: flug.ebene }; return; }
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
@@ -966,6 +982,7 @@ const Spiel = (() => {
     const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); sichtWarte(5000).then(() => r(false)); })]);
     pruef(g);
     const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
+    if (ausSchwarz && (schnell || laeuft)) { alt.forEach(a => a.remove()); hell(); }
     if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
     if (!laeuft) { neu.remove(); v.pause(); return; }   // aktBild bleibt „film“: das nächste @bild blendet normal über
     neu.classList.add('an'); altWeg(920);
@@ -1023,10 +1040,10 @@ const Spiel = (() => {
   // ---------------- Prüfungsschema zum Mitmachen ----------------
   async function schema(arg) {
     const el = $('#schema');
-    if (arg === 'aus') { el.classList.remove('an', 'wartet'); Dran.weg(); return; }
+    if (arg === 'aus') { if (el.classList.contains('an') && !schnell) { el.classList.add('geht'); setTimeout(() => el.classList.remove('geht'), 360); } el.classList.remove('an', 'wartet'); Dran.weg(); return; }
     const selbst = /dran/.test(arg) && Probe.an('dran') && !schnell && !spul.an; if (/dran/.test(arg) && !selbst) V.dran = 1;   // PROBE dran
     const still = /still/.test(arg); const n = parseInt(arg) || 5; const lis = [...el.querySelectorAll('li')];
-    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
+    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.remove('geht'); el.classList.add('an');
     await warte(.4);
     if (selbst) { const g = gen; V.dran = (V.dran || 0) + await Dran.los(n, warte); pruef(g); }
     else for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal|Causation/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
@@ -1281,7 +1298,7 @@ const Spiel = (() => {
       t.classList.add('an'); Ton.spiele('abzeichen'); await warte(2.2); t.classList.remove('an'); await warte(.4);
     }
   }
-  function toast(txt, ms = 2000, vorn) { const t = $('#toast'); t.innerHTML = txt; t.classList.toggle('vorn', !!vorn); t.classList.add('an'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('an'), ms); }
+  function toast(txt, ms = 2000, vorn) { if (flug) return; const t = $('#toast'); t.innerHTML = txt; t.classList.toggle('vorn', !!vorn); t.classList.add('an'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('an'), ms); }
 
   // ---------------- Befehle ----------------
   async function befehl(ins) {
@@ -1669,8 +1686,8 @@ const Spiel = (() => {
             pc++; break;
           case 'sprung': springe(ins.ziel); break;
           case 'text': await text(ins); pc++; break;
-          case 'wahl': { const weiter = spul.an; spulAus(); spul.bekannt = false; spulKnopf(); await wahl(ins); if (weiter) { spul.bekannt = true; spulAn(); } break; }   // PROBE vorspulen: nach der Entscheidung weiter, wenn es vorher lief
-          case 'wenn': if (wert(ins.cond)) pc++; else pc = (ins.sonst !== undefined ? ins.sonst : ins.ende) + 1; break;
+          case 'wahl': { const weiter = spul.an; if (!flug) { spulAus(); spul.bekannt = false; spulKnopf(); } await wahl(ins); if (weiter) { spul.bekannt = true; spulAn(); } break; }   // PROBE vorspulen: nach der Entscheidung weiter, wenn es vorher lief
+          case 'wenn': if (entscheide(ins.cond)) pc++; else pc = (ins.sonst !== undefined ? ins.sonst : ins.ende) + 1; break;
           case 'sonst': pc = ins.ende + 1; break;
           case 'ende': pc++; break;
           case 'cmd': {
@@ -1688,14 +1705,15 @@ const Spiel = (() => {
   const HALTEPUNKTE = { KAP2_A: 'Freitagabend', KAP2_B: 'Freitagabend', PARTY_ANKUNFT: 'Party', NACHT_ZUHAUSE: 'Freitagnacht', NACHT_PARTY: 'Freitagnacht', SAMSTAG: 'Samstag', SAMSTAG_1420: 'Samstag', SAMSTAGABEND: 'Samstagabend', SONNTAG: 'Sonntag', SONNTAGNACHT: 'Sonntagnacht', MONTAG: 'Montag' };
   const haltName = l => HALTEPUNKTE[l] || (l === 'S18' && Probe.an('abhier') ? 'Freitagabend' : '');   // PROBE abhier: zusätzlich kurz vor der ersten Antwort an Jonas
   function standSichern(label) {
+    if (flug) { if (HALTEPUNKTE[label] && label !== flug.start) flug.fehl = 'vorbei'; return; }
     if (!haltName(label) || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: haltName(label), n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-Math.max(120, Chatlog.max())), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), wann: Date.now() }));
-      speichere(S);
+      S.stand = JSON.parse(JSON.stringify({ label, titel: haltName(label), n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-Math.max(120, Chatlog.max())), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, dauer: gespielt(), handy: Handy.sichern(), ton: Ton.stand(), wann: Date.now() }));
+      speichere(S); spur = { ab: S.stand, w: [], zahl: {}, p: null }; if (Platz.an()) setTimeout(() => Platz.auto(), 0);
       if (Probe.an('abhier')) localStorage.setItem(HALT + label, JSON.stringify(S.stand));   // PROBE abhier: bleibt auch nach dem Ende, für „Noch mal ab …“ im Haus
     } catch (e) { }
   }
-  const HALT = 'duverpasstwas_halt_', gueltig = s => s && labels[s.label] !== undefined && s.n === prog.length && haltName(s.label) ? s : null;
+  const HALT = 'duverpasstwas_halt_', gueltig = s => s && labels[s.label] !== undefined && (Probe.an('spielstand') || s.n === prog.length) && haltName(s.label) ? s : null;   // PROBE spielstand: gilt auch nach einem Update noch, solange es das Kapitel gibt
   function standDa() { return gueltig(S.stand); }
   function haltDa(label) { try { return gueltig(JSON.parse(localStorage.getItem(HALT + label))); } catch (e) { return null; } }
   function fortsetzen(stand) {
@@ -1703,7 +1721,7 @@ const Spiel = (() => {
     neustart(s.label, V2 => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
-      Handy.laden(s.handy); ersteKarte = false; zeigeUhr(); spielVor = s.dauer || 0;
+      Handy.laden(s.handy); Ton.wieder(s.ton); ersteKarte = false; zeigeUhr(); spielVor = s.dauer || 0;
     }, true);
   }
   function grundzustand() {
@@ -1721,8 +1739,66 @@ const Spiel = (() => {
   }
   // PROBE uhrzeit: wie lange dieser Durchgang wirklich zu sehen war (ohne andere App/Hochformat), in ms; ein fortgesetzter Durchgang zählt weiter
   let spielAb = 0, spielVor = 0; const gespielt = () => spielVor + sichtZeit() - spielAb;
+  // ---------------- PROBE spielstand ----------------
+  const kopie = x => JSON.parse(JSON.stringify(x)), leer = o => { Object.keys(o).forEach(k => delete o[k]); return o; };
+  function entscheide(cond) {   // @wenn: im Flug gilt, was damals galt
+    let r; if (flug) { r = null; for (let j = flug.i; j < flug.w.length && j < flug.i + 12 && flug.w[j][0] === 'w'; j++) if (flug.w[j][1] === cond) { r = !!flug.w[j][2]; flug.i = j + 1; break; } if (r === null) r = !!wert(cond); } else r = !!wert(cond);
+    if (spur) spur.w.push(['w', cond, r ? 1 : 0]); return r;
+  }
+  const spurWahl = o => { if (spur) spur.w.push(['k', o.label, o.ziel || '']); };
+  // Stand vor dieser Zeile: Von hier geht es nach dem Laden weiter
+  function spurText(ins) {
+    if (!spur) return; const m = spur.zahl[ins.text] = (spur.zahl[ins.text] || 0) + 1;
+    spur.p = { t: ins.text, m, V: JSON.stringify(V), pfad: pfad.slice(), pfadPlus, vl: verlauf.length, abzNeu: abzNeu.slice(), blick: { zahl: blick.zahl, leer: blick.leer }, lynn: [lynnHand, lynnHaende, lynnZuh], dauer: gespielt(), handy: Handy.offen ? null : JSON.stringify(Handy.sichern()), uhr: V.uhr_zeigen ? uhrText(V.uhr) : '', bild: aktBild && aktBild.code !== 'film' ? aktBild.ersatzFuer || aktBild.code : '', schwarz: $('#schwarz').classList.contains('an'), voll: ersetze(ins.text).replace(/\{\w+\}/g, ''), wer: ins.sprecher || '' };
+  }
+  const flugAntworten = () => flug.w.slice(flug.i).some(x => x[0] === 'k');
+  async function flugText(ins) {
+    const z = flug.z; spur.zahl[ins.text] = (spur.zahl[ins.text] || 0) + 1;
+    if (z && !flug.da && ins.text === z.t && spur.zahl[ins.text] >= z.m) {   // die Stelle von damals: ab hier gilt der gemerkte Stand
+      flug.da = true; Object.assign(leer(V), kopie(z.V)); pfad = z.pfad.slice(); pfadPlus = z.pfadPlus; verlauf = kopie(z.verlauf); abzNeu = z.abzNeu.slice(); blick.zahl = z.blick.zahl; blick.leer = z.blick.leer; if (z.lynn) [lynnHand, lynnHaende, lynnZuh] = z.lynn; if (z.handy && !Handy.offen) Handy.laden(z.handy); zeigeUhr();
+    }
+    if (flug.da && !flugAntworten()) { spur.zahl[ins.text]--; await landen(); }
+  }
+  async function flugWahl(liste, gr, alt) {
+    const g = gen; while (flug.i < flug.w.length && flug.w[flug.i][0] !== 'k') flug.i++;
+    const x = flug.w[flug.i]; let o = null;
+    if (x) { flug.i++; const [, label, ziel] = x; o = liste.find(q => q.label === label && (q.ziel || '') === ziel) || (ziel ? liste.find(q => q.ziel === ziel) : liste.find(q => q.label === label)) || (ziel && label === '(gezögert)' && labels[ziel] !== undefined ? { label, ziel } : null); }
+    if (o) { await imFlug(200); pruef(g); spurWahl(o); return o; }
+    await landen(true); pruef(g); return knoepfe(liste, gr, alt);   // dazu ist nichts gemerkt: ab hier spielt wieder der Spieler
+  }
+  // Ende des Flugs: Das Bild wird jetzt wirklich aufgebaut, Ton und Uhren laufen wieder normal, dann geht der Ladeschirm weg
+  async function landen(vorWahl) {
+    const f = flug, g = gen, b = aktBild, ges = gesichtFest, pool = poolAktiv, schwarz = $('#schwarz').classList.contains('an'), kt = kamera.style.transform, ko = kamera.style.transformOrigin, kk = ['zoomrein', 'kurz'].filter(c => kamera.classList.contains(c)), kasten = textbox.classList.contains('an');
+    flug = null; schnell = false; Zeitraffer.ende(); spielAb = sichtZeit(); spielVor = f.z ? f.z.dauer : f.dauer || 0; aktBild = null; welt.innerHTML = ''; const sp = V.spur && kopie(V.spur);
+    if (b && b.code !== 'film') await Promise.race([zeigeBild(b.code, /^(dunkel|fahrt-)/.test(b.modus) ? b.modus : 'schnitt', ges || ''), new Promise(r => setTimeout(r, 6000))]); pruef(g);
+    if (sp) V.spur = sp; poolAktiv = pool; kamera.style.transition = 'none'; kamera.style.transform = kt; kamera.style.transformOrigin = ko; kk.forEach(c => kamera.classList.add(c)); void kamera.offsetWidth; kamera.style.transition = '';
+    if (schwarz) { const s = $('#schwarz'); s.style.transition = 'none'; s.classList.add('an'); void s.offsetWidth; s.style.transition = ''; }
+    if (vorWahl && f.text && kasten) { const { ins, voll } = f.text; textEl.className = ins.stil || ''; textEl.textContent = voll; nameEl.classList.toggle('an', !!ins.sprecher); if (ins.sprecher) { nameEl.textContent = ins.sprecher; nameEl.style.background = SPRECHERFARBE[ins.sprecher] || '#2d3550'; } zeigeTextbox(true); }
+    f.gelandet = true; Ton.daempfe(1, .5); await Platz.schirmZu(); pruef(g);
+  }
+  function platzLaden(p) {   // p: ein Spielstand aus platz.js
+    const ab = p.ab, start = ab ? ab.label : ''; if (ab && labels[start] === undefined) { toast('Dieses Kapitel gibt es nicht mehr.'); return false; }
+    if (!p.z) { if (ab && !ab.roh) fortsetzen(ab); else neustart(); Platz.schirmZu(); return true; }
+    const f = flugNeu = { w: p.w || [], i: 0, z: p.z, start, da: false, text: null, ebene: null, dauer: p.dauer || 0 }; Ton.daempfe(0, .02); Zeitraffer.start();
+    if (!ab) neustart(null, null, true); else if (ab.roh) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else fortsetzen(ab);
+    S.durchgaenge--; if (spur) spur.ab = ab; if (ab && !ab.roh) S.stand = ab; speichere(S); const g = gen;
+    Zeitraffer.lauf(() => f.gelandet || flug !== f || f.fehl || g !== gen, 20000).then(ok => {
+      if (g !== gen || f.gelandet || (ok && !f.fehl)) return;   // sonst: Die Stelle gibt es nach einem Update nicht mehr oder der Flug hängt → Kapitelanfang
+      PR('stand-fehl', (f.fehl || 'zeit') + ' · ' + start + ' · ' + p.z.t.slice(0, 60)); fehlerLog.push('Spielstand nicht gefunden: ' + (f.fehl || 'zeit') + ' ab ' + start + ', „' + p.z.t.slice(0, 60) + '“');
+      Zeitraffer.verwerfen(); if (ab && !ab.roh) fortsetzen(ab); else if (ab) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else neustart(); Ton.daempfe(1, .3); Platz.schirmZu();
+      setTimeout(() => toast(ab && ab.titel ? `Hier hat sich seitdem etwas geändert. Es geht am Kapitelanfang weiter.` : 'Hier hat sich seitdem etwas geändert. Es geht von vorn los.', 4200), 900);
+    });
+    return true;
+  }
+  const PLATZ_NICHT = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_|AUFHOEREN|ENDE_SPIEL)/;
+  function platzJetzt() {   // alles, was ein Spielstand braucht; null, wenn man hier nicht speichern kann
+    if (!spur || flug || !spur.ab && !spur.p || Rahmen.sichtbar || PLATZ_NICHT.test(szeneJetzt)) return null; const p = spur.p, ab = spur.ab;
+    const z = p && { t: p.t, m: p.m, V: JSON.parse(p.V), pfad: p.pfad, pfadPlus: p.pfadPlus, verlauf: verlauf.slice(0, p.vl).slice(-Math.max(120, Chatlog.max())), abzNeu: p.abzNeu, blick: p.blick, lynn: p.lynn, dauer: p.dauer, handy: p.handy ? JSON.parse(p.handy) : null };
+    return kopie({ f: 1, wann: Date.now(), n: prog.length, titel: ab && ab.titel || 'Freitagabend', uhr: p ? p.uhr : ab.V && ab.V.uhr ? uhrText(ab.V.uhr) : '', text: p ? p.voll : '', wer: p ? p.wer : '', bild: p ? p.bild : '', schwarz: p ? p.schwarz : false, dauer: p ? p.dauer : ab.dauer || 0, ab, w: spur.w, z });
+  }
+
   function neustart(label, vorab, ohneVorbild) {
-    spielAb = sichtZeit(); spielVor = 0; entschVor = Object.assign({}, S.entsch); schonGesagt = false; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); spul.bekannt = false; spulKnopf();
+    spielAb = sichtZeit(); spielVor = 0; entschVor = Object.assign({}, S.entsch); schonGesagt = false; ganzDa(false); Band.leeren(); Handy.besitzer(); spulAus(true); if (flug) { flug = null; schnell = false; } if (!flugNeu && Zeitraffer.an) Zeitraffer.verwerfen(); flug = flugNeu; flugNeu = null; if (flug) schnell = true; spul.bekannt = false; spulKnopf();
     gen++; Hinlegen.weg(); Kraft.weg(); Strom.start(); if (tippWarter) tippWarter(); tippt = false; Rahmen.weg();
     document.querySelectorAll('.schirm').forEach(s => s.classList.remove('an'));
     Ton.outroAus(); Ton.introAus && Ton.introAus(.3); Ton.klangZurueck && Ton.klangZurueck(); grundzustand(); S.durchgaenge++; speichere(S); pc = 0; t0 = performance.now(); rueck = []; rueckZu(); lynnHand = 0; $('#schema').classList.remove('an'); $('#analoguhr').classList.remove('an'); auMin = null; auZuletzt = null;   // 29.11. nachts: introAus oben = Vorspann-Musik lief beim Springen sonst leise weiter
@@ -1730,7 +1806,9 @@ const Spiel = (() => {
       const ende = labels['PROLOG']; prog.slice(0, ende).forEach(p => { if (p.t === 'cmd' && ['setze', 'text', 'abzeichenliste', 'gruppe', 'verlauf'].includes(p.name)) befehl(p); });
       springe(label);
     }
+    if (flug) { welt.innerHTML = '<div class="ebene an"><div class="innen"><div class="innen"></div></div></div>'; flug.ebene = welt.firstChild; }
     if (vorab) vorab(V);   // V8.8 (G61): Weg-Variablen setzen, bevor das Skript losläuft
+    spur = { ab: label ? { label, V: kopie(V), roh: 1 } : null, w: [], zahl: {}, p: null };   // PROBE spielstand; ab dem nächsten Kapitelanfang nimmt standSichern den
     // 30.11. (Philip, Testversion): nach einem Sprung stand unter Text/Handy nur Schwarz – im echten Spiel steht dort das Bild von davor.
     // Darum: Bilder ab der Sprungstelle zuerst laden und, wenn die Szene nicht selbst mit Bild/Karte/Schwarz anfängt, das letzte Bild davor zeigen.
     const vorBild = !ohneVorbild && label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
@@ -1752,7 +1830,7 @@ const Spiel = (() => {
   async function endeSpiel() {
     const p = V.punkte || 0; const ende = V.typ === 'gluecklich' ? 'Montagabend' : p <= V.LEISER_BIS ? 'Leiser' : 'Blaues Licht';   // V8.9 (Storycheck 2B, E1): ein Name pro Schluss – Pizza / Jonas schreibt / Lynn
     kapitelZeiten.push({ n: 'Ende', t: performance.now() });
-    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; S.warDa = !!V.ankunft; S.jonaslag = !!V.jonasliegen; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs; lenahandy: war er auf der Party?
+    pfad.push(ende); abzeichen(ende); PR('ende', ende + ' · Punkte ' + p + ' · Weg ' + pfad.join(' → ')); if (!S.enden.includes(ende)) S.enden.push(ende); delete S.stand; Platz.autoWeg(); spur = null; S.blicke = { zahl: blick.zahl, leer: blick.leer }; if (V.spur) S.spur = V.spur; S.warDa = !!V.ankunft; S.jonaslag = !!V.jonasliegen; speichere(S);   // PROBE hinter: Handy-Blicke des letzten Durchgangs; lenahandy: war er auf der Party?
     abzQueue = [];   // die neuen Abzeichen zeigt der Rahmen selbst (gestempelt)
     const neu = abzNeu.slice();
     await warte(.6); $('#titel').classList.remove('an'); NurDu.weg();
@@ -1780,8 +1858,9 @@ const Spiel = (() => {
     if (pos > 0 && rueck.length && !wahlEl.children.length) { rueckPos = pos - 1; halt(true); rb.classList.add('an'); rb.classList.toggle('links', document.getElementById('buehne').classList.contains('handyoffen')); zeigeRueck(rueck[rueckPos]); return; }
     b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); toast(TEXTE.zurueck || 'Hättest du wohl gern, oder?');
   };
-  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + (Chatlog.an() ? Chatlog.html(verlauf, c => eintrag(c).datei, naechsterSprecher()) : verlauf.filter(z => !z.w && !z.h).map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join('')); v.classList.toggle('vc', Chatlog.an()); Chatlog.tipp(v); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf)'), va = v.querySelector('.v-auf'); if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
-    if (va) va.onclick = ev => { ev.stopPropagation(); const neben = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_)/.test(szeneJetzt); Aufhoeren.frage({ stand: neben ? null : standDa(), vorn: !neben, weiter: verlaufZu, weg: () => neustart('AUFHOEREN', null, true) }); }; };   // PROBE aufhoeren
+  $('#verlaufknopf').onclick = e => { e.stopPropagation(); const v = $('#verlauf'); v.innerHTML = `<div class="v-kopf">${Aufhoeren.knopf()}${Platz.knopf()}${Lesen.dabei() ? '<button class="v-lesen" type="button">Lesen und Hören</button>' : ''}<button class="zu">✕</button></div>` + (Chatlog.an() ? Chatlog.html(verlauf, c => eintrag(c).datei, naechsterSprecher()) : verlauf.filter(z => !z.w && !z.h).map(z => `<div class="zeile${z.g ? ' g' : ''}">${z.n ? `<b>${z.n}</b>` : ''}${z.t}</div>`).join('')); v.classList.toggle('vc', Chatlog.an()); Chatlog.tipp(v); v.classList.add('an'); halt(true); v.scrollTop = v.scrollHeight; v.querySelector('.zu').onclick = ev => { ev.stopPropagation(); verlaufZu(); }; const vl = v.querySelector('.v-lesen:not(.v-auf):not(.v-platz)'), va = v.querySelector('.v-auf'), vp = v.querySelector('.v-platz'); if (vp) vp.onclick = ev => { ev.stopPropagation(); Platz.oeffnen(true); };   // PROBE spielstand
+    if (vl) vl.onclick = ev => { ev.stopPropagation(); Lesen.oeffnen(); };
+    if (va) va.onclick = ev => { ev.stopPropagation(); const neben = /^(EPILOG|FREITAG_|ERGEBNIS|PROBE_)/.test(szeneJetzt); Aufhoeren.frage({ hier: !neben && Platz.an() && !!platzJetzt(), stand: neben ? null : standDa(), vorn: !neben, weiter: verlaufZu, weg: () => { Platz.auto(); neustart('AUFHOEREN', null, true); } }); }; };   // PROBE aufhoeren
   function verlaufZu() { $('#verlauf').classList.remove('an'); if (rueckPos < 0 && !blick.offen) halt(false); }
   let uhrKlicks = 0; uhrEl.onclick = () => { uhrKlicks++; clearTimeout(uhrEl.t); uhrEl.t = setTimeout(() => uhrKlicks = 0, 1500); if (uhrKlicks >= 5 && TESTMODUS) debugAn(); };   // 24.12.: in der öffentlichen Fassung kein Debug-Knopf mehr durch fünfmal Tippen auf die Uhr
   function debugAn() { $('#dbgknopf').style.display = 'block'; }
@@ -1915,7 +1994,7 @@ const Spiel = (() => {
       stromWeg: () => Strom.weg(),   // PROBE strom
       mehr: () => V.mehr,   // PROBE groesser
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
-      stand: standDa, weiterspielen() { Ton.init(); fortsetzen(); },
+      stand: () => Platz.weiter() || standDa(), weiterspielen() { Ton.init(); const p = Platz.weiter(); if (p) Platz.laden(p); else fortsetzen(); },   // PROBE spielstand: „Weiter“ geht genau da weiter, wo man war
       halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });
     grundzustand();
@@ -1939,9 +2018,10 @@ const Spiel = (() => {
       if (Handy.fotoOffen) Handy.fotoGrossZu(); else if (Handy.app === 'chat') Handy.lesenZuListe(); else blickZu();
       return true;
     },
+    platzJetzt, platzLaden, platzGeht: p => !p.ab || labels[p.ab.label] !== undefined, get flug() { return !!flug; },   // PROBE spielstand
     ABBRUCH, init, uhrText, datumText, akku, bildHTML, bzzz, pause, sichtbar, sichtZeit, spielZeit: spielUhr.zeit, sichtWarte, spielWarte, leitungFrei, get schnell() { return schnell; }, get steht() { return pausiert || unsichtbar(); },
     get V() { return V; }, get pfad() { return pfad; }, get pc() { return pc; }, get prog() { return prog; }, get labels() { return labels; },
-    _debug: { verlauf: l => { if (l) verlauf = l; return gen; }, effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
+    _debug: { get tippt() { return !!tippWarter && !flug; }, get stelle() { return { V, pfad, pfadPlus, vl: verlauf.length, bild: aktBild && aktBild.code, gesicht: gesichtFest, blick: { zahl: blick.zahl, leer: blick.leer }, abzNeu, partyAn, spur }; }, verlauf: l => { if (l) verlauf = l; return gen; }, effekt, spul, spulKennen: (von, bis) => { if (!spul.bits) spulLaden(); for (let i = labels[von]; i < labels[bis]; i++) spulMerke(i); spulSichern(); }, zeit, zeige: (c, m) => zeigeBild(c, m || "schnitt"), zeigeUhr, autoFahrt: v => autoFahrt(v), lichtEreignis: s => lichtEreignis(s), get vz() { return vz; }, vzPlus: x => { vz += x; }, get textZahl() { return textZahl; }, nullTexte: () => { textZahl = 0; vz = 0; }, neustart, szeneNeu, besuchtL, fehlerLog, pruefeSkript, get aktuell() { return prog[pc]; }, tippen: () => { if (tippt) ueberspringen = true; else if (tippWarter) tippWarter(); }, setSchnell: v => schnell = v, pausieren: an => halt(!!an || rueckPos >= 0 || blick.offen) },
   };
 })();
 

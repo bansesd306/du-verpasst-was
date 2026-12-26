@@ -18,10 +18,10 @@ const Aufhoeren = (() => {
   }
   return {
     offen, zu, knopf: () => an() ? '<button class="v-lesen v-auf" type="button">Aufhören</button>' : '',
-    // schnitt: { stand, vorn, weiter, weg } – stand = Zwischenstand oder nichts, vorn = im Spiel vor dem ersten Zwischenstand
+    // schnitt: { hier, stand, vorn, weiter, weg } – hier = PROBE spielstand, die Stelle selbst wird gesichert; stand = Zwischenstand oder nichts, vorn = im Spiel vor dem ersten Zwischenstand
     frage(schnitt) {
       api = schnitt; if (!el) baue(); vorher = document.activeElement;
-      el.querySelector('p').textContent = api.stand ? `Du verpasst nichts. Später geht es weiter ab ${ab(api.stand.titel)}.` : api.vorn ? 'Du hast erst angefangen. Nächstes Mal geht es von vorn los.' : 'Du verpasst nichts.';
+      el.querySelector('p').textContent = api.hier ? 'Du verpasst nichts. Später geht es genau hier weiter.' : api.stand ? `Du verpasst nichts. Später geht es weiter ab ${ab(api.stand.titel)}.` : api.vorn ? 'Du hast erst angefangen. Nächstes Mal geht es von vorn los.' : 'Du verpasst nichts.';
       el.classList.add('an'); el.querySelector('.ah-weg').focus({ preventScroll: true });
     },
   };

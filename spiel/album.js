@@ -31,7 +31,7 @@ const Album = (() => {
     w.addEventListener('click', e => { if (!e.detail && e.target.closest('.fw-foto')) tippe(+e.target.closest('.fw-foto').dataset.n); });   // nur Tastatur (Leertaste, Enter); Finger und Maus laufen über pointerup
     w.addEventListener('focusin', e => { const f = e.target.closest('.fw-foto'); if (f && f.matches(':focus-visible')) { x = 960 - RAND - Math.floor(f.dataset.n / REIHEN) * SPALTE; w.scrollLeft = 0; starte(); } });
     el.addEventListener('wheel', e => { e.preventDefault(); if (gross < 0) { v -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .14; starte(); } }, { passive: false });
-    $('.fw-zu').addEventListener('click', schliessen); $('.fw-vor').addEventListener('click', () => blaettere(-1)); $('.fw-nach').addEventListener('click', () => blaettere(1)); $('.fw-bild').addEventListener('click', klein);
+    $('.fw-zu').addEventListener('click', schliessen); $('.fw-vor').addEventListener('click', () => blaettere(-1)); $('.fw-nach').addEventListener('click', () => blaettere(1)); $('.fw-bild').addEventListener('click', e => { if (!e.detail || performance.now() - auf > 400) klein(); });
   }
   function taste(e) {
     if (e.code === 'Escape') zurueck(); else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { const r = e.code === 'ArrowLeft' ? -1 : 1; if (gross > -1) blaettere(r); else { v -= r * 34; starte(); } } else return;
@@ -51,10 +51,11 @@ const Album = (() => {
   function stand() { const n = ALBUM.filter((_, i) => gesehen(i)).length; zeile(n === ALBUM.length ? `Alle ${n} Bilder. Du hast nichts verpasst.` : n ? `${n} von ${ALBUM.length} Bildern. Den Rest hast du verpasst.` : 'Noch nichts erlebt.'); }
   const datei = n => { const c = codes(n).filter(k => S.bilder && S.bilder[k]); return BILDER[c[c.length - 1]].datei; };
   function lage(n) { const f = $(`.fw-foto[data-n="${n}"] i`).getBoundingClientRect(), b = el.getBoundingClientRect(), m = b.width / el.offsetWidth; const s = f.width / m / 1920; return `translate(${(f.left - b.left) / m - $('.fw-bild').offsetLeft}px,${(f.top - b.top) / m - $('.fw-bild').offsetTop}px) scale(${s})`; }
+  let auf = 0;   // N49: Nach dem Loslassen schickt der Finger noch einen Klick hinterher. Der traf schon das große Foto und machte es sofort wieder zu
   function tippe(n) {
     const f = $(`.fw-foto[data-n="${n}"]`);
     if (!gesehen(n)) { f.classList.remove('nein'); void f.offsetWidth; f.classList.add('nein'); zeile('Da warst du nicht.'); clearTimeout(sagt); sagt = setTimeout(stand, 1900); return; }
-    gross = n; const i = $('.fw-gross img'); i.src = datei(n); el.classList.add('gross'); pfeile();
+    gross = n; auf = performance.now(); const i = $('.fw-gross img'); i.src = datei(n); el.classList.add('gross'); pfeile();
     if (!ruhig) $('.fw-bild').animate([{ transform: lage(n) }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
   function nachbar(r) { for (let n = gross + r; n >= 0 && n < ALBUM.length; n += r) if (gesehen(n)) return n; return -1; }

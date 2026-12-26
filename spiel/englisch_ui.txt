@@ -109,6 +109,40 @@ Sure. Put it down.
 Keep playing
 = Zum Menü
 To the menu
+= Du verpasst nichts. Später geht es genau hier weiter.
+You’re not missing anything. Next time you’ll pick up right here.
+= Speichern
+Save
+= Spielstände
+Saved games
+= Spielstand speichern
+Save your game
+= Hier speichern
+Save here
+= Leer
+Empty
+= Laden
+Load
+= Überschreiben
+Overwrite
+= Löschen
+Delete
+= Wirklich?
+Really?
+= Gespeichert.
+Saved.
+= Gelöscht.
+Deleted.
+= Hier kannst du gerade nicht speichern.
+You can’t save here right now.
+= Der Speicher des Browsers ist voll. Lösch einen alten Stand.
+Your browser’s storage is full. Delete an old save.
+= Dieses Kapitel gibt es nicht mehr.
+This chapter no longer exists.
+= Hier hat sich seitdem etwas geändert. Es geht am Kapitelanfang weiter.
+Something has changed here since. You’re back at the start of the chapter.
+= Hier hat sich seitdem etwas geändert. Es geht von vorn los.
+Something has changed here since. You’re back at the beginning.
 = Aufhören
 Stop playing
 = Du hast erst angefangen. Nächstes Mal geht es von vorn los.

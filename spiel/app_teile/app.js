@@ -11,17 +11,28 @@
 
   // ---------- neue Fassung ----------
   const offen = i => { const e = $(i); return !!e && e.classList.contains('an'); };
-  const imMenue = () => { const z = $('zimmer'); return z.classList.contains('an') && !z.classList.contains('weg') && !z.classList.contains('ende-an') && !offen('probemenue') && !offen('fehlerbox') && !Lesen.offen(); };
+  const imMenue = () => { const z = $('zimmer'); return z.classList.contains('an') && !z.classList.contains('weg') && !z.classList.contains('ende-an') && !offen('probemenue') && !offen('fehlerbox') && !Lesen.offen() && !Platz.offen(); };
   const frei = () => imMenue() || offen('vorspann') && !$('vorspann').classList.contains('weg');
-  let wartet = '', takt = 0;
-  function lade() {   // höchstens dreimal für dieselbe Fassung: Kurz nach dem Hochladen kann das Netz noch die alte Seite liefern
+  let wartet = '', takt = 0, holt = false, da = '', gesagt = '';
+  const spaeter = () => { clearInterval(takt); takt = 0; wartet = ''; };   // beim nächsten Nachsehen noch mal
+  async function lade() {   // Erst die neue Seite ganz holen und ablegen, dann neu laden. Bei schlechtem Netz lädt die App sonst mehrmals umsonst neu (P02)
+    if (holt) return;
+    if (da !== wartet) {
+      holt = true; const f = wartet;
+      try {
+        const a = await fetch('index.html?' + Date.now(), { cache: 'no-store' }), t = await a.text(); if (a.status !== 200 || !t.includes(`name="fassung" content="${f}"`) || !/<\/html>\s*$/.test(t)) throw 0;   // Kurz nach dem Hochladen kann das Netz noch die alte Seite liefern
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) await (await caches.open('dvw-offline')).put(new URL('index.html', location.href).href, new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+        da = f; holt = false;
+      } catch (e) { holt = false; return spaeter(); }
+      if (!frei()) { wartet = ''; return neu(f); }   // inzwischen wird gespielt
+    }
     let v = {}; try { v = JSON.parse(sessionStorage.getItem('app-neu')) || {}; } catch (e) { }
-    if (v.f !== wartet) v = { f: wartet, n: 0 }; if (v.n >= 3) { wartet = ''; clearInterval(takt); takt = 0; return; }
+    if (v.f !== wartet) v = { f: wartet, n: 0 }; if (v.n >= 3) return spaeter();
     v.n++; try { sessionStorage.setItem('app-neu', JSON.stringify(v)); } catch (e) { return; } location.reload();
   }
   function neu(f) {
     if (wartet === f) return; wartet = f; if (frei()) return lade();
-    hinweis.textContent = 'Es gibt eine neue Fassung. Sie lädt, sobald du im Menü bist.'; hinweis.classList.add('an'); setTimeout(() => hinweis.classList.remove('an'), 5000);
+    if (gesagt !== f) { gesagt = f; hinweis.textContent = 'Es gibt eine neue Fassung. Sie lädt, sobald du im Menü bist.'; hinweis.classList.add('an'); setTimeout(() => hinweis.classList.remove('an'), 5000); }
     clearInterval(takt); takt = setInterval(() => { if (!document.hidden && frei()) lade(); }, 1000);
   }
   async function pruefe() {

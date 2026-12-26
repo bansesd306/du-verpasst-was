@@ -163,6 +163,8 @@ html = f'''<!DOCTYPE html>
 <script>
 {r('lesen.js')}
 {r('aufhoeren.js')}
+{r('zeitraffer.js')}
+{r('platz.js')}
 </script>
 <script>
 {r('audio.js')}

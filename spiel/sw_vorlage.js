@@ -8,7 +8,11 @@ const DATEIEN = {/*DATEIEN*/}, FASSUNG = '/*FASSUNG*/', LAGER = 'dvw-offline';
 const basis = self.registration.scope, name = url => decodeURIComponent(url.split(/[?#]/)[0].slice(basis.length)), schluessel = n => basis + n + '?h=' + DATEIEN[n];
 
 const SEITE = basis + 'index.html';
-const seiteHolen = () => fetch(SEITE + '?' + Date.now(), { cache: 'no-store' }).then(a => { if (a.status !== 200 || a.redirected) throw a.status; return new Response(a.body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); });   // die Zahl hinten umgeht Zwischenspeicher von GitHub, die nach dem Hochladen kurz noch die alte Seite haben
+const alsSeite = b => new Response(b, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+const seiteHolen = async () => {   // erst ganz da, dann weitergeben: Reißt das Netz mittendrin ab (Zug, Aufzug), käme sonst eine halbe Seite an, und der Bildschirm bliebe schwarz (P02)
+  const a = await fetch(SEITE + '?' + Date.now(), { cache: 'no-store' }); if (a.status !== 200 || a.redirected) throw a.status;
+  const b = await a.arrayBuffer(); if (!/<\/html>\s*$/.test(new TextDecoder().decode(b.slice(-60)))) throw 'halb'; return b;
+};   // die Zahl hinten umgeht Zwischenspeicher von GitHub, die nach dem Hochladen kurz noch die alte Seite haben
 async function nummer(a) {   // steht ganz oben in der Seite: <meta name="fassung" …>
   const l = a.body.getReader(), d = new TextDecoder(); let x = '';
   while (x.length < 1500) { const s = await l.read(); if (s.done) break; x += d.decode(s.value, { stream: true }); }
@@ -18,7 +22,7 @@ async function nummer(a) {   // steht ganz oben in der Seite: <meta name="fassun
 const abgleich = a => nummer(a).then(n => n === FASSUNG ? '' : n).catch(() => '');
 let neuer = null;
 
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(seiteHolen().then(async a => (await caches.open(LAGER)).put(SEITE, a)).catch(() => { })); });   // Seite gleich ablegen, sonst fehlt sie nach dem ersten Besuch ohne Netz
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(seiteHolen().then(async b => (await caches.open(LAGER)).put(SEITE, alsSeite(b))).catch(() => { })); });   // Seite gleich ablegen, sonst fehlt sie nach dem ersten Besuch ohne Netz
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const c = await caches.open(LAGER), gut = new Set(Object.keys(DATEIEN).map(schluessel));
   for (const r of await c.keys()) if (r.url.startsWith(basis) && r.url !== SEITE && !gut.has(decodeURI(r.url)) && !gut.has(r.url)) await c.delete(r);
@@ -43,10 +47,10 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       // immer zuerst beim Server nachfragen. Hängt das Netz (4 s) oder ist GitHub gestört, kommt die gespeicherte Seite
       const c = await caches.open(LAGER), da = await c.match(SEITE);
-      const netz = seiteHolen().then(a => { neuer = abgleich(a.clone()); e.waitUntil(c.put(SEITE, a.clone()).catch(() => { })); return a; });
+      const netz = seiteHolen().then(async b => { await c.put(SEITE, alsSeite(b)).catch(() => { }); return b; }), aus = b => { neuer = abgleich(alsSeite(b)); return alsSeite(b); };
       e.waitUntil(netz.catch(() => { }));
-      if (!da) return netz.catch(() => fetch(r));
-      return Promise.race([netz, new Promise((_, nein) => setTimeout(nein, 4000))]).catch(() => { neuer = abgleich(da.clone()); return da; });
+      if (!da) return netz.then(aus, () => fetch(r));
+      return Promise.race([netz, new Promise((_, nein) => setTimeout(nein, 4000))]).then(aus, () => { neuer = abgleich(da.clone()); return da; });
     })()); return;
   }
   const n = name(r.url); if (!DATEIEN[n]) return;
@@ -61,7 +65,7 @@ self.addEventListener('fetch', e => {
     return hole(n, r.signal);
   })());
 });
-async function seite() { const c = await caches.open(LAGER); if (!await c.match(SEITE)) await c.put(SEITE, await seiteHolen()); }   // beim ersten Besuch kam die Seite noch am Dienst vorbei
+async function seite() { const c = await caches.open(LAGER); if (!await c.match(SEITE)) await c.put(SEITE, alsSeite(await seiteHolen())); }   // beim ersten Besuch kam die Seite noch am Dienst vorbei
 // Die Seite fragt nach dem Stand oder lässt alles speichern: { was:'stand'|'alles' } → { da, von }
 let speichert = false;
 self.addEventListener('message', e => {

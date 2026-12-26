@@ -137,6 +137,7 @@
     umdrehen: () => Spiel._debug.neustart('HEIMWEG', V => { V.uhr = 1480; V.uhr_zeigen = true; V.typ = 'party'; V.lynn = 'geschaut'; V.treppe = true; }, true),
     gehen: () => Spiel._debug.neustart('W0', V => { V.uhr = 1330; V.uhr_zeigen = true; V.abmarsch = 1325; V.weg = 'A'; }, true),
     aufhoeren: () => { Spiel._debug.neustart('PROBE_LICHT', null, true); dann(() => { document.getElementById('verlaufknopf').click(); dann(() => { const b = document.querySelector('#verlauf .v-auf'); if (b) b.click(); }, 1900); }, 4200); },
+    spielstand: () => { Spiel._debug.neustart('K1', null, true); dann(() => { document.getElementById('verlaufknopf').click(); dann(() => { const b = document.querySelector('#verlauf .v-platz'); if (b) b.click(); }, 1500); }, 5200); },
     ueberlauf: () => Spiel._debug.neustart('B_UEBER', V => { V.weg = 'B'; V.uhr = 1365; V.uhr_zeigen = true; }, true),
     buch: () => Spiel._debug.neustart('PROBE_BUCH', V => { V.uhr = 1290; V.uhr_zeigen = true; }, true),
     daneben: () => Spiel._debug.neustart('PROBE_DANEBEN', V => { V.uhr = 1355; V.uhr_zeigen = true; V.typ = 'party'; V.balkon = true; V.ankunft = 1300; }, true),

@@ -18,7 +18,7 @@ const Ton = (() => {
   }
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
-  const loops = {}, loopGain = {};
+  const loops = {}, loopGain = {}, loopVol = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
@@ -203,7 +203,7 @@ const Ton = (() => {
     if (!an || gesperrt) return;
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
-    loopGain[name] = g;
+    loopGain[name] = g; delete loopVol[name];
     let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
     if (def === 'pruefung') {
       const raum = () => { const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop()); return r; };
@@ -225,8 +225,9 @@ const Ton = (() => {
     tueroffen: [.95, 7500],   // PROBE tuerauf
     still: [0, 18000], strasse2: [.32, 420], strasse3: [.48, 650], strasse4: [.7, 1100], aufnahme: [.8, 18000]
   };
+  let stufe = '';
   function stelle(art, langsam) {
-    if (!ctx) return;
+    if (!ctx) return; stufe = art;
     wach();
     const p = STUFEN[art] || STUFEN.laut; const t = now();
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
@@ -303,7 +304,7 @@ const Ton = (() => {
   }
 
   let vibBis = 0;   // PROBE herz: so lange läuft die letzte Meldung noch
-  function vibriere(m) { try { if (m.length && navigator.vibrate) { navigator.vibrate(m); vibBis = performance.now() + m.reduce((a, x) => a + x, 0) + 150; } } catch (e) { } }
+  function vibriere(m) { try { if (!Spiel.flug && m.length && navigator.vibrate) { navigator.vibrate(m); vibBis = performance.now() + m.reduce((a, x) => a + x, 0) + 150; } } catch (e) { } }
 
   return {
     init,
@@ -323,6 +324,7 @@ const Ton = (() => {
     },
     // spielt einen Ton; gibt die Länge in Sekunden zurück (0, wenn es ihn nicht gibt)
     spiele(name, o = {}) {
+      if (Spiel.flug) return 0;   // PROBE spielstand: beim Nachspielen stumm
       Lesen.ton(name, o);   // PROBE lesen: Geräusche als Text
       if (!ctx || gesperrt) return 0;
       if (name === 'tinnitus') { if (P.tinnitus) { const q = quelle('tinnitus', master, { vol: .45 }); return q ? q.laenge : 4; } tinnitus(); return 4; }   // V8.8 (G36): Datei (7,4 kHz mit Unterton) statt reinem Sinus
@@ -340,7 +342,7 @@ const Ton = (() => {
     schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
     loop, filmSchritt, naeher,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
-    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
+    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; loopVol[name] = v; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {
       Lesen.musik(art, opt);   // PROBE lesen
       if (!ctx) return;
@@ -352,6 +354,9 @@ const Ton = (() => {
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
+    // Zwischenstand (engine.js standSichern/fortsetzen): was am Kapitelanfang schon läuft. 26.12.: Der Raumton beginnt vor dem Kapitel, nach „Weiter“ fehlte er bis zum nächsten Ortswechsel
+    stand: () => ({ musik: musik ? musik.art : '', stufe, loops: Object.keys(loops).sort(), bass: [...bassAn].sort(), vol: Object.assign({}, loopVol) }),
+    wieder(t) { if (!ctx || !t) return; t.loops.concat(t.bass).forEach(k => loop(k, true)); Object.keys(t.vol).forEach(k => this.loopLaut(k, t.vol[k], .1)); if (t.musik) { musikStart(t.musik); stelle(t.stufe); } },
     speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     zeit: () => ctx ? now() : 0, steht: () => !ctx || ctx.state !== 'running',   // PROBE herz: Uhr des Tons
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
@@ -385,7 +390,7 @@ const Ton = (() => {
     puls(m) { if (performance.now() > vibBis && navigator.vibrate) try { navigator.vibrate(m); } catch (e) { /* nicht erlaubt */ } },   // PROBE herz: überdeckt nie eine Meldung
     // Vibration je nach Ort: tisch (scheppert), bett (nah, voll), tasche (gedämpft), sonst normal
     vibration(ort, o = {}) {
-      if (!ctx || gesperrt) return 0;
+      if (!ctx || gesperrt || Spiel.flug) return 0;
       const leise = o.leise ? .5 : 1; const dumpf = ort === 'tasche' || o.dumpf;
       Lesen.ton(dumpf ? 'bzzz_dumpf' : ort === 'tisch' ? 'bzzz_tisch' : 'bzzz');   // PROBE lesen
       let d = 0;

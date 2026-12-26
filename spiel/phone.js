@@ -133,7 +133,7 @@ const Handy = (() => {
   const warte = ms => {
     const g = hGen;
     Spiel._debug && Spiel._debug.vzPlus(ms / 1000);
-    const w = Spiel.spielWarte(ms * (Spiel.schnell ? .15 : 1));
+    const w = Spiel.spielWarte(ms * (Spiel.schnell && !Spiel.flug ? .15 : 1));
     return (!eil.an || Spiel.schnell ? w : eil.flott ? Promise.resolve() : Promise.race([w, new Promise(r => { eil.los = r; })]))
       .then(() => { if (g !== hGen && Spiel.ABBRUCH) throw Spiel.ABBRUCH; });
   };
