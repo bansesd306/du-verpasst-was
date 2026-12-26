@@ -1844,7 +1844,7 @@ const Spiel = (() => {
   // am PC nur der Knopf (Esc soll dort weiter funktionieren).
   const IPHONE = /iPhone|iPod/.test(navigator.userAgent);
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const fsGeht = () => { const d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false; };
+  const fsGeht = () => { const d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false && !(window.DVW_APP && DVW_APP.voll); };   // APP: vom Startbildschirm-Symbol aus ist es schon Vollbild
   function vollbildAn() {
     if (fsEl() || !fsGeht()) return null;
     const d = document.documentElement; let p = null;
@@ -1875,7 +1875,7 @@ const Spiel = (() => {
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(t => document.addEventListener(t, () => { vbIcon(); setTimeout(passe, 120); setTimeout(passe, 500); }));
   // jeder Tipp am Handy: zurück ins Vollbild (pointerup/touchend zählen als Nutzer-Geste)
   let vollbildAbgewaehlt = false;   // V8.8 (G67): wer es per Knopf beendet, wird nicht zurückgezwungen
-  const tippVollbild = e => { if (e.pointerType === 'mouse' || vollbildAbgewaehlt) return; if (e.target && e.target.closest && e.target.closest('#vollbildknopf')) return; if (!fsEl()) vollbildAn(); };
+  const tippVollbild = e => { if (e.pointerType === 'mouse' || vollbildAbgewaehlt) return; if (e.target && e.target.closest && e.target.closest('#vollbildknopf,#appseite')) return; if (!fsEl()) vollbildAn(); };
   addEventListener('pointerup', tippVollbild, true); addEventListener('touchend', tippVollbild, true);
   vbIcon();
   // Körnung
@@ -1917,7 +1917,7 @@ const Spiel = (() => {
     grundzustand();
     // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
     // Automatische Tests (navigator.webdriver) überspringen ihn, ?vorspann=an erzwingt ihn dort.
-    const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined';
+    const ohneVorspann = (navigator.webdriver && !/[?&]vorspann=an/.test(location.search)) || /[?&]vorspann=aus/.test(location.search) || typeof Vorspann === 'undefined' || !!(window.DVW_APP && DVW_APP.installiert);   // APP: ein Tipp aufs Symbol, gleich der Anfangsscreen
     if (ohneVorspann) { Rahmen.start(false); LADEN.eilig = false; }
     else Vorspann.zeigen({
       stand: () => LADEN.ende || ersteDa() ? 1 : Math.min(.99, LADEN.erste ? LADEN.ersteFertig / LADEN.ersteGesamt : LADEN.fertig / LADEN.gesamt),

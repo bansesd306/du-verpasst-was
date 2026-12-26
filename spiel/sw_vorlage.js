@@ -7,10 +7,14 @@
 const DATEIEN = {/*DATEIEN*/}, LAGER = 'dvw-offline';
 const basis = self.registration.scope, name = url => decodeURIComponent(url.split(/[?#]/)[0].slice(basis.length)), schluessel = n => basis + n + '?h=' + DATEIEN[n];
 
-self.addEventListener('install', () => self.skipWaiting());
+const SEITE = basis + 'index.html', NEU = basis + '~neu';   // ~neu: Die Seite ist schon neuer als dieser Dienst. Bis der neue übernimmt (sein Aufräumen löscht den Zettel), jedes Bild beim Server nachfragen
+const marke = a => a && (a.headers.get('etag') || a.headers.get('last-modified'));
+let neu = null;
+
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(fetch(SEITE, { cache: 'no-cache' }).then(async a => { if (a.status === 200 && !a.redirected) await (await caches.open(LAGER)).put(SEITE, a); }).catch(() => { })); });   // Seite gleich ablegen, sonst fehlt sie nach dem ersten Besuch ohne Netz
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const c = await caches.open(LAGER), gut = new Set(Object.keys(DATEIEN).map(schluessel));
-  for (const r of await c.keys()) if (r.url !== basis + 'index.html' && !gut.has(decodeURI(r.url)) && !gut.has(r.url)) await c.delete(r);
+  for (const r of await c.keys()) if (r.url.startsWith(basis) && r.url !== SEITE && !gut.has(decodeURI(r.url)) && !gut.has(r.url)) await c.delete(r);
   await self.clients.claim();
 })()));
 
@@ -30,15 +34,24 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') {
     if (!/^(index\.html)?$/.test(name(r.url))) return;   // andere Seiten im selben Ordner nicht anfassen
     e.respondWith((async () => {
-      const c = await caches.open(LAGER);
-      try { const a = await fetch(r); if (a.status === 200) e.waitUntil(c.put(basis + 'index.html', a.clone()).catch(() => { })); return a; }
-      catch (f) { return (await c.match(basis + 'index.html')) || Response.error(); }
+      // no-cache: immer beim Server nachfragen, sonst gilt bis zu zehn Minuten die Kopie im Browser. Hängt das Netz, kommt nach 4 s die gespeicherte Seite
+      const c = await caches.open(LAGER), da = await c.match(SEITE);
+      const netz = fetch(r.url, { cache: 'no-cache' }).then(async a => {
+        if (a.redirected) return fetch(r); if (a.status !== 200) return a;
+        if (da && (!marke(a) || marke(a) !== marke(da))) { neu = true; await c.put(NEU, new Response('1')).catch(() => { }); }
+        e.waitUntil(c.put(SEITE, a.clone()).catch(() => { })); return a;
+      });
+      e.waitUntil(netz.catch(() => { }));
+      try { return await (da ? Promise.race([netz, new Promise((_, nein) => setTimeout(nein, 4000))]) : netz); }
+      catch (f) { return da || Response.error(); }
     })()); return;
   }
   const n = name(r.url); if (!DATEIEN[n]) return;
   const bereich = r.headers.get('range');
   e.respondWith((async () => {
-    const da = await (await caches.open(LAGER)).match(schluessel(n)); if (da) return bereich ? teil(da, bereich) : da;
+    const c = await caches.open(LAGER), da = await c.match(schluessel(n)); if (neu === null) neu = !!await c.match(NEU);
+    if (da && neu) try { const a = await fetch(basis + n, { cache: 'no-cache', signal: r.signal }); if (a.status === 200) return bereich ? teil(a, bereich) : a; } catch (f) { }
+    if (da) return bereich ? teil(da, bereich) : da;
     if (bereich) return fetch(r);   // Stück einer noch nicht gespeicherten Datei: direkt durchreichen
     return hole(n, r.signal);
   })());

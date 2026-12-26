@@ -175,6 +175,13 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 ## Wo entscheidet man wie oft (Runde 72)
 `spiel/t_takt.py` misst auf allen Wegen aus t8.py, wann eine Entscheidung kommt. Stand 25.12. (`verbesserungen`, 25 Wege): 16 bis 33 Entscheidungen, Spielzeit 18 bis 28 Minuten. Nach der letzten Entscheidung am Sonntag spät oder in der Nacht laufen immer noch 174 bis 306 s ohne eine. Die längste Strecke davor ist der Balkon mit Lynn (rund 190 s), die ist gewollt.
 
+## Probe-App für den Startbildschirm (26.12.)
+Philips Wunsch: einmal tippen, direkt im Vollbild, immer dasselbe Symbol, immer die neueste Fassung. Die Abgabe-Seite bleibt, wie sie ist.
+- Bauen: `cd spiel && python3 build.py && python3 app_bauen.py /home/user/dvw-probe`. Ziel ist ein Klon des eigenen Repos `bansesd306/dvw-probe` (Zweig `gh-pages`, Adresse https://bansesd306.github.io/dvw-probe/). Anlegen und Seiten einschalten kann nur Philip. Danach dort committen und pushen, immer zusammen mit dem Test-Link.
+- `spiel/app_teile/`: `kopf.js` (Speicher mit Vorsilbe `probe:`, weil Abgabe und App dieselbe Herkunft haben; erkennt den Start vom Symbol), `app.js` (Installationsseite, Prüfung auf neue Fassungen über `fassung.json`, „Für Claude kopieren“ statt Datenbank), `app.css`, Symbole.
+- Neue Fassung: Beim Start kommt die Seite aus dem Netz (hängt es, nach 4 s die gespeicherte). Lag die App nur im Hintergrund, vergleicht sie beim Zurückkommen die Nummer. Neu geladen wird nur im Menü, nie in einer Szene. `~neu` in `sw_vorlage.js`: Ist die Seite schon neuer als der Dienst, fragt er bei jedem Bild beim Server nach, deshalb reicht einmal laden.
+- Prüfen: `python3 spiel/t_app_server.py 8850` (zwei Fassungen, Pfade oben in `O` und `/_/v1`, `/_/v2`), dann `t_app.py 8850 start|update|offline|seite`. An einem echten Handy noch nicht geprüft.
+
 ## Andere Browser
 `spiel/t_webkit.py WEG…` spielt in WebKitGTK (Engine von Safari und jedem iPhone-Browser), mit `--motor ff` in Firefox. Einrichten: Kopf von `wk.py` und `ff.py`. Beide melden Skriptfehler; falsch gezeichnete Bilder melden sie nicht, darum mit `--bild 3` Bilder machen und ansehen.
 Fallen in WebKit (24.12.): `mix-blend-mode` auf einer WebGL-Fläche und `preserve-3d` mit Animation stehen riesig in der Ecke. Deshalb rechnet das Partylicht dort selbst (`SUMME` in tiefe.js) und die zwei Seiten des Handys bei `hinlegen` drehen sich einzeln.

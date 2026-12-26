@@ -13,7 +13,7 @@ const Offline = (() => {
   async function start() {
     k = document.getElementById('z-offline'); text = k && k.querySelector('span'); if (!erlaubt || !k || !Probe.an('offline')) return;
     try {
-      const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.appendChild(l);
+      if (!document.querySelector('link[rel=manifest]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.appendChild(l); }
       await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready; sw = reg.active;
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.von) { stand = e.data; male(); } });
       navigator.serviceWorker.addEventListener('controllerchange', () => { sw = navigator.serviceWorker.controller || sw; });

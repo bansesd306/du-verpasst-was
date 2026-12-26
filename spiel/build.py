@@ -275,7 +275,7 @@ if not NOTIZEN: html = ohne_notizen.vorlage(html)
 # PROBE offline: Dienst mit Prüfsumme je Datei + Angaben fürs Installieren
 import hashlib, json
 liste = {f.relative_to(D).as_posix(): hashlib.md5(f.read_bytes()).hexdigest()[:8] for f in spieldateien()}
-(D / 'sw.js').write_text(r('sw_vorlage.js', ('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':')))), encoding='utf-8')
+(D / 'sw.js').write_text(r('sw_vorlage.js', ('{/*DATEIEN*/}', json.dumps(liste, ensure_ascii=False, separators=(',', ':')))) + f'// Seite {hashlib.md5(html.encode()).hexdigest()[:10]}\n', encoding='utf-8')   # andere Seite = anderer Dienst, sonst räumt niemand ~neu weg
 (D / 'melden.js').write_text(r('melden_vorlage.js'), encoding='utf-8')   # PROBE bescheid
 (D / 'app.webmanifest').write_text(json.dumps({'name': 'Du verpasst was.', 'short_name': 'Du verpasst was', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'fullscreen', 'orientation': 'landscape', 'background_color': '#0b1121', 'theme_color': '#0b1121', 'icons': [{'src': f'app/icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png', 'purpose': z} for g in (192, 512) for z in ('any', 'maskable')]}, ensure_ascii=False, indent=1), encoding='utf-8')
 assert not re.search(r'\(\?<[!=]', html), 'Lookbehind im Muster: ältere iPhones (vor iOS 16.4) lesen dann das ganze Skript nicht'

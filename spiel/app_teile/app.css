@@ -1,0 +1,17 @@
+/* APP: Seite zum Installieren, Stand der Fassung im Menü, Hinweis auf eine neue Fassung */
+.app-voll #vollbildknopf{display:none}
+#appseite{position:fixed;inset:0;z-index:400;background:#0b1121;color:#eef2fb;display:flex;overflow:auto;font:400 18px/1.45 'Bricolage Grotesque',system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));box-sizing:border-box}
+#appseite[hidden]{display:none}
+#appseite>div{margin:auto;width:min(27em,100%)}
+#appseite img{width:72px;height:72px;border-radius:18px;display:block;margin:0 0 16px}
+#appseite h2{font-weight:700;font-size:1.5em;line-height:1.2;margin:0 0 .5em}
+#appseite p{margin:0 0 1.1em;color:#c3cce0}
+#appseite button,#appseite a.ap-knopf{display:block;width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:.8em 1.2em;font-family:inherit;font-weight:700;font-size:1em;line-height:1.2;text-align:center;text-decoration:none;background:#ffb469;color:#1b1006;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#appseite button:focus-visible,#appseite a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#appseite button.ap-browser{background:none;color:#a9b6d2;font-weight:400;font-size:.95em;margin-top:.6em;text-decoration:underline}
+#appseite ol{margin:0 0 1.2em;padding:0 0 0 1.4em;color:#eef2fb}#appseite li{margin:0 0 .35em}
+#appseite [hidden]{display:none}
+#appfassung{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:97;font:400 11px/1 system-ui,sans-serif;color:#a9b6d2;opacity:0;pointer-events:none;transition:opacity .4s}
+html:has(#zimmer.an.menue-an:not(.weg):not(.ende-an)) #appfassung{opacity:.75}
+#appneu{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;max-width:80vw;padding:8px 16px;border-radius:999px;background:rgba(20,26,42,.94);color:#eef2fb;font:500 14px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .4s}
+#appneu.an{opacity:1}
