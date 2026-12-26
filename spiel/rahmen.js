@@ -345,7 +345,7 @@ const Rahmen = (() => {
     }
     const vp = verpasstLauf;
     if (vp && pv) {
-      plan(() => { pv.style.display = ''; pv.classList.add('da'); }, u); const sp = [...pv.querySelectorAll('.vk, .vp')];
+      plan(() => { pv.style.display = ''; void pv.offsetWidth; pv.classList.add('da'); }, u); const sp = [...pv.querySelectorAll('.vk, .vp')];
       sp.forEach(x => { plan(() => x.classList.add('da'), u); u += z(1500); });
       if (vp.lynn) { u += z(2600); plan(() => pv.insertAdjacentHTML('beforeend', '<span class="vl">… und <b>' + vp.tx('lynn') + '</b>.</span>'), u); plan(() => { const l = pv.querySelector('.vl'); if (l) l.classList.add('da'); }, u + 60); u += z(3000); }
       u += z(600);
