@@ -38,6 +38,7 @@ with sync_playwright() as p:
     if WAS == 'offline':
         s.goto(L); s.wait_for_function(steht); s.wait_for_timeout(9000); n1 = nummer(s)
         c.set_offline(True); s.goto('about:blank'); t = time.time(); s.goto(L); s.wait_for_function(steht); pruefe('ohne Netz: startet', time.time() - t < 3, f'{time.time() - t:.1f} s'); c.set_offline(False)
+        schalte('kaputt'); s.goto('about:blank'); s.goto(L); s.wait_for_function(steht); s.wait_for_timeout(1500); pruefe('GitHub gestört (503): gespeicherte Fassung', nummer(s) == n1); schalte('normal')
         schalte('haengt'); s.goto('about:blank'); t = time.time(); s.goto(L, timeout=20000); s.wait_for_function(steht); d = time.time() - t; pruefe('hängendes Netz: gespeicherte Fassung', 3 < d < 7, f'{d:.1f} s'); schalte('normal')
     if WAS == 'seite':
         s.set_viewport_size({'width': 385, 'height': 833}); s.goto(L); s.wait_for_timeout(2500); d = c.new_cdp_session(s); f = d.send('Page.getInstallabilityErrors')['installabilityErrors']; pruefe('Chrome hält sie für installierbar', not f, json.dumps(f)[:300])

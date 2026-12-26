@@ -4,14 +4,21 @@
 //  Bilder/Töne: erst der Speicher, sonst das Netz. Jede Datei hat eine Prüfsumme; geänderte Dateien werden neu geholt, alte gelöscht.
 //  Notausgang: sw.js durch  self.registration.unregister()  ersetzen, dann ist alles wieder wie vorher.
 // =====================================================================
-const DATEIEN = {/*DATEIEN*/}, LAGER = 'dvw-offline';
+const DATEIEN = {/*DATEIEN*/}, FASSUNG = '/*FASSUNG*/', LAGER = 'dvw-offline';
 const basis = self.registration.scope, name = url => decodeURIComponent(url.split(/[?#]/)[0].slice(basis.length)), schluessel = n => basis + n + '?h=' + DATEIEN[n];
 
-const SEITE = basis + 'index.html', NEU = basis + '~neu';   // ~neu: Die Seite ist schon neuer als dieser Dienst. Bis der neue übernimmt (sein Aufräumen löscht den Zettel), jedes Bild beim Server nachfragen
-const marke = a => a && (a.headers.get('etag') || a.headers.get('last-modified'));
-let neu = null;
+const SEITE = basis + 'index.html';
+const seiteHolen = () => fetch(SEITE + '?' + Date.now(), { cache: 'no-store' }).then(a => { if (a.status !== 200 || a.redirected) throw a.status; return new Response(a.body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); });   // die Zahl hinten umgeht Zwischenspeicher von GitHub, die nach dem Hochladen kurz noch die alte Seite haben
+async function nummer(a) {   // steht ganz oben in der Seite: <meta name="fassung" …>
+  const l = a.body.getReader(), d = new TextDecoder(); let x = '';
+  while (x.length < 1500) { const s = await l.read(); if (s.done) break; x += d.decode(s.value, { stream: true }); }
+  l.cancel().catch(() => { }); return (/name="fassung" content="(\w+)"/.exec(x) || [])[1] || '';
+}
+// Ist die Seite schon neuer als dieser Dienst? '' = nein, sonst ihre Nummer. Dann gelten seine Prüfsummen nicht mehr: jedes Bild frisch holen, bis der neue Dienst übernimmt
+const abgleich = a => nummer(a).then(n => n === FASSUNG ? '' : n).catch(() => '');
+let neuer = null;
 
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(fetch(SEITE, { cache: 'no-cache' }).then(async a => { if (a.status === 200 && !a.redirected) await (await caches.open(LAGER)).put(SEITE, a); }).catch(() => { })); });   // Seite gleich ablegen, sonst fehlt sie nach dem ersten Besuch ohne Netz
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(seiteHolen().then(async a => (await caches.open(LAGER)).put(SEITE, a)).catch(() => { })); });   // Seite gleich ablegen, sonst fehlt sie nach dem ersten Besuch ohne Netz
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const c = await caches.open(LAGER), gut = new Set(Object.keys(DATEIEN).map(schluessel));
   for (const r of await c.keys()) if (r.url.startsWith(basis) && r.url !== SEITE && !gut.has(decodeURI(r.url)) && !gut.has(r.url)) await c.delete(r);
@@ -25,7 +32,7 @@ async function teil(antwort, bereich) {   // Videos fragen nach Stücken der Dat
   return new Response(b.slice(von, bis + 1, b.type), { status: 206, headers: { 'Content-Type': b.type || 'application/octet-stream', 'Content-Length': bis - von + 1, 'Content-Range': `bytes ${von}-${bis}/${g}`, 'Accept-Ranges': 'bytes' } });
 }
 async function hole(n, signal) {   // ganze Datei holen und ablegen; volle Platte ist kein Fehler, dann bleibt es beim Netz
-  const r = await fetch(basis + n, { cache: 'no-cache', signal }); if (r.status !== 200) return r;
+  const r = await fetch(schluessel(n), { signal }); if (r.status !== 200) return r;   // mit Prüfsumme in der Adresse: nie eine alte Datei aus einem Zwischenspeicher
   try { await (await caches.open(LAGER)).put(schluessel(n), r.clone()); } catch (f) { }
   return r;
 }
@@ -34,29 +41,27 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') {
     if (!/^(index\.html)?$/.test(name(r.url))) return;   // andere Seiten im selben Ordner nicht anfassen
     e.respondWith((async () => {
-      // no-cache: immer beim Server nachfragen, sonst gilt bis zu zehn Minuten die Kopie im Browser. Hängt das Netz, kommt nach 4 s die gespeicherte Seite
+      // immer zuerst beim Server nachfragen. Hängt das Netz (4 s) oder ist GitHub gestört, kommt die gespeicherte Seite
       const c = await caches.open(LAGER), da = await c.match(SEITE);
-      const netz = fetch(r.url, { cache: 'no-cache' }).then(async a => {
-        if (a.redirected) return fetch(r); if (a.status !== 200) return a;
-        if (da && (!marke(a) || marke(a) !== marke(da))) { neu = true; await c.put(NEU, new Response('1')).catch(() => { }); }
-        e.waitUntil(c.put(SEITE, a.clone()).catch(() => { })); return a;
-      });
+      const netz = seiteHolen().then(a => { neuer = abgleich(a.clone()); e.waitUntil(c.put(SEITE, a.clone()).catch(() => { })); return a; });
       e.waitUntil(netz.catch(() => { }));
-      try { return await (da ? Promise.race([netz, new Promise((_, nein) => setTimeout(nein, 4000))]) : netz); }
-      catch (f) { return da || Response.error(); }
+      if (!da) return netz.catch(() => fetch(r));
+      return Promise.race([netz, new Promise((_, nein) => setTimeout(nein, 4000))]).catch(() => { neuer = abgleich(da.clone()); return da; });
     })()); return;
   }
   const n = name(r.url); if (!DATEIEN[n]) return;
   const bereich = r.headers.get('range');
   e.respondWith((async () => {
-    const c = await caches.open(LAGER), da = await c.match(schluessel(n)); if (neu === null) neu = !!await c.match(NEU);
-    if (da && neu) try { const a = await fetch(basis + n, { cache: 'no-cache', signal: r.signal }); if (a.status === 200) return bereich ? teil(a, bereich) : a; } catch (f) { }
+    const c = await caches.open(LAGER);
+    if (neuer === null) neuer = c.match(SEITE).then(s => s ? abgleich(s) : '');   // der Browser hat den Dienst zwischendurch beendet
+    const f = await neuer; if (f) try { const a = await fetch(basis + n + '?f=' + f, { signal: r.signal }); if (a.status === 200) return bereich ? teil(a, bereich) : a; } catch (x) { }
+    const da = await c.match(schluessel(n));
     if (da) return bereich ? teil(da, bereich) : da;
     if (bereich) return fetch(r);   // Stück einer noch nicht gespeicherten Datei: direkt durchreichen
     return hole(n, r.signal);
   })());
 });
-async function seite() { const c = await caches.open(LAGER); if (await c.match(basis + 'index.html')) return; const a = await fetch(basis + 'index.html', { cache: 'no-cache' }); if (a.status === 200) await c.put(basis + 'index.html', a); }   // beim ersten Besuch kam die Seite noch am Dienst vorbei
+async function seite() { const c = await caches.open(LAGER); if (!await c.match(SEITE)) await c.put(SEITE, await seiteHolen()); }   // beim ersten Besuch kam die Seite noch am Dienst vorbei
 // Die Seite fragt nach dem Stand oder lässt alles speichern: { was:'stand'|'alles' } → { da, von }
 let speichert = false;
 self.addEventListener('message', e => {

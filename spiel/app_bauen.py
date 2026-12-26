@@ -23,11 +23,11 @@ nummer = hashlib.md5((html + sw + manifest).encode()).hexdigest()[:10]
 alt = Z / 'fassung.json'; alt = json.loads(alt.read_text(encoding='utf-8')) if alt.exists() else {}
 if alt.get('nummer') == nummer: zeit = alt['zeit']   # nichts geändert: Uhrzeit bleibt, sonst lüde die App grundlos neu
 else: zeit = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).strftime('%d.%m., %H:%M Uhr')
-sw += f'// Fassung {nummer}\n'
-html = html.replace('/*NUMMER*/', nummer).replace('/*ZEIT*/', zeit)
+basis = re.search(r'<meta name="fassung" content="(\w+)">', html).group(1); assert html.count(basis) == 1 and sw.count(basis) == 1
+sw = sw.replace(basis, nummer); html = html.replace(basis, nummer).replace('/*NUMMER*/', nummer).replace('/*ZEIT*/', zeit)
 neu = {'index.html': html.encode(), 'sw.js': sw.encode(), 'app.webmanifest': manifest.encode(), 'melden.js': (D / 'melden.js').read_bytes(), 'fassung.json': json.dumps({'nummer': nummer, 'zeit': zeit}).encode(), '.nojekyll': b''}
 for g in (192, 512): neu[f'app/probe-{g}.png'] = (T / f'probe-{g}.png').read_bytes()
-for n in json.loads(re.search(r'const DATEIEN = (\{.*?\}), LAGER', sw).group(1)): neu[n] = (D / n).read_bytes()
+for n in json.loads(re.search(r'const DATEIEN = (\{.*?\}), FASSUNG', sw).group(1)): neu[n] = (D / n).read_bytes()
 geschrieben = 0
 for n, b in neu.items():
     p = Z / n

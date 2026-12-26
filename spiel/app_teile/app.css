@@ -12,6 +12,6 @@
 #appseite ol{margin:0 0 1.2em;padding:0 0 0 1.4em;color:#eef2fb}#appseite li{margin:0 0 .35em}
 #appseite [hidden]{display:none}
 #appfassung{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:97;font:400 11px/1 system-ui,sans-serif;color:#a9b6d2;opacity:0;pointer-events:none;transition:opacity .4s}
-html:has(#zimmer.an.menue-an:not(.weg):not(.ende-an)) #appfassung{opacity:.75}
+html:has(#zimmer.an:not(.weg):not(.ende-an)) #appfassung{opacity:.75}
 #appneu{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99;max-width:80vw;padding:8px 16px;border-radius:999px;background:rgba(20,26,42,.94);color:#eef2fb;font:500 14px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .4s}
 #appneu.an{opacity:1}
