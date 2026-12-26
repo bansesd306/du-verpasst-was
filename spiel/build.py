@@ -137,6 +137,7 @@ html = f'''<!DOCTYPE html>
 </style>
 </head>
 <body>
+<div id="erst"><b>Du verpasst was.</b></div>
 
 <!-- =====================================================================
      1) STORY-SKRIPT  (Text und Wege – hier wird geschrieben)
@@ -258,6 +259,7 @@ Spiel.init();
 </script>
 <script>
 {'' if OEFF else r('probe_menue.js')}
+{'' if OEFF else r('griff.js')}
 </script>
 <script>
 {r('protokoll.js')}

@@ -16,7 +16,7 @@ const Spiel = (() => {
   let gen = 0; let schnell = false; const DEBUG = /debug=1/.test(location.search) || location.hash === '#debug';
   let tippWarter = null, tippt = false, ueberspringen = false;
   // PROBE spielstand: spur = was seit dem letzten Kapitelanfang geschah (ab: Kapitelanfang, w: Antworten und @wenn, p: Stand vor der letzten Textzeile). flug = ein Stand wird gerade nachgespielt
-  let spur = null, flug = null, flugNeu = null;
+  let spur = null, flug = null, flugNeu = null, laufNr = '';   // laufNr: eine je Durchgang, „s…“ = in eine Szene gesprungen (Platz.auto)
   let letzteStory = '', storyMin = 0;
   let verlauf = [], kapitelZeiten = [], pfad = [], pfadPlus = false, abzQueue = [], abzNeu = [];
   let aktBild = null, partyAn = false, partyZaehler = 0, poolAktiv = null, t0 = performance.now();
@@ -907,7 +907,7 @@ const Spiel = (() => {
         lichtTimer = setTimeout(los, 500); break;
       }
       case 'tanzen': B.classList.toggle('tanzen', arg !== 'aus'); if (arg !== 'aus') { welt.style.filter = 'saturate(1.4) blur(1.5px)'; kamera.style.transform = 'scale(1.08)'; } else { welt.style.filter = ''; kamera.style.transform = ''; } break;
-      case 'tasche': { const t = $('#tasche'); if (arg === 'aus') t.classList.remove('an'); else { t.querySelector('b').textContent = arg; t.classList.add('an'); } break; }
+      case 'tasche': { const t = $('#tasche'); if (arg === 'aus') t.classList.remove('an'); else { t.querySelector('b').textContent = arg; t.dataset.uhr = uhrText(V.uhr); t.classList.add('an'); } break; }
       case 'handylicht': {
         // weiches Display-Licht: leuchtet auf, flackert wie wechselnde Inhalte, klingt ab
         const h = $('#handylicht'); h.classList.toggle('fern', arg === 'fern'); Tiefe.leuchten(arg, aktBild);   // PROBE tiefe
@@ -978,7 +978,7 @@ const Spiel = (() => {
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
     const v = neu.querySelector('video');
-    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu); Breit.lege(neu, src);
+    neu.style.transition = 'opacity .8s ease'; neu.style.zIndex = 1; welt.appendChild(neu); Breit.film(neu.querySelector('.innen .innen'), v);
     // 24.12.: Das alte Bild bleibt stehen, bis der Film wirklich läuft und fertig eingeblendet ist (wie bei zeigeBild) –
     // vorher blendeten beide gleichzeitig (kurz dunkler), und ein langsam ladendes Video zeigte solange Schwarz.
     alt.forEach(a => { a.style.transition = 'none'; a.style.opacity = '1'; a.style.zIndex = 0; });
@@ -1165,7 +1165,7 @@ const Spiel = (() => {
   let pModus = '', pTeile = [], pLauf = false, autoT = null;
   let aktCodeNeu = '';
   function umgebung(e) {
-    const st = (e && e.stimmung) || '';
+    const st = (e && e.stimmung) || ''; B.classList.toggle('hinaus', st === 'balkon');   // N60: Blick durch die Balkontür (N36Z), da ist kein Partylicht
     B.classList.toggle('nachtlicht', ['nacht', 'zimmer', 'balkon', 'strasse', 'flur', 'party', 'bad'].includes(st));   // V8.9: Handyschein im Dunkeln stärker
     pModus = st === 'strasse' ? 'regen' : st === 'pruefung' ? 'staub' : st === 'balkon' ? 'atem' : (e && /^(N35|MM|MK|MIA_)/.test(e.code || aktCodeNeu)) ? 'konfetti' : '';
     if (pModus && !pLauf) { pLauf = true; requestAnimationFrame(pSchritt); }
@@ -1524,7 +1524,7 @@ const Spiel = (() => {
         Handy.zu(); Handy.fotozoomWeg(); await warte(.4); break;
       case 'weg': Handy.weg(); await warte(.5); break;
       case 'her': Handy.fotozoomWeg(); Handy.her(); await warte(.5); break;
-      case 'story': { zeigeTextbox(false); storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
+      case 'story': { zeigeTextbox(false); if (!schnell) { const g = gen; await Handy.bereit(t[2]); pruef(g); } storyMin = t[1] !== letzteStory ? 2.5 : 0; letzteStory = t[1]; const [zt, auf, stxt] = t.slice(3).join(' ').split('|').map(x => x.trim());
         // V8.8 (G66): Balken so lang, wie die Story wirklich zu sehen ist (nächstes @warte)
         const nx = prog[pc + 1]; const dauer = Math.max(storyMin, nx && nx.t === 'cmd' && nx.name === 'warte' ? (+nx.arg || 1) : 5);
         await Handy.story(t[1], t[2], dauer, zt || null, auf || null, stxt || null); break; }  // V8.7: erste Story einer Person mind. 2,5 s
@@ -1728,7 +1728,7 @@ const Spiel = (() => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
       Handy.laden(s.handy); Ton.wieder(s.ton); ersteKarte = false; zeigeUhr(); spielVor = s.dauer || 0;
-    }, true);
+    }, true); laufNr = 'n' + Date.now();
   }
   function grundzustand() {
     V = { punkte: 0, besucht: 0, lynn: '', weg: '', typ: '', ankunft: 0, aufbruch: 0, abmarsch: 0, uhr: zeit('20:04'), uhr_zeigen: false };
@@ -1791,7 +1791,7 @@ const Spiel = (() => {
     if (!p.z) { if (ab && !ab.roh) fortsetzen(ab); else if (ab) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else neustart(); Platz.schirmZu(); return true; }
     const f = flugNeu = { w: p.w || [], i: 0, z: p.z, start, da: false, text: null, ebene: null, dauer: p.dauer || 0 }; Ton.daempfe(0, .02); Zeitraffer.start();
     if (!ab) neustart(null, null, true); else if (ab.roh) neustart(start, V2 => { Object.assign(leer(V2), kopie(ab.V)); }, true); else fortsetzen(ab);
-    S.durchgaenge--; if (spur) spur.ab = ab; if (ab && !ab.roh) S.stand = ab; speichere(S); const g = gen;
+    S.durchgaenge--; laufNr = p.lauf || 'n' + p.wann; if (spur) spur.ab = ab; if (ab && !ab.roh) S.stand = ab; speichere(S); const g = gen;
     Zeitraffer.lauf(() => f.gelandet || flug !== f || f.fehl || g !== gen, 20000).then(ok => {
       if (g !== gen || f.gelandet || (ok && !f.fehl)) return;   // sonst: Die Stelle gibt es nach einem Update nicht mehr oder der Flug hängt → Kapitelanfang
       PR('stand-fehl', (f.fehl || 'zeit') + ' · ' + start + ' · ' + p.z.t.slice(0, 60)); fehlerLog.push('Spielstand nicht gefunden: ' + (f.fehl || 'zeit') + ' ab ' + start + ', „' + p.z.t.slice(0, 60) + '“');
@@ -1804,7 +1804,7 @@ const Spiel = (() => {
   function platzJetzt() {   // alles, was ein Spielstand braucht; null, wenn man hier nicht speichern kann
     if (!spur || flug || !spur.ab && !spur.p || Rahmen.sichtbar || PLATZ_NICHT.test(szeneJetzt)) return null; const p = spur.p, ab = spur.ab;
     const z = p && { t: p.t, m: p.m, V: JSON.parse(p.V), pfad: p.pfad, pfadPlus: p.pfadPlus, verlauf: verlauf.slice(0, p.vl).slice(-Math.max(120, Chatlog.max())), abzNeu: p.abzNeu, blick: p.blick, lynn: p.lynn, dauer: p.dauer, handy: p.handy ? JSON.parse(p.handy) : null };
-    return kopie({ f: 1, wann: Date.now(), n: prog.length, titel: ab && ab.titel || 'Freitagabend', uhr: p ? p.uhr : ab.V && ab.V.uhr ? uhrText(ab.V.uhr) : '', text: p ? p.voll : '', wer: p ? p.wer : '', bild: p ? p.bild : '', schwarz: p ? p.schwarz : false, dauer: p ? p.dauer : ab.dauer || 0, ab, w: spur.w, z });
+    return kopie({ f: 1, lauf: laufNr, wann: Date.now(), n: prog.length, titel: ab && ab.titel || 'Freitagabend', uhr: p ? p.uhr : ab.V && ab.V.uhr ? uhrText(ab.V.uhr) : '', text: p ? p.voll : '', wer: p ? p.wer : '', bild: p ? p.bild : '', schwarz: p ? p.schwarz : false, dauer: p ? p.dauer : ab.dauer || 0, ab, w: spur.w, z });
   }
 
   function neustart(label, vorab, ohneVorbild) {
@@ -1818,7 +1818,7 @@ const Spiel = (() => {
     }
     if (flug) { welt.innerHTML = '<div class="ebene an"><div class="innen"><div class="innen"></div></div></div>'; flug.ebene = welt.firstChild; }
     if (vorab) vorab(V);   // V8.8 (G61): Weg-Variablen setzen, bevor das Skript losläuft
-    spur = { ab: label ? { label, V: kopie(V), roh: 1 } : null, w: [], zahl: {}, p: null };   // PROBE spielstand; ab dem nächsten Kapitelanfang nimmt standSichern den
+    laufNr = (label ? 's' : 'n') + Date.now(); spur = { ab: label ? { label, V: kopie(V), roh: 1 } : null, w: [], zahl: {}, p: null };   // PROBE spielstand; ab dem nächsten Kapitelanfang nimmt standSichern den
     // 30.11. (Philip, Testversion): nach einem Sprung stand unter Text/Handy nur Schwarz – im echten Spiel steht dort das Bild von davor.
     // Darum: Bilder ab der Sprungstelle zuerst laden und, wenn die Szene nicht selbst mit Bild/Karte/Schwarz anfängt, das letzte Bild davor zeigen.
     const vorBild = !ohneVorbild && label && labels[label] !== undefined ? bildVorSprung(labels[label]) : null;
@@ -2005,7 +2005,7 @@ const Spiel = (() => {
       mehr: () => V.mehr,   // PROBE groesser
       woanders: () => V.woanders || 0, epilog(label, setze) { Ton.init(); neustart(label, setze || null, true); }, ergebnis() { Ton.init(); neustart('ERGEBNIS', null, true); },   // PROBE uhrzeit, lynnhandy
       stand: () => Platz.weiter() || standDa(), weiterspielen() { Ton.init(); const p = Platz.weiter(); if (p) Platz.laden(p); else fortsetzen(); },   // PROBE spielstand: „Weiter“ geht genau da weiter, wo man war
-      halt: haltDa, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
+      halt: haltDa, haltName, abHier(s) { Ton.init(); fortsetzen(s); },   // PROBE abhier
     });
     grundzustand();
     // 30.11.: Vorspann (Hinweise → Bitte kurz warten → Fertig) vor dem Homescreen, ohne Musik. Rahmen.start erst danach.
@@ -2018,6 +2018,8 @@ const Spiel = (() => {
       ton: () => { try { Ton.init(); } catch (e) { } },   // Tipp auf „Verstanden“ schaltet Web Audio frei
       los: () => { LADEN.eilig = false; Rahmen.start(false); },
     });
+    // N63: Das erste Bild der Seite (#erst) geht, sobald alles darunter wirklich zu sehen ist, spätestens nach 4 s
+    { const erst = $('#erst'), offen = [...document.querySelectorAll('#zimmer img')].filter(i => i.src && !i.complete && i.getClientRects().length); if (erst) Promise.race([Promise.all(offen.map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 4000))]).then(() => { erst.classList.add('weg'); setTimeout(() => erst.remove(), 500); }); }
     setTimeout(vorladenAlle, ohneVorspann ? 200 : 50);
   }
 

@@ -17,6 +17,7 @@ const Platz = (() => {
   function auto() {
     if (!an()) return; let p = null; try { p = Spiel.platzJetzt(); } catch (e) { console.error(e); } if (!p) return;
     const alt = lies('auto'); if (!p.ab && alt && alt.ab && p.dauer < 90000) return;   // eben erst neu angefangen: Der alte, weitere Stand bleibt noch
+    if (alt && !/^s/.test(alt.lauf || '') && alt.dauer > (alt.lauf !== p.lauf ? 0 : p.dauer) + 120000) schreib('davor', alt);   // neues Spiel, „Ansehen“ oder ein älterer Platz desselben Durchgangs geladen: Der weitere Stand geht nicht verloren, er steht oben im Fenster (nicht, wenn er selbst nur ein Sprung war)
     schreib('auto', p); if (!fest) { fest = true; if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); }   // der Browser soll die Stände nicht von selbst wegräumen
   }
   addEventListener('visibilitychange', () => { if (document.hidden) auto(); }); addEventListener('pagehide', auto); setInterval(() => { if (!document.hidden) auto(); }, 45000);
@@ -50,7 +51,7 @@ const Platz = (() => {
     return k;
   }
   function male(fokus) {
-    el.querySelector('h2').textContent = spielt ? 'Spielstand speichern' : 'Spielstände'; const r = el.querySelector('.pl-raster'); r.textContent = ''; for (let i = 1; i <= ZAHL; i++) r.appendChild(karte(i));
+    el.querySelector('h2').textContent = spielt ? 'Spielstand speichern' : 'Spielstände'; const r = el.querySelector('.pl-raster'); r.textContent = ''; const d = lies('davor'), dk = el.querySelector('.pl-davor'); dk.hidden = !d; delete dk.dataset.sicher; if (d) dk.textContent = `${Sprache.wort('Letzter Durchgang')}: ${Sprache.wort(d.titel)}${d.uhr ? ' · ' + Sprache.wort(d.uhr) : ''}`; for (let i = 1; i <= ZAHL; i++) r.appendChild(karte(i));
     if (fokus) { const f = el.querySelector(fokus); if (f) f.focus({ preventScroll: true }); }
   }
   function meld(t) { const m = el.querySelector('.pl-meld'); m.textContent = t; m.classList.remove('neu'); void m.offsetWidth; m.classList.add('neu'); }
@@ -61,9 +62,11 @@ const Platz = (() => {
   }
   function baue() {
     el = document.createElement('div'); el.id = 'platz'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'pl-h');
-    el.innerHTML = '<div class="pl-karte"><div class="pl-kopf"><h2 id="pl-h"></h2><p class="pl-meld" role="status"></p><button type="button" class="pl-zu">Fertig</button></div><div class="pl-raster"></div></div>'; $('lesen').after(el);
+    el.innerHTML = '<div class="pl-karte"><div class="pl-kopf"><h2 id="pl-h"></h2><p class="pl-meld" role="status"></p><button type="button" class="pl-davor"></button><button type="button" class="pl-zu">Fertig</button></div><div class="pl-raster"></div></div>'; $('lesen').after(el);
     el.addEventListener('click', e => {
-      e.stopPropagation(); const b = e.target.closest('button'); if (e.target === el || (b && b.classList.contains('pl-zu'))) return zu(); if (!b) return; const k = b.closest('.pl-k'); if (!k) return; const i = +k.dataset.i, p = lies(i);
+      e.stopPropagation(); const b = e.target.closest('button'); if (e.target === el || (b && b.classList.contains('pl-zu'))) return zu(); if (!b) return;
+      if (b.classList.contains('pl-davor')) { const p = lies('davor'); if (!b.dataset.sicher) { b.dataset.sicher = '1'; b.textContent = 'Weiterspielen?'; } else if (p && Spiel.platzGeht(p)) laden(p); else meld('Dieses Kapitel gibt es nicht mehr.'); return; }
+      const k = b.closest('.pl-k'); if (!k) return; const i = +k.dataset.i, p = lies(i);
       if (b.classList.contains('pl-los')) { if (p && Spiel.platzGeht(p)) laden(p); else meld('Dieses Kapitel gibt es nicht mehr.'); }
       else if (b.classList.contains('pl-neu')) sichere(i);
       else if (b.classList.contains('pl-weg')) { if (b.dataset.sicher) { weg(i); wahl = 0; male('.pl-zu'); meld('Gelöscht.'); } else { b.dataset.sicher = '1'; b.textContent = 'Wirklich?'; } }
@@ -79,5 +82,5 @@ const Platz = (() => {
   function zu() { if (!offen()) return; el.classList.remove('an'); if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); if (danach) { const f = danach; danach = null; f(); } }
   // imSpiel: aus dem Verlauf heraus (dann kann man auch speichern); fertig: wird nach dem Schließen gerufen
   function oeffnen(imSpiel, fertig) { if (!an()) return; if (!el) baue(); spielt = !!imSpiel; danach = fertig || null; vorher = document.activeElement; wahl = 0; el.querySelector('.pl-meld').textContent = ''; male(); el.classList.add('an'); el.querySelector('.pl-zu').focus({ preventScroll: true }); }
-  return { an, auto, autoWeg: () => weg('auto'), weiter, laden, schirmZu, oeffnen, offen, zu, zurueck, etwasDa: () => { for (let i = 1; i <= ZAHL; i++) if (lies(i)) return true; return false; }, knopf: () => an() && Spiel.platzJetzt() ? '<button class="v-lesen v-platz" type="button">Speichern</button>' : '' };
+  return { an, auto, autoWeg: () => weg('auto'), weiter, laden, schirmZu, oeffnen, offen, zu, zurueck, etwasDa: () => { if (lies('davor')) return true; for (let i = 1; i <= ZAHL; i++) if (lies(i)) return true; return false; }, knopf: () => an() && Spiel.platzJetzt() ? '<button class="v-lesen v-platz" type="button">Speichern</button>' : '' };
 })();

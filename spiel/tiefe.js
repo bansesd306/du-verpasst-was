@@ -6,7 +6,7 @@
 // =====================================================================
 const Tiefe = (() => {
   const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches, SPAR = typeof SPARMODUS !== 'undefined' && SPARMODUS;
-  const TAKT = SPAR ? 33 : 24; let BREITE = SPAR && !(navigator.deviceMemory >= 8) ? 1440 : 1920;   // 26.12.: Mit 1440 war auf Philips Handy jedes Bild messbar weicher (Schärfe 11,7 statt 18,8). Geräte mit viel Speicher rechnen voll, wer nicht mitkommt, geht unten stufenweise zurück
+  const TAKT = SPAR ? 33 : 24; let BREITE = SPAR && !(navigator.deviceMemory >= 8) ? 1440 : 1920;   // 26.12.: Geräte mit viel Speicher rechnen in voller Breite (kaum sichtbar schärfer, Speicher und Tempo nachgemessen), wer nicht mitkommt, geht unten stufenweise zurück
   let karten = null, laeuft = false, tot = false, da = [], neigX = 0, neigY = 0, zielX = 0, zielY = 0, letzte = 0;
   // Safari und alle Browser auf dem iPhone verrechnen eine Grafikfläche mit „color-dodge“ falsch (das Bild stand riesig in der Ecke, nur noch als Lichtfleck). Dort rechnet die Lampe selbst Bild × L aus und wird nur dazugezählt
   const SUMME = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent);
@@ -145,7 +145,8 @@ const Tiefe = (() => {
   let verdecktAb = 0; const verdeckt = t => { if (!document.getElementById('schwarz').classList.contains('an')) { verdecktAb = 0; return false; } verdecktAb = verdecktAb || t; return t - verdecktAb > 3600; };   // hinter Schwarz nichts rechnen
   function takt(t) {
     da = da.filter(o => !o.weg && o.c.isConnected || t - o.jung < 1500 && !o.weg); if (!da.length) { laeuft = false; return; }
-    requestAnimationFrame(takt); if (t - letzte < TAKT - 4 || document.hidden) return; letzte = t; if (verdeckt(t)) { fensterAb = 0; return; } tempo(t);
+    requestAnimationFrame(takt); if (t - letzte < TAKT - 4 || document.hidden) return; letzte = t; if (verdeckt(t) || document.documentElement.classList.contains('ist-hoch')) { fensterAb = 0; return; }   // auch nicht, solange das Handy hochkant alles verdeckt: Ohne schnelle Grafikkarte staute sich das, beim Zurückdrehen stand das Bild bis zu 20 s
+    tempo(t);
     neigX += (zielX - neigX) * .07; neigY += (zielY - neigY) * .07;
     if (!an()) { da.forEach(o => { if (o.mit) o.mit.forEach(([e]) => { e.style.translate = ''; }); o.c.remove(); if (o.lampe) o.lampe.c.remove(); }); da = []; return; }
     if (document.getElementById('buehne').classList.contains('einfrieren')) return;   // Verlauf/Handy-Blick: alles steht
@@ -161,5 +162,5 @@ const Tiefe = (() => {
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { zielX = -(e.clientX / innerWidth - .5) * 1.6; zielY = -(e.clientY / innerHeight - .5) * 1.6; } }, { passive: true });
   // PROBE gehen: zusätzliche Fahrt für das Bild in dieser Ebene (z: nahe Dinge wachsen schneller)
   function geh(el, x, y, z) { const o = da.find(q => q.innen && el.contains(q.innen)); if (o) o.geh = [x, y, z]; }
-  return { lege, geh, leuchten, tuer, vorbereiten, holen, an, _dbg: () => ({ breiten: vorrat.map(o => o.c.width), da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), stufe: () => tot ? 'aus' : stufe, _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
+  return { lege, geh, leuchten, tuer, vorbereiten, holen, an, _dbg: () => ({ breiten: vorrat.map(o => o.c.width), da: da.length, vorrat: vorrat.length, kam, bereit: bereit.size, mit: da.map(o => o.mit && o.mit.length) }), _immer: () => { immer = true; }, stark: k => { kraft = k; }, _fest: (x, y, z = 0) => { fest = x === undefined ? null : [x * .012, y * .008, z]; } };
 })();

@@ -42,18 +42,21 @@ const Fenster = (() => {
   ];
   const ALLE = HAUS.flatMap(r => r.f), SZENEN = new Set(ALLE.map(f => f.s));
   let el = null, api = null, zeit = [];
-  const gesehen = f => !!(api.S().szenen || {})[f.s], klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
+  // Vorführung ohne eigenen Durchgang: ein erfundener Abend mit Lynn, sonst sähe man nur ein leeres, dunkles Haus (26.12.)
+  const VOR = new Set(['SEMINAR_FLASHBACK', 'L4B_FENSTER', 'UMDREHEN', 'KUECHE', 'BALKON', 'GM_STECKEN', 'M4_ANSCHAUEN', 'SO4_STORYS', 'ENDE_LYNN']), szenen = () => api.S().szenen || {}; let vor = false;
+  const gesehen = f => vor ? VOR.has(f.s) : !!szenen()[f.s], klang = (n, vol) => { if (typeof Ton !== 'undefined' && Ton.bereit) Ton.spiele(n, { vol }); };
   const spaeter = (fn, ms) => zeit.push(setTimeout(fn, ms));
   function zahl(n) { el.querySelector('.fe-zahl').innerHTML = `<b>${n}</b> von ${ALLE.length} Fenstern hell`; }
   // PROBE abhier: der Kapitelanfang, ab dem man diese Szene (noch mal) erleben kann
   function haltFuer(f) {
     if (!f || !f.ab || !api.halt || !Probe.an('abhier')) return null;
+    if (vor) { const l = [].concat(f.ab[0])[0]; return { label: l, titel: api.haltName(l), vor: 1 }; }
     for (const x of [...f.ab, 'S18']) { const [label, geht] = Array.isArray(x) ? x : [x], s = api.halt(label); if (s && (!geht || geht(s.V))) return s; }
     return null;
   }
   function abKnopf(b, f) {
     const s = haltFuer(f); b.hidden = !s; if (!s) return;
-    b.innerHTML = `Noch mal ab ${s.titel === 'Party' ? 'der Party' : s.titel}<small>geht nur im Spiel</small>`; b.onclick = ev => { ev.stopPropagation(); klang('klick', .5); api.abHier(s); };
+    b.innerHTML = `Noch mal ab ${s.titel === 'Party' ? 'der Party' : s.titel}<small>geht nur im Spiel</small>`; b.onclick = ev => { ev.stopPropagation(); klang('klick', .5); s.vor ? api.springe(s.label) : api.abHier(s); };
   }
   function sag(f) {
     const z = el.querySelector('.fe-sag'), b = el.querySelector('.fe-unten .fe-ab'); abKnopf(b, f && !gesehen(f) ? f : null); el.querySelector('.fe-zahl').hidden = !b.hidden;
@@ -83,15 +86,15 @@ const Fenster = (() => {
   const markiere = b => { el.querySelectorAll('.fe-f.wahl').forEach(x => x.classList.remove('wahl')); if (b) b.classList.add('wahl'); };
   return {
     SZENEN,
-    oeffnen(ziel, schnitt) {   // was seit dem letzten Mal dazugekommen ist, geht eins nach dem anderen an
-      el = ziel; api = schnitt; zeit.forEach(clearTimeout); zeit = []; if (!el.dataset.fertig) { el.dataset.fertig = 1; baue(); }
-      zu(); markiere(null); sag(null); const alt = new Set(api.S().fenster || []), knoepfe = [...el.querySelectorAll('.fe-f')], neu = []; let n = 0;
+    oeffnen(ziel, schnitt, probe) {   // was seit dem letzten Mal dazugekommen ist, geht eins nach dem anderen an
+      el = ziel; api = schnitt; vor = !!probe && !ALLE.some(f => szenen()[f.s]); zeit.forEach(clearTimeout); zeit = []; if (!el.dataset.fertig) { el.dataset.fertig = 1; baue(); }
+      zu(); markiere(null); sag(null); const alt = new Set(vor ? [] : api.S().fenster || []), knoepfe = [...el.querySelectorAll('.fe-f')], neu = []; let n = 0;
       knoepfe.forEach((b, i) => { const f = ALLE[i], da = gesehen(f), war = da && alt.has(f.s); b.classList.toggle('hell', war); if (war) n++; else if (da) neu.push(b); b.setAttribute('aria-label', da ? f.t : 'Verpasst'); });
       zahl(n); const takt = neu.length > 12 ? 170 : 300;
       neu.forEach((b, i) => spaeter(() => { b.classList.add('hell'); zahl(++n); klang('lichtschalter', .35); }, 900 + i * takt));
-      api.S().fenster = ALLE.filter(gesehen).map(f => f.s); api.sichern && api.sichern();
+      if (!vor) api.S().fenster = ALLE.filter(gesehen).map(f => f.s); api.sichern && api.sichern();
     },
     schliessen() { zeit.forEach(clearTimeout); zeit = []; },
-    zahl: () => ALLE.filter(gesehen).length, von: ALLE.length,
+    zahl: () => ALLE.filter(f => szenen()[f.s]).length, von: ALLE.length,
   };
 })();

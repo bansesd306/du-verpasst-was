@@ -566,7 +566,7 @@ const Rahmen = (() => {
     zeige('s-credits');
   });
   function hinterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); Hinter.oeffnen($('s-hinter'), api); zeige('s-hinter'); }
-  function fensterZeigen() { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); bw.querySelector('.fe-zeit').style.display = Probe.an('zugleich') && S().spur ? '' : 'none'; zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api, { abHier })); }
+  function fensterZeigen(probe) { zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); bw.querySelector('.fe-zeit').style.display = Probe.an('zugleich') && S().spur ? '' : 'none'; zeige('s-fenster'); Fenster.oeffnen($('s-fenster'), Object.assign({ sichern }, api, { abHier, springe: l => abHier(null, () => { Ton.init(); Spiel._debug.neustart(l); }) }), probe === true); }
   function zugleichZeigen(vor) {   // PROBE zugleich: vom Haus aus, in der Vorführung mit einem Beispiel
     zeigen(); nachrichtenStopp(); bw.classList.add('ende-an', 'sammlung', 'menue-an'); bw.classList.remove('tippbar'); $('toenung').style.background = 'none'; handySetzen(null); const z = $('s-zugleich'); Fenster.schliessen(); zeige('s-zugleich'); Zugleich.oeffnen(z, vor ? Zugleich.BEISPIEL : S().spur);
     const za = z.querySelector('.zg-alle'); za.style.display = Probe.an('alle') ? '' : 'none'; za.onclick = ev => { ev.stopPropagation(); alleZeigen(false, () => zugleichZeigen(vor)); };
@@ -578,9 +578,9 @@ const Rahmen = (() => {
   }
   $('s-hinter').addEventListener('click', ev => { if (ev.target.closest('.hi-alle')) { ev.stopPropagation(); alleZeigen(false, hinterZeigen); } });
   bw.querySelector('.fe-zeit').addEventListener('click', ev => { ev.stopPropagation(); zugleichZeigen(); });
-  function abHier(stand) {   // PROBE abhier: vom Haus zurück an einen Kapitelanfang, durchs Schwarz
+  function abHier(stand, los) {   // PROBE abhier: vom Haus zurück an einen Kapitelanfang, durchs Schwarz
     if (laeuft) return; laeuft = true; Fenster.schliessen(); const dk = bw.querySelector('.zdeckel'); dk.style.opacity = '1';
-    plan(() => { weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); dk.style.opacity = ''; api.abHier(stand); }, 700);
+    plan(() => { weg(); zeige(null); bw.classList.remove('ende-an', 'sammlung'); dk.style.opacity = ''; los ? los() : api.abHier(stand); }, 700);
   }
   fk.addEventListener('click', ev => { ev.stopPropagation(); nurZeit() ? zugleichZeigen() : fensterZeigen(); });
   hk.addEventListener('click', ev => { ev.stopPropagation(); Probe.an('hinter') ? hinterZeigen() : alleZeigen(); });

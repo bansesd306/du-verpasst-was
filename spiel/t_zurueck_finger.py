@@ -86,7 +86,7 @@ async def handy(p):
 
 async def fahne(p):
     g = await auf(p, 'SAMSTAG', '{}', 5); s = g.s
-    if not await s.evaluate("!!document.querySelector('#fehlerknopf')&&!!document.querySelector('#fehlerknopf').offsetParent"): print('       kein Fahnenknopf #fehlerknopf:', await s.evaluate("[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.id||b.className||b.textContent)")); return await g.zu()
+    if not await s.evaluate("!!document.querySelector('#fehlerknopf')&&getComputedStyle(document.querySelector('#fehlerknopf')).display!=='none'"): print('       kein Fahnenknopf #fehlerknopf:', await s.evaluate("[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.id||b.className||b.textContent)")); return await g.zu()
     await g.triff('#fehlerknopf'); await asyncio.sleep(.8); d = await oben(s); n = await taste(g); pruefe('Fahne: zurück schließt das Meldefenster', d != 'spiel' and n == 'spiel', f'{d} → {n}'); await g.zu()
 
 async def raus(p):

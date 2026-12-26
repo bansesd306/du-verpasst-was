@@ -62,6 +62,8 @@ class Geraet:
 
     async def triff(self, sel, i=0):
         """Mitte eines Knopfs mit dem Finger; meldet, wenn dort etwas anderes obenauf liegt"""
+        if sel in ('#probeknopf', '#fehlerknopf', '#sprungknopf') and await self.s.evaluate("document.documentElement.classList.contains('griff-zu')"):   # beim Spielen liegen sie hinter dem Strich am Rand (griff.js)
+            r = await self.s.evaluate("(r=>[r.left+r.width/2,r.top+r.height/2])(document.querySelector('#griff').getBoundingClientRect())"); await self.finger(*r); await asyncio.sleep(.6)
         r = await self.s.evaluate("""([q,i])=>{const e=[...document.querySelectorAll(q)].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden')[i];if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,o=document.elementFromPoint(x,y);return {x,y,ok:!!o&&(o===e||e.contains(o)),o:o?(o.id||o.className||o.tagName)+'':'nichts',t:e.textContent.slice(0,40)}}""", [sel, i])
         if not r: return False
         if not r['ok']: self.log.append({'art': 'verdeckt', 't': round(time.time() - self.t0, 2), 'knopf': r['t'] or sel, 'liegt': str(r['o'])[:60]})

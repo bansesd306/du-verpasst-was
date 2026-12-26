@@ -70,7 +70,7 @@ async def blick(p):   # selbst aufs Handy schauen, Chat blättern, Liste, wegleg
     await g.zu()
 
 async def antwort(p):   # Szene mit Antworten, während das Handy offen ist
-    g = await auf(p, 'PROLOG'); s = g.s; ok, k = await kippe(g, 'antwort', 40); t = 0
+    g = await auf(p, 'S4', '{"typ":"zuhause","uhr":1330,"weg":"B"}'); s = g.s; ok, k = await kippe(g, 'antwort', 40); t = 0
     if ok:
         for t in range(60):
             if await s.evaluate("document.querySelectorAll('#wahl button').length>0&&Hochkant.gekippt!==0"): break

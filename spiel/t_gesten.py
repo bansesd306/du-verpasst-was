@@ -1,6 +1,6 @@
 # Gesten mit echten Fingern (26.12., N47): Berührungen wie vom Bildschirm (CDP Input.dispatchTouchEvent). page.mouse und selbst gebaute PointerEvents finden den Fehler nicht,
 # dass Chrome ein Ziehen für Scrollen hält und den Finger abbricht (pointercancel).   python3 t_gesten.py [PORT]
-import asyncio, sys
+import asyncio, sys, time
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else '8820'; UA = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36'
 gut = []
@@ -27,8 +27,8 @@ async def main():
                 await s.wait_for_timeout(200)
             return False
         # Handy runterziehen: ein Zug über gut die halbe Höhe reicht
-        await szene('PROBE_KRAFT'); ok('Kraft: Szene da', await bis(an % 'kraft')); await s.wait_for_timeout(500); await s.evaluate('AB.length=0'); await finger(420, 60, 6, 290); await s.wait_for_timeout(900)
-        ok('Kraft: ein Zug legt das Handy weg', not await s.evaluate(an % 'kraft'), await s.evaluate('AB.join()'))
+        await szene('PROBE_KRAFT'); ok('Kraft: Szene da', await bis(an % 'kraft')); await s.wait_for_timeout(500); await s.evaluate('AB.length=0'); await finger(420, 60, 6, 290); t0 = time.time(); weg = await bis('!' + an % 'kraft', 4, False)
+        ok('Kraft: ein Zug legt das Handy weg', weg, f"nach {time.time() - t0:.1f} s {await s.evaluate('AB.join()')}")
         await szene('PROBE_KRAFT'); await bis(an % 'kraft'); await s.wait_for_timeout(400)
         for _ in range(3): await finger(420, 200, 0, 60); await s.wait_for_timeout(600)
         r = 'kraft'

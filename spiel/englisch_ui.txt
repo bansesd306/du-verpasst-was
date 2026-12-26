@@ -123,6 +123,10 @@ Save here
 Empty
 = Laden
 Load
+= Letzter Durchgang
+Last playthrough
+= Weiterspielen?
+Keep playing?
 = Überschreiben
 Overwrite
 = Löschen

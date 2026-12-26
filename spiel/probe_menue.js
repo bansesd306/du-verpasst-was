@@ -121,7 +121,7 @@
     zugleich: () => { Rahmen.start(false); Rahmen.zugleichZeigen('vor'); },
     alle: () => { Rahmen.start(false); Rahmen.alleZeigen('vor'); },
     falle: () => Rahmen.falleVor(),
-    haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(); },
+    haus: () => { Rahmen.start(false); Rahmen.fensterZeigen(true); },
     vorspulen: () => { Spiel._debug.spulKennen('K1', 'S18_A'); Spiel._debug.neustart('K1', null, true); },
     lesen: () => { Rahmen.start(false); dann(Lesen.oeffnen, 900); },
     atem: () => Spiel._debug.neustart('PROBE_ATEM', null, true),

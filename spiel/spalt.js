@@ -1,6 +1,6 @@
 // =====================================================================
 //  SPALT (Probe spalt): Der Feuerlöscher auf der Party. Er sitzt im Bad, hört alles und sieht nur den Spalt unter der Tür.
-//  Die Kamera fährt zur Tür. Füße rennen vorbei, Löschnebel drückt durch den Spalt und kriecht über die Fliesen, die Füße draußen hüpfen vor Lachen.
+//  Das Bad wird dunkel, hell bleibt nur der Spalt. Füße rennen vorbei, Löschnebel drückt durch den Spalt und kriecht über die Fliesen, die Füße draußen hüpfen vor Lachen.
 //  Skript: @spalt hin | loeschen | rennen | lachen | zurueck      Das Licht im Spalt lebt immer, solange N16 zu sehen ist.
 //  Lage in Bildpunkten von N16 (1920 × 1080): Spalt von A nach B, Leinwand darüber X, Y, W, H
 // =====================================================================
@@ -8,7 +8,7 @@ const Spalt = (() => {
   const A = [1139, 938], B = [1441, 1001], X = 1010, Y = 640, W = 560, H = 440, ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const LQ = .62, NQ = .25;   // Rechengröße von Licht und Nebel: beides ist weich, volle Auflösung kostet auf schwachen Handys nur Tempo
   const FARBEN = ['#7a3cff', '#ff2f86', '#ff9a3c', '#ff3cc4', '#6f55ff'];
-  let el = null, x = null, nebel = null, n = null, nr = 0, vor = 0, zeit = 0, wolken = [], fuesse = [], druck = 0, hell = 0, hellZiel = 0, lachen = false, naechst = 3, gefahren = false;
+  let el = null, x = null, nebel = null, n = null, nr = 0, vor = 0, zeit = 0, wolken = [], fuesse = [], druck = 0, hell = 0, hellZiel = 0, lachen = false, naechst = 3, dunkel = null;
   const an = () => Probe.an('spalt'), zufall = (a, b) => a + Math.random() * (b - a);
   const punkt = u => [A[0] + (B[0] - A[0]) * u - X, A[1] + (B[1] - A[1]) * u - Y], weg = u => [-.62 + 1.05 * u, 1];   // Stelle im Spalt; wohin das Licht von dort über den Boden fällt
   // Schatten: im Spalt schwarz, auf den Fliesen nach vorn breiter und blasser
@@ -57,28 +57,22 @@ const Spalt = (() => {
     x.clearRect(0, 0, W, H); licht(zeit); gehen(dt); puste(dt);
   }
   bild.leer = 0;
-  function fahre(hin) {
-    const w = document.getElementById('welt'), b = w && [...w.querySelectorAll('.ebene.an img')].pop(); if (!w) return; if (!hin) { if (gefahren) { w.style.transition = 'filter 1.5s ease,transform 2.6s cubic-bezier(.45,0,.3,1)'; w.style.transform = ''; gefahren = false; } return; }
-    if (!b || ruhig || w.style.transform) return; const o = w.getBoundingClientRect(), r = b.getBoundingClientRect(), m = o.width / w.offsetWidth, S = document.getElementById('buehne').classList.contains('breit') ? { l: 0, t: 0, r: innerWidth, b: innerHeight } : { l: o.left, t: o.top, r: o.right, b: o.bottom }, z = 1.72;
-    // Der Spalt soll in die Mitte, so hoch es geht; der Bildrand darf nie hereinkommen (#welt wächst von der Mitte oben aus, siehe probe.css)
-    const gx = r.left + r.width * (A[0] + B[0]) / 2 / 1920, gy = r.top + r.height * (A[1] + B[1]) / 2 / 1080, mx = o.left + o.width / 2, my = o.top, ort = (p, c) => c + (p - c) * z;
-    let dx = (S.l + S.r) / 2 - ort(gx, mx), dy = S.t + (S.b - S.t) * .62 - ort(gy, my); dx = Math.min(S.l - ort(r.left, mx), Math.max(S.r - ort(r.right, mx), dx)); dy = Math.min(S.t - ort(r.top, my), Math.max(S.b - ort(r.bottom, my), dy));
-    w.style.transition = 'filter 1.5s ease,transform 3.4s cubic-bezier(.4,0,.25,1)'; w.style.transform = `translate(${(dx / m).toFixed(1)}px,${(dy / m).toFixed(1)}px) scale(${z})`; gefahren = true;
-  }
+  // 26.12.: Früher fuhr die Kamera hin (Bild 1,7-fach). Philip will keine vergrößerten Bilder: Jetzt bleibt das Bild, wie es ist, und das Bad drumherum wird dunkel
+  const sehen = hin => { if (dunkel) dunkel.classList.toggle('an', hin); };
   return {
     an,
     lege(innen, code) {
-      if (code !== 'N16') { if (gefahren) this.weg(); return; } if (!an()) return;
-      const e = document.createElement('div'); e.className = 'pr-spalt'; e.innerHTML = `<canvas width="${Math.round(W * LQ)}" height="${Math.round(H * LQ)}"></canvas><canvas width="${Math.round(W * NQ)}" height="${Math.round(H * NQ)}"></canvas>`; innen.appendChild(e); el = e; x = e.children[0].getContext('2d'); x.scale(LQ, LQ); nebel = e.children[1]; n = nebel.getContext('2d'); n.scale(NQ, NQ); vor = Spiel.spielZeit(); const ich = ++nr; bild.leer = 0; requestAnimationFrame(() => bild(ich));
+      if (code !== 'N16') { if (dunkel) this.weg(); return; } if (!an()) return;
+      const e = document.createElement('div'); e.className = 'pr-spalt'; e.innerHTML = `<canvas width="${Math.round(W * LQ)}" height="${Math.round(H * LQ)}"></canvas><canvas width="${Math.round(W * NQ)}" height="${Math.round(H * NQ)}"></canvas>`; dunkel = document.createElement('div'); dunkel.className = 'pr-spaltd'; innen.append(dunkel, e); el = e; x = e.children[0].getContext('2d'); x.scale(LQ, LQ); nebel = e.children[1]; n = nebel.getContext('2d'); n.scale(NQ, NQ); vor = Spiel.spielZeit(); const ich = ++nr; bild.leer = 0; requestAnimationFrame(() => bild(ich));
     },
     los(was) {
       if (!an() || !el) return;
-      if (was === 'hin') { fahre(true); laeufer(.9, .8, true); laeufer(1.5, .95, true); naechst = zeit + 60; }
+      if (was === 'hin') { sehen(true); laeufer(.9, .8, true); laeufer(1.5, .95, true); naechst = zeit + 60; }
       if (was === 'loeschen') { druck = 2.6; hellZiel = .9; laeufer(.5, 1.25, false); laeufer(1.1, 1.05, false); }
       if (was === 'rennen') { laeufer(0, 1.2, false); laeufer(.45, 1.4, true); druck = Math.max(druck, .6); }
       if (was === 'lachen') { [[.24, .3, 8], [.72, 1.1, 10]].forEach(([u, ab, bis], i) => fuesse.push({ t: -ab, lacht: true, u, bis, takt: 7.4 + i * 1.3, ph: i * 1.7, hoch: .75 - i * .2 })); laeufer(.1, .9, true); }
-      if (was === 'zurueck') { fahre(false); naechst = zeit + 9; }
+      if (was === 'zurueck') { sehen(false); naechst = zeit + 9; }
     },
-    weg() { nr++; el = null; wolken = []; fuesse = []; druck = hell = hellZiel = 0; zeit = 0; naechst = 3; gefahren = false; const w = document.getElementById('welt'); if (w) { w.style.transform = ''; w.style.transition = ''; } },
+    weg() { nr++; el = null; wolken = []; fuesse = []; druck = hell = hellZiel = 0; zeit = 0; naechst = 3; dunkel = null; },
   };
 })();

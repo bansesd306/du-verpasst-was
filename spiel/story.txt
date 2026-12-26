@@ -2640,7 +2640,7 @@ Ein anderes Wohnzimmer. Andere Leute. … Sieht voller aus.
 # Storycheck 3 (Z8): er bleibt eine Weile am Handy im Bad; Feuerlöscher auf allen Wegen 23:35–23:50 (wie auf dem Spät-Weg „vor zehn Minuten“)
 @uhr mind 23:35
 # V8.7: Feuerlöscher durch die Tür (wie bad_vorschau_feuerloescher.mp3: Zischen 1,5 s, Johlen 3,8 s, Gelächter 4,8 s)
-# PROBE spalt: die Kamera fährt an die Tür, man sieht nur den Spalt
+# PROBE spalt: das Bad wird dunkel, hell bleibt nur der Spalt unter der Tür
 @spalt hin
 @wenn probe_spalt
   @warte 1.5
