@@ -1528,7 +1528,7 @@ const Spiel = (() => {
         // V8.8 (G66): Balken so lang, wie die Story wirklich zu sehen ist (nächstes @warte)
         const nx = prog[pc + 1]; const dauer = Math.max(storyMin, nx && nx.t === 'cmd' && nx.name === 'warte' ? (+nx.arg || 1) : 5);
         await Handy.story(t[1], t[2], dauer, zt || null, auf || null, stxt || null); break; }  // V8.7: erste Story einer Person mind. 2,5 s
-      case 'post': zeigeTextbox(false); Handy.post(t[1], t.slice(2).join(' ')); Ton.spiele('senden'); await warte(1.5); break;
+      case 'post': zeigeTextbox(false); if (!schnell) { const g = gen; await Handy.bereit(t[1]); pruef(g); } Handy.post(t[1], t.slice(2).join(' ')); Ton.spiele('senden'); await warte(1.5); break;
       case 'anruf': {
         if (t[1] === 'an') Handy.anrufAn();
         else if (t[1] === 'aufgelegt') await Handy.anrufEnde(false);

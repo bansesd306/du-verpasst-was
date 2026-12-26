@@ -182,7 +182,7 @@ Seit 25.12. (9a590c7) stehen Schwarzblende, Kapitelkarten, dunkler Fleck, Handyt
 - 26.12. (N58): Nach der Vorführung „Englisch“ im Probe-Menü blieb das Spiel englisch.
 - 26.12. (N59): `hochkant`: Der Blick aufs Handy ließ sich mit dem Knopf nicht beenden, der Tipp zählte zugleich als Weitertippen.
 - 26.12. (N60): Partylicht blitzte auch über den Blick durch die Balkontür (N36Z). Auf Balkonbildern ist es jetzt aus (`hinaus`). Regel L15, auch in `verbesserungen`.
-- 26.12. (N61): Storys öffneten sich gut 0,1 s schwarz. `Handy.bereit(code)` packt das Bild vorher aus. Regel L14, auch in `verbesserungen`.
+- 26.12. (N61): Storys öffneten sich gut 0,1 s schwarz. `Handy.bereit(code)` packt das Bild vorher aus, auch zwischen den acht Storys nachts (NP_SCROLL, jede öffnete schwarz) und vor der eigenen Story aus dem Bad. Regel L14, auch in `verbesserungen`.
 - 26.12. (N62): Das Handy in der Tasche (`@effekt tasche`) war ein leeres hellblaues Rechteck, jetzt mit Uhr und Meldungen.
 - 26.12. (N63): Allererster Start bei schlechtem Netz: Titel auf Nachtblau (`#erst`) statt Schwarz mit Knöpfen, die noch nichts tun. Auch in `verbesserungen`.
 - 26.12.: Ein neues Spiel überschrieb die weiter fortgeschrittene Sicherung. Der alte Stand steht jetzt als „Letzter Durchgang“ oben im Fenster „Spielstände“ (`duverpasstwas_platz_davor`; `laufNr` unterscheidet Durchgänge, `s…` = in eine Szene gesprungen, wird nie gerettet).
