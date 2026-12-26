@@ -1,11 +1,12 @@
 """120 Bilder pro Sekunde (26.12.2026, P01): Philips Handy zeigt 120 statt 60 Bilder. Was je Bild einen festen Schritt macht, läuft dort doppelt so schnell.
 Der Test ersetzt requestAnimationFrame durch einen Takt mit 60 und einen mit 120 Bildern und misst, wie weit Feuerwerk, Regen, Konfetti und Staub pro Sekunde kommen.
 
-  python3 t_hz.py [PORT]        Faktor soll überall nahe 1 sein (bis 1,2), vorher rund 2
+  python3 t_hz.py [PORT] [staub]        Faktor soll überall nahe 1 sein (bis 1,2), vorher rund 2
 """
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else '8820'
+NUR = sys.argv[2].split(',') if len(sys.argv) > 2 else ['feuerwerk', 'regen', 'konfetti', 'staub']
 UA='Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36'
 VOR='''(()=>{const HZ=%d;let q=[],id=0;const pn=performance.now.bind(performance);let naechst=pn();
 window.requestAnimationFrame=f=>{q.push([++id,f]);return id};window.cancelAnimationFrame=i=>{q=q.filter(x=>x[0]!==i)};
@@ -26,12 +27,14 @@ async def lauf(p,hz):
     async def miss(name,art,sek=6):
         await s.evaluate("a=>{window.__weg[a]=a==='feuer'?0:[0,0]}",art); n0=await s.evaluate("[__bps(),performance.now()]"); await s.wait_for_timeout(int(sek*1000)); n1=await s.evaluate("[__bps(),performance.now()]"); w=await s.evaluate("a=>__weg[a]",art); d=(n1[1]-n0[1])/1000
         erg[name]=(round((n1[0]-n0[0])/d),round((w if art=='feuer' else w[0])/d))
-    await miss('feuerwerk','feuer',5)
+    if 'feuerwerk' in NUR: await miss('feuerwerk','feuer',5)
     for name,label,art in (('regen','W1','regen'),('konfetti','TANZ','konfetti'),('staub','MONTAG','staub')):
+        if name not in NUR: continue
         await s.evaluate("k=>{Spiel._debug.setSchnell(false);Spiel._debug.neustart(k,V=>{V.uhr=1318;V.uhr_zeigen=true;V.typ='party';V.punkte=3},true)}",label)
-        for _ in range(60):
+        for _ in range(120):
             await s.wait_for_timeout(250); await s.evaluate("()=>{if(document.querySelector('#weiter.an'))Spiel._debug.tippen()}")
             if await s.evaluate("a=>__weg[a][1]",art): break
+        else: print(f'{name} bei {hz} Hz: in 30 s nicht zu sehen, Messung gilt nicht')
         await miss(name,art,4)
     await b.close(); return erg
 async def main():

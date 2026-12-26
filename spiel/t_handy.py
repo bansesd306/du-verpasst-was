@@ -26,7 +26,7 @@ LAGE = r"""()=>{
 
 class Geraet:
     """Ein Fenster wie auf Philips Handy; s = Seite, film() schreibt jedes gezeigte Bild mit Zeit in ORDNER/b"""
-    def __init__(self, p, aus, dpr=1, mb=0, quer=True, ua=UA): self.p, self.aus, self.dpr, self.mb, self.quer, self.ua, self.n, self.fehler, self.log = p, pathlib.Path(aus), dpr, mb, quer, ua, 0, [], []
+    def __init__(self, p, aus, dpr=1, mb=0, quer=True, ua=UA): self.p, self.aus, self.dpr, self.mb, self.quer, self.ua, self.n, self.fehler, self.log = p, pathlib.Path(aus), dpr, mb, quer, ua, 0, [], []; self.t0 = time.time()
 
     async def auf(self, url, vor=''):
         arg = ['--no-sandbox', '--autoplay-policy=user-gesture-required', '--mute-audio'] + (GPU + [f'--force-gpu-mem-available-mb={self.mb}'] if self.mb else [])
@@ -60,7 +60,7 @@ class Geraet:
 
     async def triff(self, sel, i=0):
         """Mitte eines Knopfs mit dem Finger; meldet, wenn dort etwas anderes obenauf liegt"""
-        r = await self.s.evaluate("""([q,i])=>{const e=[...document.querySelectorAll(q)].filter(x=>x.offsetParent)[i];if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,o=document.elementFromPoint(x,y);return {x,y,ok:!!o&&(o===e||e.contains(o)),o:o?(o.id||o.className||o.tagName)+'':'nichts',t:e.textContent.slice(0,40)}}""", [sel, i])
+        r = await self.s.evaluate("""([q,i])=>{const e=[...document.querySelectorAll(q)].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden')[i];if(!e)return null;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,o=document.elementFromPoint(x,y);return {x,y,ok:!!o&&(o===e||e.contains(o)),o:o?(o.id||o.className||o.tagName)+'':'nichts',t:e.textContent.slice(0,40)}}""", [sel, i])
         if not r: return False
         if not r['ok']: self.log.append({'art': 'verdeckt', 't': round(time.time() - self.t0, 2), 'knopf': r['t'] or sel, 'liegt': str(r['o'])[:60]})
         await self.finger(r['x'], r['y']); return r['ok']
