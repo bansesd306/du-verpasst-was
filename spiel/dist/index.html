@@ -166,7 +166,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 @keyframes wackel{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
 #weiter{position:absolute;right:38px;bottom:22px;font-size:30px;color:rgba(255,255,255,.55);opacity:0;animation:hops 1.1s ease-in-out infinite}
 #weiter.an{opacity:1}
-@keyframes hops{50%{transform:translateY(6px)}}
+@keyframes hops{50%{translate:0 6px}}
 #sperre{position:absolute;left:60px;right:60px;bottom:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;opacity:0}
 #sperre.an{opacity:1}#sperre i{display:block;height:100%;width:0;background:rgba(255,255,255,.45)}
 
@@ -178,7 +178,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 #wahl button.grau{opacity:.32;filter:grayscale(1);border-color:rgba(255,255,255,.12);pointer-events:none;transition:opacity .6s,filter .6s}
 #wahl button.wackelt{animation:nein .5s}
 @keyframes nein{20%,60%{transform:translateX(-18px)}40%,80%{transform:translateX(18px)}}
-@keyframes rein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rein{from{opacity:0;translate:0 16px}to{opacity:1;translate:none}}   /* N46 (26.12.): translate statt transform, sonst gilt während der Bewegung das eigene transform nicht. Die Lernkarte stand 0,5 s eine halbe Breite zu weit rechts und sprang dann */
 
 /* Handy offen: Text links, Wahl rechts */
 .handyoffen #textbox{left:36px;right:1262px;bottom:40px;min-height:160px;padding:34px 36px 40px}
@@ -262,6 +262,7 @@ img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
 /* ---- Prüfungsschema ---- */
 #schema{display:none;position:absolute;left:50%;top:70px;width:760px;transform:translateX(-50%) rotate(-1.2deg);padding:40px 56px 34px;background:#f6f0dc;color:#222;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55);font:500 40px/1.5 'Patrick Hand',"Segoe Print",cursive;z-index:6}
 #schema.an{display:block;animation:rein .5s ease}
+#schema.geht{display:block;opacity:0;transition:opacity .35s}
 #schema h3{margin:0 0 14px;font:700 46px 'Patrick Hand',"Segoe Print",cursive;color:#1b3c8f;border-bottom:3px solid rgba(27,60,143,.35)}
 #schema ol{margin:0;padding-left:56px}
 #schema li{position:relative;padding:4px 0;transition:opacity .9s}
@@ -7463,7 +7464,7 @@ const Ton = (() => {
   }
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
-  const loops = {}, loopGain = {};
+  const loops = {}, loopGain = {}, loopVol = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
@@ -7638,7 +7639,7 @@ const Ton = (() => {
     if (!an || gesperrt) return;
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
-    loopGain[name] = g;
+    loopGain[name] = g; delete loopVol[name];
     let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
     if (def === 'pruefung') {
       const raum = () => { const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop()); return r; };
@@ -7659,8 +7660,9 @@ const Ton = (() => {
     laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], hauch: [.09, 280], telefon: [.3, 1300],   /* hauch: ⚑8 (Philip 29.11.) Party im Flashback, ganz leise und weit weg */
     still: [0, 18000], strasse2: [.32, 420], strasse3: [.48, 650], strasse4: [.7, 1100], aufnahme: [.8, 18000]
   };
+  let stufe = '';
   function stelle(art, langsam) {
-    if (!ctx) return;
+    if (!ctx) return; stufe = art;
     wach();
     const p = STUFEN[art] || STUFEN.laut; const t = now();
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
@@ -7767,7 +7769,7 @@ const Ton = (() => {
     schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
     loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
-    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
+    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; loopVol[name] = v; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {
       if (!ctx) return;
       if (art === 'aus') { liedStopp(); return musikStopp(false); }
@@ -7777,6 +7779,9 @@ const Ton = (() => {
       if (art === 'mia') { if (opt && /^\d/.test(opt)) { miaAb = +opt; if (musik && musik.art === 'mia') this.miaSpring(miaAb); else { musikStart('mia'); } stelle('laut'); } else stelle(opt || 'laut', true); return; }
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
+    // Zwischenstand (engine.js standSichern/fortsetzen): was am Kapitelanfang schon läuft. 26.12.: Der Raumton beginnt vor dem Kapitel, nach „Weiter“ fehlte er bis zum nächsten Ortswechsel
+    stand: () => ({ musik: musik ? musik.art : '', stufe, loops: Object.keys(loops).sort(), bass: [...bassAn].sort(), vol: Object.assign({}, loopVol) }),
+    wieder(t) { if (!ctx || !t) return; t.loops.concat(t.bass).forEach(k => loop(k, true)); Object.keys(t.vol).forEach(k => this.loopLaut(k, t.vol[k], .1)); if (t.musik) { musikStart(t.musik); stelle(t.stufe); } },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
     speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
@@ -8905,20 +8910,21 @@ const Rahmen = (() => {
   // Feuerwerk (läuft nur, solange das Zimmer zu sehen ist)
   const feuer = (() => {
     const cv = bw.querySelector('#z-draussen canvas'), ctx = cv.getContext('2d'), W = 508, H = 398; cv.width = W; cv.height = H;
-    let teile = [], raketen = [], laeuft = false;
+    let teile = [], raketen = [], laeuft = false, zuletzt = 0;
     function rakete() { raketen.push({ x: 60 + Math.random() * (W - 120), y: H, ziel: 40 + Math.random() * 130, v: 6 + Math.random() * 2, f: farben[Math.floor(Math.random() * farben.length)] }); }
     function knall(x, y, f) { const n = 46 + Math.floor(Math.random() * 30), f2 = farben[Math.floor(Math.random() * farben.length)];
       for (let i = 0; i < n; i++) { const w = Math.random() * 6.283, sp = 1 + Math.random() * 3.2; teile.push({ x, y, vx: Math.cos(w) * sp, vy: Math.sin(w) * sp, l: 1, f: i % 3 ? f : f2 }); } }
-    function bild() {
+    function bild(jetzt) {   // k: vergangene Zeit in 60stel Sekunden, sonst doppelt so schnell auf Handys mit 120 Bildern pro Sekunde (N44)
       if (!aktiv) { laeuft = false; return; }
-      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(0, 0, W, H);
+      const dt = jetzt - zuletzt; if (dt < 12) { requestAnimationFrame(bild); return; } zuletzt = jetzt; const k = dt > 250 ? 1 : Math.min(3, dt / 16.67);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${1 - .78 ** k})`; ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
-      raketen.forEach(r => { r.y -= r.v; r.v *= .985; ctx.fillStyle = 'rgba(255,230,200,.9)'; ctx.fillRect(r.x, r.y, 2, 6); if (r.y <= r.ziel) { r.tot = 1; knall(r.x, r.y, r.f); } });
+      raketen.forEach(r => { r.y -= r.v * k; r.v *= .985 ** k; ctx.fillStyle = 'rgba(255,230,200,.9)'; ctx.fillRect(r.x, r.y, 2, 6); if (r.y <= r.ziel) { r.tot = 1; knall(r.x, r.y, r.f); } });
       raketen = raketen.filter(r => !r.tot);
-      teile.forEach(t => { t.x += t.vx; t.y += t.vy; t.vy += .045; t.vx *= .985; t.l -= .012;
+      teile.forEach(t => { t.x += t.vx * k; t.y += t.vy * k; t.vy += .045 * k; t.vx *= .985 ** k; t.l -= .012 * k;
         ctx.globalAlpha = Math.max(t.l, 0); ctx.fillStyle = t.f; ctx.beginPath(); ctx.arc(t.x, t.y, 1.8, 0, 7); ctx.fill(); });
       ctx.globalAlpha = 1; teile = teile.filter(t => t.l > 0);
-      if (Math.random() < feuerRate) rakete();
+      if (Math.random() < feuerRate * k) rakete();
       requestAnimationFrame(bild);
     }
     return { an() { if (reduziert || laeuft) return; laeuft = true; rakete(); requestAnimationFrame(bild); } };
@@ -9042,8 +9048,10 @@ const Rahmen = (() => {
 
   // ---------------- Zustände ----------------
   let akt = null, tippAb = 0, laeuft = false, ersterTipp = true, weiterWarter = null;
+  let seiteAb = 0;
+  bw.addEventListener('click', ev => { if (ev.detail && performance.now() - seiteAb < 450 && ev.target.closest('.schirm2 button')) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // N48: Ein Tipp, der noch der Seite davor galt, drückt hier nichts
   function zeige(id) {
-    akt = id;
+    akt = id; seiteAb = performance.now();
     bw.querySelectorAll('.schirm2').forEach(s => s.classList.toggle('an', s.id === 'z-' + id));
     const tipp = (id === 's-ende' || id === 's-wusst');
     bw.classList.toggle('tippbar', tipp);
@@ -9760,10 +9768,13 @@ const Spiel = (() => {
   // ---------------- Wahl ----------------
   function knoepfe(liste) {
     wahlEl.innerHTML = ''; const g = gen;
+    // N48 (26.12.): Wer den Text schnell weitertippt, traf mit demselben Tipp schon die Antwort, die gerade erst erschien (gemessen: 89 und 208 ms danach). Zählt erst nach 0,6 s;
+    // tippt jemand einfach weiter im Takt, erst nach einer kurzen Pause, spätestens nach 1,5 s. Tastatur (detail 0) nicht betroffen
+    const ab = performance.now(); let davor = ab; const zuFrueh = ev => { if (!ev.detail) return false; const j = performance.now(), x = j - ab < 600 || j - ab < 1500 && j - davor < 520; davor = j; return x; };
     return new Promise(res => {
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = o.label; b.style.animationDelay = (i * .07) + 's';
-        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
+        b.onclick = ev => { ev.stopPropagation(); if (g !== gen || zuFrueh(ev)) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
     }).then(o => { pruef(g); return o; });
@@ -9913,7 +9924,7 @@ const Spiel = (() => {
     if (nr !== bildNr) return;   // V8.8 (G63): inzwischen kam ein neueres Bild – dieses nicht mehr zeigen
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
-    $('#schwarz').classList.remove('an', 'langsam');
+    // N45 (26.12.): Schwarz bleibt, bis das neue Bild darunter liegt (weiter unten). Bisher ging es hier schon auf, dann schimmerte bis zu 0,2 s das alte Bild durch
     if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
@@ -9949,6 +9960,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
+    if (ausSchwarz) alt.forEach(a => a.remove()); $('#schwarz').classList.remove('an', 'langsam');
     welt.appendChild(neu); void neu.offsetWidth; neu.classList.add('an');
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
@@ -10213,7 +10225,7 @@ const Spiel = (() => {
   // ---------------- Kurzfilm (z. B. Weg zur Party) ----------------
   async function film(name) {
     const src = typeof FILME !== 'undefined' && FILME[name]; if (!src) return;
-    zeigeTextbox(false); $('#schwarz').classList.remove('an', 'langsam');
+    zeigeTextbox(false); const sw = $('#schwarz'), ausSchwarz = sw.classList.contains('an'), hell = () => sw.classList.remove('an', 'langsam'); if (!ausSchwarz) hell();   // N45: aus dem Schwarz erst, wenn der Film läuft
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
@@ -10228,6 +10240,7 @@ const Spiel = (() => {
     const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); sichtWarte(5000).then(() => r(false)); })]);
     pruef(g);
     const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
+    if (ausSchwarz && (schnell || laeuft)) { alt.forEach(a => a.remove()); hell(); }
     if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
     if (!laeuft) { neu.remove(); v.pause(); return; }   // aktBild bleibt „film“: das nächste @bild blendet normal über
     neu.classList.add('an'); altWeg(920);
@@ -10285,9 +10298,9 @@ const Spiel = (() => {
   // ---------------- Prüfungsschema zum Mitmachen ----------------
   async function schema(arg) {
     const el = $('#schema');
-    if (arg === 'aus') { el.classList.remove('an', 'wartet'); return; }
+    if (arg === 'aus') { if (el.classList.contains('an') && !schnell) { el.classList.add('geht'); setTimeout(() => el.classList.remove('geht'), 360); } el.classList.remove('an', 'wartet'); return; }
     const still = /still/.test(arg); const n = parseInt(arg) || 5; const lis = [...el.querySelectorAll('li')];
-    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
+    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.remove('geht'); el.classList.add('an');
     await warte(.4);
     for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
     if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
@@ -10422,23 +10435,27 @@ const Spiel = (() => {
     if (st === 'nacht' && r < .35) { welt.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.9)', offset: .35 }, { filter: 'brightness(.92)', offset: .65 }, { filter: 'brightness(1)' }], { duration: 7000 + Math.random() * 4000, easing: 'ease-in-out' }); return; }
     // Autolicht automatisch aus (Patrick 24.11.: ergibt im Bild keinen Sinn)
   }
-  function pSchritt() {
+  // N44 (26.12.): Philips Handy zeigt 120 Bilder pro Sekunde, feste Schritte je Bild liefen dort doppelt so schnell. k = vergangene Zeit in 60stel Sekunden, 0 = dieses Bild auslassen
+  let pZeit = 0;
+  function pSchritt(jetzt) {
+    const dt = jetzt - pZeit; if (dt < 12) { requestAnimationFrame(pSchritt); return; } pZeit = jetzt; const k = dt > 250 ? 1 : Math.min(3, dt / 16.67);
     const W = 960, H = 540; pctx.clearRect(0, 0, W, H);
     if (!pModus) { pTeile = []; pLauf = false; return; }
     if (Handy.offen && pModus !== 'regen') { pTeile = []; requestAnimationFrame(pSchritt); return; }   // V8.8 (G20): Schleife läuft weiter
     const ziel = pModus === 'regen' ? 90 : pModus === 'staub' ? 26 : pModus === 'konfetti' ? 70 : 0;
     while (pTeile.length < ziel) pTeile.push({ x: Math.random() * W, y: Math.random() * H, v: pModus === 'regen' ? 7 + Math.random() * 5 : .08 + Math.random() * .15, a: Math.random(), w: Math.random() * 6.28 });
     if (pTeile.length > ziel) pTeile.length = ziel;
-    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v; t.x -= t.v * .18; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
-    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03; t.y += t.v * 7 + .6; t.x += Math.sin(t.w) * .8; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
-    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006; t.x += Math.sin(t.w) * .15; t.y -= t.v; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
-    if (pModus === 'atem' && Math.random() < .004 && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
-    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35; t.r += .5; t.a -= .0012; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
+    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v * k; t.x -= t.v * .18 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
+    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03 * k; t.y += (t.v * 7 + .6) * k; t.x += Math.sin(t.w) * .8 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
+    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006 * k; t.x += Math.sin(t.w) * .15 * k; t.y -= t.v * k; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
+    if (pModus === 'atem' && Math.random() < .004 * k && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
+    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35 * k; t.r += .5 * k; t.a -= .0012 * k; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
-  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
-  (function takt() {
+  let taktAlt = -1, taktZeit = 0; const taktZiele = [$('#licht'), welt];
+  (function takt(jetzt = 0) {
+    if (jetzt && jetzt - taktZeit < 12) { requestAnimationFrame(takt); return; } taktZeit = jetzt;   // N44: 120-Hz-Handys, das gleitende Mittel in Ton.pegel rechnet mit 60 Bildern pro Sekunde
     // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
     const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
     if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
@@ -10888,7 +10905,7 @@ const Spiel = (() => {
   function standSichern(label) {
     if (!HALTEPUNKTE[label] || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), wann: Date.now() }));
+      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), ton: Ton.stand(), wann: Date.now() }));
       speichere(S);
     } catch (e) { }
   }
@@ -10898,7 +10915,7 @@ const Spiel = (() => {
     neustart(s.label, V2 => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
-      Handy.laden(s.handy); ersteKarte = false; zeigeUhr();
+      Handy.laden(s.handy); Ton.wieder(s.ton); ersteKarte = false; zeigeUhr();
     }, true);
   }
   function grundzustand() {

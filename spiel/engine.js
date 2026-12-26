@@ -391,10 +391,13 @@ const Spiel = (() => {
   // ---------------- Wahl ----------------
   function knoepfe(liste) {
     wahlEl.innerHTML = ''; const g = gen;
+    // N48 (26.12.): Wer den Text schnell weitertippt, traf mit demselben Tipp schon die Antwort, die gerade erst erschien (gemessen: 89 und 208 ms danach). Zählt erst nach 0,6 s;
+    // tippt jemand einfach weiter im Takt, erst nach einer kurzen Pause, spätestens nach 1,5 s. Tastatur (detail 0) nicht betroffen
+    const ab = performance.now(); let davor = ab; const zuFrueh = ev => { if (!ev.detail) return false; const j = performance.now(), x = j - ab < 600 || j - ab < 1500 && j - davor < 520; davor = j; return x; };
     return new Promise(res => {
       liste.forEach((o, i) => {
         const b = document.createElement('button'); b.textContent = o.label; b.style.animationDelay = (i * .07) + 's';
-        b.onclick = ev => { ev.stopPropagation(); if (g !== gen) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
+        b.onclick = ev => { ev.stopPropagation(); if (g !== gen || zuFrueh(ev)) return; if (o.ziel === '!wackeln') { b.classList.remove('wackelt'); void b.offsetWidth; b.classList.add('wackelt'); Ton.spiele('klick'); return; } wahlEl.innerHTML = ''; res(o); };
         wahlEl.appendChild(b);
       });
     }).then(o => { pruef(g); return o; });
@@ -544,7 +547,7 @@ const Spiel = (() => {
     if (nr !== bildNr) return;   // V8.8 (G63): inzwischen kam ein neueres Bild – dieses nicht mehr zeigen
     PR('bild', code + (modus ? ' ' + modus : ''));
     const ausSchwarz = $('#schwarz').classList.contains('an');   // Patrick 26.11.: nach Schwarzbild nicht noch kurz das alte Bild
-    $('#schwarz').classList.remove('an', 'langsam');
+    // N45 (26.12.): Schwarz bleibt, bis das neue Bild darunter liegt (weiter unten). Bisher ging es hier schon auf, dann schimmerte bis zu 0,2 s das alte Bild durch
     if (modus !== 'gesicht' && modus !== 'sanft' && modus !== 'pool' && modus !== 'pose' && modus !== 'geste') { zeigeTextbox(false); kamera.classList.remove('zoomrein', 'kurz'); kamera.style.transform = ''; kamera.style.transformOrigin = ''; poolAktiv = null; }
     if (modus === 'traum') { B.classList.add('traum'); Ton.spiele('flashback'); }
     const alt = [...welt.querySelectorAll('.ebene')];
@@ -580,6 +583,7 @@ const Spiel = (() => {
     if (modus === 'ran') { neu.style.transform = 'scale(.9)'; neu.style.transition += ', transform .9s cubic-bezier(.2,.7,.2,1)'; }
     if (modus === 'zoom' || modus === 'schock') { neu.style.transform = 'scale(1.05)'; neu.style.transition += ', transform .4s cubic-bezier(.2,.9,.3,1)'; }   // V9.3c: Schnitt + kleiner Zoom (dynamisch) / + Lichtblitz (Schock)
     if (modus === 'ruck') { neu.style.transform = 'scale(1.09)'; neu.style.transition += ', transform .32s cubic-bezier(.2,.9,.3,1)'; }
+    if (ausSchwarz) alt.forEach(a => a.remove()); $('#schwarz').classList.remove('an', 'langsam');
     welt.appendChild(neu); void neu.offsetWidth; neu.classList.add('an');
     if (modus === 'zoom' || modus === 'schock') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'schock' && !schnell) { const w = $('#weiss'); w.classList.remove('an', 'kurz'); void w.offsetWidth; w.classList.add('an', 'kurz'); } }
     if (modus === 'ran' || modus === 'ruck') { requestAnimationFrame(() => { neu.style.transform = 'scale(1)'; }); if (modus === 'ruck') { kamera.classList.remove('ruck'); void kamera.offsetWidth; kamera.classList.add('ruck'); } }
@@ -844,7 +848,7 @@ const Spiel = (() => {
   // ---------------- Kurzfilm (z. B. Weg zur Party) ----------------
   async function film(name) {
     const src = typeof FILME !== 'undefined' && FILME[name]; if (!src) return;
-    zeigeTextbox(false); $('#schwarz').classList.remove('an', 'langsam');
+    zeigeTextbox(false); const sw = $('#schwarz'), ausSchwarz = sw.classList.contains('an'), hell = () => sw.classList.remove('an', 'langsam'); if (!ausSchwarz) hell();   // N45: aus dem Schwarz erst, wenn der Film läuft
     const alt = [...welt.querySelectorAll('.ebene')];
     const neu = document.createElement('div'); neu.className = 'ebene';
     neu.innerHTML = `<div class="innen"><div class="innen"><video src="${src}" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div></div>`;
@@ -859,6 +863,7 @@ const Spiel = (() => {
     const laeuft = await Promise.race([v.play().then(() => true, () => false), new Promise(r => { v.addEventListener('error', () => r(false), { once: true }); sichtWarte(5000).then(() => r(false)); })]);
     pruef(g);
     const altWeg = ms => alt.forEach(a => { a.classList.remove('an'); setTimeout(() => a.remove(), ms); });
+    if (ausSchwarz && (schnell || laeuft)) { alt.forEach(a => a.remove()); hell(); }
     if (schnell) { neu.classList.add('an'); altWeg(0); v.pause(); vz += 12; return; }
     if (!laeuft) { neu.remove(); v.pause(); return; }   // aktBild bleibt „film“: das nächste @bild blendet normal über
     neu.classList.add('an'); altWeg(920);
@@ -916,9 +921,9 @@ const Spiel = (() => {
   // ---------------- Prüfungsschema zum Mitmachen ----------------
   async function schema(arg) {
     const el = $('#schema');
-    if (arg === 'aus') { el.classList.remove('an', 'wartet'); return; }
+    if (arg === 'aus') { if (el.classList.contains('an') && !schnell) { el.classList.add('geht'); setTimeout(() => el.classList.remove('geht'), 360); } el.classList.remove('an', 'wartet'); return; }
     const still = /still/.test(arg); const n = parseInt(arg) || 5; const lis = [...el.querySelectorAll('li')];
-    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.add('an');
+    zeigeTextbox(false); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); el.classList.remove('geht'); el.classList.add('an');
     await warte(.4);
     for (let i = 0; i < Math.min(n, lis.length); i++) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis[i].classList.add('ok'); Ton.spiele('haken'); if (/Kausal/.test(lis[i].textContent)) { lis[i].classList.add('dick'); await warte(.16); Ton.spiele('haken'); } await warte(.3); }
     if (still) { el.classList.add('wartet'); await tipp(); el.classList.remove('wartet'); lis.forEach(l => l.classList.add('blass')); await warte(1.6); lis.forEach(l => l.classList.remove('ok', 'blass', 'dick')); return; }
@@ -1053,23 +1058,27 @@ const Spiel = (() => {
     if (st === 'nacht' && r < .35) { welt.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.9)', offset: .35 }, { filter: 'brightness(.92)', offset: .65 }, { filter: 'brightness(1)' }], { duration: 7000 + Math.random() * 4000, easing: 'ease-in-out' }); return; }
     // Autolicht automatisch aus (Patrick 24.11.: ergibt im Bild keinen Sinn)
   }
-  function pSchritt() {
+  // N44 (26.12.): Philips Handy zeigt 120 Bilder pro Sekunde, feste Schritte je Bild liefen dort doppelt so schnell. k = vergangene Zeit in 60stel Sekunden, 0 = dieses Bild auslassen
+  let pZeit = 0;
+  function pSchritt(jetzt) {
+    const dt = jetzt - pZeit; if (dt < 12) { requestAnimationFrame(pSchritt); return; } pZeit = jetzt; const k = dt > 250 ? 1 : Math.min(3, dt / 16.67);
     const W = 960, H = 540; pctx.clearRect(0, 0, W, H);
     if (!pModus) { pTeile = []; pLauf = false; return; }
     if (Handy.offen && pModus !== 'regen') { pTeile = []; requestAnimationFrame(pSchritt); return; }   // V8.8 (G20): Schleife läuft weiter
     const ziel = pModus === 'regen' ? 90 : pModus === 'staub' ? 26 : pModus === 'konfetti' ? 70 : 0;
     while (pTeile.length < ziel) pTeile.push({ x: Math.random() * W, y: Math.random() * H, v: pModus === 'regen' ? 7 + Math.random() * 5 : .08 + Math.random() * .15, a: Math.random(), w: Math.random() * 6.28 });
     if (pTeile.length > ziel) pTeile.length = ziel;
-    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v; t.x -= t.v * .18; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
-    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03; t.y += t.v * 7 + .6; t.x += Math.sin(t.w) * .8; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
-    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006; t.x += Math.sin(t.w) * .15; t.y -= t.v; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
-    if (pModus === 'atem' && Math.random() < .004 && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
-    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35; t.r += .5; t.a -= .0012; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
+    if (pModus === 'regen') { pctx.strokeStyle = 'rgba(190,210,235,.22)'; pctx.lineWidth = 1; pctx.beginPath(); pTeile.forEach(t => { t.y += t.v * k; t.x -= t.v * .18 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W * 1.1; } pctx.moveTo(t.x, t.y); pctx.lineTo(t.x + 2.2, t.y - 11); }); pctx.stroke(); }
+    if (pModus === 'konfetti') pTeile.forEach((t, i) => { t.w += .03 * k; t.y += (t.v * 7 + .6) * k; t.x += Math.sin(t.w) * .8 * k; if (t.y > H) { t.y = -10; t.x = Math.random() * W; } pctx.save(); pctx.translate(t.x, t.y); pctx.rotate(t.w * 2); pctx.fillStyle = ['#ff6fb5', '#ffd25a', '#7fd8ff', '#b388ff', '#ffffff', '#8dffb0'][i % 6]; pctx.globalAlpha = .75; pctx.fillRect(-3, -1.6, 6, 3.2 * Math.abs(Math.cos(t.w * 1.7)) + .6); pctx.restore(); });
+    if (pModus === 'staub') pTeile.forEach(t => { t.w += .006 * k; t.x += Math.sin(t.w) * .15 * k; t.y -= t.v * k; if (t.y < 0) { t.y = H; t.x = Math.random() * W; } pctx.fillStyle = `rgba(255,245,220,${.12 + .12 * Math.sin(t.w * 3 + t.a * 6)})`; pctx.fillRect(t.x, t.y, 1.6, 1.6); });
+    if (pModus === 'atem' && Math.random() < .004 * k && !pTeile.length) pTeile.push({ x: W * .5, y: H * .98, r: 10, a: .16 });
+    if (pModus === 'atem') pTeile = pTeile.filter(t => { t.y -= .35 * k; t.r += .5 * k; t.a -= .0012 * k; if (t.a <= 0) return false; const g = pctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, t.r); g.addColorStop(0, `rgba(230,235,245,${t.a})`); g.addColorStop(1, 'rgba(230,235,245,0)'); pctx.fillStyle = g; pctx.fillRect(t.x - t.r, t.y - t.r, t.r * 2, t.r * 2); return true; });
     requestAnimationFrame(pSchritt);
   }
   // Partylicht im Takt der Musik (Bass), nur auf der Party
-  let taktAlt = -1; const taktZiele = [$('#licht'), welt];
-  (function takt() {
+  let taktAlt = -1, taktZeit = 0; const taktZiele = [$('#licht'), welt];
+  (function takt(jetzt = 0) {
+    if (jetzt && jetzt - taktZeit < 12) { requestAnimationFrame(takt); return; } taktZeit = jetzt;   // N44: 120-Hz-Handys, das gleitende Mittel in Ton.pegel rechnet mit 60 Bildern pro Sekunde
     // 30.11. (Ruckeln Tablet/iPhone): --beat nur an die zwei Ebenen, die es nutzen, und nur bei Änderung – vorher wurde jedes Bild die ganze Bühne neu berechnet
     const v = partyAn && Ton.bereit ? Math.round(Ton.pegel() * 50) / 50 : 0;
     if (v !== taktAlt) { taktAlt = v; taktZiele.forEach(z => z && z.style.setProperty('--beat', v)); }
@@ -1519,7 +1528,7 @@ const Spiel = (() => {
   function standSichern(label) {
     if (!HALTEPUNKTE[label] || stack.length) return;
     try {
-      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), wann: Date.now() }));
+      S.stand = JSON.parse(JSON.stringify({ label, titel: HALTEPUNKTE[label], n: prog.length, V, pfad, pfadPlus, verlauf: verlauf.slice(-120), abzNeu, blick: { zahl: blick.zahl, leer: blick.leer }, handy: Handy.sichern(), ton: Ton.stand(), wann: Date.now() }));
       speichere(S);
     } catch (e) { }
   }
@@ -1529,7 +1538,7 @@ const Spiel = (() => {
     neustart(s.label, V2 => {
       Object.keys(V2).forEach(k => delete V2[k]); Object.assign(V2, JSON.parse(JSON.stringify(s.V))); stack = [];
       pfad = s.pfad.slice(); pfadPlus = s.pfadPlus; verlauf = s.verlauf.slice(); abzNeu = s.abzNeu.slice(); blick.zahl = s.blick.zahl; blick.leer = s.blick.leer;
-      Handy.laden(s.handy); ersteKarte = false; zeigeUhr();
+      Handy.laden(s.handy); Ton.wieder(s.ton); ersteKarte = false; zeigeUhr();
     }, true);
   }
   function grundzustand() {

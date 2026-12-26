@@ -46,6 +46,9 @@ REGELN = {
  'L07': 'Schwarzblende: das Bild bleibt stehen, bis das Schwarz ganz da ist, auch nach „@effekt farbe“ (25.12.: dessen Übergang blieb am Bild stehen, danach war jedes @schwarz ein harter Schnitt, ab dem Balkon mit Lynn 11 von 18)',
  'L08': 'Ruck, Wackeln und Zittern sind jedes Mal zu sehen, und kein Lichtblitz kommt von selbst (25.12.: Die Klassen blieben nach der Bewegung stehen. Nach dem ersten Ruck war jedes Zittern beim Vibrieren unsichtbar, und beim Verlassen der Tanzfläche blitzte es noch einmal weiß)',
  'L09': 'Der langsame Zoom schiebt keinen Kopf oben aus dem Bild (Philip 24.12.: „keine abgeschnittenen Köpfe“; 25.12.: Er ging von der Bildmitte aus, bei rund 100 Bildern verschwanden am Ende bis 34 px Scheitel, am stärksten bei Lynn auf dem Balkon)',
+ 'L11': 'Handys mit 120 Bildern pro Sekunde: Feuerwerk, Konfetti, Regen und Staub rechnen nach vergangener Zeit, nicht je Bild (26.12., N44: Philips Handy zeigt 120, alles lief doppelt so schnell).',
+ 'L12': 'Nach einem Schwarz ist das alte Bild nie noch einmal zu sehen, auch wenn das neue lange zum Auspacken braucht (26.12., N45: Lynn im Seminarraum blitzte bis zu 0,2 s auf)',
+ 'L13': 'Keine Einblendung endet an einer anderen Stelle als das Element selbst (26.12., N46: Die Lernkarte erschien eine halbe Breite zu weit rechts und sprang nach 0,5 s; Zettel und Handy in der Tasche kippten)',
  'L04': 'Jede Angabe hinter @ton wird verstanden (vol.4, lp800, ein4 …) – was die Engine nicht kennt, übergeht sie still (24.12.: „vol.4“ ohne Null davor, Herzschlag und Vögel spielten in voller Lautstärke)',
  'L05': 'Tanzfläche: in keinem Bild mit Mias Gesicht vorn läuft die dunkle Gestalt durchs Bild (⚑2 Philip 29.11.; am 25.12. auf alle Bilder erweitert, vorher nur N35f, MM, MK)',
  'L02': 'So 09:00 und 12:40 brennt keine Lampe, im Fenster ist überall Tag (⚑ Philip 29.11.: SO1a hatte Lampe an und ein Stück Nacht im Fenster)',
@@ -131,6 +134,25 @@ def statisch():
     codes = {m.group(1) for m in re.finditer(r'^\s*@bild\s+(\S+)', st, re.M)}
     auf = [c for c in codes if flaeche and re.search(flaeche.group(1), c)]; offen = sorted(c for c in auf if not nah or bool(re.search(nah.group(2), c)) == bool(nah.group(1)))
     r['L05'] = (bool(auf) and set(offen) <= {'N35M1', 'N35M2', 'N35w'}, f'{len(auf)} Tanzbilder im Skript, Gestalt nur in {", ".join(offen) or "keinem"}')
+    # L11 (26.12.): jede Bewegungsschleife teilt die vergangene Zeit durch 16.67 ms
+    fehlt = [n for n in ('engine.js', 'rahmen.js') if '16.67' not in (SRC / n).read_text(encoding='utf-8')]
+    r['L11'] = (not fehlt, 'ohne vergangene Zeit: ' + ', '.join(fehlt) if fehlt else 'beide Schleifen nach Zeit')
+    # L13 (26.12.): letztes Bild einer Einblendung gegen das eigene transform des Elements
+    css = re.sub(r'/\*.*?\*/', '', ''.join((SRC / n).read_text(encoding='utf-8') for n in ('style.css', 'phone.css', 'probe.css') if (SRC / n).exists()), flags=re.S); KF = r'@keyframes ([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\}'
+    tr = lambda b: (re.findall(r'(?<![\w-])transform:([^;]+)', b) or [''])[-1].strip(); fn = lambda x: re.findall(r'([a-zA-Z]+)\(', x)
+    kf = {m.group(1): {q.strip(): b for t_, b in re.findall(r'([^{}]+)\{([^{}]*)\}', m.group(2)) for q in t_.split(',')} for m in re.finditer(KF, css)}; regeln = re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(KF, '', css)); eigen = {q.strip(): tr(b) for s_, b in regeln if tr(b) for q in s_.split(',')}; l13 = []
+    for s_, b in regeln:
+        for a_ in re.findall(r'(?<![\w-])animation:([^;]+)', b):
+            for teil in re.split(r',(?![^(]*\))', a_):
+                n = next((w for w in teil.split() if w in kf), None)
+                if not n or re.search(r'forwards|both', teil) or not any(tr(x) for x in kf[n].values()): continue
+                for q in s_.split(','):
+                    q = q.strip(); own = tr(b) or eigen.get(q) or eigen.get(re.sub(r'\.(an|neu|da|wartet|los)\b', '', q)) or ''
+                    if not own or own == 'none': continue
+                    if 'infinite' in teil: schlecht = any(tr(x) and not set(fn(own)) <= set(fn(tr(x))) for x in kf[n].values())
+                    else: schlecht = (tr(kf[n].get('to') or kf[n].get('100%') or '') or own) != own
+                    if schlecht: l13.append(f'{q} ({n})')
+    r['L13'] = (not l13, '; '.join(l13[:8]) if l13 else f'{len(kf)} Bewegungen geprüft')
     # L02/L03 (24.12.): offene ⚑-Meldungen vom 29./30.11.
     from PIL import Image, ImageStat
     def mittel(k, box):
@@ -188,6 +210,11 @@ async def browser_statisch(pg):
     r['W10'] = (a >= 95, f'Akku Mo 06:40 = {a} %')
     ms = await pg.evaluate("Handy.LIVE_MUND_MS || 280")
     r['W05'] = (ms >= 560, f'Lenas Live-Mund: {ms} ms pro Phase')
+    # L12 (26.12.): Schwarz über N02, dann ein Bild, das 250 ms zum Auspacken braucht. Solange das alte noch da ist, muss es schwarz bleiben
+    m = await pg.evaluate("""async()=>{const P=HTMLImageElement.prototype,D=P.decode,s=document.getElementById('schwarz'),w=t=>new Promise(r=>setTimeout(r,t));Spiel._debug.setSchnell(false);await Spiel._debug.zeige('N02','schnitt');await w(300);
+      P.decode=function(){return D.call(this).catch(()=>{}).then(()=>w(250))};s.classList.add('an');await w(300);const alt=document.querySelector('#welt .ebene.an');let n=0,ab=performance.now(),p=Spiel._debug.zeige('N14','langsam');
+      while(performance.now()-ab<1200){if(!s.classList.contains('an')&&alt.isConnected)n++;await new Promise(requestAnimationFrame)}await p;P.decode=D;return{n,auf:!s.classList.contains('an')}}""")
+    r['L12'] = (m['n'] == 0 and m['auf'], f"altes Bild nach dem Schwarz noch {m['n']} Bilder lang zu sehen" if m['n'] else 'altes Bild weg, bevor es hell wird' if m['auf'] else 'bleibt schwarz')
     return r
 
 async def spiel(pg, prefs, immer=()):

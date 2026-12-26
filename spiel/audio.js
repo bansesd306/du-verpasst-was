@@ -17,7 +17,7 @@ const Ton = (() => {
   }
   const P = {};           // Name -> AudioBuffer
   const R = {};           // rückwärts
-  const loops = {}, loopGain = {};
+  const loops = {}, loopGain = {}, loopVol = {};
   // iPhone/iPad: Safari stürzt bei zu viel dekodiertem Ton ab ("Problem aufgetreten") – nur Kleines vorladen, große Stücke wieder freigeben
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   // 30.11. (Philip: Absturz Mia-Szene auf iPhone und Mac, Ruckeln auf dem Huawei-Tablet): Sparmodus nicht nur für iPhone/iPad,
@@ -192,7 +192,7 @@ const Ton = (() => {
     if (!an || gesperrt) return;
     const g = ctx.createGain(); g.connect(loopsBus); g.gain.setValueAtTime(0, now()); g.gain.linearRampToValueAtTime(1, now() + .4);
     const def = LOOPS[name]; if (!def) return;
-    loopGain[name] = g;
+    loopGain[name] = g; delete loopVol[name];
     let stops = [], lebt = true;   // W08 (28.11.): kam die Datei erst nach dem Ausschalten an, startete sie trotzdem – und lief dann für immer (nicht mehr abschaltbar) neben der neuen Schleife
     if (def === 'pruefung') {
       const raum = () => { const r = quelle('raum_tag', g, { loop: true, vol: .22, lp: 2200 }); if (r) stops.push(() => r.stop()); return r; };
@@ -213,8 +213,9 @@ const Ton = (() => {
     laut: [1, 18000], mittel: [.7, 9000], leise: [.45, 2600], sanft: [.45, 14000], dumpf: [.6, 380], tuer: [.55, 650], fern: [.22, 300], hauch: [.09, 280], telefon: [.3, 1300],   /* hauch: ⚑8 (Philip 29.11.) Party im Flashback, ganz leise und weit weg */
     still: [0, 18000], strasse2: [.32, 420], strasse3: [.48, 650], strasse4: [.7, 1100], aufnahme: [.8, 18000]
   };
+  let stufe = '';
   function stelle(art, langsam) {
-    if (!ctx) return;
+    if (!ctx) return; stufe = art;
     wach();
     const p = STUFEN[art] || STUFEN.laut; const t = now();
     musikGain.gain.cancelScheduledValues(t); musikGain.gain.setTargetAtTime(p[0] * .7, t, langsam ? 1.2 : .25);
@@ -321,7 +322,7 @@ const Ton = (() => {
     schlaf(an) { schlaeft = an; if (!ctx) return; if (an) ctx.suspend().catch(() => { }); else ctx.resume().catch(() => { }); },
     loop, filmSchritt,
     // Storycheck 3 (Patrick 24.11.): laufende Schleife weich lauter/leiser (1 = normal), z. B. Regen in der Sonntagspause minimal leiser
-    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
+    loopLaut(name, v, sek = 1.5) { const g = loopGain[name]; if (!ctx || !g || !loops[name]) return; loopVol[name] = v; try { g.gain.cancelScheduledValues(now()); g.gain.setValueAtTime(g.gain.value, now()); g.gain.linearRampToValueAtTime(v, now() + sek); } catch (e) { } },
     musik(art, opt) {
       if (!ctx) return;
       if (art === 'aus') { liedStopp(); return musikStopp(false); }
@@ -331,6 +332,9 @@ const Ton = (() => {
       if (art === 'mia') { if (opt && /^\d/.test(opt)) { miaAb = +opt; if (musik && musik.art === 'mia') this.miaSpring(miaAb); else { musikStart('mia'); } stelle('laut'); } else stelle(opt || 'laut', true); return; }
     },
     musikStufe(art, langsam) { if (ctx) stelle(art, langsam); },
+    // Zwischenstand (engine.js standSichern/fortsetzen): was am Kapitelanfang schon läuft. 26.12.: Der Raumton beginnt vor dem Kapitel, nach „Weiter“ fehlte er bis zum nächsten Ortswechsel
+    stand: () => ({ musik: musik ? musik.art : '', stufe, loops: Object.keys(loops).sort(), bass: [...bassAn].sort(), vol: Object.assign({}, loopVol) }),
+    wieder(t) { if (!ctx || !t) return; t.loops.concat(t.bass).forEach(k => loop(k, true)); Object.keys(t.vol).forEach(k => this.loopLaut(k, t.vol[k], .1)); if (t.musik) { musikStart(t.musik); stelle(t.stufe); } },
     // Mias Lied: Position im Song und Springen (für die Lichtshow im Takt)
     speicher() { const o = {}; Object.keys(P).forEach(k => { if (P[k]) o[k] = Math.round(P[k].length * P[k].numberOfChannels * 4 / 1e5) / 10; }); return { P: o, gross: GROSSE.slice(), spar: SPAR, aktiv: Object.keys(aktiv).filter(laeuft) }; },
     miaPos() { return musik && musik.art === 'mia' && ctx ? now() - musik.t0 : -1; },
