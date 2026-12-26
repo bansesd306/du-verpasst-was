@@ -21,7 +21,10 @@ async def auf(p, label, v='{}'):
     await s.evaluate("a=>Spiel._debug.neustart(a[0],V=>Object.assign(V,{uhr_zeigen:true},JSON.parse(a[1])),true)", [label, v]); return g
 async def kippe(g, name, sek=16):
     """wartet auf die Einladung neben dem Handy und tippt sie an, wie Philip es tun würde"""
-    s = g.s; da = await bis(s, "document.querySelector('#hochkantknopf.an')", sek)
+    s = g.s; da = False; ende = asyncio.get_event_loop().time() + sek
+    while not da and asyncio.get_event_loop().time() < ende:
+        da = await bis(s, "document.querySelector('#hochkantknopf.an')", .8)
+        if not da and (await g.lage())['weiter'] and not await s.evaluate(hat('handyoffen')): await g.finger(600, 150)
     if da:
         r = await s.evaluate("(()=>{const r=document.querySelector('#hochkantknopf').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()"); await asyncio.sleep(.35); await g.finger(*r)
     ok = da and await bis(s, 'Hochkant.gekippt!==0', 3); pruefe(f'{name}: „Hochkant“ antippen dreht das Bild', ok, '' if da else 'Einladung kam nicht'); await asyncio.sleep(.8); await s.screenshot(path=str(AUS / f'{name}_1.png')); return ok, await s.evaluate('Hochkant.gekippt')
@@ -31,7 +34,10 @@ async def kraft(p):
     g = await auf(p, 'PROBE_KRAFT'); s = g.s; ok, k = await kippe(g, 'kraft')
     if ok and await bis(s, hat('kraft'), 15):
         await asyncio.sleep(.8); await s.screenshot(path=str(AUS / 'kraft_2.png')); await g.finger(150 if k < 0 else 680, 192, runter(k, 330)); pruefe('Runterziehen gedreht: ein Zug genügt', await bis(s, '!' + hat('kraft'), 3.2)); await asyncio.sleep(1.5); await s.screenshot(path=str(AUS / 'kraft_3.png'))
-        pruefe('Danach steht das Bild wieder quer', await bis(s, 'Hochkant.gekippt===0', 3))
+        for zug in range(4):   # er holt das Handy in dieser Szene noch zweimal heraus: jedes Mal gedreht herunterziehen
+            if await bis(s, 'Hochkant.gekippt===0', 6): break
+            if await bis(s, hat('kraft'), 8): await asyncio.sleep(.6); await g.finger(150 if k < 0 else 680, 192, runter(k, 330))
+        pruefe('Danach steht das Bild wieder quer', await bis(s, 'Hochkant.gekippt===0', 3), f'nach {zug + 1} Zügen'); await s.screenshot(path=str(AUS / 'kraft_4.png'))
     elif ok: pruefe('Runterziehen: Szene erreicht', False)
     await g.zu()
 
