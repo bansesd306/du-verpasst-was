@@ -721,7 +721,7 @@ const Handy = (() => {
     },
     fotozoomWeg() { el.querySelectorAll('.fotogross').forEach(e => e.remove()); },
     // Philip 29.11.: Foto im Chat antippen = groß (ganzes Bild), nochmal tippen = zurück
-    fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); requestAnimationFrame(() => r.classList.add('an')); },
+    fotoGross(f) { const r = f.cloneNode(true); r.className = 'fotogross selbst'; $('.screen').appendChild(r); void r.offsetWidth; r.classList.add('an'); },
     get fotoOffen() { return !!el.querySelector('.fotogross.selbst'); },
     fotoGrossZu() { el.querySelectorAll('.fotogross.selbst').forEach(e => { e.classList.remove('an'); setTimeout(() => e.remove(), 400); }); },
     // Philip 29.11.: Insta-Feed selbst scrollen (Mausrad oder Wischen); das automatische Scrollen hält dann an
