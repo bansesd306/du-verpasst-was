@@ -75,6 +75,7 @@ Philips Auftrag vor dem Schlafen: Spiel komplett durchprüfen, Fehler beheben, G
 | N63 | Allererster Start bei schlechtem Netz: mehrere Sekunden Schwarz mit Knöpfen, die noch nichts tun | Nachtblau mit dem Titel (`#erst`), bis alles zu sehen ist, höchstens 4 s; bei schnellem Start sieht man ihn nicht | bei 2,5 Mbit/s angesehen |
 | N64 | Lenas Live, die Videos im Handy und der Insta-Feed gingen auf, bevor ihr Bild da war (0,1 bis 0,2 s schwarz oder grau) | Bilder werden vorher geholt und ausgepackt (`_vor`, `feedVor`), der Feed zählt jetzt auch beim Vorausladen mit | Regel L14, `t_fertig.py` |
 | N65 | Flur vor der Partytür (FL1/FL2): Das zweite Bild sprang beim ersten Mal hart hinein, statt über 3 s überzublenden | Bild war neu und bekam im selben Moment die Endstufe → erst auspacken, dann blenden | Regel L16 (alt rot, neu grün) |
+| N66 | Auswertung am Ende: „Verpasst“ mit der ersten Zeile sprang hinein, alle anderen Zeilen blenden ein | Zeile wurde im selben Moment sichtbar und auf Endstufe gesetzt → erst messen, dann blenden | gemessen: vorher sofort 1,00, jetzt 0,00 bis 1,00 in 1 s |
 
 Neue Werkzeuge: `t_mitschnitt.py` + `t_mitschnitt_aus.py` (ein Weg in Echtzeit mit Pegel, Tönen, Bildern), `t_weiter.py`, `t_affe.py`, `t_naht.py`, `t_chats.py`.
 
