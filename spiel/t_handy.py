@@ -3,8 +3,8 @@ kleinere Auflösung (dpr 1 oder 2,8 statt 3,75), 60 statt 120 Bilder pro Sekunde
 Dieser Test spielt mit echten Fingertipps (jeder Tipp trifft, was an dieser Stelle wirklich obenauf liegt), filmt durchgehend mit und schreibt zu jedem Bild, wo die Geschichte gerade ist.
 Zahlen vom echten Gerät (Test-Link, Sammlung „protokoll“): Fenster 832 × 384, dpr 3,75, 120 Bilder, Android, Chrome 159.
 
-  python3 t_handy.py WEG|frei [--start LABEL '{"typ":"party"}'] [--bis LABEL] [--port 8820] [--aus /tmp/handy/NAME] [--dpr 1] [--mb 0] [--lese .5] [--max 600] [--q probe=an] [--voll]
-WEG = Weg aus t8.py (Reihenfolge der Antworten) oder frei (nimmt die erste erlaubte). --mb 256 = so viel Grafikspeicher wie Chrome am Handy (0 = unbegrenzt).
+  python3 t_handy.py WEG|frei [--start LABEL '{"typ":"party"}'] [--bis LABEL] [--port 8820] [--aus /tmp/handy/NAME] [--dpr 1] [--mb 0] [--lese .5] [--max 600] [--q probe=an] [--voll] [--netz 8]
+WEG = Weg aus t8.py (Reihenfolge der Antworten) oder frei (nimmt die erste erlaubte). --mb 256 = so viel Grafikspeicher wie Chrome am Handy (0 = unbegrenzt). --netz 8 = erster Start mit 8 Mbit/s und leerem Zwischenspeicher.
 Danach: python3 t_handy_aus.py ORDNER   (Bögen zum Ansehen, Aufblitzen, schwarze Löcher, Hänger)
 """
 import asyncio, base64, json, os, pathlib, random, sys, time
@@ -28,7 +28,7 @@ class Geraet:
     """Ein Fenster wie auf Philips Handy; s = Seite, film() schreibt jedes gezeigte Bild mit Zeit in ORDNER/b"""
     def __init__(self, p, aus, dpr=1, mb=0, quer=True, ua=UA): self.p, self.aus, self.dpr, self.mb, self.quer, self.ua, self.n, self.fehler, self.log = p, pathlib.Path(aus), dpr, mb, quer, ua, 0, [], []; self.t0 = time.time()
 
-    async def auf(self, url, vor=''):
+    async def auf(self, url, vor='', netz=0):
         arg = ['--no-sandbox', '--autoplay-policy=user-gesture-required', '--mute-audio'] + (GPU + [f'--force-gpu-mem-available-mb={self.mb}'] if self.mb else [])
         self.b = await self.p.chromium.launch(executable_path='/opt/pw-browsers/chromium', args=arg)
         w, h = (832, 384) if self.quer else (384, 679)
@@ -37,7 +37,9 @@ class Geraet:
         self.s = await self.c.new_page(); self.s.on('pageerror', lambda e: self.fehler.append((time.time(), 'Skriptfehler: ' + str(e)[:200])))
         self.s.on('console', lambda m: self.fehler.append((time.time(), m.type + ': ' + m.text[:200])) if m.type == 'error' and 'favicon' not in m.text else None)
         self.s.on('response', lambda r: self.fehler.append((time.time(), f'{r.status} {r.url[-60:]}')) if r.status >= 400 else None)
-        self.cd = await self.c.new_cdp_session(self.s); await self.s.goto(url)
+        self.cd = await self.c.new_cdp_session(self.s)
+        if netz: await self.cd.send('Network.enable'); await self.cd.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 55, 'downloadThroughput': netz * 125000, 'uploadThroughput': netz * 40000})
+        await self.s.goto(url, wait_until='commit' if netz else 'load')
 
     async def film(self, q=62, jedes=1):
         (self.aus / 'b').mkdir(parents=True, exist_ok=True); self.t0 = time.time()
@@ -126,11 +128,13 @@ async def main():
     def opt(n, d, k=1):
         if n in a: i = a.index(n); v = a[i + 1:i + 1 + k]; del a[i:i + 1 + k]; return v[0] if k == 1 else v
         return d
+    netz = 0
+    if '--netz' in a: i = a.index('--netz'); netz = float(a[i + 1]); del a[i:i + 2]
     voll = '--voll' in a; a = [x for x in a if x != '--voll']
     start, bis, port, dpr, mb, lese, mx, q = opt('--start', None, 2), opt('--bis', None), opt('--port', '8820'), float(opt('--dpr', '1')), int(opt('--mb', '0')), float(opt('--lese', '.5')), float(opt('--max', '600')), opt('--q', 'probe=an'); aus = opt('--aus', ''); weg = a[0]
     aus = aus or f'/tmp/handy/{weg}' + (f'_{start[0]}' if start else '')
     async with async_playwright() as p:
-        g = Geraet(p, aus, dpr, mb); pathlib.Path(aus).mkdir(parents=True, exist_ok=True); await g.auf(f'http://127.0.0.1:{port}/index.html?{q}&vorspann=aus'); await g.film()
+        g = Geraet(p, aus, dpr, mb); pathlib.Path(aus).mkdir(parents=True, exist_ok=True); await g.auf(f'http://127.0.0.1:{port}/index.html?{q}' + ('' if netz else '&vorspann=aus'), netz=netz); await g.film()
         try: await spiele(g, weg, start, bis, lese, mx, voll)
         finally: await g.zu()
         j = json.loads((g.aus / 'log.json').read_text(encoding='utf-8')); print(aus, j['sek'], 's', j['bilder'], 'Bilder,', ' → '.join(j['pfad'])[:200], '| Auffällig:', [x for x in j['log'] if x['art'] != 'wahl'][:6], j['flog'][:3])
